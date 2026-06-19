@@ -1,0 +1,225 @@
+{%- comment -%}
+  Renders a cart complementary products
+
+  Accepts:
+  - section: {Object} (required)
+
+  Usage:
+  {%- render 'cart-complementary', section: section -%}
+{%- endcomment -%}
+{%- liquid
+  assign first_cart_item = cart.items.first
+
+  if first_cart_item and first_cart_item.product
+    if section.settings.replaces_products_selected
+      assign complementary_products = first_cart_item.product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+      if complementary_products == blank
+        assign complementary_products = section.settings.product_list
+      endif
+    else
+      assign complementary_products = section.settings.product_list
+    endif
+  endif
+
+  if complementary_products != blank
+    assign complementary_products_available = complementary_products | where: 'available', true
+  endif
+
+  assign complementary_index = 0
+-%}
+
+{%- if complementary_products_available != blank -%}
+  {%- capture code_complementary -%}
+    {%- for item in complementary_products_available limit: 10 -%}
+      {%- liquid
+        assign line_items_quantity = cart | line_items_for: item | sum: 'quantity'
+        if line_items_quantity > 0
+          continue
+        endif
+        assign complementary_index = complementary_index | plus: 1
+        assign image = item.featured_media | default: settings.placeholder_img
+      -%}
+
+      <div class="hdt-minicart-recommendations__item hdt-slider__slide hdt-flex hdt-align-center hdt-justify-center">
+        <div class="hdt-minicart-recommendations__item--image">
+          {%- if image != blank -%}
+            <a href="{{ item.url }}" class="hdt-d-block hdt-relative hdt-oh hdt-ratio" style="--aspect-ratioapt:{{ image.aspect_ratio | default: 0.6811989100817438 }}">
+              {{ image | image_url: width: image.width | image_tag: loading: 'lazy', width: image.width, height: image.height, sizes: '(max-width: 767px) 80px, 160px', widths: '80, 160' }}
+            </a>
+          {%- endif -%}
+        </div>
+
+        <div class="hdt-minicart-recommendations__item--infos hdt-relative hdt-oh">
+          <a href="{{ item.url }}" class="hdt-block hdt-minicart-recommendations__item--title hdt-s-text hdt-text-lg hdt-font-normal">
+            {{ item.title }}
+          </a>
+
+          {% if item.metafields.custom.upsell_products_description != blank %}
+            <p class="upsell-sub">{{ item.metafields.custom.upsell_products_description }}</p>
+          {% endif %}
+      <div class="upsell-variant-content">
+          <div class="hdt-minicart-recommendations__item--price hdt-s-text hdt-text-base hdt-font-semibold" >
+            {%- render 'card-price', product: item, price_class: 'hdt-price-wrapp', show_compare_at_price: true -%}
+          </div>
+
+          <div class="upsell-variant-select-wrapperr">
+
+         {% if item.variants.size > 1 %}
+          <select class="upsell-variant-select" style="display:none;">
+            {% assign current = item.selected_or_first_available_variant %}
+            {% for v in item.variants %}
+              <option value="{{ v.id }}" {% if v.id == current.id %}selected{% endif %}>
+                {{ v.title }} — {{ v.price | money_without_trailing_zeros }}
+              </option>
+            {% endfor %}
+          </select>
+        {% endif %}
+
+
+        <div class="hdt-minicart-recommendations__item--quickview">
+          {% assign product_form_id = 'product-form-' | append: section.id | append: item.id %}
+          {%- render 'cs-buy-buttons',
+              section: section,
+              product: item,
+              block: block,
+              product_form_id: product_form_id,
+              use_variant: true,
+              selected_variant: item.selected_or_first_available_variant,
+              un_no_pick: un_no_pick
+          -%}
+
+          {%- if settings.show_quick_view -%}
+            <wrapp-hdt-open-modal-btn class="hdt-contents">
+              <button type="button" handle="{{ item.handle }}" aria-controls="hdt-quick-view-modal" aria-expanded="false" class="hdt-card-product__btn-quick-view hdt-btn-loading__svg" placement="top">
+                <svg class="hdt-icon" width="19" height="12" viewBox="0 0 19 12" fill="currentColor" aria-hidden="true" focusable="false">
+                  <use xlink:href="#hdt-icon-quickview"></use>
+                </svg>
+                <span class="hdt-loading__spinner hdt-absolute" hidden>
+                  <svg width="16" height="16" class="hdt-svg-spinner" focusable="false" role="presentation" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="hdt-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                  </svg>
+                </span>
+                <span class="sr-only">{{ 'products.product.quick_view' | t }}</span>
+              </button>
+            </wrapp-hdt-open-modal-btn>
+          {%- endif -%}
+        </div>
+        </div>
+
+          </div>
+        </div>
+
+        <script type="application/json" class="upsell-variants-json">
+          {{ item.variants | json }}
+        </script>
+
+      
+      </div>
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if complementary_index > 0 -%}
+    <div class="cart-complementary-wrapper">
+      <div class="hdt-minicart-recommendations hdt-relative">
+        <div class="hdt-minicart-recommendations-heading hdt-flex hdt-align-center hdt-justify-between">
+          <h3 class="hdt-minicart-recommendations__title hdt-s-text hdt-text-lg hdt-font-semibold">
+            {{ section.settings.heading }}
+          </h3>
+
+          <!-- Navigation buttons -->
+          <div class="hdt-minicart-recommendation__nav">
+            <button
+              type="button"
+              class="hdt-slider-prev"
+              aria-label="Previous"
+              aria-controls="Slider-{{ section.id }}"
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="hdt-slider-next"
+              aria-label="Next"
+              aria-controls="Slider-{{ section.id }}"
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Slider -->
+        <div class="hdt-slider-wrapper hdt-relative">
+          <div class="hdt-slider__viewport" id="Slider-{{ section.id }}">
+            <div class="hdt-slider__container hdt-flex hdt-gap-16 hdt-scroll-snap-x">
+              {{ code_complementary }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+         #shopify-section-{{ section.id }}  .hdt-minicart-recommendations__item--image img {
+          position: relative !important;
+          width: 100%;
+      }
+         #shopify-section-{{ section.id }}  .cart-complementary-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+          }
+
+          #shopify-section-{{ section.id }} .hdt-minicart-recommendation__nav {
+            display: flex;
+            gap: 6px;
+          }
+
+         #shopify-section-{{ section.id }}  .hdt-slider-prev, .hdt-slider-next {
+            border: 1px solid #ccc;
+            background: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+          }
+
+         #shopify-section-{{ section.id }}  .hdt-slider-prev:hover, .hdt-slider-next:hover {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+          }
+
+         #shopify-section-{{ section.id }}  .hdt-slider__viewport {
+            overflow: hidden;
+          }
+
+         #shopify-section-{{ section.id }}  .hdt-slider__container {
+            display: flex;
+            scroll-snap-type: x mandatory;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none; /* IE/Edge */
+            scrollbar-width: none; /* Firefox */
+          }
+
+         #shopify-section-{{ section.id }}  .hdt-slider__container::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+          }
+
+         #shopify-section-{{ section.id }} .hdt-slider__container > * {
+            scroll-snap-align: start;
+            flex: 0 0 auto;
+          }
+    </style>
+
+   
+  {%- endif -%}
+{%- endif -%}

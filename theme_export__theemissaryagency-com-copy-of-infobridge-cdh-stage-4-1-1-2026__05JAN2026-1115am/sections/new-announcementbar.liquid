@@ -1,0 +1,154 @@
+<style>
+  .notification-bar {
+    background: #000000;
+    color: #ffffff;
+    padding: 12px 0;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .slide-text {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    white-space: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .notification-item {
+    display: inline-block;
+    font-size: 14px;
+    padding: 0 30px;
+  }
+
+  .phone-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .phone-link:hover {
+    opacity: 0.8;
+  }
+
+  .notification-text {
+    color: #ffffff;
+  }
+
+  @media (max-width: 768px) {
+    .notification-item {
+      font-size: 13px;
+      padding: 0 20px;
+    }
+  }
+</style>
+
+<div class="notification-bar">
+  <div class="slide-text">
+    {% for block in section.blocks %}
+      <div class="notification-item">
+        <a href="tel:{{ block.settings.phone_link }}" class="phone-link">
+          <span class="notification-text">{{ block.settings.text }}</span>
+          {{ block.settings.phone_display }}
+        </a>
+      </div>
+    {% endfor %}
+    
+    {% comment %} Duplicate for seamless loop {% endcomment %}
+    {% for block in section.blocks %}
+      <div class="notification-item">
+        <a href="tel:{{ block.settings.phone_link }}" class="phone-link">
+          <span class="notification-text">{{ block.settings.text }}</span>
+          {{ block.settings.phone_display }}
+        </a>
+      </div>
+    {% endfor %}
+    
+    {% for block in section.blocks %}
+      <div class="notification-item">
+        <a href="tel:{{ block.settings.phone_link }}" class="phone-link">
+          <span class="notification-text">{{ block.settings.text }}</span>
+          {{ block.settings.phone_display }}
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    let elt = document.querySelectorAll('.slide-text > *');
+    anime({
+      targets: elt,
+      translateX: '-100%',
+      duration: {{ section.settings.animation_duration | times: 1000 }},
+      easing: 'linear',
+      loop: true
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Notification Bar",
+  "settings": [
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "sec",
+      "label": "Animation Duration",
+      "default": 20,
+      "info": "How long it takes to scroll across"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "notification",
+      "name": "Notification",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Notification Text",
+          "default": "Call Now:"
+        },
+        {
+          "type": "text",
+          "id": "phone_link",
+          "label": "Phone Number (for tel: link)",
+          "default": "+18778794320",
+          "info": "Format: +18778794320 (no spaces or dashes)"
+        },
+        {
+          "type": "text",
+          "id": "phone_display",
+          "label": "Phone Number (display)",
+          "default": "+1 877-879-4320",
+          "info": "How the phone number appears to visitors"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Notification Bar",
+      "blocks": [
+        {
+          "type": "notification"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10
+}
+{% endschema %}

@@ -1,0 +1,168 @@
+    <style>
+.unique-promo-banner-{{ section.id }} {
+  width: 100%;
+  margin: 0 auto;
+  padding: 80px 20px;
+  background-image: url('{{ section.settings.bg_image | image_url: width: 1440 }}');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Assistant", sans-serif; /* Adjust to match your theme */
+}
+
+.unique-promo-banner-{{ section.id }} .promo-content-box {
+  background-color: #F7F4ED;
+    padding: 39px 40px 60px;
+    max-width: 937px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.unique-promo-banner-{{ section.id }} .promo-heading {
+    font-size: 40px;
+    font-family: serif;
+    color: #3C3B40;
+    margin-bottom: 10px;
+    margin-top:0px;
+}
+
+.unique-promo-banner-{{ section.id }} .promo-subtext {
+ font-size: 20px;
+    color: #3c3b40ab;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+}
+
+.unique-promo-banner-{{ section.id }} .promo-features {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 34px;
+  gap: 20px;
+}
+
+.unique-promo-banner-{{ section.id }} .feature-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 15px;
+}
+
+.unique-promo-banner-{{ section.id }} .feature-icon {
+     width: 72px;
+    height: 72px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.unique-promo-banner-{{ section.id }} .feature-icon img {
+     width: 34px;
+  height: auto;
+}
+
+.unique-promo-banner-{{ section.id }} .feature-text {
+font-size: 18px;
+    font-weight: 400;
+    color: #3C3B40;
+    line-height: 24px;
+    font-family: 'Legacy Sans ITC', sans-serif !important;
+}
+
+.unique-promo-banner-{{ section.id }} .promo-button {
+    display: inline-block;
+    background-color: #3C3B40;
+    color: #ffffff;
+    padding: 15px 45px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+    margin-top: 25px;
+}
+
+.unique-promo-banner-{{ section.id }} .promo-button:hover {
+  opacity: 0.9;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .unique-promo-banner-{{ section.id }} .promo-features {
+    flex-direction: column;
+    align-items: start;
+  }
+ .unique-promo-banner-{{ section.id }} .promo-heading { font-size: 28px; }
+    .unique-promo-banner-{{ section.id }} .promo-button {
+    margin-top: 5px;
+    font-size: 14px;
+}
+.promo-subtext {
+    font-size: 18px;
+    margin-bottom: 26px;
+}
+}
+</style>
+
+
+
+<section class="unique-promo-banner-{{ section.id }}">
+  <div class="promo-container">
+    <div class="promo-content-box">
+      <h2 class="promo-heading">{{ section.settings.heading }}</h2>
+      <p class="promo-subtext">{{ section.settings.subtext }}</p>
+
+      <div class="promo-features">
+        {% for block in section.blocks %}
+          <div class="feature-item">
+            <div class="feature-icon">
+              {% if block.settings.icon != blank %}
+                {{ block.settings.icon | image_url: width: 60 | image_tag }}
+              {% else %}
+                <div class="icon-placeholder"></div>
+              {% endif %}
+            </div>
+            <span class="feature-text">{{ block.settings.feature_label }}</span>
+          </div>
+        {% endfor %}
+      </div>
+
+      <a href="{{ section.settings.button_link }}" class="promo-button">
+        {{ section.settings.button_label }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Unique Promo Banner",
+  "settings": [
+    { "type": "image_picker", "id": "bg_image", "label": "Background Image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Don't Settle for Mid." },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Shop ultra-potent, lab-tested hemp products trusted by thousands nationwide." },
+    { "type": "text", "id": "button_label", "label": "Button Label", "default": "SHOP ALL PRODUCTS" },
+    { "type": "url", "id": "button_link", "label": "Button Link" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 3,
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "text", "id": "feature_label", "label": "Label", "default": "Feature Name" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Unique Promo Banner" }]
+}
+{% endschema %}

@@ -1,0 +1,445 @@
+{% if settings.enable_cart_progress %}
+  {% assign cart_total = cart.total_price | divided_by: 100.0 %}
+  {% assign gift_threshold = settings.progress_free_gift_threshold | plus: 0 %}
+  {% assign shipping_threshold = settings.progress_free_shipping_threshold | plus: 0 %}
+  {% assign fast_threshold = settings.progress_fast_free_shipping_threshold | plus: 0 %}
+
+  {% comment %} Equal-segment progress calculation {% endcomment %}
+  {% if cart_total >= fast_threshold %}
+    {% assign progress_percent = 100 %}
+  {% elsif cart_total >= shipping_threshold %}
+    {% assign seg = cart_total | minus: shipping_threshold %}
+    {% assign seg_range = fast_threshold | minus: shipping_threshold %}
+    {% assign seg_pct = seg | times: 33.33 | divided_by: seg_range %}
+    {% assign progress_percent = seg_pct | plus: 66.66 %}
+  {% elsif cart_total >= gift_threshold %}
+    {% assign seg = cart_total | minus: gift_threshold %}
+    {% assign seg_range = shipping_threshold | minus: gift_threshold %}
+    {% assign seg_pct = seg | times: 33.33 | divided_by: seg_range %}
+    {% assign progress_percent = seg_pct | plus: 33.33 %}
+  {% else %}
+    {% assign progress_percent = cart_total | times: 33.33 | divided_by: gift_threshold %}
+  {% endif %}
+
+  {% comment %} Message logic {% endcomment %}
+  {% if cart_total < gift_threshold %}
+    {% assign next_label = settings.progress_free_gift_label %}
+    {% assign next_remaining = gift_threshold | minus: cart_total %}
+  {% elsif cart_total < shipping_threshold %}
+    {% assign next_label = settings.progress_free_shipping_label %}
+    {% assign next_remaining = shipping_threshold | minus: cart_total %}
+  {% elsif cart_total < fast_threshold %}
+    {% assign next_label = settings.progress_fast_free_shipping_label %}
+    {% assign next_remaining = fast_threshold | minus: cart_total %}
+  {% else %}
+    {% assign next_label = 'all' %}
+  {% endif %}
+
+  <div
+    class="cart-progress-wrapper"
+    data-gift="{{ gift_threshold }}"
+    data-shipping="{{ shipping_threshold }}"
+    data-fast="{{ fast_threshold }}"
+    data-gift-label="{{ settings.progress_free_gift_label | escape }}"
+    data-shipping-label="{{ settings.progress_free_shipping_label | escape }}"
+    data-fast-label="{{ settings.progress_fast_free_shipping_label | escape }}"
+  >
+    <div class="cart-progress-message">
+      {% if next_label == 'all' %}
+        <p>🎉 You've unlocked everything — enjoy fast free shipping!</p>
+      {% else %}
+        <p>
+          <svg
+            class="cp-truck"
+            width="21"
+            height="17"
+            viewBox="0 0 21 17"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M12.7826 1.83334V2.79122L17.5044 2.79168C17.953 2.79165 18.3859 2.95741 18.7206 3.25734L18.7959 3.32884L20.465 5.00451C20.7823 5.3229 20.9718 5.74742 20.9973 6.1971L21 6.30114V13.3333C21 14.3102 20.237 15.1155 19.2652 15.1644L19.1739 15.1667H18.6229C18.2442 16.5065 16.8553 17.2844 15.5208 16.9042C14.6829 16.6655 14.0279 16.0079 13.7902 15.1667H12.7826L8.57941 15.1671C8.2007 16.507 6.81185 17.2849 5.47732 16.9047C4.63939 16.6659 3.98446 16.0084 3.74667 15.1671L1.82609 15.1667C0.817566 15.1667 0 14.3459 0 13.3333V1.83333C0 0.820811 0.817566 0 1.82609 0H10.9565C11.965 0 12.7826 0.820818 12.7826 1.83334ZM5.02173 14.4792C5.02173 15.112 5.53271 15.625 6.16303 15.625C6.79336 15.625 7.30434 15.112 7.30434 14.4792C7.30434 13.8464 6.79336 13.3333 6.16303 13.3333C5.53271 13.3333 5.02173 13.8464 5.02173 14.4792ZM15.0652 14.4792C15.0652 15.112 15.5762 15.625 16.2065 15.625C16.8368 15.625 17.3478 15.112 17.3478 14.4792C17.3478 13.8464 16.8368 13.3333 16.2065 13.3333C15.5762 13.3333 15.0652 13.8464 15.0652 14.4792ZM1.82607 1.37501C1.59462 1.37501 1.39982 1.54895 1.37274 1.77972L1.36955 1.83334V13.3334C1.36955 13.5657 1.54274 13.7613 1.77259 13.7885L1.82607 13.7917H3.74665C4.12537 12.4519 5.51422 11.674 6.84874 12.0542C7.68668 12.2929 8.3416 12.9504 8.57939 13.7917H11.413V1.83335C11.4132 1.62067 11.2676 1.43583 11.0615 1.38693L11.0099 1.37776L10.9565 1.37501H1.82607ZM12.7826 4.16668V13.7917H13.7901C14.1688 12.4519 15.5577 11.674 16.8922 12.0542C17.7302 12.2929 18.3851 12.9504 18.6229 13.7917H19.1739L19.2273 13.7885C19.4371 13.7637 19.6025 13.5976 19.6272 13.387L19.6304 13.3334V6.30115L19.6263 6.24065C19.6158 6.16129 19.5848 6.08607 19.5364 6.02249L19.4967 5.97665L17.8272 4.30098L17.782 4.26111C17.7186 4.21247 17.6437 4.18134 17.5647 4.17082L17.5044 4.16668H12.7826Z" fill="currentColor"/>
+          </svg>
+          You're just <strong>${{ next_remaining | round }}</strong> away from {{ next_label }}!
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="cart-progress-bar-area">
+      <div class="cart-progress-bar">
+        <div class="cart-progress-fill" style="width: {{ progress_percent }}%;"></div>
+      </div>
+
+      <!-- Block 1: $0 — far left -->
+      <div class="cart-progress-step cp-step--start" style="left: 0%;">
+        <div class="cart-progress-label">$0</div>
+      </div>
+
+      <!-- Block 2: Free Gift — 33.33% -->
+      <div
+        class="cart-progress-step cp-step--center {% if cart_total >= gift_threshold %}active{% endif %}"
+        style="left: 33.33%;"
+        data-goal="{{ gift_threshold }}"
+      >
+        <div class="cart-progress-icon">
+          <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="9.09841" cy="9.09841" r="8.6887" fill="white" stroke="black" stroke-width="0.819422"/>
+            <g clip-path="url(#clip0_9_33)">
+            <path d="M8.39728 9.73853C7.65492 9.73853 5.47006 9.73853 5.47006 9.73853C5.23812 9.73853 5.04834 9.92828 5.04834 10.1602V13.3254C5.04834 13.5574 5.23812 13.7471 5.47006 13.7471C5.47006 13.7471 7.70064 13.7471 8.4465 13.7471C8.5457 13.7471 8.5457 13.6405 8.5457 13.6405V9.88182C8.5457 9.88182 8.54567 9.73853 8.39728 9.73853Z" fill="black"/>
+            <path d="M12.3344 9.73853C12.3344 9.73853 10.1412 9.73853 9.41018 9.73853C9.23207 9.73853 9.25874 9.92401 9.25874 9.92401V13.644C9.25874 13.644 9.2573 13.747 9.36443 13.747C10.1069 13.747 12.3344 13.747 12.3344 13.747C12.5663 13.747 12.7561 13.5573 12.7561 13.3253V10.1602C12.7561 9.92828 12.5664 9.73853 12.3344 9.73853Z" fill="black"/>
+            <path d="M8.54387 7.24763C8.54387 7.24763 8.54387 7.10474 8.40266 7.10474C7.5571 7.10474 4.99203 7.10474 4.99203 7.10474C4.7601 7.10474 4.57031 7.29452 4.57031 7.52643V8.8428C4.57031 9.07474 4.7601 9.26449 4.99203 9.26449C4.99203 9.26449 7.56859 9.26449 8.41421 9.26449C8.54387 9.26449 8.54387 9.15204 8.54387 9.15204V7.24763Z" fill="black"/>
+            <path d="M12.8082 7.10474C12.8082 7.10474 10.242 7.10474 9.38665 7.10474C9.25635 7.10474 9.25635 7.22889 9.25635 7.22889V9.15465C9.25635 9.15465 9.25635 9.26449 9.41476 9.26449C10.2631 9.26449 12.8082 9.26449 12.8082 9.26449C13.0401 9.26449 13.2299 9.07474 13.2299 8.8428V7.52643C13.2299 7.29452 13.0401 7.10474 12.8082 7.10474Z" fill="black"/>
+            <path d="M7.11208 6.79266C6.91914 6.79266 6.7429 6.77736 6.58836 6.74716C6.19583 6.67047 5.92604 6.52121 5.76357 6.2909C5.618 6.0845 5.57345 5.83004 5.63112 5.53457C5.73214 5.0176 6.07932 4.73291 6.60864 4.73291C6.72066 4.73291 6.84368 4.74585 6.97432 4.77138C7.30663 4.8363 7.73167 5.02685 8.11133 5.28109C8.75546 5.71249 8.78732 5.98068 8.75524 6.1449C8.70808 6.38621 8.48254 6.55863 8.0657 6.67207C7.78408 6.74869 7.4365 6.79266 7.11208 6.79266ZM6.60867 5.40881C6.40368 5.40881 6.33323 5.46608 6.29455 5.66416C6.2629 5.82611 6.30281 5.88267 6.3159 5.90126C6.37071 5.97899 6.51349 6.04382 6.71795 6.08373C6.82829 6.1053 6.96461 6.1167 7.11205 6.1167C7.43629 6.1167 7.72193 6.06757 7.91147 6.01383C7.92526 6.00993 7.94668 5.99362 7.92373 5.97994C7.67594 5.77809 7.2226 5.50854 6.84472 5.43471C6.7567 5.41757 6.67725 5.40881 6.60867 5.40881Z" fill="black"/>
+            <path d="M10.7013 6.79263C10.7013 6.79263 10.7013 6.79263 10.7012 6.79263C10.3768 6.79263 10.0292 6.74866 9.74761 6.67204C9.33074 6.55863 9.10523 6.38618 9.05807 6.1449C9.02602 5.98068 9.05782 5.71249 9.70201 5.28109C10.0816 5.02685 10.5066 4.8363 10.839 4.77138C10.9697 4.74585 11.0927 4.73291 11.2046 4.73291C11.734 4.73291 12.0812 5.01763 12.1821 5.5346C12.2399 5.83004 12.1953 6.0845 12.0497 6.2909C11.8873 6.52124 11.6175 6.67047 11.2249 6.74716C11.0704 6.7773 10.8942 6.79263 10.7013 6.79263ZM9.89499 5.97573C9.87302 5.98848 9.88366 6.00861 9.89505 6.0119C10.0845 6.06637 10.3732 6.1167 10.7012 6.1167C10.8487 6.1167 10.985 6.1053 11.0953 6.08373C11.2998 6.04379 11.4426 5.97899 11.4974 5.90126C11.5105 5.88267 11.5505 5.82611 11.5187 5.66416C11.4801 5.46608 11.4096 5.40881 11.2046 5.40881C11.136 5.40881 11.0566 5.41754 10.9686 5.43474C10.5906 5.50854 10.1428 5.77385 9.89499 5.97573Z" fill="black"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_9_33">
+            <rect width="9.01364" height="9.01364" fill="white" transform="translate(4.40015 4.73267)"/>
+            </clipPath>
+            </defs>
+          </svg>
+        </div>
+        <div class="cart-progress-label">
+          <strong> ${{ gift_threshold }} </strong>
+          {{ settings.progress_free_gift_label }}
+        </div>
+      </div>
+
+      <!-- Block 3: Standard Shipping — 66.66% -->
+      <div
+        class="cart-progress-step cp-step--center {% if cart_total >= shipping_threshold %}active{% endif %}"
+        style="left: 66.66%;"
+        data-goal="{{ shipping_threshold }}"
+      >
+        <div class="cart-progress-icon">
+          <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="9.09841" cy="9.09841" r="8.6887" fill="white" stroke="black" stroke-width="0.819422"/>
+            <path d="M9.874 6.25433V6.76631L12.3978 6.76655C12.6376 6.76654 12.869 6.85514 13.0478 7.01545L13.0881 7.05367L13.9802 7.94931C14.1498 8.11948 14.2511 8.34639 14.2647 8.58674L14.2662 8.64235V12.401C14.2662 12.9232 13.8584 13.3536 13.3389 13.3797L13.2901 13.3809H12.9956C12.7932 14.0971 12.0509 14.5129 11.3376 14.3096C10.8897 14.182 10.5396 13.8306 10.4125 13.3809H9.874L7.62741 13.3812C7.42499 14.0973 6.68266 14.5131 5.96936 14.3099C5.52148 14.1823 5.17143 13.8308 5.04433 13.3812L4.01778 13.3809C3.47873 13.3809 3.04175 12.9422 3.04175 12.401V6.25432C3.04175 5.71313 3.47873 5.27441 4.01778 5.27441H8.89797C9.43701 5.27441 9.874 5.71314 9.874 6.25433ZM5.72584 13.0135C5.72584 13.3517 5.99896 13.6259 6.33587 13.6259C6.67277 13.6259 6.94589 13.3517 6.94589 13.0135C6.94589 12.6752 6.67277 12.401 6.33587 12.401C5.99896 12.401 5.72584 12.6752 5.72584 13.0135ZM11.094 13.0135C11.094 13.3517 11.3672 13.6259 11.7041 13.6259C12.041 13.6259 12.3141 13.3517 12.3141 13.0135C12.3141 12.6752 12.041 12.401 11.7041 12.401C11.3672 12.401 11.094 12.6752 11.094 13.0135ZM9.87399 7.50149V12.646H10.4125C10.6149 11.9299 11.3573 11.5141 12.0706 11.7173C12.5184 11.8449 12.8685 12.1964 12.9956 12.646H13.2901L13.3187 12.6443C13.4308 12.631 13.5192 12.5423 13.5324 12.4297L13.5341 12.401V8.64236L13.5319 8.61002C13.5263 8.5676 13.5098 8.5274 13.4839 8.49341L13.4626 8.46891L12.5703 7.57327L12.5461 7.55196C12.5123 7.52597 12.4722 7.50933 12.43 7.5037L12.3978 7.50149H9.87399Z" fill="black"/>
+          </svg>
+        </div>
+        <div class="cart-progress-label">
+          <strong>  ${{ shipping_threshold }}  </strong>
+          {{ settings.progress_free_shipping_label }}
+        </div>
+      </div>
+
+      <!-- Block 4: Fast Shipping — 100% far right -->
+      <div
+        class="cart-progress-step cp-step--end {% if cart_total >= fast_threshold %}active{% endif %}"
+        style="left: 100%;"
+        data-goal="{{ fast_threshold }}"
+      >
+        <div class="cart-progress-icon">
+          <svg
+            fill="#000000"
+            height="800px"
+            width="800px"
+            version="1.1"
+            id="Capa_1"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 0 422.518 422.518"
+            xml:space="preserve"
+          >
+            <path d="M422.512,215.424c0-0.079-0.004-0.158-0.005-0.237c-0.116-5.295-4.368-9.514-9.727-9.514h-2.554l-39.443-76.258
+              c-1.664-3.22-4.983-5.225-8.647-5.226l-67.34-0.014l2.569-20.364c0.733-8.138-1.783-15.822-7.086-21.638
+              c-5.293-5.804-12.683-9.001-20.81-9.001h-209c-5.255,0-9.719,4.066-10.22,9.308l-2.095,16.778h119.078
+              c7.732,0,13.836,6.268,13.634,14c-0.203,7.732-6.635,14-14.367,14H126.78c0.007,0.02,0.014,0.04,0.021,0.059H10.163
+              c-5.468,0-10.017,4.432-10.16,9.9c-0.143,5.468,4.173,9.9,9.641,9.9H164.06c7.168,1.104,12.523,7.303,12.326,14.808
+              c-0.216,8.242-7.039,14.925-15.267,14.994H54.661c-5.523,0-10.117,4.477-10.262,10c-0.145,5.523,4.215,10,9.738,10h105.204
+              c7.273,1.013,12.735,7.262,12.537,14.84c-0.217,8.284-7.109,15-15.393,15H35.792v0.011H25.651c-5.523,0-10.117,4.477-10.262,10
+              c-0.145,5.523,4.214,10,9.738,10h8.752l-3.423,35.818c-0.734,8.137,1.782,15.821,7.086,21.637c5.292,5.805,12.683,9.001,20.81,9.001
+              h7.55C69.5,333.8,87.3,349.345,109.073,349.345c21.773,0,40.387-15.545,45.06-36.118h94.219c7.618,0,14.83-2.913,20.486-7.682
+              c5.172,4.964,12.028,7.682,19.514,7.682h1.55c3.597,20.573,21.397,36.118,43.171,36.118c21.773,0,40.387-15.545,45.06-36.118h6.219
+              c16.201,0,30.569-13.171,32.029-29.36l6.094-67.506c0.008-0.091,0.004-0.181,0.01-0.273c0.01-0.139,0.029-0.275,0.033-0.415
+              C422.52,215.589,422.512,215.508,422.512,215.424z M109.597,329.345c-13.785,0-24.707-11.214-24.346-24.999
+              c0.361-13.786,11.87-25.001,25.655-25.001c13.785,0,24.706,11.215,24.345,25.001C134.89,318.131,123.382,329.345,109.597,329.345z
+              M333.597,329.345c-13.785,0-24.706-11.214-24.346-24.999c0.361-13.786,11.87-25.001,25.655-25.001
+              c13.785,0,24.707,11.215,24.345,25.001C358.89,318.131,347.382,329.345,333.597,329.345z M396.457,282.588
+              c-0.52,5.767-5.823,10.639-11.58,10.639h-6.727c-4.454-19.453-21.744-33.882-42.721-33.882c-20.977,0-39.022,14.429-44.494,33.882
+              h-2.059c-2.542,0-4.81-0.953-6.389-2.685c-1.589-1.742-2.337-4.113-2.106-6.676l12.609-139.691l28.959,0.006l-4.59,50.852
+              c-0.735,8.137,1.78,15.821,7.083,21.637c5.292,5.806,12.685,9.004,20.813,9.004h56.338L396.457,282.588z"/>
+          </svg>
+        </div>
+        <div class="cart-progress-label">
+          <strong> ${{ fast_threshold }} </strong>
+          {{ settings.progress_fast_free_shipping_label }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .cart-progress-wrapper {
+      padding: 21px 0 20px;
+  border-top: 1px solid #c3c3c3;
+    border-bottom: 1px solid #c3c3c3;
+    padding: 20px 10px 17px 0;
+    }
+
+    .cart-progress-message {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .cart-progress-message p {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      color: {{ settings.progress_text_color }};
+    }
+
+    .cp-truck {
+      flex-shrink: 0;
+    }
+
+    .cart-progress-bar-area {
+      position: relative;
+      padding-bottom: 52px;
+    }
+
+    .cart-progress-bar {
+      height: 6px;
+      background: {{ settings.progress_bg_color }};
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cart-progress-fill {
+      height: 100%;
+      background: {{ settings.progress_fill_color }};
+      transition: width .4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .cart-progress-step {
+      position: absolute;
+      top: -15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cp-step--start {
+      transform: translateX(0%);
+      align-items: flex-start;
+         top: 24px;
+    }
+
+    .cp-step--center {
+      transform: translateX(-50%);
+    }
+
+    .cp-step--end {
+      transform: translateX(-100%);
+      align-items: flex-end;
+    }
+     .cp-step--end svg  {
+  border: 1.5px solid black;
+    width: 27px !important;
+    height: 27px !important;
+    padding: 3px;
+    border-radius: 50%;
+     }
+    .cart-progress-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+      transition: transform .3s ease;
+    }
+
+    .cart-progress-icon svg {
+    width: 27px;
+    height: 30px;
+    }
+
+      {% comment %} .cart-progress-step.active .cart-progress-icon svg circle {
+        stroke: {{ settings.progress_fill_color }};
+        fill: {{ settings.progress_fill_color }}18;
+      }
+      .cart-progress-step.active .cart-progress-icon svg path  {
+
+        fill: #8bc53f;
+      } {% endcomment %}
+
+    .cart-progress-step.active .cart-progress-icon {
+      transform: scale(1.1);
+    }
+
+    .cart-progress-label {
+           color: {{ settings.progress_text_color }};
+          font-size: 11px;
+    line-height: 1.3;
+    color: #000000;
+    white-space: nowrap;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 4px;
+    }
+
+    .cp-step--start .cart-progress-label {
+      font-size: 11px;
+    }
+
+    .cp-step--end .cart-progress-label {
+      text-align: right;
+    }
+
+    @media (max-width: 749px) {
+      .cart-progress-message p { font-size: 14px; }
+      .cart-progress-icon svg  { width: 28px; height: 28px; }
+      .cart-progress-icon      { width: 28px; height: 28px; }
+      .cart-progress-label     { font-size: 9px; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      const wrapper = document.querySelector('.cart-progress-wrapper');
+      if (!wrapper) return;
+
+      const GIFT = Number(wrapper.dataset.gift);
+      const SHIPPING = Number(wrapper.dataset.shipping);
+      const FAST = Number(wrapper.dataset.fast);
+      const GIFT_LABEL = wrapper.dataset.giftLabel;
+      const SHIPPING_LABEL = wrapper.dataset.shippingLabel;
+      const FAST_LABEL = wrapper.dataset.fastLabel;
+
+      const TRUCK_SVG = `<svg class="cp-truck" width="21" height="17" viewBox="0 0 21 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.7826 1.83334V2.79122L17.5044 2.79168C17.953 2.79165 18.3859 2.95741 18.7206 3.25734L18.7959 3.32884L20.465 5.00451C20.7823 5.3229 20.9718 5.74742 20.9973 6.1971L21 6.30114V13.3333C21 14.3102 20.237 15.1155 19.2652 15.1644L19.1739 15.1667H18.6229C18.2442 16.5065 16.8553 17.2844 15.5208 16.9042C14.6829 16.6655 14.0279 16.0079 13.7902 15.1667H12.7826L8.57941 15.1671C8.2007 16.507 6.81185 17.2849 5.47732 16.9047C4.63939 16.6659 3.98446 16.0084 3.74667 15.1671L1.82609 15.1667C0.817566 15.1667 0 14.3459 0 13.3333V1.83333C0 0.820811 0.817566 0 1.82609 0H10.9565C11.965 0 12.7826 0.820818 12.7826 1.83334ZM5.02173 14.4792C5.02173 15.112 5.53271 15.625 6.16303 15.625C6.79336 15.625 7.30434 15.112 7.30434 14.4792C7.30434 13.8464 6.79336 13.3333 6.16303 13.3333C5.53271 13.3333 5.02173 13.8464 5.02173 14.4792ZM15.0652 14.4792C15.0652 15.112 15.5762 15.625 16.2065 15.625C16.8368 15.625 17.3478 15.112 17.3478 14.4792C17.3478 13.8464 16.8368 13.3333 16.2065 13.3333C15.5762 13.3333 15.0652 13.8464 15.0652 14.4792ZM1.82607 1.37501C1.59462 1.37501 1.39982 1.54895 1.37274 1.77972L1.36955 1.83334V13.3334C1.36955 13.5657 1.54274 13.7613 1.77259 13.7885L1.82607 13.7917H3.74665C4.12537 12.4519 5.51422 11.674 6.84874 12.0542C7.68668 12.2929 8.3416 12.9504 8.57939 13.7917H11.413V1.83335C11.4132 1.62067 11.2676 1.43583 11.0615 1.38693L11.0099 1.37776L10.9565 1.37501H1.82607ZM12.7826 4.16668V13.7917H13.7901C14.1688 12.4519 15.5577 11.674 16.8922 12.0542C17.7302 12.2929 18.3851 12.9504 18.6229 13.7917H19.1739L19.2273 13.7885C19.4371 13.7637 19.6025 13.5976 19.6272 13.387L19.6304 13.3334V6.30115L19.6263 6.24065C19.6158 6.16129 19.5848 6.08607 19.5364 6.02249L19.4967 5.97665L17.8272 4.30098L17.782 4.26111C17.7186 4.21247 17.6437 4.18134 17.5647 4.17082L17.5044 4.16668H12.7826Z" fill="currentColor"/></svg>`;
+
+      const Gift_SVG = `<svg class="cp-truck" id="GIFT" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 1800 1800" fill="currentColor">
+        <path d="M1767.367,358.009h-276.059c0.318-51.483-6-101.019-19.174-146.457
+          c-30.153-104.006-92.074-174.999-174.359-199.906c-82.275-24.902-173.179-0.171-255.948,69.653
+          c-59.842,50.483-110.403,120.564-146.689,202.113c-36.296-81.549-86.849-151.63-146.699-202.113
+          c-82.77-69.825-173.664-94.547-255.949-69.653c-82.276,24.907-144.199,95.899-174.353,199.906
+          c-13.174,45.438-19.492,94.974-19.179,146.457H32.633c-17.443,0-31.582,14.139-31.582,31.582v342.886
+          c0,17.443,14.139,31.582,31.582,31.582h103.769v1002.154c0,17.439,14.138,31.582,31.581,31.582h593.286h277.465h593.284
+          c17.438,0,31.581-14.143,31.581-31.582V764.059h103.769c17.438,0,31.581-14.139,31.581-31.582V389.591
+          C1798.948,372.148,1784.805,358.009,1767.367,358.009z M1082.556,129.576c65.877-55.563,135.808-75.976,196.927-57.471
+          c61.109,18.496,107.988,74.267,131.983,157.036c11.543,39.794,17.059,83.374,16.751,128.869h-389.483H933.538
+          C966.159,264.106,1018.466,183.646,1082.556,129.576z M378.802,229.141c23.993-82.77,70.872-138.54,131.991-157.036
+          c61.119-18.518,131.049,1.912,196.927,57.471c64.088,54.07,116.387,134.53,149.017,228.434h-95.468H362.055
+          C361.742,312.514,367.263,268.935,378.802,229.141z M64.215,700.896V421.172h238.4h63.538h363.535v279.723H167.983H64.215z
+          M199.565,764.059h530.122v970.573H199.565V764.059z M792.851,1734.632V764.059v-63.163V421.172h214.301v279.723v63.163v970.573
+          H792.851z M1600.436,1734.632h-530.12V764.059h530.12V1734.632z M1735.786,700.896h-103.769h-561.702V421.172h353.795h63.551
+          h248.125V700.896z"/>
+        </svg>`;
+
+      const FAST_Gift_SVG = `<svg class="cp-truck" width="28px" height="28px" viewBox="-42.25 -42.25 507.02 507.02" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M422.512,215.424c0-0.079-0.004-0.158-0.005-0.237c-0.116-5.295-4.368-9.514-9.727-9.514h-2.554l-39.443-76.258 c-1.664-3.22-4.983-5.225-8.647-5.226l-67.34-0.014l2.569-20.364c0.733-8.138-1.783-15.822-7.086-21.638 c-5.293-5.804-12.683-9.001-20.81-9.001h-209c-5.255,0-9.719,4.066-10.22,9.308l-2.095,16.778h119.078 c7.732,0,13.836,6.268,13.634,14c-0.203,7.732-6.635,14-14.367,14H126.78c0.007,0.02,0.014,0.04,0.021,0.059H10.163 c-5.468,0-10.017,4.432-10.16,9.9c-0.143,5.468,4.173,9.9,9.641,9.9H164.06c7.168,1.104,12.523,7.303,12.326,14.808 c-0.216,8.242-7.039,14.925-15.267,14.994H54.661c-5.523,0-10.117,4.477-10.262,10c-0.145,5.523,4.215,10,9.738,10h105.204 c7.273,1.013,12.735,7.262,12.537,14.84c-0.217,8.284-7.109,15-15.393,15H35.792v0.011H25.651c-5.523,0-10.117,4.477-10.262,10 c-0.145,5.523,4.214,10,9.738,10h8.752l-3.423,35.818c-0.734,8.137,1.782,15.821,7.086,21.637c5.292,5.805,12.683,9.001,20.81,9.001 h7.55C69.5,333.8,87.3,349.345,109.073,349.345c21.773,0,40.387-15.545,45.06-36.118h94.219c7.618,0,14.83-2.913,20.486-7.682 c5.172,4.964,12.028,7.682,19.514,7.682h1.55c3.597,20.573,21.397,36.118,43.171,36.118c21.773,0,40.387-15.545,45.06-36.118h6.219 c16.201,0,30.569-13.171,32.029-29.36l6.094-67.506c0.008-0.091,0.004-0.181,0.01-0.273c0.01-0.139,0.029-0.275,0.033-0.415 C422.52,215.589,422.512,215.508,422.512,215.424z M109.597,329.345c-13.785,0-24.707-11.214-24.346-24.999 c0.361-13.786,11.87-25.001,25.655-25.001c13.785,0,24.706,11.215,24.345,25.001C134.89,318.131,123.382,329.345,109.597,329.345z M333.597,329.345c-13.785,0-24.706-11.214-24.346-24.999c0.361-13.786,11.87-25.001,25.655-25.001 c13.785,0,24.707,11.215,24.345,25.001C358.89,318.131,347.382,329.345,333.597,329.345z M396.457,282.588 c-0.52,5.767-5.823,10.639-11.58,10.639h-6.727c-4.454-19.453-21.744-33.882-42.721-33.882c-20.977,0-39.022,14.429-44.494,33.882 h-2.059c-2.542,0-4.81-0.953-6.389-2.685c-1.589-1.742-2.337-4.113-2.106-6.676l12.609-139.691l28.959,0.006l-4.59,50.852 c-0.735,8.137,1.78,15.821,7.083,21.637c5.292,5.806,12.685,9.004,20.813,9.004h56.338L396.457,282.588z"/>
+        </svg>`;
+
+      function calcPct(total) {
+        if (total >= FAST) return 100;
+        if (total >= SHIPPING) return 66.66 + ((total - SHIPPING) / (FAST - SHIPPING)) * 33.33;
+        if (total >= GIFT) return 33.33 + ((total - GIFT) / (SHIPPING - GIFT)) * 33.33;
+        return (total / GIFT) * 33.33;
+      }
+
+      function renderMessage(total) {
+        const msg = document.querySelector('.cart-progress-message p');
+        if (!msg) return;
+
+        let html;
+        if (total <= 0) {
+          html = `${Gift_SVG} Add items to unlock ${GIFT_LABEL}!`;
+        } else if (total < GIFT) {
+          const rem = Math.ceil(GIFT - total);
+          html = `${Gift_SVG} You're just <strong>$${rem}</strong> away from ${GIFT_LABEL}!`;
+        } else if (total < SHIPPING) {
+          const rem = Math.ceil(SHIPPING - total);
+          html = `${TRUCK_SVG} You're just <strong>$${rem}</strong> away from ${SHIPPING_LABEL}!`;
+        } else if (total < FAST) {
+          const rem = Math.ceil(FAST - total);
+          html = `${FAST_Gift_SVG} You're just <strong>$${rem}</strong> away from ${FAST_LABEL}!`;
+        } else {
+          html = `🎉 You've unlocked everything — enjoy fast free shipping!`;
+        }
+
+        // Avoid pointless re-render, but always allow legit changes through
+        if (msg.innerHTML !== html) {
+          msg.innerHTML = html;
+        }
+      }
+
+      function updateCartProgress() {
+        fetch('/cart.js', { cache: 'no-store' })
+          .then((r) => r.json())
+          .then((cart) => {
+            const total = cart.total_price / 100;
+
+            const fill = document.querySelector('.cart-progress-fill');
+            if (fill) fill.style.width = calcPct(total) + '%';
+
+            document.querySelectorAll('.cart-progress-step[data-goal]').forEach((step) => {
+              step.classList.toggle('active', total >= Number(step.dataset.goal));
+            });
+
+            renderMessage(total);
+          })
+          .catch((err) => console.error('[cart-progress] failed to fetch cart:', err));
+      }
+
+      /* ---- Trigger 1: normal page lifecycle events ---- */
+      document.addEventListener('DOMContentLoaded', updateCartProgress);
+      document.addEventListener('cart:updated', updateCartProgress);
+      document.addEventListener('cart:refresh', updateCartProgress);
+
+      /* ---- Trigger 2: quantity / line item changes ---- */
+      document.body.addEventListener('change', (e) => {
+        if (
+          e.target.matches('[name="updates[]"]') ||
+          e.target.matches('.quantity__input') ||
+          e.target.matches('input[name="quantity"]')
+        ) {
+          setTimeout(updateCartProgress, 500);
+        }
+      });
+
+      /* ---- Trigger 3: catch every Add to Cart / cart-mutating AJAX call ----
+         This is the missing piece: most themes add items via fetch() to
+         /cart/add.js, /cart/change.js, /cart/update.js, /cart/clear.js
+         without ever dispatching a "cart:updated" custom event, so the
+         progress message goes stale until the next manual trigger.
+         We patch fetch() once, globally, to catch all of them. */
+      if (!window.__cartProgressFetchPatched) {
+        window.__cartProgressFetchPatched = true;
+        const originalFetch = window.fetch;
+        window.fetch = function (...args) {
+          const url = (args[0] && args[0].url) || args[0] || '';
+          const isCartMutation =
+            typeof url === 'string' &&
+            /\/cart\/(add|change|update|clear)(\.js)?/.test(url);
+
+          const result = originalFetch.apply(this, args);
+
+          if (isCartMutation) {
+            result
+              .then((res) => res.clone())
+              .then(() => setTimeout(updateCartProgress, 300))
+              .catch(() => {});
+          }
+
+          return result;
+        };
+      }
+
+      /* ---- Trigger 4: catch classic (non-AJAX) cart form submits ---- */
+      document.body.addEventListener('submit', (e) => {
+        const form = e.target;
+        if (form.matches('form[action*="/cart/add"], form[action*="/cart"]')) {
+          setTimeout(updateCartProgress, 600);
+        }
+      });
+
+      window.updateCartProgress = updateCartProgress;
+    })();
+  </script>
+
+{% endif %}

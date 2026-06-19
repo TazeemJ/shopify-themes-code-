@@ -1,0 +1,156 @@
+<style>
+  .breadcrumbs {
+    margin: 20px 0 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: inherit;
+  }
+
+  .breadcrumbs__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom:14px;
+  }
+
+  .breadcrumbs__item {
+        display: flex;
+    align-items: center;
+    font-size: 16px;
+    color: #2222228f;
+    font-weight: 400;
+}
+
+  /* Separator */
+  .breadcrumbs__item:not(:last-child)::after {
+    content: "›";
+    margin: 1px 13px;
+    color: #b5b5b5;
+    font-size: 32px;
+  }
+
+  .breadcrumbs__link {
+  text-decoration: none;
+    color: #222222;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumbs__link:hover {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  /* Current page */
+  .breadcrumbs__link[aria-current="page"] {
+    color: #000;
+    font-weight: 400;
+    pointer-events: none;
+    text-decoration: none;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .breadcrumbs {
+      margin: 15px 0 20px;
+      padding: 0 12px;
+    }
+
+    .breadcrumbs__item {
+      font-size: 13px;
+    }
+
+    .breadcrumbs__item:not(:last-child)::after {
+      margin: 0 6px;
+    }
+    
+  }
+   @media (max-width: 508px) { 
+.breadcrumbs__link {
+    line-height: 0px;
+}
+.breadcrumbs__link {
+    font-size: 12px !important;
+}
+.breadcrumbs {
+    margin: 15px 0 0px;
+}
+  }
+</style>
+
+{%- unless template == 'index' or template == 'cart' or template == 'list-collections' or template == '404' -%}
+{%- assign t = template | split: '.' | first -%}
+
+<nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+  <ol class="breadcrumbs__list">
+
+    <li class="breadcrumbs__item">
+      <a class="breadcrumbs__link" href="/">Home</a>
+    </li>
+
+    {%- case t -%}
+
+      {%- when 'page' -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ page.url }}" aria-current="page">
+            {{ page.title }}
+          </a>
+        </li>
+
+      {%- when 'product' -%}
+        {%- if collection.url -%}
+          <li class="breadcrumbs__item">
+            <a class="breadcrumbs__link" href="{{ collection.url }}">
+              {{ collection.title }}
+            </a>
+          </li>
+        {%- endif -%}
+
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ product.url }}" aria-current="page">
+            {{ product.title }}
+          </a>
+        </li>
+
+      {%- when 'collection' and collection.handle -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ collection.url }}" aria-current="page">
+            {{ collection.title }}
+          </a>
+        </li>
+
+      {%- when 'blog' -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ blog.url }}" aria-current="page">
+            {{ blog.title }}
+          </a>
+        </li>
+
+      {%- when 'article' -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ blog.url }}">
+            {{ blog.title }}
+          </a>
+        </li>
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ article.url }}" aria-current="page">
+            {{ article.title }}
+          </a>
+        </li>
+
+      {%- else -%}
+        <li class="breadcrumbs__item">
+          <a class="breadcrumbs__link" href="{{ request.path }}" aria-current="page">
+            {{ page_title }}
+          </a>
+        </li>
+
+    {%- endcase -%}
+
+  </ol>
+</nav>
+{%- endunless -%}

@@ -1,0 +1,121 @@
+{% comment %}
+  Renders a header search modal. Should be used with 'header.liquid'
+
+  Accepts:
+  - input_id: {String} Id for the search input element (required)
+
+  Usage:
+  {% render 'header-search', input_id: 'My-Id'%}
+{% endcomment %}
+
+
+
+<details-modal class="header__search">
+  <details>
+    <summary
+      class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle"
+      aria-haspopup="dialog"
+      aria-label="{{ 'general.search.search' | t }}"
+    >
+      <span>
+       
+        <svg width="19" height="19" viewBox="0 0 19 19" fill="none" class="modal__toggle-open icon icon-search" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.5813 13.5846C15.4093 14.3757 16.2185 15.1558 17.0314 15.9323C17.3453 16.2298 17.6553 16.531 17.9654 16.8285C18.2943 17.1478 18.4178 17.5204 18.2712 17.9495C18.1208 18.3822 17.789 18.6335 17.3175 18.7C16.941 18.7525 16.6225 18.6211 16.3578 18.3671C15.2348 17.2894 14.1118 16.2118 12.9889 15.1341C12.9359 15.0833 12.8944 15.0217 12.8453 14.9673C10.6885 16.1748 8.43755 16.4753 6.07395 15.7713C4.13905 15.1957 2.63637 14.0621 1.57705 12.4213C-0.469986 9.25568 0.14384 5.13762 3.10145 2.62636C6.19647 -0.00347105 10.7484 0.0204983 13.7794 2.47548C15.52 3.88455 16.4949 5.69108 16.6547 7.86958C16.8146 10.0408 16.0716 11.9264 14.5813 13.5846ZM14.3911 8.41202C14.3917 5.32413 11.779 2.81324 8.55308 2.80965C5.29296 2.8059 2.66602 5.29697 2.66155 8.39929C2.65725 11.4655 5.30416 13.9838 8.52632 13.9801C11.7409 13.98 14.3869 11.4638 14.3911 8.41202Z" fill="black"/>
+        </svg>
+        <svg class="modal__toggle-close icon icon-close" aria-hidden="true" focusable="false">
+          <use href="#icon-close">
+        </svg>
+      </span>
+    </summary>
+    <div
+      class="search-modal modal__content gradient"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'general.search.search' | t }}"
+    >
+      <div class="modal-overlay"></div>
+      <div
+        class="search-modal__content{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} search-modal__content-top{% else %} search-modal__content-bottom{% endif %}"
+        tabindex="-1"
+      >
+        {%- if settings.predictive_search_enabled -%}
+          <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
+        {%- else -%}
+          <search-form class="search-modal__form">
+        {%- endif -%}
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+          <div class="field">
+            <input
+              class="search__input field__input"
+              id="{{ input_id }}"
+              type="search"
+              name="q"
+              value="{{ search.terms | escape }}"
+              placeholder="{{ 'general.search.search' | t }}"
+              {%- if settings.predictive_search_enabled -%}
+                role="combobox"
+                aria-expanded="false"
+                aria-owns="predictive-search-results"
+                aria-controls="predictive-search-results"
+                aria-haspopup="listbox"
+                aria-autocomplete="list"
+                autocorrect="off"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              {%- endif -%}
+            >
+            <label class="field__label" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
+            <input type="hidden" name="options[prefix]" value="last">
+            <button
+              type="reset"
+              class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+              aria-label="{{ 'general.search.reset' | t }}"
+            >
+              <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                <use xlink:href="#icon-reset">
+              </svg>
+            </button>
+            <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+              <svg class="icon icon-search" aria-hidden="true" focusable="false">
+                <use href="#icon-search">
+              </svg>
+            </button>
+          </div>
+
+          {%- if settings.predictive_search_enabled -%}
+            <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+              {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+            </div>
+
+            <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+          {%- endif -%}
+        </form>
+        {%- if settings.predictive_search_enabled -%}
+          </predictive-search>
+        {%- else -%}
+          </search-form>
+        {%- endif -%}
+        <button
+          type="button"
+          class="search-modal__close-button modal__close-button link link--text focus-inset"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          <svg class="icon icon-close" aria-hidden="true" focusable="false">
+            <use href="#icon-close">
+          </svg>
+        </button>
+      </div>
+    </div>
+  </details>
+</details-modal>
+
+{% comment %} Header nav even-spacing fix v2 (2026-06-19) {% endcomment %}
+{% style %}
+  @media (min-width: 990px) {
+    .kp-header #site-navigation-left,
+    .kp-header #site-navigation-right { flex: 0 0 auto !important; }
+    .kp-header #site-navigation-left  { margin-left: auto !important; margin-right: 30px !important; }
+    .kp-header #site-navigation-right { margin-right: auto !important; margin-left: 30px !important; }
+  }
+{% endstyle %}

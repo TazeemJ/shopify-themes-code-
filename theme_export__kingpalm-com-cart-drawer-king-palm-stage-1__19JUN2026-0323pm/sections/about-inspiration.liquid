@@ -1,0 +1,61 @@
+{% if section.blocks.size > 0 %}
+  <section class="about-inspiration">
+    <div class="container">
+      <div class="title">
+        <h2>{{section.settings.about_inspiration_title}}</h2>
+      </div>
+      <article class="article-block">
+        {% for block in section.blocks %}
+          {% if block.type == 'about-inspiration' %}
+            <div class="article-block-inner">
+              <figure class="img">
+                <img src="{{ block.settings.about_inspiration_item_img | img_url: 'master' }}" alt="{{  block.settings.about_inspiration_item_img.alt }}">
+              </figure>
+              <div class="content">
+                  <h3>{{block.settings.about_inspiration_item_title}}</h3>
+                  <p>{{block.settings.about_inspiration_item_text}}</p>
+              </div>
+            </div> 
+          {% endif %}      
+        {% endfor %} 
+      </article>
+    </div>
+  </section>
+{% endif %}
+    {% schema %}
+      {
+        "name": "about inspiration",
+       
+        "settings": [
+          {
+            "id": "about_inspiration_title",
+            "type": "text",
+            "label": "about inspiration title"
+          }
+        ],
+        "blocks": [
+        {
+          "type": "about-inspiration",
+          "name": "about inspiration item",
+          "settings": [
+            {
+              "id": "about_inspiration_item_title",
+              "type": "text",
+              "label": "about inspiration item title"
+            },
+            {
+              "id": "about_inspiration_item_text",
+              "type": "textarea",
+              "label": "about inspiration item text"
+            },
+            {
+              "id": "about_inspiration_item_img",
+              "type": "image_picker",
+              "label": "about inspiration item img"
+            }
+          ]
+        }
+      ]
+    }
+    
+    {% endschema %}

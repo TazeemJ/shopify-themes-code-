@@ -1,0 +1,608 @@
+<footer id="colophon" class="footer  {% if template == 'customers/account' or template == 'page.product'  or template == 'page.cstore' or template == 'page.cstore-video' or template == 'page.wholesale' %}footer-black {% else %}  kp-footer{% endif %}">
+	<div class="footer-main">
+		<div class="container">
+			<div class="footer-inner">
+				<div class="col-one col">
+					<div class="footer-logo">
+						<a href="/" class="custom-logo-link" rel="home" title="King Palm" data-kmt="1">
+              {% if template == 'customers/account' or template == 'page.product'  or template == 'page.cstore' or template == 'page.wholesale' or template == 'page.cstore-video'%}
+                <img loading="lazy" class="lazyload" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{ 'King-Palm-logo-with-trademark-gold.webp' | asset_url }}" alt="{{ section.settings.logo.alt }}">
+              {% else %}                                
+                <img loading="lazy" class="lazyload" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{section.settings.logo | img_url: 'master' }}" alt="{{ section.settings.logo.alt }}">
+             
+            {% endif %}
+						</a>
+					</div>
+					<div class="footer-disclaimer">
+            <img loading="lazy" class="lazyload" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{section.settings.logo_text | img_url: 'master' }}" alt="{{ section.settings.logo_text.alt }}">
+					</div>
+					<div class="footer-phone">
+						<div class="icon">
+							<svg width="40" height="41" viewBox="0 0 40 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M11.0417 18.4917C13.4417 23.2083 17.3 27.0667 22.025 29.4667L25.6917 25.7917C26.15 25.3333 26.8083 25.2 27.3833 25.3833C29.25 26 31.2583 26.3333 33.3333 26.3333C34.2583 26.3333 35 27.075 35 28V33.8333C35 34.7583 34.2583 35.5 33.3333 35.5C17.6833 35.5 5 22.8167 5 7.16667C5 6.24167 5.75 5.5 6.66667 5.5H12.5C13.425 5.5 14.1667 6.24167 14.1667 7.16667C14.1667 9.24167 14.5 11.25 15.1167 13.1167C15.3 13.6917 15.1667 14.35 14.7083 14.8083L11.0417 18.4917Z" fill="currentColor"></path>
+							</svg>
+						</div>
+						<div class="content">
+              <a href="{{section.settings.phone_url}}">{{section.settings.phone_number}}</a>
+							<p class="store_hours">{{section.settings.phone_text}}</p>
+						</div>
+					</div>
+				</div>
+				<div class="wrap-col col">
+					<!-- categories-->
+					<div class="col-two">
+						<ul>
+							<li id="nav_menu-5" class="widget widget_nav_menu">
+                <h2 class="widget-title">{{section.settings.title_nav_1}}</h2>
+                <div class="menu-categories-menu-container">
+                  <ul id="menu-categories-menu" class="menu">
+                    {%- for menu_1 in section.settings.menu_1.links -%}
+                      <li>
+                        <a href="{{ menu_1.url }}">
+                          {{ menu_1.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%} 
+                  </ul>
+                </div>
+              </li>						
+            </ul>
+					</div>
+
+					<!-- customer services-->
+					<div class="col-three">
+						<ul>
+							<li id="nav_menu-6" class="widget widget_nav_menu">
+                <h2 class="widget-title">{{section.settings.title_nav_2}}</h2>
+                <div class="menu-customer-service-menu-container">
+                  <ul id="menu-customer-service-menu" class="menu">
+                    {%- for menu_2 in section.settings.menu_2.links -%}
+                      <li>
+                        <a href="{{ menu_2.url }}">
+                          {{ menu_2.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </li>
+            </ul>
+					</div>
+				</div>
+
+				<!-- follow us, form-->
+				<div class="col-four col">
+					<div class="footer-form">
+						<ul>
+							<li id="widget_kingpalm_socials-3" class="widget widget-kingpalm-socials">
+                <div class="footer-socials">
+                    <div class="row">
+                        <div class="col">
+                            <h2 class="widget-title">Follow Us</h2>
+                            <div class="content-socials">
+                              <ul class="socials-list">
+                                <li>
+                                    <a target="_blank" href="https://www.instagram.com/kingpalm/" aria-label="Instagram" data-kmt="1">
+                                        <span class="fa fa-instagram"></span>
+                                    </a>
+                                </li>                                                                            <li>
+                                    <a target="_blank" href="https://www.facebook.com/kingpalmusa/" aria-label="Facebook" data-kmt="1">
+                                        <span class="fa fa-facebook-square"></span>
+                                    </a>
+                                </li>                                                                            <li>
+                                    <a target="_blank" href="https://twitter.com/realkingpalm" aria-label="Twitter" data-kmt="1">
+                                        <span class="fa fa-twitter-square"></span>
+                                    </a>
+                                </li>                                                                            <li>
+                                    <a target="_blank" href="https://youtube.com/c/KingPalm" aria-label="YouTube" data-kmt="1">
+                                        <span class="fa fa-youtube"></span>
+                                    </a>
+                                </li>
+                                <li>
+                                  <a target="_blank" href="https://discord.gg/V4jWVFjRr7" >
+                                    <span class="icon-discord"></span>
+                                  </a>
+                                </li>
+                              </ul>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h2 class="widget-title">CARRIED BY</h2>
+                            <div class="holder-logo">
+                              <a href="https://www.amazon.com/s?i=merchant-items&me=A2PM9ABXAIJVKA&rh=p_4%3AKING+PALM&dc&marketplaceID=ATVPDKIKX0DER&qid=1632332433&ref=sr_nr_p_4_1" target="_blank">  
+                                {% if template == 'customers/account' or template == 'page.product'  or template == 'page.cstore' or template == 'page.cstore-video' or template == 'page.wholesale' %}
+                                  <img loading="lazy" class="lazyload" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{ 'logo-amazon.webp' | asset_url }}" alt="Amazon">
+                                {% else %}
+                                  <img loading="lazy" class="lazyload" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{ 'amazon-icon.png' | asset_url }}" alt="Amazon">  
+                                {% endif %}                                                                                            
+                              </a>
+                              <a href="/pages/cstore" target="_self">                                                                       
+                                <img loading="lazy" class="lazyload" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{ 'logo-eleven.webp' | asset_url }}" alt="seven eleven" >
+                              </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              </li>
+              <li id="text-10" class="widget widget_text">
+                <h2 class="widget-title">Get first access to King Palm news and updates</h2>                
+                <div class="textwidget">                  
+                  <div class="klaviyo-form-UvbNMM"></div>
+                </div>
+              </li>
+              <li class="widget widget_text">	
+                <div class="textwidget">
+                  {% if template == 'customers/account' or template == 'page.product'  or template == 'page.cstore' or template == 'page.cstore-video' or template == 'page.wholesale' %}
+                    <p>
+                      <a href="https://wholesale.kingpalm.com/" target="_blank" >
+                        <img loading="lazy" class="lazyload space" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{ 'international-wholesale.webp' | asset_url }}" alt="{{ section.settings.img_1.alt }}">
+                      </a>
+                    </p>
+                  {% else %}
+                    <p>
+                      <a href="{{section.settings.img_url_1}}" target="_blank" >
+                        <img loading="lazy" class="lazyload" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{section.settings.img_1 | img_url: 'master' }}" alt="{{ section.settings.img_1.alt }} height="78">
+                      </a>
+                    </p>
+                    <p>{{section.settings.img_text_1}}</p>
+                  {% endif %}
+                </div>
+              </li>
+              <li class="widget widget_text">	
+                <div class="textwidget">
+                  <p>
+                    <a href="{{section.settings.img_url_2}}" target="_blank" >
+                      {% if template == 'customers/account'  or template == 'page.product'  or template == 'page.cstore' or template == 'page.cstore-video' or template == 'page.wholesale' %}
+                        <img loading="lazy" class="lazyload space" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{section.settings.img_2 | img_url: 'master' }}" alt="{{ section.settings.img_2.alt }} width="300" height="78">
+                      {% else %}
+                        <img loading="lazy" class="lazyload" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="{{section.settings.img_2 | img_url: 'master' }}" alt="{{ section.settings.img_2.alt }} width="300" height="78">            
+                      {% endif %}
+                    </a>
+                  </p>
+                  <p>{{section.settings.img_text_2}}</p>
+                </div>
+              </li>						
+            </ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="footer-copyright">
+		<div class="container">
+			<div class="footer-copyright-inner">
+				<p>{{section.settings.copyright}}</p>
+        <div class="wrap-payment-menu">
+					<div class="payment-img">            
+            <figure class="card-img">         
+              {{ "visa" | payment_type_svg_tag: class: 'icon icon--full-color' }}       
+            </figure>  
+            <figure class="card-img">         
+              {{ "master" | payment_type_svg_tag: class: 'icon icon--full-color' }}       
+            </figure> 
+            <figure class="card-img">         
+              {{ "discover" | payment_type_svg_tag: class: 'icon icon--full-color' }}       
+            </figure>        
+          </div>
+					<ul class="copyright-menu">
+						<li>
+              <a href="{{section.settings.privacy_policy_url}}">{{section.settings.privacy_policy}}</a>
+            </li>
+            <li>
+              <a href="{{section.settings.terms_url}}">{{section.settings.terms}}</a>
+            </li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+  {% capture showPopupAgeVerification %}
+    {% if template == 'index' %}
+      yes
+    {% endif %}
+    {% if template == 'collection' %}
+      {% if request.path contains '/collections/blunt-wraps' %}
+        yes
+      {% endif %}
+    {% endif %}
+    {% if template == 'product' %}
+      {% for c in product.collections %}
+        {% if c.handle == "blunt-wraps" %}
+          yes
+        {% endif %}
+      {% endfor %}        
+    {% endif %}
+  {% endcapture -%}
+  
+    
+  {% if showPopupAgeVerification contains 'yes' %}
+    <div class="popup-age popup_age-verification">
+      <div class="popup-age-block">
+          <div class="popup-age-block-body">
+              <div class="age-verification">
+                  <div class="wrapper">
+                      <div class="age-verification-content">
+                          <div class="age-verification-content-block">
+                              <h2 class="age-verification__title">To roll with us, you’ve got to be 21 or over.</h2>
+
+                              <form class="age-verification-form">
+                                  <div class="form-row">
+                                      <p>Please enter your date of birth</p>
+                                  </div>
+                                  <div id="birthdayPicker"></div>
+                                  <div class="form-row">
+                                      <div class="form-control">
+                                          <button type="submit" class="btn btn_accent-3 verification-submit">SUBMIT</button>
+                                      </div>
+                                  </div>
+                              </form>
+
+                              <div class="verification-messages"></div>
+
+                              <div class="save-age">
+                                  <input type="checkbox" id="save-age" class="save-age__input" checked="checked">
+                                  <label for="save-age" class="save-age__label">Allow us to keep the data so you don't have to do this again.</label>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+
+    {% comment %} <div class="popup-age-v2 popup_age-verification"> 
+      <div class="popup-age-v2__content">
+        <img src="{{ 'logo-popup-age.svg' | asset_url }}" alt="logo popup age"> 
+        <h2>Confirm Your Age</h2>
+        <p>Are you 21 years old or older?</p>
+        <div class="holder-btn">
+          <a href="#" class="btn btn-border btn-no-adult">NO</a>
+          <a href="#" class="btn btn-adult">YES</a>
+        </div>
+        <p class="verification-error">Sorry! You are not allowed to enter!</p>
+      </div>    
+    </div>  {% endcomment %}
+    <div class="popup-age-v2 popup_age-verification popup-content-age-verification">
+      <div class="content">
+          <div class="content-header">
+              <div class="row-header">
+                  <div class="logo">
+                    <a href="{{ routes.root_url }}" class="custom-logo-link" rel="home" aria-current="page">                  
+                      <img src="{{ 'King-Palm-logo-with-trademark-gold.svg' | asset_url }}" alt="logo popup age"> 
+                    </a>               
+                  </div><!-- .header-logo -->
+                  <p class="h1">Are you 21 or older?</p>
+              </div>
+          </div>
+          <div class="content-body">
+              <p>Please confirm you are of legal smoking age before entering the website. All orders placed will be age verified.</p>
+          </div>
+          <div class="content-footer">
+            <button type="button" class="button btn-adult">Yes, I am of legal age</button>
+            <a href="https://www.google.com/" class="button button-transperent btn-no-adult">No, I am not</a>
+        </div>
+      </div>
+    </div> 
+
+
+    <script>
+      /*
+      window.ageVerificationPopup = function() {
+        if(jQuery('.popup-age.popup_age-verification').length === 0) {
+            return;
+        }
+        function createCookie(name, value, days) {
+          let expires;
+
+          if (days) {
+            let date = new Date();
+            date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+            expires = "; expires=" + date.toGMTString();
+          } else {
+            expires = "";
+          }
+
+          document.cookie = encodeURIComponent(name) + "=" + encodeURIComponent(value) + expires + "; path=/";
+        }
+
+        // Date picker
+        $("#birthdayPicker").birthdayPicker({
+          maxAge: 100,
+          minAge: 0,
+          "dateFormat": "middleEndian",
+          "monthFormat": "number",
+          "placeholder": true,
+          "defaultDate": false,
+        });
+
+        $(".age-verification-form").on("submit", function (e) {
+          e.preventDefault();
+
+          const $button = $(this).find("button[type='submit']");
+
+          // Clear all validation messages
+          const verificationMessages = $(".verification-messages");
+          $(verificationMessages).empty();
+          $(".age-verification-form").removeClass("age-verification-form_invalid");
+
+          const verificationMonth = parseInt($(".birthMonth").val());
+          const verificationDay = parseInt($(".birthDate").val());
+          const verificationYear = parseInt($(".birthYear").val());
+          const verificationError = $("<p class='verification-error'></p>");
+
+          function isLeapYear(year) {
+            const date = new Date(year, 1, 28);
+            date.setDate(date.getDate() + 1);
+            return date.getMonth() == 1;
+          }
+
+          function getAge(date) {
+            const birthDate = new Date(date);
+            const now = new Date();
+            let years = now.getFullYear() - birthDate.getFullYear();
+
+            birthDate.setFullYear(birthDate.getFullYear() + years);
+
+            if (birthDate > now) {
+              years--;
+              birthDate.setFullYear(birthDate.getFullYear() - 1);
+            }
+            const days = (now.getTime() - birthDate.getTime()) / (3600 * 24 * 1000);
+
+            return years + days / (isLeapYear(now.getFullYear()) ? 366 : 365);
+          }
+
+          let birthDate;
+
+          if (verificationYear && verificationMonth && verificationDay) {
+            birthDate = `${verificationYear}-${verificationMonth < 10 ? "0" + verificationMonth : verificationMonth}-${verificationDay < 10 ? "0" + verificationDay : verificationDay}`;
+          }
+
+          const age = Math.floor(getAge(birthDate));
+
+          if (isNaN(age)) {
+            $(verificationError).text("Please enter your birthdate.");
+            $(verificationMessages).append(verificationError);
+            $(".age-verification-form").addClass("age-verification-form_invalid");
+            return;
+          }
+
+          if (age < 21) {
+            $(verificationError).text("Sorry! You are not allowed to enter!");
+            $(verificationMessages).append(verificationError);
+            $(".age-verification-form").addClass("age-verification-form_invalid");
+          } else {
+            $button.attr("disabled", "disabled");
+
+            if ($("#save-age").is(":checked")) {
+              createCookie("save-age", "yes", 365);
+            }
+
+            $(".popup-age.popup_age-verification").removeClass("popup-age_visible");
+            $button.removeAttr("disabled");
+          }
+        });
+
+        const displayPopupHandler = function (event) {
+          // Remove event listener if cookie is present. Else show popup.
+          if (readCookie("save-age") !== null) {
+            $(document).off("click", ".home-hero__button", displayPopupHandler);
+          } else {
+            if (event) {
+              event.preventDefault();
+            }
+            $(".popup-age.popup_age-verification").addClass("popup-age_visible");
+          }
+        }
+
+        function readCookie(name) {
+          let nameEQ = encodeURIComponent(name) + "=";
+          let ca = document.cookie.split(";");
+
+          for (var i = 0; i < ca.length; i++) {
+            let c = ca[i];
+
+            while (c.charAt(0) === " ") {
+              c = c.substring(1, c.length);
+            }
+
+            if (c.indexOf(nameEQ) === 0) {
+              return decodeURIComponent(c.substring(nameEQ.length, c.length));
+            }
+          }
+          return null;
+        }
+
+        // Do not display popup if cookie is present
+        if (readCookie("save-age") === null) {
+          // Show popup
+          displayPopupHandler();
+
+          $(document).on("click", ".home-hero__button", displayPopupHandler);
+        }
+
+        // Close on click outside
+        $(document).on("click", function (e) {
+          const target = e.target;
+
+          if ($(target).closest(".popup-age__close").length !== 0) {
+            $(".popup-age.popup_age-verification").removeClass("popup-age_visible");
+          }
+        });
+      }
+
+      $(window).on("load", window.ageVerificationPopup);
+      */
+
+      window.popupAgeV2 = function() {
+        if(jQuery('.popup-age-v2.popup_age-verification').length === 0) {
+            return;
+        }
+        function createCookie(name, value, days) {
+              let expires = "";
+              if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+              }
+
+              document.cookie =
+                encodeURIComponent(name) +
+                "=" +
+                encodeURIComponent(value) +
+                expires +
+                "; path=/";
+            }
+
+            function readCookie(name) {
+              let nameEQ = encodeURIComponent(name) + "=";
+              let ca = document.cookie.split(";");
+              for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) === " ") {
+                  c = c.substring(1);
+                }
+                if (c.indexOf(nameEQ) === 0) {
+                  return decodeURIComponent(c.substring(nameEQ.length));
+                }
+              }
+              return null;
+            }
+
+            if (readCookie("save-age") !== "yes") {
+              $("body").css("overflow", "hidden");
+              $(".popup-age-v2").addClass("popup-age_visible");
+              $(".btn-adult").on("click", function (e) {
+                e.preventDefault();
+                createCookie("save-age", "yes", 365);
+                $(".popup-age-v2").removeClass("popup-age_visible");
+                $("body").css("overflow", "auto");
+              });
+              {% comment %} $(".btn-no-adult").on("click", function (e) {
+                e.preventDefault();
+                $(".popup-age-v2 .verification-error").fadeIn(200);
+              }); {% endcomment %}
+            }
+      };
+
+      $(window).on("load", window.popupAgeV2);
+    </script>
+  {% endif %}
+
+  
+
+
+	<button type="button" class="backtotop show" aria-label="Back to top"><i class="fa" aria-hidden="true"></i></button>
+</footer>
+
+{% schema %}
+  {
+    "name": "Footer",
+   
+    "settings": [ 
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_text",
+          "label": "Logo text"
+        },
+        {
+          "id": "phone_url",
+          "type": "url",
+          "label": "phone url"
+        },
+        {
+          "id": "phone_number",
+          "type": "text",
+          "label": "phone number"
+        },
+        {
+          "id": "phone_text",
+          "type": "text",
+          "label": "store hours"
+        },       
+        {
+          "id": "title_nav_1",
+          "type": "text",
+          "label": "title menu 1"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_1",
+          "label": "Menu 1"
+        },
+        {
+          "id": "title_nav_2",
+          "type": "text",
+          "label": "title menu 2"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_2",
+          "label": "Menu 2"
+        },        
+        {
+          "type": "image_picker",
+          "id": "img_1",
+          "label": "img 1"
+        },
+        {
+          "id": "img_text_1",
+          "type": "text",
+          "label": "img text 1"
+        },
+        {
+          "id": "img_url_1",
+          "type": "url",
+          "label": "img url 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_2",
+          "label": "img 2"
+        },
+        {
+          "id": "img_text_2",
+          "type": "text",
+          "label": "img text 2"
+        },
+        {
+          "id": "img_url_2",
+          "type": "url",
+          "label": "img url 2"
+        },
+        {
+          "id": "copyright",
+          "type": "text",
+          "label": "copyright"
+        },
+        {
+          "id": "privacy_policy",
+          "type": "text",
+          "label": "privacy policy text "
+        },
+        {
+          "id": "privacy_policy_url",
+          "type": "url",
+          "label": "privacy policy url"
+        },
+        {
+          "id": "terms",
+          "type": "text",
+          "label": "terms text"
+        },
+        {
+          "id": "terms_url",
+          "type": "url",
+          "label": "terms url"
+        }
+    ]
+}    
+{% endschema %}

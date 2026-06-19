@@ -1,0 +1,63 @@
+{% if section.settings.flavor_img %}
+<div class="kp-flavor">
+  <div class="kp-flavor-image">
+    <picture>
+      <source media="(max-width: 575px)" type="image/webp" srcset="{{ section.settings.flavor_img | img_url: '528x290' }}" class="lazyload">
+      <source type="image/webp" srcset="{{ section.settings.flavor_img | img_url: '1028x565' }}" class="lazyload">
+      <img loading="lazy" data-src="{{ section.settings.flavor_img | img_url: '1028x565' }}" alt="{{ section.settings.slide_img.alt }}" class="lazyload">
+  </picture>
+  </div>
+  <div class="container">
+        <div class="row">
+            <div class="kp-flavor-content">
+                <div class="kp-flavor-text">
+                  <p class="kp-flavor-text__tagline" role="heading">{{section.settings.flavor_sub_title}}</p>
+                  <h2>{{section.settings.flavor_title}}</h2>
+                  <p>{{section.settings.flavor_text}}</p>                    
+                  <a href="{{section.settings.flavor_url}}" class="button" data-kmt="1">{{section.settings.flavor_btn}}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% schema %}
+  {
+    "name": "home flavor",
+   
+    "settings": [ 
+        {
+          "id": "flavor_sub_title",
+          "type": "text",
+          "label": "flavor sub title"
+        },  
+        {
+          "id": "flavor_title",
+          "type": "text",
+          "label": "flavor title"
+        },
+        {
+          "id": "flavor_text",
+          "type": "text",
+          "label": "flavor text"
+        },
+        {
+          "id": "flavor_btn",
+          "type": "text",
+          "label": "flavor btn",
+          "default": "Shop Now"
+        },
+        {
+          "id": "flavor_url",
+          "type": "url",
+          "label": "flavor btn url"
+        },
+        {
+          "id": "flavor_img",
+          "type": "image_picker",
+          "label": "flavor img"
+        }
+    ]
+}
+
+{% endschema %}

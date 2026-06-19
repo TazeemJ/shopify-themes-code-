@@ -1,0 +1,400 @@
+<section class="wellness-promise"
+  style="background-color:{{ section.settings.bg_color }}">
+
+  <div class="wp-container">
+
+    <!-- LEFT -->
+    <div class="wp-left">
+      {% if section.settings.left_image %}
+        <img
+          src="{{ section.settings.left_image | img_url: '800x' }}"
+          alt="Wellness Image"
+          class="wp-image">
+      {% endif %}
+
+      <div class="wp-stats">
+        <div class="wp-stat">
+          <h3 class="counter"
+              data-target="{{ section.settings.stat_1_value | remove: '%' }}"
+              data-suffix="%">
+            0
+          </h3>
+          <p>{{ section.settings.stat_1_label }}</p>
+        </div>
+
+        <div class="wp-divider"></div>
+
+        <div class="wp-stat">
+          <h3 class="counter"
+              data-target="{{ section.settings.stat_2_value | remove: 'k+' | remove: '+' }}"
+              data-suffix="k+">
+            0
+          </h3>
+          <p>{{ section.settings.stat_2_label }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="wp-right">
+      <span class="wp-small">{{ section.settings.small_heading }}</span>
+      <h2>{{ section.settings.main_heading }}</h2>
+      <p>{{ section.settings.description }}</p>
+
+      {% if section.settings.right_image %}
+        <img
+          src="{{ section.settings.right_image | img_url: '900x' }}"
+          alt="Community Image"
+          class="wp-image-large">
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<!-- Scrolling Text Background Section -->
+<section class="scrolling-text-section">
+  {% if section.settings.bg_image %}
+    <div class="scrolling-bg-wrapper" style="background-image: url('{{ section.settings.bg_image | img_url: '1920x' }}');">
+      <div class="scrolling-overlay"></div>
+      <div class="scrolling-text-container">
+        <div class="scrolling-text">
+          {{ section.settings.scrolling_text }} • {{ section.settings.scrolling_text }} • {{ section.settings.scrolling_text }} • {{ section.settings.scrolling_text }} • 
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<style>
+.wellness-promise {
+  padding: 80px 20px;
+}
+
+.wp-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.wp-image,
+.wp-image-large {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.wp-stats {
+  margin-top: 70px;
+  background: #ff6a2b;
+  border-radius: 16px;
+  display: flex;
+  padding: 30px;
+  color: #fff;
+  align-items: center;
+}
+
+.wp-stat {
+  flex: 1;
+  text-align: center;
+  padding: 22px 0px;
+}
+
+.wp-stat h3 {
+      font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.wp-stat p {
+     font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.wp-divider {
+  width: 1px;
+   height: 100px;
+  background: rgba(255,255,255,0.4);
+}
+
+.wp-small {
+  font-size: 21px;
+  font-weight: 700;
+  line-height:100%;
+  color:#2A317D;
+  display: block;
+  margin-bottom: 12px;
+  text-transform:uppercase;
+}
+
+.wp-right h2 {
+  font-size: 42px;
+  line-height: 140%;
+  font-weight:700;
+  margin-bottom: 12px;
+  color:#2A317D;
+  text-transform:uppercase;
+}
+
+.wp-right p {
+font-size: 20px;
+    line-height: 150%;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: #2A317D;
+    font-family: 'sofia Pro';
+}
+
+/* Scrolling Text Background Section */
+.scrolling-text-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: -1px;
+}
+
+.scrolling-bg-wrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.scrolling-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.scrolling-text-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.scrolling-text {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 72px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  animation: scroll-left 25s linear infinite;
+  letter-spacing: 30px;
+  padding-left: 100%;
+  text-shadow: 
+    3px 3px 6px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(255, 106, 43, 0.3);
+}
+
+/* Scrolling Animation */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 992px) {
+  .wp-container {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-right h2 {
+    font-size: 30px;
+  }
+
+  .scrolling-bg-wrapper {
+    height: 300px;
+  }
+
+  .scrolling-text {
+    font-size: 48px;
+    letter-spacing: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wp-stats {
+    margin-top: 40px;
+    padding: 20px;
+  }
+
+  .wp-stat h3 {
+    font-size: 24px;
+  }
+
+  .scrolling-bg-wrapper {
+    height: 250px;
+  }
+
+  .scrolling-text {
+    font-size: 36px;
+    letter-spacing: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .wellness-promise {
+    padding: 40px 15px;
+  }
+
+  .wp-small {
+    font-size: 16px;
+  }
+
+  .wp-right h2 {
+    font-size: 24px;
+  }
+
+  .wp-right p {
+    font-size: 16px;
+  }
+
+  .scrolling-bg-wrapper {
+    height: 200px;
+  }
+
+  .scrolling-text {
+    font-size: 28px;
+    letter-spacing: 8px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Promise",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#cfeff4"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Image"
+    },
+    {
+      "type": "text",
+      "id": "small_heading",
+      "label": "Small Heading",
+      "default": "OUR PROMISE"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "ELEVATING WELLNESS ONE STOP AT A TIME"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Small Batch. Organically Grown. Only The Best Makes The Cut. Fast, Secure, And Private. Infused With Purpose, Not Just Potency. Helping You..."
+    },
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Stat 1 Value",
+      "default": "95%"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 Label",
+      "default": "Customer Satisfaction"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_value",
+      "label": "Stat 2 Value",
+      "default": "100k+"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 Label",
+      "default": "Wellness Customers"
+    },
+    {
+      "type": "header",
+      "content": "Scrolling Text Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "scrolling_text",
+      "label": "Scrolling Text",
+      "default": "FOR MODERN TASTE • INSPIRED BY HERITAGE • REIMAGINED FOR"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promise"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const counters = document.querySelectorAll(".counter");
+
+  const animateCounter = (counter) => {
+    const target = +counter.dataset.target;
+    const suffix = counter.dataset.suffix || "";
+    let count = 0;
+    const speed = 80;
+
+    const update = () => {
+      const inc = target / speed;
+      if (count < target) {
+        count += inc;
+        counter.innerText = Math.ceil(count) + suffix;
+        requestAnimationFrame(update);
+      } else {
+        counter.innerText = target + suffix;
+      }
+    };
+
+    update();
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.6 });
+
+  counters.forEach(counter => observer.observe(counter));
+});
+</script>

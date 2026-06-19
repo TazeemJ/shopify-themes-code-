@@ -1,0 +1,55 @@
+{% if section.settings.title != blank %}
+<div class="affiliate-hero" >
+    <div class="container">
+        <div class="row">
+            <div class="affiliate-hero-content">
+                <div class="affiliate-hero-text affiliate-text-block">
+                    <h1>{{section.settings.title}}</h1>
+                    {% if section.settings.text != blank %}
+                        {{section.settings.text}}
+                    {% endif %}                   
+                </div>
+                {% if section.settings.btn_url != blank %}
+                    <div class="affiliate-hero-btn">
+                        <a href="{{section.settings.btn_url}}" class="affiliate-hero-btn__btn" >{{section.settings.btn}}</a>
+                    </div>
+                {% endif %}               
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+
+{% schema %}
+    {
+        "name": "affiliate top",
+        
+        "settings": [
+            {
+            "id": "title",
+            "type": "text",
+            "label": "affiliate  top title"
+          },
+          {
+            "id": "text",
+            "type": "richtext",
+            "label": "affiliate  top text"
+          },
+          {
+            "id": "btn",
+            "type": "text",
+            "label": "affiliate top btn",
+            "default": "Join Now"
+          },
+          {
+            "id": "btn_url",
+            "type": "url",
+            "label": "affiliate top btn url"
+          }
+        ]
+    }
+    
+    {% endschema %}
+
+

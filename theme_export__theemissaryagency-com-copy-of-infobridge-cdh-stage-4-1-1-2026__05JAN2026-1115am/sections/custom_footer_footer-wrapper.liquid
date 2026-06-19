@@ -1,0 +1,497 @@
+<div class="footer-wrapper {{section.settings.custom_class }}" >
+    <div class="footer-spacer"></div>
+    <div class="footer">
+        <div class="container-large">
+            <div class="padding-section-small">
+                <div class="footer-top">
+                    <div class="padding-bottom padding-small">
+                        <img src="{{ section.settings.logo | img_url: 'master' }}" loading="lazy" alt="{{ section.settings.logo_alt }}" class="footer-logo" />
+                    </div>
+                    <div class="hr-dark"></div>
+                    <div class="nominee__grid">
+                      {% if section.settings.nominee_1 != blank %}
+                        <img class="nominee-logos logo-1" src="{{ section.settings.nominee_1 | img_url: 'master' }}" alt="Nominee 1">
+                      {% endif %}
+
+                      {% if section.settings.nominee_2 != blank %}
+                        <img class="nominee-logos logo-2" src="{{ section.settings.nominee_2 | img_url: 'master' }}" alt="Nominee 2">
+                      {% endif %}
+
+                      {% if section.settings.nominee_3 != blank %}
+                        <img class="nominee-logos logo-3" src="{{ section.settings.nominee_3 | img_url: 'master' }}" alt="Nominee 3">
+                      {% endif %}
+
+                      {% if section.settings.nominee_4 != blank %}
+                        <img class="nominee-logos logo-4" src="{{ section.settings.nominee_4 | img_url: 'master' }}" alt="Nominee 4">
+                      {% endif %}
+
+                      {% if section.settings.nominee_5 != blank %}
+                        <img class="nominee-logos logo-5" src="{{ section.settings.nominee_5 | img_url: 'master' }}" alt="Nominee 4">
+                      {% endif %}
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div class="padding-top padding-small">
+                        <div class="flex-between t-vert">
+                            <div class="footer-left">
+                                <div class="margin-bottom margin-huge">
+                                    <div class="margin-bottom margin-medium">
+                                        <h3 class="heading-style-c10" style="color: white;">{{ section.settings.heading }}</h3>
+                                    </div>
+                                    <div class="form_component w-form">
+                                        {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
+                                        <input type="hidden" name="contact[tags]" value="newsletter">
+                                        <div class="newsletter-form__field-wrapper">
+                                            <div class="field">
+                                                <input
+                                                    id="NewsletterForm--{{ section.id }}"
+                                                    type="email"
+                                                    name="contact[email]"
+                                                    class="field__input"
+                                                    placeholder="{{ section.settings.newsletter_placeholder }}"
+                                                    required
+                                                >
+                                                <label class="field__label" for="NewsletterForm--{{ section.id }}">
+                                                    {{ section.settings.newsletter_placeholder }}
+                                                </label>
+                                                <button
+                                                    type="submit"
+                                                    class="newsletter-form__button field__button"
+                                                    name="commit"
+                                                    id="Subscribe"
+                                                    aria-label="{{ section.settings.newsletter_button_label }}"
+                                                >
+                                                    <span class="svg-wrapper">
+                                                        {{- 'icon-arrow.svg' | inline_asset_content -}}
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        {%- endform -%}
+                                    </div>
+                                </div>
+                                <div class="text-size-tiny text-style-allcaps is--rights-d">{{ section.settings.copyright_text }}</div>
+                            </div>
+                           <div class="footer-right">
+                            {%- for block in section.blocks -%}
+                              <div class="footer-right-col">
+                                {%- case block.type -%}
+                                  {% when 'youtube_subscriber' %}
+                                  <div class="subscriber-wrapper">
+                                    <div class="logo_youtube">
+                                      <img src="{{ block.settings.logo_youtube | img_url: 'master' }}" alt="YouTube Logo">
+                                    </div>
+                                    <div class="subscriber-count">
+                                      {{ block.settings.subscriber_count }}
+                                    </div>
+                                  </div>
+                                  {% when 'link_list' %}
+                                    {% if block.settings.heading != blank %}
+                                      <div class="margin-bottom margin-small">
+                                        <div class="text-size-medium text-weight-bold">
+                                          {{ block.settings.heading }}
+                                        </div>
+                                      </div>
+                                    {% endif %}
+                                    {% if block.settings.menu != blank %}
+                                      <ul class="footer-block__details-content list-unstyled">
+                                        {% for link in block.settings.menu.links %}
+                                          <li>
+                                            <a
+                                              href="{{ link.url }}"
+                                              class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
+                                            >
+                                              {{ link.title | escape }}
+                                            </a>
+                                          </li>
+                                        {% endfor %}
+                                      </ul>
+                                    {% endif %}
+                          
+                                  {% when 'page_link' %}
+                                    {% if block.settings.link_text != blank %}
+                                      <div class="margin-bottom margin-small">
+                                        <div class="text-size-medium text-weight-bold">{{ section.settings.pages_title }}</div>
+                                      </div>
+                                      <a href="{{ block.settings.link_url }}" class="margin-bottom margin-tiny w-inline-block">
+                                        <div class="text-size-small text-style-allcaps">{{ block.settings.link_text }}</div>
+                                      </a>
+                                    {% endif %}
+                          
+                                  {% when 'contact_link' %}
+                                    {% if block.settings.link_text != blank %}
+                                      <div class="margin-bottom margin-small">
+                                        <div class="text-size-medium text-weight-bold">{{ section.settings.contact_title }}</div>
+                                      </div>
+                                      <a href="{{ block.settings.link_url }}" class="margin-bottom margin-tiny w-inline-block">
+                                        <div class="text-size-small text-style-allcaps">{{ block.settings.link_text }}</div>
+                                      </a>
+                                    {% endif %}
+                                {%- endcase -%}
+                              </div>
+                            {%- endfor -%}
+                          </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+      <div class="loader-css w-embed">
+        <style>
+            /* loader */
+            .loader {
+                animation-timing-function: cubic-bezier(.075, .82, .165, 1);
+                animation-duration: 2s;
+                animation-fill-mode: forwards;
+              animation-name: fade-loader;
+                animation-delay: 2000ms; 
+            }
+            @keyframes fade-loader {
+              from {
+                    opacity: 1;
+              }
+              to {
+                    opacity: 0;
+              }
+            }
+        </style>
+    </div>
+    <div class="bg-all"></div>
+    <style>
+      .footer-wrapper {
+      position: relative;
+      }
+      .footer-spacer {
+    height: 10vh;
+      }
+      .new-rivews.footer-wrapper:before{
+       content: "";
+          background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #FFF 50%, rgba(255, 255, 255, 0.00) 100%);
+          width: 60%;
+          height: 2px;
+          display: block;
+          top: -50px;
+          position: absolute;
+          left: 0;
+          right: 0;
+          margin: 0 auto;
+        }
+  .footer-right-col.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .logo_youtube img {
+    width: 150px;
+    height: 150px;
+  }
+  .subscriber-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }   
+   .subscriber-count p {
+    color: #FFF;
+    text-align: center;
+    font-family: HarmoniaSansW01;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 25px;
+    letter-spacing: 0.2px;
+    }
+    .subscriber-count p strong {
+        font-size: 70px;
+        letter-spacing: 0.7px;
+    }  
+    ul.footer-block__details-content a.link.list-menu__item--link {
+        text-decoration: none;
+        color: #FFF;
+        text-align: left;
+        font-family: 'HarmoniaSansW01';
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+        letter-spacing: 0.14px;
+    }  
+    .text-size-medium.text-weight-bold {
+          color: white;
+    font-family: 'HarmoniaSansW01';
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 0.2px;
+    border-bottom: 0.5px solid white;
+    width: max-content;
+    padding-bottom: 10px;
+    }
+    .footer-right-col:not(:last-child) {
+      border-right: 0.5px solid #808080;
+      width: max-content;
+      padding-right: 100px;
+      height: 150px
+    } 
+    .footer-bottom {
+    padding-top: 50px;
+   } 
+  .footer-top .hr-dark {
+      position: relative;
+      height: 0;
+  }
+  .footer-top .hr-dark:after, .footer-top .padding-bottom:before {
+    content: "";
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #FFF 50%, rgba(255, 255, 255, 0.00) 100%);
+    width: 70%;
+    height: 2px;
+    display: block;
+    bottom: 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+  img.nominee-logos {
+    width: 70%;
+    margin: 0 auto;
+  }
+  {% comment %} .footer-top .padding-bottom {
+      position: relative;
+      padding-top: 50px !important;
+      padding-bottom: 40px !important;
+  }
+  .footer-top .padding-bottom:before {
+    content: "";
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #FFF 50%, rgba(255, 255, 255, 0.00) 100%);
+    width: 100%;
+    height: 2px;
+    display: block;
+    top: 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  } {% endcomment %}
+  .nominee__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 40px 0;
+    border-bottom: 1px solid #909090;
+  } 
+    @media (min-width:1041px) and (max-width:1170px) {
+    .footer-right-col:not(:last-child) {
+      padding-right: 55px;
+     } 
+    }
+    @media (min-width:768px) and (max-width:1040px) {
+    .footer-right-col:not(:last-child) {
+      padding-right: 8px;
+     } 
+    }
+      
+   @media (max-width:767px) {
+    .footer .padding-section-small {
+      padding-top: 1rem;
+    }
+    .footer-right {
+      grid-template-columns: 1fr;
+    }
+    .footer-right-col {
+      width: 100% !important;
+    }
+    .footer-bottom {
+      padding-top: 20px;
+    }
+    .footer-right {
+       width: 100%;
+       padding: 30px 0;
+    }
+    .subscriber-wrapper {
+        gap: 10px;
+    }
+    .logo_youtube img {
+        width: 100px !Important;
+        height: 100px !Important;
+    }
+    .subscriber-count p {
+        font-size: 17px !important;
+    }
+    .subscriber-count p strong {
+        font-size: 60px !important;
+    }
+     .footer-right-col:not(:last-child) {
+        padding-right: 0;
+        border-right: none;
+    }
+
+   }   
+    </style>
+{% schema %}
+  {
+    "name": "Custom footer",
+      "settings": [
+          {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer Logo"
+    },
+    {
+      "type": "header",
+      "content": "AWARD LOGO GRID"
+    },
+    {
+      "type": "image_picker",
+      "id": "nominee_1",
+      "label": "Award 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "nominee_2",
+      "label": "Award 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "nominee_3",
+      "label": "Award 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "nominee_4",
+      "label": "Award 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "nominee_5",
+      "label": "Award 5"
+    },
+    {
+      "type": "text",
+      "id": "logo_alt",
+      "label": "Footer Logo Alt Text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Newsletter Heading",
+      "default": "5 Reasons Why Your Landing Page Sucks"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Newsletter Input Placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button_label",
+      "label": "Newsletter Button Label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "pages_title",
+      "label": "Pages Section Title",
+      "default": "Pages"
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "label": "Contact Section Title",
+      "default": "Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "Landing Page Dude 2023, All Rights Reserved."
+    },    
+  ],
+  "blocks": [
+        {
+      "type": "link_list",
+      "name": "t:sections.footer.blocks.link_list.name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "t:sections.footer.blocks.link_list.settings.heading.default",
+          "label": "t:sections.footer.blocks.link_list.settings.heading.label"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "default": "footer",
+          "label": "t:sections.footer.blocks.link_list.settings.menu.label",
+          "info": "t:sections.footer.blocks.link_list.settings.menu.info"
+        }
+      ]
+    },
+    {
+      "type": "page_link",
+      "name": "Page Link",
+      "settings": [
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text"
+        }
+      ]
+    },
+    {
+      "type": "contact_link",
+      "name": "Contact Link",
+      "settings": [
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text"
+        }
+      ]
+    },
+    {
+      "type": "youtube_subscriber",
+      "name": "Youtube Subscriber",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_youtube",
+          "label": "Youtube Logo",
+        },    
+        {
+          "type": "richtext",
+          "id": "subscriber_count",
+          "label": "Subscriber Count",
+        },
+      ]
+    }
+  ],
+     "presets": [
+    {
+      "name": "Custom footer",
+      "blocks": [
+       
+      ]
+    }
+  ],
+  }
+
+{% endschema %}

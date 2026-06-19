@@ -1,0 +1,48 @@
+.hdt-footer-section .bottom_heading .footer_bottom_p {
+  text-align: center;
+  margin: 0 3rem;
+  font-size:14px;
+}
+/*===================================== contact page =====================================*/
+.contact-checkbox-block{
+  display: flex;
+  color: #000;
+  text-align: left;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.contact-checkbox-block .checkbox-contact{
+  width: 50px;
+  height: 20px;
+  padding: 0;
+}
+.contact-checkbox-block .checkbox-label{
+  font-size: 16px;
+  margin-top: -5px;
+}
+
+/*===================================== contact page end =====================================*/
+@media only screen and (max-width: 900px){
+  .hdt-footer-section .bottom_heading .footer_bottom_p {
+      margin: 0;
+  }
+}
+
+
+.hdt-product-info-wrapp .product-description .short-description-text{
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hdt-product-media .hdt-slider .hdt-slider__slide.hdt-product__media-item .hdt-product__media img{
+    border-radius: 30px;
+    border-color: #5B4D3F !important;
+    border: 1px solid;
+}
+.hdt-product-media .hdt-product-media__thumb .hdt-slider .hdt-thumbnail__media img {
+  border-radius: 30px;
+    border-color: #5B4D3F !important;
+    border: 1px solid;
+}

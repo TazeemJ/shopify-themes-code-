@@ -1,0 +1,564 @@
+
+<div class="futurola-top">
+        <div class="holder-content">
+            {% if section.settings.futurola_top_logo != blank %}
+                <div class="logo">
+                    <img src="{{ section.settings.futurola_top_logo | img_url: 'master' }}" alt="logo">    
+                </div>
+            {% endif %}
+            {% if section.settings.futurola_top_img != blank %}
+                <picture>
+                    <source media="(min-width: 768px)" srcset="{{ section.settings.futurola_top_img | img_url: 'master' }}" type="image/webp">
+                    <source media="(max-width: 767px)" srcset="{{ section.settings.futurola_top_img_mob | img_url: 'master' }}" type="image/webp">
+                    <img src="{{ section.settings.futurola_top_img | img_url: 'master' }}" alt="{{ section.settings.futurola_top_img.alt }}">
+                </picture>
+            {% endif %}
+            {% if section.settings.futurola_top_text != blank %}
+                <p class="holder-content-description">{{section.settings.futurola_top_text}}</p>  
+            {% endif %}           
+            <div class="register"> 
+                {% if section.settings.futurola_top_text_btn != blank %}
+                    <a href="{{section.settings.futurola_top_url_btn}}" class="btn"> 
+                        {{ section.settings.futurola_top_text_btn }}
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="futurola-knockbox">
+        {% if section.settings.futurola_knockbox_img != blank %}
+            <picture>
+                <source media="(min-width: 1200px)" srcset="{{ section.settings.futurola_knockbox_img | img_url: 'master' }}" type="image/webp">
+                <source media="(max-width: 1200px)" srcset="{{ section.settings.futurola_knockbox_img_mob | img_url: 'master' }}" type="image/webp">
+                <img src="{{ section.settings.futurola_knockbox_img | img_url: 'master' }}" alt="{{ section.settings.futurola_knockbox_img.alt }}">
+            </picture>
+        {% endif %}
+        <div class="desc">
+            {% if section.settings.futurola_knockbox_text != blank %}
+                <em>{{ section.settings.futurola_knockbox_text }}</em>
+            {% endif %}
+            {% if section.settings.futurola_knockbox_title != blank %}
+                <h2>{{ section.settings.futurola_knockbox_title }}</h2>
+            {% endif %}
+            <a href="#video" class="btn btn-icon" >
+            <svg width="60" height="61" viewBox="0 0 60 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_26579_355)">
+                <path d="M32.625 25.4516L25 19.7266V42.2266L32.625 36.5016L40 30.9766L32.625 25.4516ZM32.625 25.4516L25 19.7266V42.2266L32.625 36.5016L40 30.9766L32.625 25.4516ZM32.625 25.4516L25 19.7266V42.2266L32.625 36.5016L40 30.9766L32.625 25.4516ZM27.5 11.1516V6.10156C22.475 6.60156 17.9 8.60156 14.2 11.6266L17.75 15.2016C20.525 13.0516 23.85 11.6016 27.5 11.1516ZM14.225 18.7266L10.65 15.1766C7.625 18.8766 5.625 23.4516 5.125 28.4766H10.175C10.625 24.8266 12.075 21.5016 14.225 18.7266ZM10.175 33.4766H5.125C5.625 38.5016 7.625 43.0766 10.65 46.7766L14.225 43.2016C12.075 40.4516 10.625 37.1266 10.175 33.4766ZM14.2 50.3266C17.9 53.3516 22.5 55.3516 27.5 55.8516V50.8016C23.85 50.3516 20.525 48.9016 17.75 46.7516L14.2 50.3266ZM55 30.9766C55 43.8766 45.2 54.5266 32.625 55.8516V50.8016C42.425 49.5016 50 41.1016 50 30.9766C50 20.8516 42.425 12.4516 32.625 11.1516V6.10156C45.2 7.42656 55 18.0766 55 30.9766Z" fill="white"></path>
+                </g>
+                <defs>
+                <clipPath id="clip0_26579_355">
+                <rect width="60" height="60" fill="white" transform="translate(0 0.976562)"></rect>
+                </clipPath>
+                </defs>
+            </svg>
+
+            WATCH THE VIDEO
+            </a>
+        </div>       
+    </div>
+
+    <div class="futurola-product">
+        {% if section.settings.futurola_product_title != blank %}
+            <h2>{{ section.settings.futurola_product_title }}</h2>
+        {% endif %}
+        {% if section.settings.futurola_product_img != blank %}
+            <picture>
+                <source media="(min-width: 767px)" srcset="{{ section.settings.futurola_product_img | img_url: 'master' }}" type="image/webp">
+                <source media="(max-width: 767px)" srcset="{{ section.settings.futurola_product_img_mob | img_url: 'master' }}" type="image/webp">
+                <img src="{{ section.settings.futurola_product_img | img_url: 'master' }}" alt="{{ section.settings.futurola_product_img.alt }}">
+            </picture>
+        {% endif %}
+       <div class="desc">
+        <div class="col">
+            <svg width="60" height="59" viewBox="0 0 60 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30.1362 58.04C45.8874 58.04 58.6562 45.2712 58.6562 29.52C58.6562 13.7688 45.8874 1 30.1362 1C14.385 1 1.61621 13.7688 1.61621 29.52C1.61621 45.2712 14.385 58.04 30.1362 58.04Z" stroke="white" stroke-width="1.8085" stroke-miterlimit="10"></path>
+                <path d="M30.1365 53.573C43.4206 53.573 54.1895 42.8041 54.1895 29.52C54.1895 16.2359 43.4206 5.46698 30.1365 5.46698C16.8524 5.46698 6.0835 16.2359 6.0835 29.52C6.0835 42.8041 16.8524 53.573 30.1365 53.573Z" stroke="white" stroke-width="1.8085" stroke-miterlimit="10"></path>
+            </svg>
+            {% if section.settings.futurola_product_title_1 != blank %}
+                <h3>{{ section.settings.futurola_product_title_1 }}</h3>
+            {% endif %}
+            {% if section.settings.futurola_product_text_1 != blank %}
+                <p>{{ section.settings.futurola_product_text_1 }}</p>
+            {% endif %}
+        </div>
+        <div class="col">
+            <svg width="59" height="60" viewBox="0 0 59 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.63525 29.2543C1.77993 41.7149 7.36819 53.3978 19.3947 57.1594C36.3584 61.8254 53.4306 51.2637 56.5955 38.0255C60.4114 24.9682 55.3295 8.65555 39.2882 2.72368C7.82031 -7.8922 -13.3391 33.2873 14.783 50.902C21.366 54.5914 30.6797 54.718 37.5701 51.6435C47.4987 47.3936 52.1466 34.8426 50.8445 26.7586C46.4679 -0.893317 6.31926 2.66942 8.56179 31.3522C9.1586 37.266 13.2277 42.1308 18.5266 45.2776C19.5936 45.8925 21.0585 46.3627 22.1255 45.8021C25.1457 43.5053 24.7659 38.6766 25.3627 35.2043C26.05 32.3469 24.6393 21.514 28.5457 22.1108C29.5223 22.3459 30.2095 23.431 30.6255 24.5161C32.0723 28.3139 33.302 32.4915 34.7127 36.4702C38.1488 49.7446 45.0934 39.4 44.6956 31.6596C45.2562 9.36086 16.7724 7.53428 15.1628 29.7065" stroke="white" stroke-width="1.8085" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            {% if section.settings.futurola_product_title_2 != blank %}
+                <h3>{{ section.settings.futurola_product_title_2 }}</h3>
+            {% endif %}
+            {% if section.settings.futurola_product_text_2 != blank %}
+                <p>{{ section.settings.futurola_product_text_2 }}</p>
+            {% endif %}
+        </div>
+        <div class="col">
+            <svg width="60" height="59" viewBox="0 0 60 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30.1362 58.04C45.8874 58.04 58.6562 45.2712 58.6562 29.52C58.6562 13.7688 45.8874 1 30.1362 1C14.385 1 1.61621 13.7688 1.61621 29.52C1.61621 45.2712 14.385 58.04 30.1362 58.04Z" stroke="white" stroke-width="1.8085" stroke-miterlimit="10"></path>
+            <path d="M18.1099 55.3815L30.1364 43.355L34.5672 38.9241V20.1158L30.1364 15.703L18.0918 3.65845" stroke="white" stroke-width="1.8085" stroke-miterlimit="10"></path>
+            <path d="M42.1627 55.3816L30.1362 43.3551V43.337" stroke="white" stroke-width="1.8085" stroke-miterlimit="10"></path>
+            <path d="M30.1362 15.703L42.1808 3.65845" stroke="white" stroke-width="1.8085" stroke-miterlimit="10"></path>
+            </svg>
+            {% if section.settings.futurola_product_title_3 != blank %}
+                <h3>{{ section.settings.futurola_product_title_3 }}</h3>
+            {% endif %}
+            {% if section.settings.futurola_product_text_3 != blank %}
+                <p>{{ section.settings.futurola_product_text_3 }}</p>
+            {% endif %}
+        </div>
+        <div class="col">
+            <svg width="60" height="59" viewBox="0 0 60 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30.4157 52.4881C30.4157 52.3434 30.5061 52.2349 30.5784 52.1083C32.7667 48.2562 34.955 44.4222 37.1433 40.5701C37.288 40.3169 37.4688 40.1903 37.7401 40.118C39.6209 39.6297 41.4837 39.1052 43.3645 38.6169C43.6539 38.5446 43.7262 38.4542 43.6358 38.1648C43.4549 37.5861 43.3103 37.0074 43.1656 36.4286C43.0932 36.1393 42.9847 36.1212 42.7315 36.1755C41.6826 36.4648 40.6337 36.7361 39.5667 37.0255C39.4401 37.0616 39.3316 37.0797 39.1869 37.1159C39.1869 36.9169 39.2954 36.8084 39.3677 36.6818C40.5975 34.5478 41.8273 32.4138 43.0752 30.2798C43.2379 30.0085 43.2198 29.9 42.9305 29.7372C42.3879 29.4659 41.8815 29.1585 41.3752 28.833C41.1581 28.6883 41.0496 28.7425 40.923 28.9596C40.5433 29.6649 40.1273 30.3521 39.7294 31.0393C39.6571 31.1659 39.5667 31.2925 39.4401 31.4915C39.1326 30.3521 38.8433 29.2851 38.572 28.2362C38.3911 27.567 38.3912 27.567 37.722 27.7479C37.2699 27.8745 36.7997 28.0191 36.3475 28.1096C36.0401 28.1819 35.9858 28.2904 36.0582 28.5979C36.5465 30.3883 37.0167 32.1968 37.5231 33.9872C37.6497 34.4212 37.6135 34.7648 37.3784 35.1627C36.4018 36.8265 35.4433 38.5084 34.4486 40.2084C34.2678 39.9914 34.2678 39.7563 34.2135 39.5393C33.9422 38.5808 33.6891 37.6223 33.4539 36.6638C33.3816 36.3744 33.2731 36.3201 33.0018 36.4106C32.4412 36.5914 31.8806 36.7361 31.3018 36.8627C30.9944 36.935 30.9401 37.0616 31.0306 37.351C31.555 39.2318 32.0433 41.1307 32.5678 43.0116C32.622 43.2286 32.622 43.4094 32.5135 43.6084C31.121 46.0499 29.7465 48.5094 28.354 50.9509C28.3178 51.0232 28.2636 51.0775 28.1912 51.186C27.7753 50.0105 27.4678 48.853 27.1965 47.6775C26.5093 44.7658 26.1114 41.8361 26.2561 38.852C26.4189 35.3074 27.2508 31.9617 29.3306 29.0138C30.7774 26.9702 32.622 25.3064 34.738 23.95C38.4454 21.5809 42.4964 20.1341 46.8007 19.3384C48.0666 19.1032 48.0847 19.1032 48.5187 20.3149C49.5134 23.0819 50.1645 25.9394 50.4719 28.8872C50.7432 31.5457 50.6708 34.1861 50.0921 36.7903C49.2783 40.4797 47.4155 43.518 44.54 45.9594C41.8635 48.2381 38.789 49.7754 35.5156 50.9509C33.9422 51.5115 32.3688 52.036 30.7412 52.3977C30.6869 52.3977 30.6508 52.4519 30.5965 52.47H30.4338L30.4157 52.4881Z" fill="white"></path>
+            <path d="M23.6513 39.3764C22.8375 39.0147 22.096 38.5626 21.3726 38.0924C19.4375 36.8445 17.7195 35.3796 16.2907 33.553C14.645 31.4552 13.6865 29.068 13.162 26.4818C12.7099 24.2031 12.6376 21.8882 12.8365 19.5733C13.144 16.1915 13.8854 12.9 15.1514 9.71704C15.2599 9.42768 15.4046 9.39151 15.6759 9.44576C18.9673 9.93406 22.1141 10.8745 25.1343 12.267C28.7694 13.9489 31.9342 16.2095 34.2491 19.5553C34.4481 19.8627 34.6289 20.1882 34.8278 20.4776C35.0087 20.7489 34.9906 20.8755 34.6832 21.0563C33.2725 21.834 31.9523 22.7744 30.7225 23.8052C30.2523 24.2031 29.8183 24.6371 29.2938 24.9988C29.4566 24.3839 29.6013 23.7691 29.8002 23.1542C29.8906 22.8648 29.8002 22.7563 29.5289 22.702C28.9502 22.5574 28.3534 22.4308 27.7928 22.2499C27.5034 22.1595 27.4311 22.2499 27.3768 22.5031C27.0694 23.6786 26.7439 24.8361 26.4364 26.0297C26.2556 25.9573 26.2194 25.7946 26.1471 25.668C24.9173 23.534 23.6694 21.3999 22.4577 19.2659C22.295 18.9585 22.1684 18.9585 21.8971 19.1212C21.3907 19.4467 20.8662 19.7361 20.3418 20.0255C20.1248 20.134 20.1248 20.2425 20.2333 20.4414C20.7216 21.2552 21.1918 22.0872 21.7162 23.0095C21.0109 22.8286 20.396 22.6659 19.7811 22.5031C19.2024 22.3403 18.6237 22.1957 18.045 22.0329C17.828 21.9606 17.7375 22.0329 17.6833 22.2499C17.5386 22.8467 17.3939 23.4435 17.2131 24.0222C17.1226 24.3116 17.195 24.402 17.4663 24.4744C19.0577 24.8903 20.6131 25.3786 22.2045 25.7222C23.1449 25.9212 23.7598 26.3371 24.1758 27.2233C24.5737 28.0914 25.0981 28.8871 25.5864 29.7009C25.7673 29.9903 25.7673 30.2073 25.6407 30.4967C25.2428 31.3467 25.2609 31.3467 24.3747 31.1116C23.9769 31.003 23.5609 30.9126 23.163 30.7679C22.8737 30.6775 22.7832 30.7679 22.7109 31.0392C22.5662 31.636 22.4215 32.2328 22.2407 32.8296C22.1684 33.0828 22.2407 33.1552 22.4577 33.2094C23.0364 33.3541 23.6152 33.5169 24.1939 33.6615C24.3386 33.6977 24.4832 33.7339 24.429 33.969C23.9769 35.687 23.796 37.4413 23.7237 39.1955C23.7237 39.2498 23.7056 39.304 23.6875 39.3764H23.6513Z" fill="white"></path>
+            <path d="M29.9638 58.04C45.715 58.04 58.4838 45.2712 58.4838 29.52C58.4838 13.7688 45.715 1 29.9638 1C14.2127 1 1.44385 13.7688 1.44385 29.52C1.44385 45.2712 14.2127 58.04 29.9638 58.04Z" stroke="white" stroke-width="1.8085" stroke-miterlimit="10"></path>
+            <path d="M9.81689 49.6666L50.1102 9.37329" stroke="white" stroke-width="1.8085" stroke-miterlimit="10"></path>
+            </svg>
+
+            {% if section.settings.futurola_product_title_4 != blank %}
+                <h3>{{ section.settings.futurola_product_title_4 }}</h3>
+            {% endif %}
+            {% if section.settings.futurola_product_text_4 != blank %}
+                <p>{{ section.settings.futurola_product_text_4 }}</p>
+            {% endif %}
+        </div>
+       </div>
+       {% if section.settings.futurola_product_icon != blank %}
+            <img class="futurola-product-img-bottom" src="{{ section.settings.futurola_product_icon | img_url: 'master' }}" alt="{{ section.settings.futurola_product_icon.alt }}">
+       {% endif %}
+    </div>
+
+    <div id="futurola-video" class="futurola-video">
+        <div class="holder-content">
+            <img src="{{ 'video-logo.svg' | asset_url }}" alt="logo">            
+           {% if section.settings.video_file != blank %}
+            <div class="page-landing-video-wrapper">
+                <div class="container-landing">
+                    <div class="page-landing-video">
+                        <div class="holder-video">
+                            <button class="active play">
+                                <div class="holder-play">
+                                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M41.6879 34.546L66.5175 49.756L42.1036 65.6247L41.6879 34.546Z" fill="#00ABFF" stroke="#00ABFF"></path>
+                                    <circle cx="50.08" cy="50.1699" r="47.7373" stroke="#00ABFF" stroke-width="3"></circle>
+                                    </svg>
+
+                                    Pack 100's of Palm in Minutes
+                                </div>
+                            
+                            </button>
+                                {% assign video = section.settings.video_file %}
+                                {% assign video_url = video.sources[1].url %}
+                                <video id="video"  {% if section.settings.futurola_video_poster != blank %} poster="{{ section.settings.futurola_video_poster | img_url: 'master' }}"{% endif %} >
+                                    <source src="{{ video_url }}" type="video/mp4">
+                                </video>                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+        {% endif %}       
+    </div>
+
+    <div class="futurola-bulk">
+        <div class="holder-title">
+            {% if section.settings.futurola_bulk_subtitle_top != blank %}
+                <div class="sub-title">{{ section.settings.futurola_bulk_subtitle_top }}</div>
+            {% endif %}  
+            {% if section.settings.futurola_bulk_title_top != blank %}        
+                <h2>{{ section.settings.futurola_bulk_title_top }}</h2>
+            {% endif %}  
+        </div>        
+        <div class="holder-desc">
+            {% if section.settings.futurola_bulk_img != blank %}
+                <picture>
+                    <source media="(min-width: 767px)" srcset="{{ section.settings.futurola_bulk_img | img_url: 'master' }}" type="image/webp">
+                    <source media="(max-width: 767px)" srcset="{{ section.settings.futurola_bulk_img_mob | img_url: 'master' }}" type="image/webp">
+                    <img src="{{ section.settings.futurola_bulk_img | img_url: 'master' }}" alt="{{ section.settings.futurola_bulk_img.alt }}">
+                </picture>
+            {% endif %}
+            <div class="desc">
+                {% if section.settings.futurola_bulk_subtitle != blank %}
+                    <div class="sub-title">{{ section.settings.futurola_bulk_subtitle }}</div>
+                {% endif %}  
+                {% if section.settings.futurola_bulk_title != blank %}        
+                    <h2>{{ section.settings.futurola_bulk_title }}</h2>
+                {% endif %}
+                {% if section.settings.futurola_bulk_text != blank %}
+                    <p>{{ section.settings.futurola_bulk_text }}</p>
+                {% endif %}
+                {% if section.settings.futurola_bulk_text_btn != blank %}
+                    <a href="{{ section.settings.futurola_bulk_url_btn }}" class="btn" >{{ section.settings.futurola_bulk_text_btn }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="futurola-cone">
+        <div class="holder-content">
+            {% if section.settings.futurola_cone_img != blank %}
+                <picture>
+                    <source media="(min-width: 767px)" srcset="{{ section.settings.futurola_cone_img | img_url: 'master' }}" type="image/webp">
+                    <source media="(max-width: 767px)" srcset="{{ section.settings.futurola_cone_img_mob | img_url: 'master' }}" type="image/webp">
+                    <img src="{{ section.settings.futurola_cone_img | img_url: 'master' }}" alt="{{ section.settings.futurola_cone_img.alt }}">
+                </picture>
+            {% endif %}
+            <div class="desc">
+                {% if section.settings.futurola_cone_subtitle != blank %}
+                    <div class="sub-title">{{ section.settings.futurola_cone_subtitle }}</div>
+                {% endif %}  
+                {% if section.settings.futurola_cone_title != blank %}        
+                    <h2>{{ section.settings.futurola_cone_title }}</h2>
+                {% endif %}
+                {% if section.settings.futurola_cone_text != blank %}
+                    <p>{{ section.settings.futurola_cone_text }}</p>
+                {% endif %}
+                {% if section.settings.futurola_cone_text_btn != blank %}
+                    <a href="{{ section.settings.futurola_cone_url_btn }}" class="btn" >{{ section.settings.futurola_cone_text_btn }}</a>
+                {% endif %}
+            </div>
+        </div>    
+    </div>
+
+    <div class="futurola-dutch">
+        <div class="holder-content">
+            <div class="desc">
+                {% if section.settings.futurola_dutch_logo != blank %}
+                    <img src="{{ section.settings.futurola_dutch_logo | img_url: 'master' }}" alt="{{ section.settings.futurola_dutch_logo.alt }}">
+                {% endif %}
+                {% if section.settings.futurola_dutch_title != blank %}        
+                    <h2>{{ section.settings.futurola_dutch_title }}</h2>
+                {% endif %}
+                {% if section.settings.futurola_dutch_text != blank %}
+                    <p>{{ section.settings.futurola_dutch_text }}</p>
+                {% endif %}
+            </div>
+            {% if section.settings.futurola_dutch_img != blank %}
+                <picture>
+                    <source media="(min-width: 767px)" srcset="{{ section.settings.futurola_dutch_img | img_url: 'master' }}" type="image/webp">
+                    <source media="(max-width: 767px)" srcset="{{ section.settings.futurola_dutch_img_mob | img_url: 'master' }}" type="image/webp">
+                    <img src="{{ section.settings.futurola_dutch_img | img_url: 'master' }}" alt="{{ section.settings.futurola_dutch_img.alt }}">
+                </picture>
+            {% endif %}
+        </div> 
+    </div>
+
+    <script>
+		jQuery(document).ready(function() {
+			var videoEl = jQuery("#video");
+
+			videoEl[0].controls = false;
+
+			jQuery(".page-landing-video button, #video").on("touchstart click", function(e) {
+				if (e.type === "touchstart") {
+					$(this).off("click");
+					videoActionsHandler();
+				} else if (e.type === "click") {
+					$(this).off("touchstart");
+					videoActionsHandler();
+				}
+
+				function videoActionsHandler() {
+					if (jQuery(".page-landing-video button").hasClass("active")) {
+
+						videoEl[0].play();
+
+						
+						jQuery(".page-landing-video button").toggleClass("active");
+					} else {
+
+						videoEl[0].pause();
+
+						
+						jQuery(".page-landing-video button").toggleClass("active");
+					}
+
+					$(videoEl[0]).on("ended", function() {
+						
+						jQuery(".page-landing-video button").toggleClass("active");
+					});
+				}
+			});
+
+            $("a[href*='video']").on("click", function(e) {
+			e.preventDefault();
+
+			const $element = $(this);
+			$("html, body").animate({
+				scrollTop: $($.attr(this, "href")).offset().top - 150
+			}, 500, function() {
+				if($element.attr("href") === '#video') {
+					document.getElementsByClassName('active')[0].click()
+				}
+			});
+			
+		});
+		});
+
+		
+	</script>
+{% schema %}
+{
+  "name": "Futurola Container",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Futurola top"
+    },
+    {
+        "id": "futurola_top_logo",
+        "type": "image_picker",
+        "label": "logo"
+    },
+    {
+        "id": "futurola_top_text",
+        "type": "text",
+        "label": "text"
+    },
+    {
+        "id": "futurola_top_text_btn",
+        "type": "text",
+        "label": "text btn"
+    },
+    {
+        "id": "futurola_top_url_btn",
+        "type": "url",
+        "label": "url btn"
+    },
+    {
+        "id": "futurola_top_img",
+        "type": "image_picker",
+        "label": "img"
+    },
+    {
+        "id": "futurola_top_img_mob",
+        "type": "image_picker",
+        "label": "img mob"
+    },
+    {
+      "type": "header",
+      "content": "Futurola knockbox"
+    },
+    {
+        "id": "futurola_knockbox_text",
+        "type": "text",
+        "label": "subtitle"
+    },
+    {
+        "id": "futurola_knockbox_title",
+        "type": "text",
+        "label": "title"
+    },
+    {
+        "id": "futurola_knockbox_img",
+        "type": "image_picker",
+        "label": "img"
+    },
+    {
+        "id": "futurola_knockbox_img_mob",
+        "type": "image_picker",
+        "label": "img mob"
+    },
+    {
+      "type": "header",
+      "content": "Futurola product"
+    },
+    {
+        "id": "futurola_product_title",
+        "type": "text",
+        "label": "title"
+    },
+    {
+        "id": "futurola_product_img",
+        "type": "image_picker",
+        "label": "img"
+    },
+    {
+        "id": "futurola_product_img_mob",
+        "type": "image_picker",
+        "label": "img mob"
+    },
+    {
+        "id": "futurola_product_title_1",
+        "type": "text",
+        "label": "title 1"
+    },
+    {
+        "id": "futurola_product_text_1",
+        "type": "text",
+        "label": "text 1"
+    },
+    {
+        "id": "futurola_product_title_2",
+        "type": "text",
+        "label": "title 2"
+    },
+    {
+        "id": "futurola_product_text_2",
+        "type": "text",
+        "label": "text 2"
+    },
+    {
+        "id": "futurola_product_title_3",
+        "type": "text",
+        "label": "title 3"
+    },
+    {
+        "id": "futurola_product_text_3",
+        "type": "text",
+        "label": "text 3"
+    },
+    {
+        "id": "futurola_product_title_4",
+        "type": "text",
+        "label": "title 4"
+    },
+    {
+        "id": "futurola_product_text_4",
+        "type": "text",
+        "label": "text 4"
+    },
+    {
+        "id": "futurola_product_icon",
+        "type": "image_picker",
+        "label": "icon"
+    },
+    {
+      "type": "header",
+      "content": "Futurola video"
+    },    
+    {
+        "id": "futurola_video_poster",
+        "type": "image_picker",
+        "label": "poster"
+    },
+    {
+        "type": "video",
+        "id": "video_file",
+        "label": "video"
+    },
+    {
+      "type": "header",
+      "content": "Futurola bulk"
+    },
+    {
+        "id": "futurola_bulk_subtitle_top",
+        "type": "text",
+        "label": "top subtitle"
+    },
+    {
+        "id": "futurola_bulk_title_top",
+        "type": "text",
+        "label": "top title"
+    },
+    {
+        "id": "futurola_bulk_subtitle",
+        "type": "text",
+        "label": "subtitle"
+    },
+    {
+        "id": "futurola_bulk_title",
+        "type": "text",
+        "label": "title"
+    },
+    {
+        "id": "futurola_bulk_text",
+        "type": "text",
+        "label": "text"
+    },
+    {
+        "id": "futurola_bulk_text_btn",
+        "type": "text",
+        "label": "text btn"
+    },
+    {
+        "id": "futurola_bulk_url_btn",
+        "type": "url",
+        "label": "url btn"
+    },
+    {
+        "id": "futurola_bulk_img",
+        "type": "image_picker",
+        "label": "img"
+    },
+    {
+        "id": "futurola_bulk_img_mob",
+        "type": "image_picker",
+        "label": "img mob"
+    },
+    {
+      "type": "header",
+      "content": "Futurola cone"
+    },
+    {
+        "id": "futurola_cone_subtitle",
+        "type": "text",
+        "label": "subtitle"
+    },
+    {
+        "id": "futurola_cone_title",
+        "type": "text",
+        "label": "title"
+    },
+    {
+        "id": "futurola_cone_text",
+        "type": "text",
+        "label": "text"
+    },
+    {
+        "id": "futurola_cone_text_btn",
+        "type": "text",
+        "label": "text btn"
+    },
+    {
+        "id": "futurola_cone_url_btn",
+        "type": "url",
+        "label": "url btn"
+    },
+    {
+        "id": "futurola_cone_img",
+        "type": "image_picker",
+        "label": "img"
+    },
+    {
+        "id": "futurola_cone_img_mob",
+        "type": "image_picker",
+        "label": "img mob"
+    },
+    {
+      "type": "header",
+      "content": "Futurola dutch"
+    },
+    {
+        "id": "futurola_dutch_logo",
+        "type": "image_picker",
+        "label": "logo"
+    },
+    {
+        "id": "futurola_dutch_title",
+        "type": "text",
+        "label": "title"
+    },
+    {
+        "id": "futurola_dutch_text",
+        "type": "text",
+        "label": "text"
+    },
+    {
+        "id": "futurola_dutch_img",
+        "type": "image_picker",
+        "label": "img"
+    },
+    {
+        "id": "futurola_dutch_img_mob",
+        "type": "image_picker",
+        "label": "img mob"
+    }
+  ],
+  "presets": [
+    {
+      "name" : "Futurola Container"
+    }
+  ]
+}
+{% endschema %}

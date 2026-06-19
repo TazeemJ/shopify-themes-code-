@@ -1,0 +1,111 @@
+<section class="rooted-nature-section section-id-{{ section.id }}">
+  <div class="content-wrapper hdt-container">
+    {% if section.settings.heading != blank %}
+      <h2 class="section-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+    
+    {% if section.settings.description != blank %}
+      <p class="section-description">{{ section.settings.description }}</p>
+    {% endif %}
+    
+    {% if section.settings.main_image %}
+      <div class="section-image">
+        <img src="{{ section.settings.main_image | img_url: 'master' }}" alt="Product Image">
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .section-id-{{ section.id }} {
+    background-image: url({{ section.settings.background_image | img_url: 'master' }});
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 80px 0 0 0;
+    text-align: center;
+  }
+
+  {% comment %} .section-id-{{ section.id }} .content-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+  } {% endcomment %}
+
+  .section-id-{{ section.id }} .section-heading {
+    font-size: 48px;
+    font-weight: 800;
+    color: #104B6B;
+    margin-bottom: 20px;
+  }
+
+  .section-id-{{ section.id }} .section-description {
+    font-size: 20px;
+    color: #000;
+    margin-bottom: 40px !important;
+    line-height: 36px;
+    max-width: 70%;
+    margin: 0 auto;
+  }
+
+  .section-id-{{ section.id }} .section-image img {
+    max-width: 50%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  @media screen and (max-width: 767px) {
+    .section-id-{{ section.id }} {
+      padding: 60px 15px;
+    }
+
+    .section-id-{{ section.id }} .section-heading {
+      font-size: 27px;
+    }
+
+    .section-id-{{ section.id }} .section-description {
+        font-size: 15px;
+        max-width: 100%;
+        line-height: 25px;
+    }
+     .section-id-{{ section.id }} .section-image img {
+      max-width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Rooted in Nature Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Rooted in Nature. Powered by Purpose."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "At Manafest Health, we believe that true wellness starts from within — and from the Earth. That’s why we’ve dedicated ourselves to crafting premium sea moss gels and wellness blends using only the purest, wildcrafted ingredients."
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rooted in Nature Section",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

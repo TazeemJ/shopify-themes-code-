@@ -1,0 +1,206 @@
+*{
+    box-sizing:border-box;
+    padding:0;
+    margin:0; 
+    font-family: 'Sofia Pro';
+}
+body{
+    font-family: 'Sofia Pro';
+}
+.container{
+    width:100%;
+    max-width:1260px;
+    padding:0 20px;
+    margin:0 auto;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p{
+    padding:0;
+    margin:0;
+}
+ul{
+    list-style:none;
+}
+a{
+    text-decoration:none;
+}
+img{
+    width:100%;
+    display:block;
+}
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-Black.woff2?v=1767641037') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-Black.woff?v=1767641037') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('SofiaPro-BlackItalic.woff2') format('woff2'),
+        url('SofiaPro-BlackItalic.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-Bold.woff2?v=1767641030') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-Bold.woff?v=1767641037') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('SofiaPro-BoldItalic.woff2') format('woff2'),
+        url('SofiaPro-BoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-ExtraLight.woff2?v=1767641037') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-ExtraLight.woff?v=1767641037') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('SofiaPro-ExtraLightItalic.woff2') format('woff2'),
+        url('SofiaPro-ExtraLightItalic.woff') format('woff');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-Light.woff2?v=1767641037') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-Light.woff?v=1767641037') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('SofiaPro-LightItalic.woff2') format('woff2'),
+        url('SofiaPro-LightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-Medium.woff2?v=1767641036') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-Medium.woff?v=1767641037') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('SofiaPro-MediumItalic.woff2') format('woff2'),
+        url('SofiaPro-MediumItalic.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro.woff2?v=1767641035') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro.woff?v=1767641037') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('SofiaPro-Italic.woff2') format('woff2'),
+        url('SofiaPro-Italic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-SemiBold.woff2?v=1767641036') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-SemiBold.woff?v=1767641037') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('SofiaPro-SemiBoldItalic.woff2') format('woff2'),
+        url('SofiaPro-SemiBoldItalic.woff') format('woff');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-UltraLight.woff2?v=1767641030') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0694/7704/0259/files/SofiaPro-UltraLight.woff?v=1767641037') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Sofia Pro';
+    src: url('SofiaPro-UltraLightItalic.woff2') format('woff2'),
+        url('SofiaPro-UltraLightItalic.woff') format('woff');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+}
+
+.main-heading{
+    font-family: 'Sofia Pro';
+    font-size:54px;
+    font-weight:700;
+    line-height:120%;
+    text-transform:uppercase;
+}
+.primary-btn{
+       padding: 14px 44px;
+    background-color: #f35c2c;
+    color: #fff;
+    font-family: Sofia Pro;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 100%;
+    text-transform: uppercase;
+    border-radius: 9px;
+}
+
+
+
+@media (max-width: 550px) {  
+.primary-btn {
+    font-size: 14px;
+}
+
+}

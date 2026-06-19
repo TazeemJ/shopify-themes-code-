@@ -1,0 +1,485 @@
+{%- if section.settings.section_topimg != blank -%}
+  <img class="sec-top-img" src="{{ section.settings.section_topimg | img_url: 'master' }}">
+{%- endif -%}
+<section
+  class="superfood-section"
+  style="background-image: url('{{ section.settings.background_image | image_url }}');"
+>
+  <div class="container hdt-container">
+    <h2 class="superfood-title" style="color:{{ section.settings.heading_color }}">{{ section.settings.heading }}</h2>
+    {% if section.settings.sub_heading != blank %}
+      <div class="superfood-subheading" style="color:{{ section.settings.heading_color }}">
+        {{ section.settings.sub_heading }}
+      </div>
+    {% endif %}
+    <div class="superfood-content">
+      <div class="superfood-info-blocks">
+        <div class="superfood-image for-mobile">
+          {% if section.settings.center_image %}
+            <img src="{{ section.settings.center_image | image_url }}" alt="Superfood Image">
+          {% endif %}
+        </div>
+
+        <div class="first-div">
+          {% for block in section.blocks limit: 2 %}
+            <div class="info-block">
+              <div class="icon-wrapper">
+                {% if block.settings.icon %}
+                  <img src="{{ block.settings.icon | image_url }}" alt="Icon">
+                {% endif %}
+              </div>
+              <div class="info-text">
+                <h4 style="color:{{ section.settings.content_color }}">{{ block.settings.title }}</h4>
+                <p style="color:{{ section.settings.content_color }}">{{ block.settings.description }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="superfood-image for-desktop">
+          {% if section.settings.center_image %}
+            <img src="{{ section.settings.center_image | img_url: 'master' }}" alt="Superfood Image">
+          {% endif %}
+        </div>
+
+        <div class="first-div second-div">
+          {% for block in section.blocks offset: 2 %}
+            <div class="info-block">
+              <div class="info-text">
+                <h4 style="color:{{ section.settings.content_color }}">{{ block.settings.title }}</h4>
+                <p style="color:{{ section.settings.content_color }}">{{ block.settings.description }}</p>
+              </div>
+              <div class="icon-wrapper">
+                {% if block.settings.icon %}
+                  <img src="{{ block.settings.icon | image_url }}" alt="Icon">
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% if section.settings.btm_text != blank %}
+      <div class="superfood-btm-txt" style="color:{{ section.settings.heading_color }}">
+        {{ section.settings.btm_text }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{%- if section.settings.section_btmimg != blank -%}
+  <img class="sec-btm-img" src="{{ section.settings.section_btmimg | img_url: 'master' }}">
+{%- endif -%}
+
+<style>
+      #shopify-section-{{ section.id }} .sec-top-img,
+      #shopify-section-{{ section.id }} .sec-btm-img {
+        width: 100%;
+        margin-bottom: -1px;
+      }
+      #shopify-section-{{ section.id }} {
+        background: {{section.settings.sec_bgcolor }};
+      }
+
+
+      @media (min-width:769px){
+      #shopify-section-{{ section.id }} .superfood-image.for-mobile {
+          display: none;
+      }}
+      @media (max-width:768px){
+      #shopify-section-{{ section.id }} .superfood-image.for-desktop {
+          display: block;
+      }}
+      #shopify-section-{{ section.id }} .superfood-image {
+          width: 50%;
+          position: absolute;
+          z-index: 11;
+      }
+      #shopify-section-{{ section.id }} .first-div {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          flex: 1 0 33.3333%;
+      }
+      #shopify-section-{{ section.id }} .superfood-section {
+        padding: 50px 0 100px 0;
+        padding-top: {{section.settings.padding_top}};
+        padding-bottom: {{section.settings.padding_bottom}};
+        background-size: 100% 100%;
+        background-position: center;
+        text-align: center;
+      }
+
+      #shopify-section-{{ section.id }} .superfood-title {
+          margin: 30px auto;
+          color: #000;
+          text-align: center;
+          font-size: 52px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 120%;
+              letter-spacing: -4.16px;
+          width: 888px;
+      }
+      #shopify-section-{{ section.id }} .superfood-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+      }
+      #shopify-section-{{ section.id }} .superfood-description {
+        flex: 1 1 50%;
+        max-width: 350px;
+        text-align: center;
+      }
+
+      #shopify-section-{{ section.id }} .superfood-image img {
+        /* width: 530px; */
+        width: 600px;
+        margin: 0 auto;
+            /* border: 1px solid #fff; */
+          border-radius: 220px;
+          padding: 12px;
+      }
+
+      #shopify-section-{{ section.id }} .superfood-info-blocks {
+        display: flex;
+        justify-content: center;
+        gap: 0px;
+        align-items: center;
+      }
+
+      #shopify-section-{{ section.id }} .info-block {
+       padding: 20px;
+          box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+          text-align: left;
+          border-radius: 20.332px;
+          /* border: 2px solid #4604FF; */
+          background: #FFFEFC;
+        display: flex;
+          gap: 20px;
+          align-items: center;
+          height: 200px;
+      }
+      #shopify-section-{{ section.id }} .info-block:not(:last-child) {
+          margin-bottom: 25px;
+      }
+      #shopify-section-{{ section.id }} .icon-wrapper img {
+        width: 100%;
+        height: 100%;
+        margin-bottom: 10px;
+      }
+
+      #shopify-section-{{ section.id }} .info-text h4 {
+          color: #000;
+          font-size: 20px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 140%;
+          letter-spacing: -0.16px;
+            font-family: Literaturnaya;
+             margin-bottom: 10px;
+            letter-spacing: -1px;
+      }
+
+      #shopify-section-{{ section.id }} .info-text p {
+          color: #000;
+          font-family: 'Boston';
+          font-size: 15px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 160%;
+          letter-spacing: -0.14px;
+      }
+      #shopify-section-{{ section.id }} .superfood-subheading {
+          margin: 0px auto 70px;
+          color: #000;
+          text-align: center;
+          font-size: 20px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 120%;
+          letter-spacing: -1px;
+          width: 80%;
+      }
+      #shopify-section-{{ section.id }} .superfood-btm-txt {
+          margin: 60px auto 0px;
+          text-align: center;
+          font-size: 19px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 120%;
+          letter-spacing: -1.16px;
+          width: 40%;
+          color: #472353 !important;
+          /* background: #472353; */
+          border-radius: 250px;
+          padding: 20px;
+          padding-bottom:100px;
+      }
+      #shopify-section-{{ section.id }} .second-div .info-text {
+          text-align: right;
+      }
+      {% if section.settings.custom_bgdesign %}
+      #shopify-section-{{ section.id }} .first-div .info-block {
+          border-radius: 120px;
+          padding: 40px 26px;
+          margin-bottom: 40px;
+          box-shadow: -3px 0px 4px 0px rgba(0, 0, 0, 0.1);
+          color: #fff;
+          backdrop-filter: blur(4px);
+          /* border: 1px solid rgba(255, 255, 255, 0.1); */
+          border: none;
+          background: linear-gradient(to right, #6d4b7b, #a07b9c94);
+          /* background: linear-gradient(to right, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01), rgb(255 255 255 / 0%)); */
+      }
+
+      #shopify-section-{{ section.id }} .first-div .info-block:not(.first-div.second-div .info-block) {
+          border-radius: 120px 0 0 120px;
+      }
+      @media (min-width:769px){
+       #shopify-section-{{ section.id }} .first-div .info-block:not(.first-div.second-div .info-block) {
+            padding-right: 230px;
+       }
+        #shopify-section-{{ section.id }} .second-div .info-block {
+            padding-left: 170px;
+        }
+      }
+      #shopify-section-{{ section.id }} .first-div.second-div .info-block {
+          border-radius: 0 120px 120px 0;
+      }
+      #shopify-section-{{ section.id }} .second-div .info-block {
+          box-shadow: 3px 0px 4px 0px rgba(0, 0, 0, 0.1) !important;
+          background: linear-gradient(to left, #6d4b7b, #a07b9c94) !important;
+      }
+      #shopify-section-{{ section.id }} .icon-wrapper {
+          width: 115px;
+          height: 124px;
+      }
+      #shopify-section-{{ section.id }} .info-text p span {
+          line-height: 40px;
+      }
+      #shopify-section-{{ section.id }} .first-div:not(.first-div.second-div) .info-block:first-child p {
+          max-width: 94%;
+      }
+      {% endif %}
+
+     #shopify-section-{{ section.id }} .superfood-btm-txt {
+          font-size: 15px;
+        }
+        #shopify-section-{{ section.id }} .superfood-btm-txt h5 {
+             font-size: 20px;
+         }
+
+      @media (min-width: 1330px) and (max-width: 1400px) {
+        #shopify-section-{{ section.id }} .info-text h4 {
+          font-size: 20px;
+        }
+        #shopify-section-{{ section.id }} .info-text p {
+          font-size: 17px;
+        }
+      }
+      @media (min-width: 769px){
+       #shopify-section-template--23252891894039__custom_product_details_WTFXrD .superfood-image.for-mobile{display: none;}
+      }
+      /* Responsive Styles */
+      @media (max-width: 768px) {
+        #shopify-section-{{ section.id }} .first-div {
+          margin-top: 50px;
+        }
+        #shopify-section-{{ section.id }} .superfood-subheading span {
+         font-size: 15px !important;
+         line-height: 26px !important;
+        }
+        #shopify-section-{{ section.id }} .info-text h4 {
+          font-size: 20px;
+        }
+         #shopify-section-{{ section.id }} .info-text p {
+          font-size: 14px;
+        }
+        #shopify-section-{{ section.id }} .info-block {
+          height:180px;
+        }
+        #shopify-section-{{ section.id }} .superfood-content {
+          flex-direction: column;
+        }
+        #shopify-section-{{ section.id }} .superfood-description, .superfood-info-blocks {
+          flex-basis: 100%;
+          max-width: 100%;
+        }
+        #shopify-section-{{ section.id }} .superfood-title {
+          font-size: 26px;
+          width: 100%;
+          letter-spacing: -1.16px;
+        }
+        #shopify-section-{{ section.id }} .superfood-info-blocks {
+          flex-direction: column;
+        }
+       #shopify-section-{{ section.id }} .superfood-image {
+          width: 100%;
+         position: relative;
+        }
+        #shopify-section-{{ section.id }} .superfood-image img {
+           width: 100%;
+        }
+        #shopify-section-{{ section.id }} .superfood-section {
+          padding: 70px 0 50px 0 !important;
+                  background-size: cover !important;
+                  background-position: right;
+        }
+        #shopify-section-template--23252891894039__custom_product_details_WTFXrD .superfood-image.for-desktop{
+          display: block;
+        }
+        #shopify-section-template--23252891894039__custom_product_details_WTFXrD .info-block {
+          min-height: 120px;
+        }
+        #shopify-section-{{ section.id }} .superfood-section .icon-wrapper img {
+          width: 70px;
+          height: 70px;
+        }
+        #shopify-section-{{ section.id }} .info-block:not(:last-child) {
+          margin-bottom: 15px;
+        }
+        #shopify-section-{{ section.id }} .icon-wrapper {
+          width: 130px;
+          height: auto;
+        }
+         #shopify-section-{{ section.id }} .superfood-subheading {
+          margin: 0px auto 0px;
+          font-size: 18px !important;
+          width: 100%;
+        }
+        #shopify-section-{{ section.id }} .superfood-title {
+          font-size: 32px;
+          margin-bottom: 20px;
+        }
+        #shopify-section-{{ section.id }} .superfood-btm-txt {
+          margin: 20px auto 20px;
+          width: 100%;
+                  font-size: 14px;
+              letter-spacing: -0.16px;
+          padding-bottom: 0px !important;
+        }
+        .superfood-image.for-mobile {
+        display: none;
+    }
+    #shopify-section-{{ section.id }} .superfood-btm-txt {
+        width: 100% !important;
+    }
+   #shopify-section-{{ section.id }} .first-div .info-block:last-child {
+          margin-bottom: 0px !important;
+   }
+        #shopify-section-{{ section.id }} .first-div.second-div {
+      margin-top: 0px !important;
+  }
+      }
+</style>
+{% schema %}
+{
+  "name": "Image with Textblock 3",
+  "settings": [
+    {
+      "type": "color",
+      "id": "sec_bgcolor",
+      "label": "Section Background color"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_topimg",
+      "label": "Section Background Top-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_btmimg",
+      "label": "Section Background bottom-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Supplements to fuel your dreams, passion, and daily mission."
+    },
+    {
+      "type": "textarea",
+      "id": "sub_heading",
+      "label": "Section SubHeading",
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "content_color",
+      "label": "Content Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_image",
+      "label": "Center Image (Logo or Product)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_bgdesign",
+      "label": "custom_bgdesign",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "btm_text",
+      "label": "Section Bottom Text",
+    },
+    {
+      "type": "text",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "50px"
+    },
+    {
+      "type": "text",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "default": "100px"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "info_block",
+      "name": "Info Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Info Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Your description goes here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Textblock 3",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,227 @@
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Hide all #show_div except the first
+  document.querySelectorAll('#show_div').forEach((div, index) => {
+    if (index !== 0) div.style.display = 'none';
+  });
+
+  // Initially hide footer section
+  $('.shopify-section-group-footer-group').hide();
+});
+
+// Handle step transition on skip button
+$(document).on('click', '.skip_step', function () {
+  const $currentSection = $(this).closest('.shopify-section');
+  const $currentAccordion = $currentSection.find('.addon-body.skip_content');
+  const $nextSection = $currentSection.nextAll('.shopify-section').first();
+  const $nextAccordion = $nextSection.find('.skip_content');
+  const $nextShowDiv = $nextSection.find('#show_div');
+
+  $nextShowDiv.css('display', '');
+  $nextShowDiv[0]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  $currentAccordion.each(function () {
+    const el = this;
+    el.style.maxHeight = '0px';
+    el.style.opacity = '0';
+    $(el).removeClass('open');
+    setTimeout(() => $(el).addClass('closed'), 370);
+  });
+
+  $nextAccordion.each(function () {
+    const el = this;
+    $(el).removeClass('closed');
+    setTimeout(() => {
+      el.style.maxHeight = el.scrollHeight + 'px';
+      el.style.opacity = '1';
+      $(el).addClass('open');
+
+      el.addEventListener('transitionend', function handler(e) {
+        if (e.propertyName === 'max-height') {
+          $nextShowDiv[0]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.removeEventListener('transitionend', handler);
+        }
+      });
+    }, 370);
+  });
+
+  // Show footer only on last skip_step
+  if ($(this).is($('.skip_step').last())) {
+    $('.shopify-section-group-footer-group').each(function () {
+      if (!$(this).hasClass('shown')) {
+        $(this).css('display', 'block').addClass('shown');
+      }
+    });
+  }
+});
+</script>
+
+<script>
+(function () {
+  // AJAX Add to Cart
+  function ajaxAddToCart(formData) {
+    console.log('[AJAX] Sending /cart/add.js request...');
+    return fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: formData
+    }).then(response => {
+      if (!response.ok) throw response;
+      return response.json();
+    });
+  }
+
+  // Reload MainContent section
+  function reloadMainContent(callback) {
+    console.log('[AJAX] Reloading #MainContent...');
+    fetch(window.location.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(res => res.text())
+      .then(html => {
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = html;
+        const newContent = tempDiv.querySelector('#MainContent');
+        const oldContent = document.getElementById('MainContent');
+        if (newContent && oldContent) {
+          oldContent.innerHTML = newContent.innerHTML;
+          console.log('[AJAX] #MainContent replaced.');
+          setTimeout(callback, 150);
+        } else {
+          console.log('[ERROR] #MainContent not found after AJAX.');
+        }
+      });
+  }
+
+  document.addEventListener('submit', function (e) {
+    const form = e.target;
+
+    // ADDON FORM
+    if (form.classList.contains('addon-cart-form')) {
+      console.log('[BRANCH] Handling .addon-cart-form submit.');
+      e.preventDefault();
+
+      const btn = form.querySelector('.addon-cart-btn');
+      const btnText = btn?.querySelector('.addon-btn-addtext');
+      if (btn && btnText) {
+        btnText.textContent = 'Adding…';
+        btn.disabled = true;
+      }
+
+      const variantId = form.querySelector('[name="id"]')?.value;
+      if (!variantId) {
+        console.log('[ERROR] No variant ID found in .addon-cart-form');
+        if (btn && btnText) {
+          btnText.textContent = 'Error';
+          setTimeout(() => {
+            btnText.textContent = 'Added!';
+            btn.disabled = true;
+          }, 1500);
+        }
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('id', variantId);
+
+      ajaxAddToCart(formData)
+        .then(() => {
+          if (btn && btnText) btnText.textContent = 'Added!';
+          reloadMainContent(() => {
+            const skipBtn = document.querySelector('.skip-addon-btn.skip_step');
+            if (skipBtn) {
+              skipBtn.click();
+              console.log('[ACTION] .skip-addon-btn.skip_step clicked');
+            }
+          });
+          setTimeout(() => {
+            if (btn && btnText) {
+              btnText.textContent = 'Added!';
+              btn.disabled = true;
+            }
+          }, 1200);
+        })
+        .catch(error => {
+          console.log('[ERROR] AJAX Add to cart failed for addon-cart-form', error);
+          if (btn && btnText) {
+            btnText.textContent = 'Error';
+            setTimeout(() => {
+              btnText.textContent = 'Added!';
+              btn.disabled = true;
+            }, 1500);
+          }
+        });
+
+      return;
+    }
+
+    // PRIORITY BUTTON FORM
+    if (form.querySelector('.priority-cart-btn')) {
+      console.log('[BRANCH] Handling .priority-cart-btn submit.');
+      e.preventDefault();
+
+      const btn = form.querySelector('.priority-cart-btn');
+      const btnText = btn;
+      if (btnText) {
+        btnText.textContent = 'Adding…';
+        btn.disabled = true;
+      }
+
+      const formData = new FormData(form);
+
+      ajaxAddToCart(formData)
+        .then(() => {
+          if (btnText) btnText.textContent = 'Added!';
+          reloadMainContent(() => {
+            const currentSection = btn.closest('.shopify-section');
+            const nextSection = currentSection?.nextElementSibling;
+            const showDiv = nextSection?.querySelector('#show_div');
+
+            const skipBtn = document.querySelector('.priority-skip-btn');
+            if (skipBtn) {
+              skipBtn.click();
+              console.log('[CLICK] Triggering .priority-skip-btn click');
+              setTimeout(() => {
+                if (showDiv) {
+                  showDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  console.log('[SCROLL] Scrolled to next #show_div');
+                }
+              }, 500);
+            }
+          });
+          setTimeout(() => {
+            if (btnText) {
+              btnText.textContent = 'Added!';
+              btn.disabled = true;
+            }
+          }, 1200);
+        })
+        .catch(error => {
+          console.log('[ERROR] AJAX Add to cart failed for priority-cart-btn', error);
+          if (btnText) {
+            btnText.textContent = 'Error';
+            setTimeout(() => {
+              btnText.textContent = 'Added!';
+              btn.disabled = true;
+            }, 1500);
+          }
+        });
+
+      return;
+    }
+
+    console.log('[INFO] Submit event ignored (not a target form).');
+  });
+
+  // Prevent page reload on .priority-cart-btn click
+  document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('priority-cart-btn')) {
+      const form = e.target.closest('form');
+      if (form) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        console.log('[CLICK] .priority-cart-btn click intercepted; submit prevented.');
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    }
+  });
+})();
+</script>

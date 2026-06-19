@@ -1,0 +1,178 @@
+<div class="overflow-hidden">
+    <div class="section-home-header">
+        <div class="top-radius b2">
+            <div class="container-large">
+                <div class="home-header_component hero-new-wrap">
+                    <div class="v-flex-center z-index-1">
+                        <div class="margin-bottom margin-small center z-index-1">
+                            <div class="hero-subtitle">{{ section.settings.hero_subtitle }}</div>
+                            <h1 class="heading-style-c1 bigger margin-bottom">
+                                {{ section.settings.hero_heading }} <span class="heading-style-span">{{ section.settings.hero_span }}</span>
+                            </h1>
+                            {% if section.settings.hero_image != blank %}
+                                <img src="{{ section.settings.hero_image | img_url: 'master' }}" loading="lazy" alt="Hero Image" class="hero-d3" />
+                            {% endif %}
+                            <p class="hero-desc hero-desc-v2-max-width">{{ section.settings.hero_description }}</p>
+                            <div class="hero-action-row">
+                                <a href="{{ section.settings.cta_link }}" class="cta w-inline-block">
+                                    <div class="cta-inner">
+                                        <div class="text-size-large">{{ section.settings.cta_text }}</div>
+                                        <div class="cta-arrow-box">
+                                            <div class="cta-arrow-of">
+                                                {% if section.settings.cta_arrow != blank %}
+                                                    <img src="{{ section.settings.cta_arrow | img_url: 'master' }}" loading="lazy" alt="CTA Arrow" class="cta-arrow arr-2" />
+                                                    <img src="{{ section.settings.cta_arrow | img_url: 'master' }}" loading="lazy" alt="CTA Arrow" class="cta-arrow arr-1" />
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        {% if section.settings.shadow_image1 != blank %}
+                            <img src="{{ section.settings.shadow_image1 | img_url: 'master' }}" alt="Shadow Image 1" class="hero-shadow-1" />
+                        {% endif %}
+                        {% if section.settings.shadow_image2 != blank %}
+                            <img src="{{ section.settings.shadow_image2 | img_url: 'master' }}" alt="Shadow Image 2" class="hero-shadow-2 blurry--hero" />
+                        {% endif %}
+                        {% if section.settings.shadow_image3 != blank %}
+                            <img src="{{ section.settings.shadow_image3 | img_url: 'master' }}" loading="lazy" alt="Shadow Image 3" class="hero-d1" />
+                        {% endif %}
+                        {% if section.settings.shadow_image4 != blank %}
+                            <img src="{{ section.settings.shadow_image4 | img_url: 'master' }}" loading="lazy" alt="Shadow Image 4" class="hero-d4" />
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div tr-marquee-speed="200" tr-marquee-element="component" class="marquee_component z-index-2">
+                <div tr-marquee-element="triggerhover" class="marquee_wrapper">
+                    <div tr-marquee-element="panel" class="marquee-cms-wrap w-dyn-list">
+                        <div role="list" class="marquee-cms-list w-dyn-items">
+                           {% for i in (1..5) %}
+                            {% for block in section.blocks %}
+                                <div role="listitem" class="marquee-cms-item w-dyn-item">
+                                    {% if block.settings.image != blank %}
+                                        <img src="{{ block.settings.image | img_url: 'master' }}" loading="eager" alt="Slide Image" class="scroll-screen-img" />
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                          {% endfor %}
+                        </div>
+                      
+                    </div>
+                </div>
+            </div>
+
+            <div class="container-large">
+                <div class="hero-review-row">
+                    <div>{{ section.settings.ratingtext }}</div>
+                    {% if section.settings.review_image != blank %}
+                        <img src="{{ section.settings.review_image | img_url: 'master' }}" loading="lazy" alt="Review Image" />
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom First Section",
+  "settings": [
+    {
+      "id": "hero_subtitle",
+      "type": "text",
+      "label": "Hero Subtitle",
+      "default": "Increase Conversions"
+    },
+    {
+      "id": "hero_heading",
+      "type": "text",
+      "label": "Hero Heading",
+      "default": "Boost"
+    },
+    {
+      "id": "hero_span",
+      "type": "text",
+      "label": "Hero Heading Highlight",
+      "default": "Sales"
+    },
+    {
+      "id": "hero_image",
+      "type": "image_picker",
+      "label": "Hero Image"
+    },
+    {
+      "id": "hero_description",
+      "type": "textarea",
+      "label": "Hero Description",
+      "default": "We create high converting landing pages and websites for brands and agencies on Shopify and Webflow."
+    },
+    {
+      "id": "cta_text",
+      "type": "text",
+      "label": "CTA Text",
+      "default": "Book A Call"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "CTA Link"
+    },
+    {
+      "id": "cta_arrow",
+      "type": "image_picker",
+      "label": "CTA Arrow Image"
+    },
+    {
+      "id": "shadow_image1",
+      "type": "image_picker",
+      "label": "Shadow Image 1"
+    },
+    {
+      "id": "shadow_image2",
+      "type": "image_picker",
+      "label": "Shadow Image 2"
+    },
+    {
+      "id": "shadow_image3",
+      "type": "image_picker",
+      "label": "Shadow Image 3"
+    },
+    {
+      "id": "shadow_image4",
+      "type": "image_picker",
+      "label": "Shadow Image 4"
+    },
+    {
+      "id": "ratingtext",
+      "type": "text",
+      "label": "Rating Text"
+    },
+    {
+      "id": "review_image",
+      "type": "image_picker",
+      "label": "Review Image"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "id": "image",
+          "type": "image_picker",
+          "label": "Slide Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom First Section"
+    }
+  ]
+}
+{% endschema %}

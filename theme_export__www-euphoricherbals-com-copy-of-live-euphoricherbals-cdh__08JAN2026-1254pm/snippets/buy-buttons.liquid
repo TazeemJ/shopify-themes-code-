@@ -1,0 +1,155 @@
+{%- comment -%}
+  Renders product buy-buttons.
+  Accepts:
+  - product: {Object} product object.
+  - selected_variant: {Object} (required)
+  - block: {Object} passing the block information.
+  - product_form_id: {String} product form id.
+  - section_id: {String} id of section to which this snippet belongs.
+  - show_pickup_availability: {Boolean} for the pickup availability. If true the pickup availability is rendered, false - not rendered (optional).
+
+  data-hide-errors: use if you want show hidden cart error
+
+  Usage:
+  {% render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true %}
+{%- endcomment -%}
+
+{%- if product != blank -%}
+  {%- liquid
+    #assign selected_variant = product.selected_or_first_available_variant
+    if selected_variant.inventory_management == 'shopify' and selected_variant.inventory_quantity <= 0 and selected_variant.available
+      assign is_pre_order = true
+    else
+      assign is_pre_order = false
+    endif
+    assign gift_card_recipient_feature_active = false
+    if block.settings.show_gift_card_recipient and product.gift_card?
+      assign gift_card_recipient_feature_active = true
+    endif
+
+    assign show_dynamic_checkout = false
+    if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+      assign show_dynamic_checkout = true
+    endif
+
+    assign check_against_inventory = true
+    if selected_variant.inventory_management != 'shopify' or selected_variant.inventory_policy == 'continue'
+      assign check_against_inventory = false
+    endif
+    if selected_variant.quantity_rule.min > selected_variant.inventory_quantity and check_against_inventory
+      assign quantity_rule_soldout = true
+    endif
+    assign variant_picker_block = section.blocks | where: 'type', 'variant_picker' | first
+
+    if use_variant and product.price_varies
+      assign target = selected_variant
+    else
+      assign target = product
+    endif
+    assign price = target.price | default: 1999
+    if settings.currency_code_enabled
+      assign money_price = price | money_with_currency
+    else
+      assign money_price = price | money
+    endif
+    if target == product and product.price_varies
+      assign money_price_clone = money_price
+      assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+    endif
+  -%}
+  <wrapp-hdt-pr-frm class="hdt-contents">
+  {%- form 'product', product, id: product_form_id, class: 'hdt-main-product-form', data-gift-card-recipient: gift_card_recipient_feature_active -%}
+    <input type="hidden" name="id" value="{{ selected_variant.id }}"{% if variant_picker_block != blank and product.has_only_default_variant == false %} disabled{% endif %}>
+    {%- if gift_card_recipient_feature_active -%}
+      {%- render 'gift-card-recipient-form', product: product, form: form, section: section, form_id: product_form_id -%}
+    {%- endif -%}
+    <div class="hdt-form__message-wrapper hdt-form-message--error" role="alert" hidden>{% render 'icon' with 'error' %} <span class="hdt-error-message"></span></div>
+    <hdt-buy-buttons class="hdt-product-form__buttons" form="{{ product_form_id }}">
+      <div class="hdt-product-form__top-buttons hdt-flex">
+
+        {% if selected_variant.available == false  %}
+                 <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
+<script>
+    var klaviyo = klaviyo || [];
+    klaviyo.init({
+      account: "MHnwb5",
+      platform: "shopify"
+    });
+    klaviyo.enable("backinstock",{ 
+    trigger: {
+      product_page_text: "Notify Me When Available",
+      product_page_class: "button",
+      product_page_text_align: "center",
+      product_page_margin: "0px",
+      replace_anchor: false
+    },
+    modal: {
+     headline: "{product_name}",
+     body_content: "Register to receive a notification when this item comes back in stock.",
+     email_field_label: "Email",
+     button_label: "Notify me when available",
+     subscription_success_label: "You're in! We'll let you know when it's back.",
+     footer_content: '',
+     additional_styles: "@import url('https://fonts.googleapis.com/css?family=Helvetica+Neue');",
+     drop_background_color: "#000",
+     background_color: "#fff",
+     text_color: "#222",
+     button_text_color: "#fff",
+     button_background_color: "#439fdb",
+     close_button_color: "#ccc",
+     error_background_color: "#fcd6d7",
+     error_text_color: "#C72E2F",
+     success_background_color: "#d3efcd",
+     success_text_color: "#1B9500"
+    }
+  });
+</script>
+      {% else %}
+ <button type="submit" name="add" class="hdt-product-form__submit hdt-btn hdt-oh hdt-btn-solid hdt-font-semibold hdt-relative hdt-truncate hdt-btn-loading__svg"{% if selected_variant.available == false or quantity_rule_soldout or un_no_pick == false %} disabled="true"{% endif %}>
+          <span class="hdt-btn-atc_text m-cart-btn">{% if un_no_pick == false %}{{ 'products.product.choose_options' | t }}{% elsif is_pre_order %}{{ 'products.product.pre_order' | t }}{% elsif selected_variant.available == false or quantity_rule_soldout %}{{ 'products.product.sold_out' | t }}{% else %}{% if block.settings.textaddtocard %}{{ block.settings.textaddtocard }}{% else %}{{ 'products.product.add_to_cart' | t }}{% endif %}{% endif %}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+              <path d="M15 11.5L14 20.5M19 11.5L15 4.5M2 11.5H22M3.5 11.5L5.1 18.9C5.1935 19.3586 5.44485 19.7698 5.81028 20.0621C6.17572 20.3545 6.63211 20.5094 7.1 20.5H16.9C17.3679 20.5094 17.8243 20.3545 18.1897 20.0621C18.5552 19.7698 18.8065 19.3586 18.9 18.9L20.6 11.5M4.5 16H19.5M5 11.5L9 4.5M9 11.5L10 20.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          {%- if block.settings.show_price_variant -%}
+            <hdt-qty-price variant-price="{{ price }}" class="hdt-qty-price"{% if un_no_pick == false %} hidden{% endif %} form="{{ product_form_id }}"><span> - </span><span class="hdt-money">{{ money_price_clone | default: money_price }}</span></hdt-qty-price>
+          {%- endif -%}
+          <span class="hdt-loading__spinner hdt-absolute" hidden>
+            <svg width="16" height="16" class="hdt-svg-spinner" focusable="false" role="presentation" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg"><circle class="hdt-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg>
+          </span>
+        </button>
+
+{% endif %}
+        {%- liquid
+          if block.settings.show_wishlist
+            capture btn_wishlist_code
+              if settings.wishlist_mode != '0'
+                render 'btn-wishlist', class: 'hdt-product-form__btn-wishlist hdt-flex hdt-align-center hdt-justify-center hdt-relative hdt-s-text', placement: 'top'
+              endif
+            endcapture
+            echo btn_wishlist_code | replace_first: '19041994', product.id | replace_first: 'handle_nt_94', product.handle
+          endif
+          if block.settings.show_compare and settings.compare_mode != "0"
+            render 'btn-compare', product_id: product.id, product_handle: product.handle, class: 'hdt-product-form__btn-compare hdt-flex hdt-align-center hdt-justify-center hdt-relative hdt-s-text', placement: 'top'
+          endif
+        -%}
+        {%- if show_dynamic_checkout and product.available -%}
+          {{ form | payment_button }}
+          {%- comment -%}
+            {%- unless selected_variant.available -%}
+              <style>#shopify-section-{{ section.id }} .shopify-payment-button {display: none; }</style>
+            {%- endunless -%}
+          {%- endcomment -%}
+        {%- endif -%}
+      </div>
+    </hdt-buy-buttons>
+  {%- endform -%}
+  </wrapp-hdt-pr-frm>
+{%- else -%}
+  <div class="hdt-product-form">
+    <div class="hdt-product-form__buttons form">
+    
+      <button type="submit" name="add" class="hdt-product-form__submit hdt-inline-flex hdt-align-center hdt-justify-center hdt-relative hdt-btn hdt-oh hdt-btn-solid hdt-text-lg hdt-font-semibold" disabled="true">{{ 'products.product.sold_out' | t }}</button>
+    </div>
+  </div>
+{%- endif -%}

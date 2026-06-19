@@ -1,0 +1,222 @@
+{% style %}
+     .contact-help-section {
+       background: #fff;
+       padding: 100px 20px;
+       text-align: center;
+       border-radius: 20px;
+       font-family: 'Georgia', serif;
+       color: {{ section.settings.txt_color }};
+       margin: auto;
+           /* max-width: 1000px !important; */
+     }
+     .contact-help-section h2 {
+       font-size: 42px;
+       margin-bottom: 25px;
+           letter-spacing: -3.36px;
+     }
+     .contact-help-section .description {
+       font-size: 24px;
+       font-weight: 600;
+       color: {{ section.settings.txt_color }};
+       margin-bottom: 45px;
+       font-family: "Boston";
+           line-height: 150%;
+     }
+     .contact-options {
+       display: flex;
+       flex-direction: column;
+       gap: 15px;
+       align-items: center;
+     }
+     .contact-box {
+       background: #FEF6DB;
+       border-radius: 10px;
+       padding: 15px 20px;
+       width: 100%;
+       max-width: 400px;
+       box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+     }
+      .contact-box2 {
+        display: flex;
+        align-items: center;
+      }
+     .contact-box .icon {
+       font-size: 22px;
+       margin-right: 15px;
+     }
+     .contact-text label {
+       font-size: 15px;
+       font-weight: 600;
+       display: block;
+       color: {{ section.settings.txt_color }};
+           font-family: "Boston";
+     }
+     .contact-text strong {
+       font-weight: bold;
+       font-size: 18px;
+       display: inline-block;
+       font-family: "Boston";
+     }
+     .contact-text {
+         text-align: left;
+     }
+     .after-hours {
+       font-size: 20px;
+       font-weight: 600;
+       margin-top: 35px;
+       color: {{ section.settings.txt_color }};
+       font-family: "Boston";
+       line-height: 150%;
+     }
+     @media (max-width: 767px) {
+     .contact-help-section h2 {
+       font-size: 35px;
+       line-height: 5rem;
+   }
+       .contact-help-section {
+     padding: 50px 20px
+     }
+       .contact-help-section .description
+  {
+     font-size: 18px;
+  }
+     }
+{% endstyle %}
+<div class="hdt-container">
+  <div class="contact-help-section">
+    <h2>{{ section.settings.heading }}</h2>
+    <p class="description">{{ section.settings.description }}</p>
+
+    <div class="contact-options">
+      <div class="contact-box">
+      <a class="contact-box2" href="{{ section.settings.link1 }}">
+        {% if section.settings.phone_img != blank %}
+          <img class="icon" src="{{ section.settings.phone_img | img_url: 'master' }}" width="50px" height="50px">
+        {% endif %}
+        <div class="contact-text">
+          <label>Call Us at</label>
+          <strong>{{ section.settings.phone_1 }}</strong> or <strong>{{ section.settings.phone_2 }}</strong>
+        </div>
+       </a>
+      </div>
+
+      <div class="contact-box">
+        <a class="contact-box2" href="{{ section.settings.link2 }}">
+        {% if section.settings.chat_img != blank %}
+          <img class="icon" src="{{ section.settings.chat_img | img_url: 'master' }}" width="50px" height="50px">
+        {% endif %}
+        <div class="contact-text">
+          <label>Live Chat</label>
+          <strong>{{ section.settings.live_chat_text }}</strong>
+        </div>
+       </a>
+      </div>
+
+      <div class="contact-box">
+       <a class="contact-box2" href="{{ section.settings.link3 }}">
+        {% if section.settings.email_img != blank %}
+          <img class="icon" src="{{ section.settings.email_img | img_url: 'master' }}" width="50px" height="50px">
+        {% endif %}
+        <div class="contact-text">
+          <label>Email Us</label>
+          <strong>{{ section.settings.email }}</strong>
+        </div>
+       </a>
+      </div>
+    </div>
+
+    <p class="after-hours">{{ section.settings.after_hours_note }}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact Help Section",
+  "settings": [
+
+    {
+      "type": "color",
+      "id": "txt_color",
+      "label": "Text color",
+      "default": "#381d47"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Have Questions or Need Help Choosing?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "While you can now purchase Open Box items directly on this page, inventory is limited and fluctuates regularly. If you’d like assistance or have questions:"
+    },
+    {
+      "type": "image_picker",
+      "id": "phone_img",
+      "label": "Phone Image",
+    },
+    {
+      "type": "url",
+      "id": "link1",
+      "label": "Link",
+    },
+    {
+      "type": "text",
+      "id": "phone_1",
+      "label": "Phone Number 1",
+      "default": "1-888-524-6628"
+    },
+    {
+      "type": "text",
+      "id": "phone_2",
+      "label": "Phone Number 2",
+      "default": "909-697-4114"
+    },
+    {
+      "type": "image_picker",
+      "id": "chat_img",
+      "label": "Live Chat Image",
+    },
+    {
+      "type": "url",
+      "id": "link2",
+      "label": "Link",
+    },
+    {
+      "type": "text",
+      "id": "live_chat_text",
+      "label": "Live Chat Text",
+      "default": "With one of our Bio-Experts"
+    },
+    {
+      "type": "image_picker",
+      "id": "email_img",
+      "label": "Email Image",
+    },
+    {
+      "type": "url",
+      "id": "link3",
+      "label": "Link",
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email Address",
+      "default": "connect@biomat.com"
+    },
+    {
+      "type": "textarea",
+      "id": "after_hours_note",
+      "label": "After Hours Note",
+      "default": "If it’s after hours, just leave your name and number and our team will follow up as soon as possible."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Help Section"
+    }
+  ]
+}
+{% endschema %}

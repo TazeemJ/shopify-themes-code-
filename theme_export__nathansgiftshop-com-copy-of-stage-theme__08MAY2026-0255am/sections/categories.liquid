@@ -1,0 +1,359 @@
+{% schema %}
+{
+  "name": "Category Products Tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Your High. Your Way."
+    }, {
+      "type": "text",
+      "id": "section_para",
+      "label": "Section Paragraph",
+      "default": "Choose the format that fits your vibe."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab Label",
+          "default": "THCA Flower"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Products Tabs",
+      "blocks": [
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<div class="category-section">
+
+  <div class="category-section__header">
+    <h2 class="category-section__title">
+      {{ section.settings.section_heading }}
+    </h2>
+     <div class="category-section__para">
+      {{ section.settings.para }}
+     </div>
+  </div>
+
+  {% if section.blocks.size > 0 %}
+
+    <!-- Tabs -->
+    <div class="category-tabs">
+      {% for block in section.blocks %}
+        <button 
+          class="category-tabs__item{% if forloop.first %} is-active{% endif %}"
+          data-tab="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+          {{ block.settings.tab_label }}
+        </button>
+      {% endfor %}
+    </div>
+
+    <!-- Products -->
+    <div class="category-products">
+      {% for block in section.blocks %}
+        <div class="category-products__tab{% if forloop.first %} is-active{% endif %}" data-tab-content="{{ forloop.index0 }}">
+          
+          {% if block.settings.collection %}
+            <div class="products-grid">
+
+              {% for product in block.settings.collection.products limit: 6 %}
+                <div class="product-card">
+
+                  <div class="product-card__image">
+                    {% if product.featured_image %}
+                      <a href="{{ product.url }}">
+                        <img 
+                          src="{{ product.featured_image | image_url: width: 600 }}" 
+                          alt="{{ product.title }}"
+                          loading="lazy"
+                        >
+                      </a>
+                    {% endif %}
+                  </div>
+
+                  <div class="product-card__content">
+
+                    {% comment %} <div class="product-rating">
+                      ★★★★★ <span class="rating-number" data-min="200" data-max="3000">(0)</span>
+                    </div> {% endcomment %}
+                    {% comment %} <div class="pvibe-rating">★★★★★</div> {% endcomment %}
+
+                    <a href="{{ product.url }}" class="product-link">
+                      <h3 class="product-card__title">{{ product.title }}</h3>
+                    </a>
+
+                    <div class="product-card__price">
+                      {% if product.compare_at_price > product.price %}
+                        <span class="product-card__price--original">
+                          {{ product.compare_at_price | money }}
+                        </span>
+                      {% endif %}
+                      <span class="product-card__price--current">
+                        {{ product.price | money }}
+                      </span>
+                    </div>
+
+                  </div>
+
+                </div>
+              {% endfor %}
+
+            </div>
+          {% else %}
+            <p style="text-align:center;">Please select collection</p>
+          {% endif %}
+
+        </div>
+      {% endfor %}
+    </div>
+
+  {% endif %}
+
+</div>
+
+<style>
+
+.category-section {
+  padding: 80px 40px;
+}
+
+.category-section__header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.category-section__title {
+    font-size: 44px;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    color: #000000;
+    letter-spacing: 0px;
+}
+
+.category-section__para {
+  font-size: 14.88px;
+  font-weight: 400;
+  margin: 0;
+  line-height:21px;
+
+}
+
+/* Tabs */
+
+.category-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+.category-tabs__item {
+    padding: 12px 0px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #222222b8;
+    transition: all 0.3s ease;
+}
+
+.category-tabs__item:hover {
+  color: #000;
+}
+
+/* ACTIVE TAB STYLE */
+
+.category-tabs__item.is-active {
+    color: #000;
+    background: #f7f4ed00;
+    border-bottom: 3px solid black;
+}
+
+/* Products */
+
+.category-products__tab {
+  display: none;
+}
+
+.category-products__tab.is-active {
+  display: block;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1350px;
+    margin: 0 auto;
+}
+.product-card {
+  transition: all 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+.product-card__image {
+    aspect-ratio: 1/1.4;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.product-card__image img {
+      width: 416px;
+    height: 555px;
+  object-fit: cover;
+}
+
+.product-rating {
+    font-size: 21px;
+    color: #FFB800;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+}
+.product-rating span{
+    color: #3C3B40;
+    font-size: 16px;
+}
+.product-card__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    margin: 6px 0;
+    letter-spacing: 0px;
+}
+
+.product-link {
+  text-decoration: none;
+}
+
+.product-card__price {
+  font-size: 16px;
+}
+
+.product-card__price--original {
+    text-decoration: line-through;
+    margin-right: 8px;
+    color: #980202;
+    font-size: 19px;
+    font-weight: 500;
+}
+.product-card__price--current {
+    color: #000;
+    font-weight: 200;
+    font-size: 24px;
+    line-height: 24px;
+}
+/* Responsive */
+
+@media(max-width: 1024px){
+  .products-grid{
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width: 600px){
+  .products-grid{
+  grid-template-columns: 1fr 1fr;
+        gap: 20px;
+  }
+  .category-section {
+    padding: 30px 15px;
+}
+.category-tabs {
+    gap: 20px;
+    margin-bottom: 39px;
+}.product-card__title {
+    font-size: 13px;
+}
+.category-section__title {
+    font-size: 20px;
+}
+.category-section__header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.category-tabs__item {
+    padding: 6px 0px;
+    font-size: 13px;
+}
+.product-card__price--original {
+    color: #980202;
+    font-size: 13px;
+     line-height: 13px;
+}
+.product-card__price--current {
+    color: #000;
+    font-weight: 200;
+    font-size: 14px;
+    line-height: 13px;
+    letter-spacing: 0px;
+}
+.product-card__price {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.product-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const tabs = document.querySelectorAll('.category-tabs__item');
+  const contents = document.querySelectorAll('.category-products__tab');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function(){
+      const index = this.dataset.tab;
+
+      tabs.forEach(t => t.classList.remove('is-active'));
+      contents.forEach(c => c.classList.remove('is-active'));
+
+      this.classList.add('is-active');
+      document.querySelector('[data-tab-content="'+index+'"]').classList.add('is-active');
+    });
+  });
+
+  // Random rating number
+  {% comment %} document.querySelectorAll('.rating-number').forEach(el => {
+    const min = parseInt(el.dataset.min);
+    const max = parseInt(el.dataset.max);
+    el.innerText = "(" + (Math.floor(Math.random() * (max - min + 1)) + min) + ")";
+  }); {% endcomment %}
+
+});
+</script>

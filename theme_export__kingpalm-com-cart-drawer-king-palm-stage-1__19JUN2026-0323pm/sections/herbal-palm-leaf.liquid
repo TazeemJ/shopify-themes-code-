@@ -1,0 +1,238 @@
+{% capture contentForQueryString %}{{ content_for_header }}{% endcapture %}
+{% assign pageParams = contentForQueryString
+  | split: '"pageurl":"'
+  | last
+  | split: '"'
+  | first
+  | split: '.myshopify.com'
+  | last
+  | split: '?'
+  | last
+  | replace: '\/', '/'
+  | replace: '%20', ' '
+  | replace: '\u0026', '&'
+  | split: '&'
+%}
+
+{% for param in pageParams %}
+  {% if param contains 'password=' %}
+    {% capture pagePassword %}{{ param | split: '=' | last }}{% endcapture %}
+  {% endif %}
+{% endfor %}
+
+{% if page.metafields.custom.password == empty or page.metafields.custom.password == pagePassword %}
+
+<section class="herbal-palm-leaf-top">
+  <div class="container">
+    <div class="row">
+      <h1>{{ page.title }}</h1>
+
+      <div class="herbal-palm-leaf-slider">
+        {% for block in section.blocks %}
+          {% if block.type == 'slider' %}
+            <a href="{{ block.settings.item_url }}">
+              <figure>
+                <img src="{{ block.settings.item_img | img_url: 'master' }}" alt="{{ block.settings.item_img.alt }}">
+              </figure>
+              <div class="herbal-palm-leaf-slider__title">
+                {{ block.settings.item_title }}
+              </div>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <a href="/collections/flavors-1" class="btn">buy now</a>
+    </div>
+  </div>
+</section>
+
+<section class="herbal-palm-leaf-box" style="background: linear-gradient(to bottom, #F34973 0%, #DABD95 100%);">
+  <div class="container">
+    <div class="row">
+      <h2 class="herbal-palm-leaf-box__title">{{ section.settings.title_1 }}</h2>
+
+      <figure class="herbal-palm-leaf-box__img">
+        <img src="{{ section.settings.img_1 | img_url: 'master' }}" alt="{{ section.settings.img_1.alt }}">
+      </figure>
+
+      <div class="herbal-palm-leaf-box__desc">
+        <p>{{ section.settings.text_1 }}</p>
+        <a href="{{ section.settings.url_1 }}" class="btn btn-white">buy now</a>       
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="herbal-palm-leaf-box section-sub-footer" style="background: linear-gradient(to bottom, #DFE17F 0%, #669F39 100%);">
+  <div class="container">
+    <div class="row">
+        <h2>{{ section.settings.sub_title_1 }}</h2>
+        <figure>
+          <img src="{{ section.settings.img_2 | img_url: 'master' }}" alt="{{ section.settings.img_2.alt }}">
+        </figure>
+        <h2>{{ section.settings.sub_title_2 }}</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  $(document).ready(function () {
+    $('.herbal-palm-leaf-slider').slick({
+      centerMode: true,
+      centerPadding: '0',
+      slidesToShow: 5,
+      arrows: false,
+      dots: false,
+      responsive: [
+        {
+          breakpoint: 768,
+          settings: {
+            arrows: false,
+            centerMode: true,
+            centerPadding: '160px',
+            slidesToShow: 1,
+            dots: true
+          }
+        },
+        {
+          breakpoint: 540,
+          settings: {
+            arrows: false,
+            centerMode: true,
+            centerPadding: '100px',
+            slidesToShow: 1,
+            dots: true
+          }
+        }
+      ]
+    });
+  });
+</script>
+
+{% else %}
+
+<div class="container">
+  <div class="row">
+    <div class="field-holder">
+      <p>
+        {% if pagePassword %}
+          {{ section.settings.wrong_password_prompt_text }}
+        {% else %}
+          {{ section.settings.password_prompt_text }}
+        {% endif %}
+      </p>
+
+      <div class="field">
+        <input
+          type="password"
+          id="password-input"
+          class="field__input"
+          placeholder="Password"
+          autofocus
+          autocomplete="off"
+          onkeypress="if(event.keyCode == 13){ window.location.href = '{{ request.path }}?password=' + this.value; }"
+        />
+        <br>
+        <button
+          type="button"
+          class="button"
+          onclick="window.location.href = '{{ request.path }}?password=' + document.querySelector('#password-input').value;"
+        >
+          {{ section.settings.submit_password_text }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% schema %}
+{
+  "name": "herbal palm leaf",
+  "settings": [
+    {
+      "id": "password_prompt_text",
+      "type": "text",
+      "label": "Text to tell visitor to input password",
+      "default": "Please input password to view this page"
+    },
+    {
+      "id": "wrong_password_prompt_text",
+      "type": "text",
+      "label": "Text to tell visitor to input a correct password",
+      "default": "Wrong password, please try again"
+    },
+    {
+      "id": "submit_password_text",
+      "type": "text",
+      "label": "Text for the submit password button",
+      "default": "Submit"
+    },
+    {
+      "type": "header",
+      "content": "Color box"
+    },
+    {
+      "id": "title_1",
+      "type": "text",
+      "label": "title"
+    },
+    {
+      "id": "img_1",
+      "type": "image_picker",
+      "label": "img"
+    },
+    {
+      "id": "text_1",
+      "type": "inline_richtext",
+      "label": "text"
+    },
+    {
+      "id": "url_1",
+      "type": "url",
+      "label": "url link"
+    },
+    {
+      "id": "sub_title_1",
+      "type": "text",
+      "label": "sub title"
+    },
+    {
+      "id": "img_2",
+      "type": "image_picker",
+      "label": "img 2"
+    },
+    {
+      "id": "sub_title_2",
+      "type": "text",
+      "label": "sub title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slider",
+      "name": "slider item",
+      "settings": [
+        {
+          "id": "item_title",
+          "type": "text",
+          "label": "item title"
+        },
+        {
+          "id": "item_url",
+          "type": "url",
+          "label": "item link"
+        },
+        {
+          "id": "item_img",
+          "type": "image_picker",
+          "label": "item img"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,296 @@
+{% style %}
+
+.button[id^=BuyButtons-ProductSubmitButton-] {
+    position: relative;
+    overflow: hidden;
+    background: #f35c2c;
+    width: 55%;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .button[id^=BuyButtons-ProductSubmitButton-] {
+        width: 60%;
+    }
+}
+
+/* Mobile Landscape */
+@media (max-width: 768px) {
+    .button[id^=BuyButtons-ProductSubmitButton-] {
+        width: 70%;
+    }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+    .button[id^=BuyButtons-ProductSubmitButton-] {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 375px) {
+    .button[id^=BuyButtons-ProductSubmitButton-] {
+        width: 100%;
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+}
+{% endstyle %}
+
+
+{%- doc -%}
+  Renders an "Add to cart" button with dynamic text and state. It shows different text based on whether the product can be added to the cart and provides visual feedback when an item is added.
+
+  @param {boolean} can_add_to_cart - Whether the product can be added to the cart.
+  @param {string} add_to_cart_text - The text to display on the button.
+  @param {object} product - The product object to be added to the cart.
+  @param {boolean} [icon_only_on_mobile] - If `true`, only the icon is shown on mobile devices.
+  @param {string} [class] - Additional CSS classes to apply to the button.
+  @param {string} [id] - The ID attribute for the button.
+  @param {string} [data_testid] - The data-testid attribute for testing.
+{%- enddoc -%}
+
+{%- liquid
+  assign default_add_to_cart_text = 'actions.add_to_cart' | t
+  assign product_variant_media = product.selected_or_first_available_variant.featured_media.preview_image | image_url: width: 100
+  if product.selected_or_first_available_variant.featured_media.preview_image == blank
+    assign product_variant_media = product.featured_media.preview_image | image_url: width: 100
+  endif
+-%}
+
+<add-to-cart-component
+  ref="addToCartButtonContainer"
+  data-product-variant-media="{{ product_variant_media }}"
+  data-add-to-cart-animation="{{ settings.add_to_cart_animation }}"
+>
+  <button
+    id="{{ id }}"
+    type="submit"
+    name="add"
+    ref="addToCartButton"
+    on:click="/handleClick"
+    class="button {{ class }}"
+    {% if data_testid %}
+      data-testid="{{ data_testid }}"
+    {% endif %}
+    {% unless can_add_to_cart %}
+      disabled
+    {% endunless %}
+  >
+    <span
+      class="add-to-cart-text"
+    >
+      {% if can_add_to_cart %}
+        <span
+          aria-hidden="true"
+          class="svg-wrapper add-to-cart-icon"
+        >
+          {% comment %}
+            {{- 'icon-add-to-cart.svg' | inline_asset_content -}}
+          {% endcomment %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="15" viewBox="0 0 21 15" fill="none">
+<path d="M19.9125 2.66156C19.8071 2.53268 19.6744 2.42888 19.5239 2.35769C19.3734 2.2865 19.209 2.24971 19.0425 2.25H4.77609L4.48875 0.619688C4.45811 0.446029 4.36726 0.28872 4.23216 0.175391C4.09706 0.0620626 3.92634 -3.70507e-05 3.75 1.65845e-08H0.75C0.551088 1.65845e-08 0.360322 0.0790178 0.21967 0.21967C0.0790176 0.360322 0 0.551088 0 0.75C0 0.948912 0.0790176 1.13968 0.21967 1.28033C0.360322 1.42098 0.551088 1.5 0.75 1.5H3.12094L5.26125 13.6303C5.29189 13.804 5.38274 13.9613 5.51784 14.0746C5.65294 14.1879 5.82366 14.25 6 14.25H18C18.1989 14.25 18.3897 14.171 18.5303 14.0303C18.671 13.8897 18.75 13.6989 18.75 13.5C18.75 13.3011 18.671 13.1103 18.5303 12.9697C18.3897 12.829 18.1989 12.75 18 12.75H6.62906L6.36469 11.25H17.6925C17.9526 11.2497 18.2046 11.1595 18.4058 10.9947C18.6071 10.8299 18.7452 10.6007 18.7969 10.3458L20.1469 3.59578C20.1794 3.43242 20.1753 3.26388 20.1347 3.10232C20.0942 2.94076 20.0183 2.79022 19.9125 2.66156Z" fill="white"/>
+</svg>
+        </span>
+      {% endif %}
+      <span class="add-to-cart-text__content{% if icon_only_on_mobile %} is-visually-hidden-mobile{% endif %}">
+        <span>
+          <span class="main-add-Cart">
+            {{- add_to_cart_text | default: default_add_to_cart_text -}}
+          </span>
+          
+        </span>
+      </span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+<path d="M8.71875 0.84375L15.4687 7.59375L8.71875 14.3438M14.5312 7.59375L0.843749 7.59375" stroke="white" stroke-width="1.6875" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+    </span>
+    {% comment %} checkmark burst markup {% endcomment %}
+    <span class="add-to-cart__added">
+      <span class="svg-wrapper add-to-cart__added-icon">
+        {{- 'icon-checkmark-burst.svg' | inline_asset_content -}}
+      </span>
+    </span>
+  </button>
+</add-to-cart-component>
+
+{% stylesheet %}
+  .add-to-cart-button {
+    --text-speed: 0.26;
+    --base-delay: calc(var(--text-speed) * 0.25);
+    --tick-speed: 0.1;
+    --ring-speed: 0.2;
+    --check-speed: 0.2;
+    --burst-speed: 0.32;
+    --step-delay: 3;
+    --speed: 1;
+
+    user-select: none;
+    transition-property: color, box-shadow, background-color, scale, translate;
+    transition-duration: var(--animation-speed);
+    transition-timing-function: var(--ease-out-cubic);
+
+    &:active {
+      scale: 0.99;
+      translate: 0 1px;
+    }
+  }
+
+  .add-to-cart-button .svg-wrapper .checkmark-burst {
+    width: 30px;
+    height: 30px;
+  }
+
+  .add-to-cart-text {
+    --atc-opacity: 0;
+    --atc-destination: -1em;
+    display: flex;
+    gap: var(--gap-2xs);
+    align-items: center;
+    justify-content: center;
+    animation-duration: var(--animation-speed);
+    animation-timing-function: var(--animation-easing);
+    animation-fill-mode: forwards;
+    transition: width var(--animation-speed) var(--animation-easing),
+      opacity var(--animation-speed) var(--animation-easing);
+  }
+
+  .add-to-cart__added {
+    --atc-opacity: 1;
+    --atc-destination: 0px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .add-to-cart__added-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  [data-added='true'] .add-to-cart-text,
+  [data-added='true'] .add-to-cart__added {
+    animation-name: atc-slide;
+  }
+
+  .checkmark-burst {
+    opacity: 0;
+    overflow: visible;
+
+    .burst {
+      rotate: 20deg;
+    }
+
+    .check {
+      opacity: 0.2;
+      scale: 0.8;
+      filter: blur(2px);
+      transform: translateZ(0);
+    }
+
+    :is(.ring, .line, .check, .burst, .tick) {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    :is(.line) {
+      stroke-dasharray: 1.5 1.5;
+      stroke-dashoffset: -1.5;
+      translate: 0 -180%;
+    }
+
+    g {
+      transform-origin: center;
+      rotate: calc(var(--index) * (360 / 8) * 1deg);
+    }
+  }
+
+  .add-to-cart-button[data-added='true'] .checkmark-burst {
+    opacity: 1;
+  }
+
+  .add-to-cart-button[data-added='true'] {
+    .check {
+      opacity: 1;
+      scale: 1;
+      filter: blur(0);
+    }
+
+    .tick {
+      scale: 1.75;
+    }
+
+    .ring {
+      opacity: 0;
+      scale: 1;
+    }
+
+    .line {
+      stroke-dashoffset: 1.5;
+    }
+
+    .add-to-cart-text {
+      /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+      clip-path: circle(0% at 50% 50%);
+      filter: blur(2px);
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .add-to-cart-button[data-added='true'] {
+      .check {
+        transition-property: opacity, scale, filter;
+        transition-duration: calc(calc(var(--check-speed) * 1s));
+        transition-delay: calc((var(--base-delay) * 1s));
+        transition-timing-function: var(--ease-out-quad);
+      }
+
+      .tick {
+        transition-property: scale;
+        transition-duration: calc((calc(var(--tick-speed) * 1s)));
+        transition-delay: calc(((var(--base-delay) + (var(--check-speed) * (var(--step-delay) * 1.1))) * 1s));
+        transition-timing-function: ease-out;
+      }
+
+      .ring {
+        transition-property: opacity, scale;
+        transition-duration: calc((calc(var(--ring-speed) * 1s)));
+        transition-delay: calc(((var(--base-delay) + (var(--check-speed) * var(--step-delay))) * 1s));
+        transition-timing-function: var(--ease-out-quad);
+      }
+
+      .line {
+        transition-property: stroke-dashoffset;
+        transition-duration: calc((calc(var(--burst-speed) * 1s)));
+        transition-delay: calc(((var(--base-delay) + (var(--check-speed) * var(--step-delay))) * 1s));
+        transition-timing-function: var(--ease-out-cubic);
+      }
+    }
+    .add-to-cart-text {
+      transition-property: clip-path, opacity, filter, translate;
+      transition-duration: calc((var(--text-speed) * 0.6s)), calc((var(--text-speed) * 1s));
+      transition-timing-function: ease-out;
+    }
+  }
+
+  .add-to-cart-text {
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    clip-path: circle(100% at 50% 50%);
+  }
+
+  @keyframes atc-slide {
+    to {
+      opacity: var(--atc-opacity, 1);
+      translate: 0px var(--atc-destination, 0px);
+    }
+  }
+{% endstylesheet %}

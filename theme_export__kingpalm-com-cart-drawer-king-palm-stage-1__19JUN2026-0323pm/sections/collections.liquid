@@ -1,0 +1,547 @@
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+<div class="container shop">
+  <div class="row">
+    {% render 'breadcrumb' %}
+    <div class="shop-inner">
+        <div class="two columns">            
+            <div>
+                <aside id="secondary" class="widget-area">
+                    <div class="shop-sidebar">
+		                <div id="woocommerce_product_categories-5" class="widget woocommerce widget_product_categories">
+                            <p class="widget-title">Product categories</p>
+                            <ul class="product-categories">
+                                {% for link in section.settings.menu.links  %}  
+                                <li class="{% if link.links != blank %}menu-item-has-children {% endif %} {% if link.active or link.child_active%} current-menu{% endif %}">
+                                <a href="{{ link.url }}">
+                                    {{ link.title }}
+                                </a>
+                
+                                {% if link.links != blank %}
+                                    <ul class="children">
+                                    {%- for child_link in link.links -%}                            
+                                        <li class="{% if child_link.active %}current-cat{% endif %} ">
+                                        <a href="{{ child_link.url }}">                                                                                          
+                                            {% for collection in collections %}
+                                                    {% if collection.url == child_link.url%}
+                                                        {% if collection.metafields.custom.new_collections %}
+                                                            <span class="new_category">NEW</span>
+                                                        {% endif %}
+                                                    {% endif %}
+                                            {% endfor %}
+                                                
+                                            {{ child_link.title }}
+                                        </a> 
+                                        {%- if child_link.links != blank -%}
+                                            <ul class="sub-menu">
+                                            {%- for grandchild_link in child_link.links -%}
+                                                <li class="{% if grandchild_link.active %} current-cat {% endif %}">
+                                                <a href="{{ grandchild_link.url }}">
+                                                    {% for collection in collections %}
+                                                        {% if  collection.url == grandchild_link.url%}
+                                                            {% if collection.metafields.custom.new_collections %}
+                                                                <span class="new_category">NEW</span>
+                                                            {% endif %}
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                    {{ grandchild_link.title }}
+                                                </a>
+                                                </li>
+                                            {%- endfor -%}
+                                            </ul>
+                                        {%- endif -%}
+                                        </li>
+                                    {%- endfor -%}
+                                    </ul>
+                                {%- endif -%}
+                                </li>
+                            {%  endfor %}
+                            </ul>
+                        </div>
+                        <div id="widget_products-2" class="widget widget-products-slide">
+                            <p class="widget-title">Recently Viewed:</p>                
+                            {% render 'recently-viewed' %}
+                        </div>  
+                    </div>
+                </aside><!-- #secondary -->
+            </div>
+        </div>
+
+        <div class="ten columns">
+            <div class="main-content">
+                
+                {% if collection.image != blank %}
+                    <div class="woocommerce-products-header">
+                        <img src="{{ collection.image.src | img_url: 'master' }}" alt="{{ collection.title }}">
+                        <div class="banner-title">
+                            <h1 class="woocommerce-products-header__title page-title">{{collection.title}}</h1>
+                        </div>
+                    </div>
+                {% endif %}
+
+                
+
+                    <div>
+                        {% if collection.metafields.custom.top_description != blank %}
+                        <div>
+                            {{ collection.metafields.custom.top_description | metafield_tag }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                {% for link in section.settings.menu.links  %}  
+                    {% if link.title == collection.title %}
+                        {% if link.links != blank %}
+                            <div class="woocommerce-products-header-after">
+                                <div class="woocommerce-products-header-after-inner">
+                                    <div class="list-category list-category_gorizontal slider-list-category custom-slider">
+                                        <div class="title-top-flavors">
+                                            Top {{collection.title}}:
+                                        </div>
+                                        {% for child_link in link.links %}
+                                            <div class="list-category__item">
+                                                <a href="{{ child_link.url }}">
+                                                    {% for collection in collections %}
+                                                        {% if  collection.title == child_link.title%}
+                                                            {% if collection.metafields.custom.icon_collection %}
+                                                                <img src="{{ collection.metafields.custom.icon_collection | img_url: 'master' }}" alt="{{collection.title}}">
+                                                            {% endif %}
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                    {{ child_link.title }}
+                                                </a>                                    
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="category-select">
+                                    <div class="category-select-inner">
+                                        <p>All {{collection.title}}:</p>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="black"></path>
+                                        </svg>
+                                    </div>
+                                </div> 
+                            </div>
+                        {% endif %}
+                    {% endif %}                
+                {% endfor %}  
+                
+                <div class="panel-grid">
+
+                <form class="woocommerce-ordering" method="get" data-kmt="1">
+            <select name="orderby" class="orderby" aria-label="Shop order">
+                    <option value="">Default sorting</option>
+                    <option value="best-selling">Sort by popularity</option>
+                    <option value="created-descending">Sort by latest</option>
+                    <option value="price-ascending">Sort by price: low to high</option>
+                    <option value="price-descending">Sort by price: high to low</option>
+            </select>
+<input type="hidden" name="paged" value="1">
+</form>
+
+                <button type="button" class="btn-filter-sort" id="btn-filter-sort">
+                    Filter &amp; sort                        </button>
+
+                <div class="grid-view-mode">
+<form method="get" data-kmt="1">
+                    <button type="button" class="modes-mode mode-grid active" value="grid" name="kigpalm_shop_list_style" aria-label="Change view mode to mode-grid active">
+        <svg width="19" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.6246 7.81331H10.5633C10.3553 7.81331 10.1865 7.64454 10.1865 7.43658V0.376727C10.1865 0.168774 10.3553 0 10.5633 0H16.1177C17.1567 0 18.0013 0.845374 18.0013 1.88363V7.43658C18.0013 7.64454 17.8333 7.81331 17.6246 7.81331ZM10.94 7.05986H17.2479V1.88363C17.2479 1.26053 16.7408 0.753453 16.1177 0.753453H10.94V7.05986Z" fill="currentColor"></path>
+<path d="M7.43809 7.81331H0.376727C0.168774 7.81331 0 7.64454 0 7.43658V1.88363C0 0.845374 0.844621 0 1.88363 0H7.43809C7.64604 0 7.81482 0.168774 7.81482 0.376727V7.43658C7.81482 7.64454 7.64604 7.81331 7.43809 7.81331ZM0.753453 7.05986H7.06136V0.753453H1.88363C1.26053 0.753453 0.753453 1.26053 0.753453 1.88363V7.05986Z" fill="currentColor"></path>
+<path d="M16.1177 18H10.5633C10.3553 18 10.1865 17.8312 10.1865 17.6233V10.5619C10.1865 10.354 10.3553 10.1852 10.5633 10.1852H17.6246C17.8326 10.1852 18.0013 10.354 18.0013 10.5619V16.1164C18.0013 17.1554 17.1567 18 16.1177 18ZM10.94 17.2465H16.1177C16.7408 17.2465 17.2479 16.7395 17.2479 16.1164V10.9386H10.94V17.2465Z" fill="currentColor"></path>
+<path d="M7.43809 18H1.88363C0.844621 18 0 17.1546 0 16.1164V10.5619C0 10.354 0.168774 10.1852 0.376727 10.1852H7.43809C7.64604 10.1852 7.81482 10.354 7.81482 10.5619V17.6233C7.81482 17.832 7.64604 18 7.43809 18ZM0.753453 10.9386V16.1164C0.753453 16.7395 1.26053 17.2465 1.88363 17.2465H7.06136V10.9386H0.753453Z" fill="currentColor"></path>
+</svg>            </button>
+            <button type="button" class="modes-mode mode-list" value="list" name="kigpalm_shop_list_style" aria-label="Change view mode to mode-list">
+                <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24">
+  <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M9 8h10M9 12h10M9 16h10M4.99 8H5m-.02 4h.01m0 4H5"/>
+</svg>
+
+              
+                       </button>
+    </form>
+</div>
+            </div>
+            {% assign current_time = "now" | date: "%s" | plus: 0 %}
+            {% assign three_months_ago = current_time | minus: 7776000 %}
+                    <div id="main-archive-products" class="main-archive-products">
+                        {% paginate collection.products by 24 %}
+                            <ul class="products columns-4" id="collection-product-cards-holder">
+                            {% for product in collection.products %}
+                                {% assign product_date = product.created_at | date: "%s" | plus: 0 %}
+                                
+                              <li class="product four columns product-grid">
+                                <div class="product-card">
+                                    <a href="{{ product.url }}" class="product-thumb">
+                                        {% if product_date > three_months_ago %}
+                                            <div class="badge badge-rotate badge-green price__badge-sale">New Arrival</div>
+                                            {% else %}
+                                            {% if product.tags contains 'Best Seller' %}
+                                                <div class="badge badge-rotate badge-red price__badge-sale">Best Seller</div>
+                                                {% else %}                                                    
+                                                {% if product.compare_at_price > product.price %}
+                                                    <div class="badge price__badge-sale">Sale</div>
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endif %}
+                                       {% if product.metafields.custom.label_from_top_woo_category %}
+                                            <div class="best-seller best-seller-bottom">{{ product.metafields.custom.label_from_top_woo_category }}</div>
+                                       {% endif %}
+                                           
+                                            <img class="product-image-primary" src="{{ product.images.first.src | img_url: 'large' }}" alt="{{ product.title }}">
+                                            {% if product.images[1] %}
+                                                <img class="product-image-secondary" src="{{ product.images[1].src | img_url: 'large' }}" alt="{{ product.title }}">
+                                            {% endif %}
+                                        
+                                    </a>
+                                    <div class="product-info">
+                                        <a href="{{ product.url }}">
+                                            <h2>{{ product.title }}</h2>
+                                        </a>
+
+                                        <div class="wishlist-price--wrapper">
+                                            <div class="price">
+                                                <div class="woocommerce-Price-amount amount">
+                                                    <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+                                                        {%- render 'price',
+                                                            product: product,
+                                                            use_variant: true,
+                                                            show_badges: false,
+                                                            price_class: 'price--large'
+                                                        -%}
+                                                        </div>                                                  
+                                                </div>
+                                                
+                                            </div>
+                                            <div class="yotpo-widget-instance" data-yotpo-instance-id="930973" data-yotpo-product-id="{{product.id}}" data-yotpo-cart-product-id="{{item.product.id}}" data-yotpo-section-id="{{template.name}}"></div>
+                                            
+                                            {% comment %}
+                                            {% render 'hulkapps-wishlist-collection-btn', productId: product.id, variantId: product.selected_or_first_available_variant.id %}
+                                            {% endcomment %}
+                                        </div>
+                                        
+
+                                        {% if product.variants.size > 1 %}
+                                            <div>
+                                                <a class="product-form__submit button button--full-width button--primary" href="{{ product.url }}" class="btn">Select Options</a>
+                                            </div>
+                                        {% else %}
+                                            {%- render 'buy-buttons',
+                                                block: block,
+                                                product: product,
+                                                product_form_id: product_form_id,
+                                                section_id: section.id,
+                                                show_pickup_availability: true
+                                            -%}
+                                        {% endif %}
+                                    </div>
+                                    <div class="product-btn">
+                                        {% if product.variants.size > 1 %}
+                                            <div>
+                                                <a class="product-form__submit button button--full-width button--primary" href="{{ product.url }}" class="btn">Select Options</a>
+                                            </div>
+                                        {% else %}                                        
+                                            {%- render 'buy-buttons',
+                                                block: block,
+                                                product: product,
+                                                product_form_id: product_form_id,
+                                                section_id: section.id,
+                                                show_pickup_availability: true
+                                            -%}
+                                        {% endif %}
+                                    </div>
+                                </div>                                
+                              </li>
+                            {% endfor %}
+                            </ul>
+                            <div id="load-more-anchor"></div>
+                            <div id="loader" style="display: none;">
+                                <div class="spinner"></div>
+                            </div>
+                            <div class="holder-pagination">
+                              {% if paginate.previous %}
+                                <a href="{{ paginate.previous.url }}" class="btn prev-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0)"><path d="M15 7.415L10.415 12L15 16.585L13.585 18L7.585 12L13.585 6L15 7.415Z" fill="#C4C4C4"></path></g><defs><clipPath id="clip0"><rect width="24" height="24" fill="white" transform="translate(24) rotate(90)"></rect></clipPath></defs></svg></a>
+                              {% endif %}
+                              {% for part in paginate.parts %}
+                                {% if part.is_link %}
+                                  <a href="{{ part.url }}">{{ part.title }}</a>
+                                {% else %}
+                                  <span class="current">{{ part.title }}</span>
+                                {% endif %}
+                              {% endfor %}
+                              {% if paginate.next %}
+                                <a href="{{ paginate.next.url }}" class="btn next-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip02)"><path d="M9 16.585L13.585 12L9 7.415L10.415 6L16.415 12L10.415 18L9 16.585Z" fill="white"></path></g><defs><clipPath id="clip02"><rect width="24" height="24" fill="white" transform="translate(0 24) rotate(-90)"></rect></clipPath></defs></svg></a>
+                              {% endif %}
+                            </div>
+                            
+                          {% endpaginate %}
+
+                          {% if collection.products.size > 0 %}
+                            <div class="top-products">
+                                <div class="title-decorate">
+                                    <p>Top Sellers</p>
+                                </div>
+                                <div class="top-products-inner">
+                                    <ul class="products columns-4">
+                                        {% for product in collection.products %}
+                                            <li class="product four columns product-grid">
+                                            <div class="product-card">
+                                                <a href="{{ product.url }}" class="product-thumb">
+                                                    
+                                                        {% comment %} <div class="best-seller best-seller-bottom">2 Grams</div> {% endcomment %}
+                                                        <img class="product-image-primary" src="{{ product.images.first.src | img_url: 'large' }}" alt="{{ product.title }}">
+                                                        {% if product.images[1] %}
+                                                            <img class="product-image-secondary" src="{{ product.images[1].src | img_url: 'large' }}" alt="{{ product.title }}">
+                                                        {% endif %}
+                                                   
+                                                </a>
+                                                <div class="product-info">
+                                                    <a href="{{ product.url }}">
+                                                        <h2>{{ product.title }}</h2>
+                                                    </a>
+                                                    
+                                                    <div class="wishlist-price--wrapper">
+                                                        <div class="price">
+                                                            <div class="woocommerce-Price-amount amount">
+                                                                {{ product.price | money }}
+                                                            </div>
+                                                        </div>
+                                                        {% comment %}
+                                                        {% render 'hulkapps-wishlist-collection-btn', productId: product.id, variantId: product.selected_or_first_available_variant.id %}
+                                                        {% endcomment %}
+                                                    </div>
+                                                    {%- render 'buy-buttons',
+                                                    block: block,
+                                                    product: product,
+                                                    product_form_id: product_form_id,
+                                                    section_id: section.id,
+                                                    show_pickup_availability: true
+                                                -%}
+                                                </div>
+                                            </div>                                
+                                            </li>
+                                            {% if forloop.index == 4 %}
+                                                {% break %}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                          {% if collection.description != blank %}
+                            <div class="term-description">
+                                <div class="accordion-text-category">
+                                    {{ collection.description }}
+                                </div> <!-- .accordion-text-category -->                        
+                                <a class="accordion-text-category-btn" href="#" data-kmt="1">Read more...</a>
+                            </div> <!-- .term-description -->
+                          {% endif %}
+                          
+
+        </div>
+        </div>
+
+        </div>
+<style>
+    .accordion-text-category {
+        height: 150px;
+        overflow: hidden;
+        position: relative;
+        transition: .3s linear;
+        margin: 0 0 5px;
+    }
+    .accordion-text-category.active {
+        height: auto;
+    }
+    .accordion-text-category:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 30px;
+        background: -webkit-linear-gradient(top,rgba(255,255,255,0) 0,#fff 100%);
+        transition: .3s linear;
+    }
+    .accordion-text-category.active:after {
+        height: 0;
+    }
+</style>
+<script src="data:text/javascript;base64,CiAgICBqUXVlcnkoZnVuY3Rpb24gKCQpIHsKICAgICAgICAkKGRvY3VtZW50KS5yZWFkeShmdW5jdGlvbiAoKSB7CgogICAgICAgICAgICAkKCIuYWNjb3JkaW9uLXRleHQtY2F0ZWdvcnktYnRuIikuY2xpY2soZnVuY3Rpb24gKGUpIHsKICAgICAgICAgICAgICAgIGUucHJldmVudERlZmF1bHQoKTsKICAgICAgICAgICAgICAgICQodGhpcykudGV4dCgkKHRoaXMpLnRleHQoKSA9PSAnUmVhZCBtb3JlLi4uJyA/ICdSZWFkIGxlc3MnIDogJ1JlYWQgbW9yZS4uLicpOwogICAgICAgICAgICAgICAgJCgnLmFjY29yZGlvbi10ZXh0LWNhdGVnb3J5JykudG9nZ2xlQ2xhc3MoJ2FjdGl2ZScpOwoKICAgICAgICAgICAgICAgIGlmKCQoJy5hY2NvcmRpb24tdGV4dC1jYXRlZ29yeScpLmhhc0NsYXNzKCdhY3RpdmUnKSl7ICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgfWVsc2UgewogICAgICAgICAgICAgICAgICAgICAgICAkKCdodG1sLCBib2R5JykuYW5pbWF0ZSh7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBzY3JvbGxUb3A6ICQoIi5hY2NvcmRpb24tdGV4dC1jYXRlZ29yeSIpLm9mZnNldCgpLnRvcCAtIDEyMAogICAgICAgICAgICAgICAgICAgICAgICB9LCA4MDApOwogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfSk7CgogICAgICAgIH0pOwogICAgfSk7Cg==" data-rocket-status="executed">
+    jQuery(function ($) {
+        $(document).ready(function () {
+
+            $(".accordion-text-category-btn").click(function (e) {
+                e.preventDefault();
+                $(this).text($(this).text() == 'Read more...' ? 'Read less' : 'Read more...');
+                $('.accordion-text-category').toggleClass('active');
+
+                if($('.accordion-text-category').hasClass('active')){                        
+                    }else {
+                        $('html, body').animate({
+                            scrollTop: $(".accordion-text-category").offset().top - 120
+                        }, 800);
+                    }
+            });
+
+        });
+    });
+</script>           
+        </div>
+    </div>
+  </div>
+</div>
+
+<div id="category_product_filter" class="category_product_filter popup">
+    <div class="content content-full">
+        <div class="content-header">
+            <div class="content-row">
+                <p>{{collection.title}}</p>
+                <button class="popup-close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="black"></path>
+                    </svg>
+                    <span class="screen-reader-text">Close popup</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="content-body">
+            {% for link in section.settings.menu.links  %}  
+                {% if link.title == collection.title %}
+                    {% if link.links != blank %}
+                        <ul>
+                            <li>All {{collection.title}}:</li>
+                            {% for child_link in link.links %}
+                                <li>
+                                    <a href="{{ child_link.url }}">
+                                        {% for collection in collections %}
+                                            {% if  collection.title == child_link.title%}
+                                                {% if collection.metafields.custom.icon_collection %}
+                                                    <img src="{{ collection.metafields.custom.icon_collection | img_url: 'master' }}" alt="{{collection.title}}">
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endfor %}
+                                        {{ child_link.title }}
+                                    </a>                                    
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endif %}                
+            {% endfor %} 
+        </div>
+    </div>
+</div>
+
+
+<div id="category_product_sorting" class="category_product_sorting popup">
+    <div class="content content-full">
+        <div class="content-header">
+            <div class="content-row">
+                <p>Filter by:</p>
+                <button class="popup-close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="black"></path>
+                    </svg>
+                    <span class="screen-reader-text">Close popup</span>
+                </button>
+            </div>
+        </div>
+    
+        <div class="content-body">
+                            <div class="popularity_header accordion-heading">
+                    <p>Sort By: <strong>Default sorting</strong></p>
+                    <span class="plus-to-minus"></span>
+                </div>
+                <div class="popularity_body" style="display: none;">
+                    <form class="woocommerce-ordering" method="get" data-kmt="1">
+                                                                            <div class="custom-radio-wrap">
+                                <input type="radio" class="kporderby" name="orderby" value="best-selling" id="orderby[1]" >
+                                <label for="orderby[1]">
+                                    Popularity                                </label>
+                            </div>
+                                                                                <div class="custom-radio-wrap">
+                                <input type="radio" class="kporderby" name="orderby" value="created-descending" id="orderby[2]">
+                                <label for="orderby[2]">
+                                    Latest                                </label>
+                            </div>
+                                                                                <div class="custom-radio-wrap">
+                                <input type="radio" class="kporderby" name="orderby" value="price-ascending" id="orderby[3]">
+                                <label for="orderby[3]">
+                                    Price: low to high                                </label>
+                            </div>
+                                                                                <div class="custom-radio-wrap">
+                                <input type="radio" class="kporderby" name="orderby" value="price-descending" id="orderby[4]">
+                                <label for="orderby[4]">
+                                    Price: high to low                                </label>
+                            </div>                           
+                            <input type="hidden" name="paged" value="1">
+                        </form>
+                </div>
+                
+                                        <div class="pricing_header accordion-heading">
+                    <p>Pricing:</p>
+                    <span class="plus-to-minus"></span>
+                </div>
+                <div class="pricing_body">
+                    
+                    <form class="woocommerce-ordering" id="pricing-filter-form" method="get" data-kmt="1">
+                        <div class="input-wrap">
+                            <label for="min_product_price" class="screen-reader-text">Minimal product price</label>
+                            <input type="number" name="min_product_price" id="min_product_price" min="0" step="0.01" placeholder="$ Min" value="">
+                            <label for="max_product_price" class="screen-reader-text">Maximal product price</label>
+                            <input type="number" name="max_product_price" id="max_product_price" min="0.01" step="0.01" placeholder="$ Max" value="">
+                        </div>
+
+                        <div class="pricing-btn">
+                            <button type="button" id="filter-price-clear" class="button btn-grey">Clear</button>
+                            <button type="button" id="filter-price" class="button">Apply</button>
+
+                        </div>
+                        <input type="hidden" name="paged" value="1">
+                                            </form>
+
+                    <script>                        
+
+                jQuery(document).ready(function ($) {
+                       jQuery('#pricing-filter-form').submit(function(e) {
+                                let inputMin = jQuery('#min_product_price').val();
+                                let inputMax = jQuery('#max_product_price').val();    
+                                let url = new URL(window.location)
+                                
+
+                                if (inputMin  === '' && inputMax === '') {
+                                    e.preventDefault();
+                                    url.searchParams.delete('min_product_price');
+                                    url.searchParams.delete('max_product_price');
+                                    window.location.href = url
+                                } 
+
+                              
+                            });
+                        });
+                      
+                        </script>
+                </div>
+                    </div>
+
+    </div>
+
+</div>
+
+{% schema %}
+    {
+      "name": "Collections",
+     
+      "settings": [ 
+         
+          {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Menu"
+          }
+        ]
+  }    
+  {% endschema %}

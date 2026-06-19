@@ -1,0 +1,329 @@
+{% if section.settings.top_image %}
+  <img class="custom-top_image" src="{{ section.settings.top_image | img_url: 'master' }}">
+{% endif %}
+<div class="custom-marquee">
+  <div class="custom-marquee-row">
+      <div class="custom-marquee-row-content">
+         {% for i in (1..5) %}
+          {%- for block in section.blocks -%}
+            {% if block.settings.row == "1" %}
+             {% if block.settings.row_images %} <img src="{{block.settings.row_images | img_url: "master" }}" alt="Marquee Image">{% endif %}
+            {% endif %}
+          {% endfor %}
+         {% endfor %}
+      </div>
+  </div>
+
+  <!-- Second Row -->
+  <div class="custom-marquee-row">
+      <div class="custom-marquee-row-content">
+         {% for i in (1..5) %}
+          {%- for block in section.blocks -%}
+            {% if block.settings.row == "2" %}
+              {% if block.settings.row_images %}  <img src="{{block.settings.row_images | img_url: "master" }}" alt="Marquee Image">{% endif %}
+            {% endif %}
+          {% endfor %}
+         {% endfor %}
+      </div>
+  </div>
+
+  <!-- Third Row -->
+  <div class="custom-marquee-row">
+      <div class="custom-marquee-row-content">
+         {% for i in (1..5) %}
+          {%- for block in section.blocks -%}
+            {% if block.settings.row == "3" %}
+            {% if block.settings.row_images %}    <img src="{{block.settings.row_images | img_url: "master" }}" alt="Marquee Image">{% endif %}
+            {% endif %}
+          {% endfor %}
+         {% endfor %}
+      </div>
+  </div>
+
+  <div class="custom-marquee-text">
+   <div class="custom-heading_image"> 
+     {% if section.settings.headingimage != blank  %}  
+      <a class="social-linkk" href="{{ section.settings.social_linkk }}">
+        <img src="{{section.settings.headingimage | img_url: "master" }}" alt="Marquee Image"> 
+      </a> 
+     {% endif %}
+     {% if section.settings.text_heading != blank %} <h2 style="padding: 10px 40px;">{{ section.settings.text_heading }}</h2> {% endif %}
+     {% if section.settings.headingimage2 != blank %} 
+      <a class="social-linkk" href="{{ section.settings.social_linkk2 }}"> 
+       <img src="{{section.settings.headingimage2 | img_url: "master" }}" alt="Marquee Image"> 
+      </a> 
+      {% endif %}
+   </div>
+    <span class="topbuttonspan">{{ section.settings.text_subheading_top }}</span>
+    <h3>{{ section.settings.text_subheading }}</h3>
+    <a class="btnn" href="{{ section.settings.button_url }}">{{ section.settings.button_text }}</a>
+  </div>
+</div>
+
+<style>
+.hdt-page-type-product .img-marquee-section {
+    display: none;
+}
+.hdt-page-type-page .shopify-section-group-footer-group.img-marquee-section {
+    display: none;
+}
+.template-open-box-deals .shopify-section-group-footer-group.img-marquee-section {
+    display: block;
+}
+.social-linkk img {
+    width: 60px;
+    height: auto;
+}
+  
+.custom-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  background-color: {{ section.settings.background_color }};
+  padding: 40px 0 60px;
+}
+.custom-marquee-row {
+  display: flex;
+  animation: scroll 202s linear infinite;
+}
+.custom-marquee-row:nth-child(2) {
+  padding-left: 50px;
+  animation-duration: 150s;
+}
+.custom-marquee-row:nth-child(1),
+.custom-marquee-row:nth-child(3) {
+  animation-duration: 150s;
+}
+.custom-marquee-row img {
+  margin-right: 10px;
+  height: {{ section.settings.image_height }}px;
+}
+.custom-marquee-row-content {
+  display: flex;
+  gap: 10px;
+}
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+.custom-marquee-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  background: {{ section.settings.background_color }};
+  height: 100%;
+  width: 35%;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+      gap: 10px;
+}
+.custom-marquee-text h2 {
+  font-size: 50px;
+  font-weight: 700;
+  color: #472353;
+  font-family: 'Boston';
+  /* padding: 10px 40px; */
+  margin: 0;
+  border-radius: 50px;
+  background: #fff;
+  
+}
+
+.custom-marquee-text a.btnn {
+    border-radius: 30px;
+    background-color: #fff;
+    text-decoration: none;
+    max-width: 299px;
+    padding: 14px 40px;
+    width: 100%;
+    color: #472353;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 600;
+    margin: 10px 0 0 0;
+}
+  img.custom-top_image {
+    width: 100%;
+    margin-bottom: -2px;
+}
+  .custom-heading_image {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+  .custom-marquee-text h3 {
+    margin: 0;
+    color: #FFF;
+    text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+        font-family: 'Boston';
+}
+  span.topbuttonspan {
+    font-size: 50px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+  
+   @media(max-width:767px){
+     .custom-marquee-text {
+  width: 60%;
+}
+     .custom-marquee-text a.btnn {
+    max-width: 150px !important;
+}
+  /* .custom-heading_image img {
+    display: none;
+} */
+.social-linkk img {
+    width: 40px;
+    height: auto;
+}
+     .custom-marquee-text h2 {
+    font-size: 16px;
+}
+     .custom-marquee-text h3 {
+    font-size: 18.333px;
+}
+     .custom-marquee-text a.btnn {
+    padding: 10px 10px;
+    font-size: 14px;
+}
+    img.custom-top_image {
+         margin-bottom: 0px;
+}
+  span.topbuttonspan {
+    font-size: 22px;
+}
+   }
+</style>
+
+<!-- 
+<script>
+document.querySelectorAll('.custom-marquee-row').forEach((row) => {
+  const content = row.querySelector('.custom-marquee-row-content');
+  const clone = content.cloneNode(true);
+  row.appendChild(clone);
+  
+  // Adjust width based on how many images should be shown in a row
+  const rowWidth = content.offsetWidth * 2; // Adjust multiplier as needed
+  row.style.width = `${rowWidth}px`;
+});
+
+</script> -->
+
+
+{% schema %}
+{
+  "name": "Dynamic Marquee Section",
+  "class": "img-marquee-section",
+  "settings": [
+    {
+          "type": "image_picker",
+          "id": "top_image",
+          "label": "top Images"
+        },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#0455CC"
+    },
+    {
+        "type": "image_picker",
+        "id": "headingimage",
+        "label": "heading Image"
+    },
+    {
+      "type": "url",
+      "id": "social_linkk",
+      "label": "image Link",
+    },
+    {
+        "type": "image_picker",
+        "id": "headingimage2",
+        "label": "heading Image 2"
+    },
+    {
+      "type": "url",
+      "id": "social_linkk2",
+      "label": "image Link 2",
+    },
+    {
+      "type": "text",
+      "id": "text_heading",
+      "label": "Heading Text",
+      "default": "SAVE 30%"
+    },
+    {
+      "type": "text",
+      "id": "text_subheading_top",
+      "label": "Subheading Text",
+      "default": "@biomatofficial"
+    },
+    {
+      "type": "text",
+      "id": "text_subheading",
+      "label": "Subheading Text",
+      "default": "With Subscribe and Save"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Subscribe Now"
+    },
+    {
+      "type": "number",
+      "id": "image_height",
+      "label": "Image Height (px)",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "marquee_row",
+      "name": "Marquee Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "row",
+          "label": "Row count",
+          "default": "1"
+        },
+        {
+          "type": "image_picker",
+          "id": "row_images",
+          "label": "Row Images",
+          "info": "Upload images for this marquee row.",
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Marquee Section",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

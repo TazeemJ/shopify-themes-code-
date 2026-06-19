@@ -1,0 +1,247 @@
+{% schema %}
+{
+  "name": "Custom Hero Image",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "range",
+      "id": "background_image_opacity",
+      "label": "Background Image Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text",
+      "default": "Discover Nature’s Best Remedies for Your Wellbeing"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading Text",
+      "default": "<p>Herbal Teas | Supplements | Essential Oils & More</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Best Seller Products"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Right Side Image Group"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image2",
+      "label": "Right Side Image2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Hero Image",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+{% style %}
+#shopify-section-{{ section.id }} {
+  position: relative;
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.background_color }};
+  overflow: hidden;
+}
+#shopify-section-{{ section.id }} .hero-bg-overlay {
+  {% if section.settings.background_image != blank %}
+    background-image: url({{ section.settings.background_image | image_url }});
+    background-size: cover;
+    background-position: center;
+  {% endif %}
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: {{ section.settings.background_image_opacity | divided_by: 100.0 }};
+  z-index: 1;
+}
+.custom-hero-section {
+  position: relative;
+  z-index: 2;
+ fill: linear-gradient(0deg, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.68) 100%), url(<path-to-image>) lightgray 50% / cover no-repeat;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+    width: 1440px;
+    height: 919px;
+
+}
+.custom-hero-section .hero-content h1 {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    width: 606px;
+    color: #FFF;
+    font-family: "Libre Baskerville";
+    font-size: 60px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+    letter-spacing: 0.6px;
+}
+
+.custom-hero-section .hero-content p {
+  font-size: 18px;
+  color: {{ section.settings.text_color }};
+  margin-bottom: 30px;
+  width: 546px;
+  color: #FFF;
+font-family: "Libre Baskerville";
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+}
+.custom-hero-section .hero-btn {
+  background-color: #3cbff8;
+  color: #000;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+  text-decoration: none;
+}
+.custom-hero-section .hero-btn:hover {
+  background-color: #2aaee0;
+}
+.hero-images {
+  display: flex;
+  
+  gap: 10px;
+  width: 344px;
+height: 556px;
+
+}
+.hero-images img {
+  object-fit: cover;
+  height: auto;
+  display: block;
+  border-radius: 200px 200px 140px 10px;
+border: 1px solid #B39183;
+background: url(<path-to-image>) lightgray 595.277px 2.801px / -211.111% 100% no-repeat, url(<path-to-image>) lightgray -123.808px 2.392px / 197.249% 100% no-repeat;
+}
+.hero-images img:nth-child(1) {
+ width: 344px;
+height: 556px;
+  border-radius: 200px 200px 140px 10px;
+  border: 1px solid #B39183;
+}
+.hero-images img:nth-child(2) {
+  width: 246px;
+height: 399px;
+  border-radius: 100px;
+  border: 1px solid #B39183;
+}
+.hero-images img:nth-child(3) {
+  width: 180px;
+  height: 280px;
+  border-radius: 100px;
+  border: 1px solid #B39183;
+}
+@media (max-width: 767px) {
+  .custom-hero-section {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-images {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-images img {
+    width: 80% !important;
+    margin-bottom: 15px;
+  }
+}
+{% endstyle %}
+
+<div class="hero-wrapper container" id="shopify-section-{{ section.id }}">
+  <div class="hero-bg-overlay"></div>
+  <div class="custom-hero-section">
+    <div class="hero-content">
+      <h1>{{ section.settings.heading }}</h1>
+      {{ section.settings.subheading }}
+      {% if section.settings.button_text and section.settings.button_link %}
+        <a href="{{ section.settings.button_link }}" class="hero-btn">{{ section.settings.button_text }}</a>
+      {% endif %}
+    </div>
+    <div class="hero-images">
+      {% if section.settings.main_image != blank %}
+        <img src="{{ section.settings.main_image | image_url }}" alt="Hero Image">
+        <img src="{{ section.settings.main_image2 | image_url }}" alt="Hero Image">
+        
+      {% endif %}
+    </div>
+  </div>
+</div>

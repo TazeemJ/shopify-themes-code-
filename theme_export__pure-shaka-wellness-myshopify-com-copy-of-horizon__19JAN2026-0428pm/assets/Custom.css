@@ -1,0 +1,177 @@
+@media screen and (min-width: 750px) {
+.custom_product  .slideshow-controls__thumbnails .button {
+
+    
+    min-width: 103px;
+}
+body .custom_product .product-information__grid  {
+        max-width:1440px;
+        margin:auto;
+        gap: 0px;
+       grid-template-columns: 1fr !important;
+}
+body .custom_product   .slideshow-controls__thumbnails  {
+    padding-right: 20px;
+
+}
+}
+
+body .custom_product .product-information__grid  .variant-option  {
+     grid-template-columns: 1fr 1fr;
+    width: 100% !important;
+    max-width: 100%;
+}
+body .custom_product .product-information__grid  .add-to-cart-button {
+        width: 100%;
+    padding: 21px;
+    height: fit-content;
+}
+@media (max-width:500px) {
+
+  body .custom_product   img.product-media__image {
+    border: 1px solid #D9D9D9;
+    border-radius: 0px;
+}
+}
+
+body .custom_product .product-information__grid  span.price-current {
+    font-size: 40px;
+    font-weight: 400;
+
+}
+body .custom_product .product-information__grid  .price-inline {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+body .custom_product .product-information__grid  .price-compare {
+    font-size: 28px;
+    color: #141414c2;
+    text-decoration: line-through;
+}
+body .custom_product .product-information__grid  .price-badge {
+    font-size: 17px;
+    font-weight: 400;
+    padding: 6px 12px;
+}
+body .custom_product .product-information__grid  label.variant-option__button-label {
+    border: 2px solid #F35C2C !important;
+    padding: 16px 10px;
+    font-size: 20px;
+
+}
+body .custom_product .accordion .details__header {
+    font-size: 20px;
+        padding: 29px 0px;
+}
+body .custom_product .accordion .svg-wrapper {
+      width: 34px;
+}
+body .custom_product a.button
+ {
+    background: #f35c2c;
+    padding: 20px;
+    font-size: 20px;
+}
+body .custom_product .add-to-cart-button  svg {
+       min-width: 22px;
+    height: 20px;
+}
+body .custom_product .add-to-cart-button  .main-add-Cart {
+        text-transform: uppercase;
+    font-size: 24px;
+    font-weight: 400;
+}
+ product-recommendations  img.product-media__image {
+    border: 1px solid #55555500;
+    border-radius: 13px;
+}
+
+ @media (max-width:550px) {
+
+        body .custom_product   .text-block h1{
+            font-size: 28px;
+                margin-top: 25px;
+        }
+        body .custom_product   .layout-panel-flex--column{
+                --gap: 15px !important;
+        }
+        body .custom_product .product-information__grid span.price-current {
+            font-size: 28px;
+        }
+        body .custom_product .product-information__grid .price-inline {
+            display: flex;
+            gap: 15px;
+        } 
+        body .custom_product .product-information__grid .price-compare {
+        font-size: 21px;
+        }  
+        body .custom_product .product-information__grid .price-badge {
+            font-size: 10px;
+        }
+         body .custom_product   .text-block h5{
+               font-size: 15px;
+        }
+        body .metafield-rich_text_field ul li:before {
+      width: 17px;
+        height: 16px;
+        background-size: contain;
+    }
+          body .custom_product   li {
+            gap: 10px;
+            padding: 1px;
+            font-size: 16px;
+        }
+      body .custom_product   .metafield-rich_text_field ul {
+
+                margin: 17px 0px;
+        }
+        legend {
+        font-size: 14px;
+    }
+            body .custom_product .product-information__grid label.variant-option__button-label {
+            border: 1px solid #F35C2C!important;
+            padding: 10px 10px;
+            font-size: 13px;
+        }
+        body .custom_product  a.button
+{
+                padding: 12px;
+                font-size: 14px;
+                border-radius: 10px;
+                width: 50%;
+            }
+                    body .custom_product .add-to-cart-button .main-add-Cart {
+            text-transform: uppercase;
+            font-size: 16px;
+            font-weight: 400;
+        }
+        body .custom_product .add-to-cart-button svg {
+        height: 13px;
+    }
+            body .custom_product .product-information__grid .add-to-cart-button {
+            padding: 10px 21px;
+            height: fit-content;
+              border-radius: 10px;
+        }
+        body .custom_product .accordion .details__header {
+                font-size: 15px;
+                padding: 14px 0;
+            }
+        body .custom_product .accordion .details-content  p{
+        font-size: 15px;
+         color: #00000091;
+        padding-left: 15px;
+            }
+            .section-resource-list__content h3{
+                    font-size: 28px;
+            }
+            product-recommendations  .text-block  p {
+            font-size: 14px;
+            }
+         product-recommendations     span.price-current {
+                    font-size: 14px;
+                    font-weight: 400;
+                }
+              }

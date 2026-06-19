@@ -1,0 +1,411 @@
+{% assign bg_img = section.settings.background_image | image_url: width: 2000 %}
+<section class="custom-cart-summary-section container-large" id="custom-cart-summary-section">
+  <div class="cart-summary-flex"  id="show_div" style="
+    {% if bg_img != blank %}background-image: url('{{ bg_img }}');{% endif %}
+    margin-top: {{ section.settings.margin_top }}px;
+    margin-bottom: {{ section.settings.margin_bottom }}px;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-repeat: no-repeat;
+    background-size: contain;
+  ">
+    <div class="cart-summary-left">
+      <div class="circle-badge">
+        <!-- SVG Badge -->
+        <img class="badge-left" src="{{ section.settings.badge_left | img_url: 'master' }}">
+      </div>
+      <div class="cart-summary-info">
+        <p>{{ section.settings.left_description }}</p>
+      </div>
+    </div>
+    <div class="cart-summary-right">
+      <h2 class="summary-heading">Order Summary</h2>
+      <div class="summary-box">
+        {% for citem in cart.items %}
+          <div class="summary-row">
+            <span>{{ citem.product.title }}{% unless citem.product.has_only_default_variant %} - {{ citem.variant.title }}{% endunless %}</span>
+            <div class="delete-button-wrapper">
+             <a href="{{ citem.url_to_remove }}" class="delete-linkk">Delete</a>
+             <span class="summary-price">{{ citem.final_line_price | money }}</span>
+            </div>  
+          </div>
+        {% endfor %}
+        <div class="installment-box">
+          <!-- Affirm SVG or similar -->
+         <div class="installment-wrapper"> 
+          <div class="affirm-logo">
+            <img class="pay-logo" src="{{ section.settings.payment_logo | img_url: 'master' }}">
+          </div>
+          <div class="installment-details">
+            <div>
+              <span class="installment-title">Pay as low as</span>
+              <div class="installment-desc">on templates for 24 months. At checkout, pay over time</div>
+             </div> 
+              <span class="installment-amount">$200 / Month</span>
+            </div>
+        </div>
+          <div class="payment-methods">
+            <!-- Placeholder card SVGs -->
+             <img class="payment-methods" src="{{ section.settings.payment_methods | img_url: 'master' }}">
+          </div>
+         <div class="full-payment-wrapper"> 
+          <div class="payment-text">
+          <div class="or-full">Pay in full</div>
+          {%- assign compare_total = 0 -%}
+          {%- assign has_compare = false -%}
+          {%- for item in cart.items -%}
+            {%- if item.variant.compare_at_price > item.variant.price -%}
+              {%- assign compare_total = compare_total | plus: item.variant.compare_at_price | times: item.quantity -%}
+              {%- assign has_compare = true -%}
+            {%- else -%}
+              {%- assign compare_total = compare_total | plus: item.variant.price | times: item.quantity -%}
+            {%- endif -%}
+          {%- endfor -%}
+           <span class="due-today">due today</span>
+          </div>
+          <div class="full-payment-row">
+            <span class="full-price">{{ cart.total_price | money_without_trailing_zeros | remove: ','  }}</span>
+            {%- if has_compare -%}
+              <span class="strike">{{ compare_total | money_without_trailing_zeros | remove: ','  }}</span>
+            {%- endif -%}
+          </div>
+
+         </div> 
+        </div>
+        <form action="/cart" method="post">
+          <button type="submit" name="checkout" class="checkout-btn">
+            Checkout
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+            <path d="M3 5.73763L5.5 2.4043H15.5L18 5.73763M3 5.73763V17.4043C3 17.8463 3.17559 18.2702 3.48816 18.5828C3.80072 18.8954 4.22464 19.071 4.66667 19.071H16.3333C16.7754 19.071 17.1993 18.8954 17.5118 18.5828C17.8244 18.2702 18 17.8463 18 17.4043V5.73763M3 5.73763H18M13.8333 9.07096C13.8333 9.95502 13.4821 10.8029 12.857 11.428C12.2319 12.0531 11.3841 12.4043 10.5 12.4043C9.61594 12.4043 8.7681 12.0531 8.14298 11.428C7.51786 10.8029 7.16667 9.95502 7.16667 9.07096" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>          
+            </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.custom-cart-summary-section {
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+}
+.cart-summary-flex {
+  display: flex;
+  flex-wrap: wrap;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+  gap: 32px;
+  background: rgba(255,255,255,0.87);
+  border-radius: 24px;
+  padding: 40px 28px;
+  box-shadow: 0 3px 24px 0 rgba(27,32,50,0.07);
+}
+.cart-summary-left {
+    flex: 1 1 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    min-width: 290px;
+    text-align: center;
+}
+.circle-badge {
+  margin-bottom: 16px;
+}
+.cart-summary-info {
+  font-size: 18px;
+  color: #222;
+  max-width: 320px;
+  letter-spacing: 0;
+  font-family: 'HarmoniaSansW01';
+}
+.cart-summary-right {
+  flex: 1 1 440px;
+  min-width: 320px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.summary-heading {
+    margin-bottom: 16px;
+    color: #000;
+    font-family: 'HarmoniaSansW01';
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    border-bottom: 1px solid #afafad;
+    padding-bottom: 20px;
+    letter-spacing: 0;
+}
+.summary-box {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+    padding: 28px 18px 22px 18px;
+    border: 1px solid #000;
+    margin-top: 30px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  padding-bottom: 7px;
+  letter-spacing: 0;
+      font-family: 'HarmoniaSansW01';
+}
+
+.summary-row .delete-link {
+    color: #FF4343;
+    margin-left: 16px;
+    font-size: 14px;
+    text-decoration: underline;
+}
+.summary-row .summary-price {
+  font-weight: bold;
+        font-family: 'HarmoniaSansW01';
+}
+.installment-box {
+  margin: 22px 0 0 0;
+  border: 1px solid #d9d9d9;
+  border-radius: 13px;
+  padding: 14px 14px 10px 14px;
+  background: #F7F7FB;
+}
+.affirm-logo {
+  display: inline-block;
+  vertical-align: middle;
+  margin-bottom: 10px;
+}
+.installment-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+.installment-title {
+    color: #000;
+    font-family: 'HarmoniaSansW01';
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+.installment-amount {
+    color: #000;
+    font-family: 'HarmoniaSansW01';
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+.installment-wrapper {
+    border-bottom: 3px solid #000000;
+    padding-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    display:none;
+}  
+.installment-desc {
+    color: #2E2A39;
+    font-family: 'HarmoniaSansW01';
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+.payment-methods {
+  display: flex;
+  gap: 8px;
+  margin: 0px 0 8px 0;
+}
+.full-payment-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.full-payment-row {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}  
+.full-price {
+    color: #000;
+    font-family: HarmoniaSansW01;
+    font-size: 34px;
+    font-weight: 700;
+}
+.strike {
+    color: #F00;
+    font-family: HarmoniaSansW01;
+    font-size: 24px;
+    font-weight: 400;
+    text-decoration-line: line-through;
+}
+.or-full {
+    color: #000;
+    font-family: HarmoniaSansW01;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0;
+}  
+span.due-today {
+    color: #2E2A39;
+    font-family: HarmoniaSansW01;
+    font-size: 14px;
+    font-weight: 400;
+}  
+.checkout-btn {
+  width: 100%;
+  background: #191919;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 18px 0;
+  margin-top: 22px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: box-shadow 0.18s;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  font-family: 'HarmoniaSansW01';
+}
+.checkout-btn svg {
+  margin-left: 6px;
+} 
+@media (max-width: 950px) {
+  .cart-summary-flex {
+    flex-direction: column;
+    padding: 28px 8px;
+  }
+  .cart-summary-left,
+  .cart-summary-right {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .cart-summary-right {
+    padding: 0 30px;
+  }
+  .delete-button-wrapper {
+    display: flex;
+    gap: 10px;
+    justify-content:right;
+  }
+  .installment-amount {
+    font-size: 23px;
+    text-wrap-mode: nowrap;
+  }
+}
+@media (max-width: 600px) {
+  .custom-cart-summary-section {
+    padding: 0 !important;
+  }
+  .cart-summary-flex {
+    border-radius: 0;
+    padding: 18px 0;
+    box-shadow: none;
+  }
+  .summary-box {
+    padding: 14px 6px;
+  }
+  .cart-summary-left,
+  .cart-summary-right {
+    gap: 13px;
+  }
+}
+</style>
+{% schema %}
+{
+  "name": "Cart Summary Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_left",
+      "label": "Badge"
+    },
+    {
+      "type": "richtext",
+      "id": "left_description",
+      "label": "Left Descripton"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_logo",
+      "label": "Installment Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_methods",
+      "label": "Payment Methods"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_skip_btn",
+      "label": "Hide Skip Button",
+      "default": true
+    },
+  ],
+  "presets": [
+  {
+    "name": "Cart Summary Section",
+    "settings": {
+      "background_image": "shopify://shop_images/cart-summary-bg.jpg",   // <--- Replace with your uploaded image file handle
+      "padding_top": 48,
+      "padding_bottom": 48,
+      "margin_top": 24,
+      "margin_bottom": 24
+    }
+  }
+]
+}
+{% endschema %}

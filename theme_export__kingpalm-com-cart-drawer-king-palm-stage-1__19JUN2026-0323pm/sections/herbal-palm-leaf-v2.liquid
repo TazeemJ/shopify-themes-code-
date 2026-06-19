@@ -1,0 +1,312 @@
+
+
+<section class="herbal-palm-leaf-top">  
+      <h1>{{ page.title }}</h1>
+      <p>Soothing herbs. Natural leaf. Ready to smoke.</p>
+      <div class="herbal-palm-leaf-slider">
+        {% for block in section.blocks %}
+          {% if block.type == 'slider' %}
+            <a href="{{ block.settings.item_url }}">
+              <figure>
+                <img src="{{ block.settings.item_img | img_url: 'master' }}" alt="{{ block.settings.item_img.alt }}">
+              </figure>
+              <div class="herbal-palm-leaf-slider__title">
+                {{ block.settings.item_title }}
+              </div>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% comment %}
+      <a href="{{ section.settings.url_1 }}" class="btn">buy now</a>
+      {% endcomment %}
+</section>
+<section class="herbal-palm-leaf-banner-1">
+  <div class="container">
+    <div class="row">
+      <div class="holder-banner">
+         <div class="desc">
+            <h2>{{ section.settings.banner_1_title }}</h2>
+            <p>{{ section.settings.banner_1_sub_title }}</p>
+            {{ section.settings.banner_1_text }}
+          </div>
+          <figure><img src="{{ section.settings.banner_1_img | img_url: 'master' }}" alt="{{ section.settings.banner_1_img.alt }}"></figure>
+      </div>     
+    </div>
+  </div>
+</section>
+<section class="herbal-palm-leaf-three-columns">
+  <div class="container">
+    <div class="row">      
+      <div class="holder-banner">
+        <h2><span>{{ section.settings.three_columns_title_color }} </span>{{ section.settings.three_columns_title }}</h2>
+        <div class="holder-col">
+          <div class="col">
+            <figure><img src="{{ section.settings.three_columns_img_1 | img_url: 'master' }}" alt="{{ section.settings.three_columns_img_1.alt }}"></figure>
+            <h3>{{ section.settings.three_columns_title_1 }}</h3>
+          </div>
+          <div class="col">
+            <figure><img src="{{ section.settings.three_columns_img_2 | img_url: 'master' }}" alt="{{ section.settings.three_columns_img_2.alt }}"></figure>
+            <h3>{{ section.settings.three_columns_title_2 }}</h3>
+          </div>
+          <div class="col">
+            <figure><img src="{{ section.settings.three_columns_img_3 | img_url: 'master' }}" alt="{{ section.settings.three_columns_img_3.alt }}"></figure>
+            <h3>{{ section.settings.three_columns_title_3 }}</h3>
+          </div>
+        </div>
+        {% comment %} <a href="{{ section.settings.url_2 }}" class="btn">buy now</a> {% endcomment %}
+      </div>
+    </div>     
+  </div>
+</section>
+<section class="herbal-palm-leaf-banner-2">
+  <div class="container">
+    <div class="row">      
+      <div class="holder-banner">
+        <picture class="banner-bg">
+            <source srcset="{{ section.settings.banner_img | img_url: 'master' }}" media="(min-width: 1200px)">
+            <img  src="{{ section.settings.banner_img_mob | img_url: 'master' }}" alt="{{ section.settings.banner_img.alt }}">
+        </picture>
+        
+        <div class="desc">
+          <h2><span>{{ section.settings.banner_title_color  }}</span> {{ section.settings.banner_title  }}</h2>
+          <p>{{ section.settings.banner_text  }}</p>
+          {% comment %}
+          <a href="{{ section.settings.url_3 }}" class="btn">buy now</a>
+          {% endcomment %}
+        </div>
+      </div>
+    </div>     
+  </div>
+</section>
+<section class="herbal-palm-leaf-banner-img">
+  <div class="container">
+    <div class="row">      
+      <div class="holder-banner">
+        <picture>
+            <source srcset="{{ section.settings.banner_img_img | img_url: 'master' }}" media="(min-width: 1200px)">
+            <img src="{{ section.settings.banner_img_img_mob | img_url: 'master' }}" alt="{{ section.settings.banner_img_img.alt }}">
+        </picture>
+        
+      </div>
+    </div>     
+  </div>
+</section>
+<section class="herbal-palm-leaf-text-and-img">
+  <div class="container">
+    <div class="row">   
+      <div class="holder-banner">
+        <div class="desc">
+          <h2>{{ section.settings.banner_text_img_title }}</h2>
+          <p>{{ section.settings.banner_text_img_text }}</p>
+          {% comment %}
+          <a href="{{ section.settings.url_4 }}" class="btn">buy now</a>
+          {% endcomment %}
+        </div>   
+        <figure>
+          <img src="{{ section.settings.banner_text_img_img | img_url: 'master' }}" alt="{{ section.settings.banner_text_img_img.alt }}">
+        </figure>
+      </div>      
+    </div>     
+  </div>
+</section>
+<script>
+  $(document).ready(function () {
+    $('.herbal-palm-leaf-three-columns .holder-col').slick({
+      centerMode: true,
+      centerPadding: '0',
+      slidesToShow: 3,
+      arrows: false,
+      dots: false,
+      responsive: [        
+        {
+          breakpoint: 767,
+          settings: {
+            centerMode: true,
+            centerPadding: '70px',
+            slidesToShow: 1,
+          }
+        }
+      ]
+    });
+  });
+</script>
+{% schema %}
+{
+  "name": "herbal palm leaf v2",
+  "settings": [   
+        {
+          "type": "header",
+          "content": "banner top"
+        },
+        {
+          "id": "url_1",
+          "type": "url",
+          "label": "banner top url link"
+        },
+        {
+          "type": "header",
+          "content": "banner text and img"
+        },
+        {
+          "id": "banner_1_title",
+          "type": "text",
+          "label": "banner title"
+        },
+        {
+          "id": "banner_1_sub_title",
+          "type": "text",
+          "label": "banner sub title"
+        },
+        {
+          "id": "banner_1_text",
+          "type": "richtext",
+          "label": "banner text"
+        },
+        {
+          "id": "banner_1_img",
+          "type": "image_picker",
+          "label": "banner img"
+        },
+         {
+          "type": "header",
+          "content": "three columns"
+        },
+         {
+          "id": "three_columns_title_color",
+          "type": "text",
+          "label": "three columns title color"
+        },
+         {
+          "id": "three_columns_title",
+          "type": "text",
+          "label": "three columns title"
+        },
+         {
+          "id": "three_columns_img_1",
+          "type": "image_picker",
+          "label": "three columns item img"
+        },
+        {
+          "id": "three_columns_title_1",
+          "type": "text",
+          "label": "three columns item title"
+        },
+         {
+          "id": "three_columns_img_2",
+          "type": "image_picker",
+          "label": "three columns item img"
+        },
+        {
+          "id": "three_columns_title_2",
+          "type": "text",
+          "label": "three columns item title"
+        },
+         {
+          "id": "three_columns_img_3",
+          "type": "image_picker",
+          "label": "three columns item img"
+        },
+        {
+          "id": "three_columns_title_3",
+          "type": "text",
+          "label": "three columns item title"
+        },        
+        {
+          "type": "header",
+          "content": "banner"
+        },
+         {
+          "id": "banner_img",
+          "type": "image_picker",
+          "label": "banner img"
+        },
+        {
+          "id": "banner_img_mob",
+          "type": "image_picker",
+          "label": "banner img mob"
+        },
+        {
+          "id": "banner_title_color",
+          "type": "text",
+          "label": "banner title color"
+        },
+         {
+          "id": "banner_title",
+          "type": "text",
+          "label": "banner title"
+        },
+         {
+          "id": "banner_text",
+          "type": "text",
+          "label": "banner text"
+        },
+        {
+          "id": "url_3",
+          "type": "url",
+          "label": "banner url link"
+        },
+         {
+          "type": "header",
+          "content": "banner img"
+        },
+         {
+          "id": "banner_img_img",
+          "type": "image_picker",
+          "label": "banner img"
+        },
+        {
+          "id": "banner_img_img_mob",
+          "type": "image_picker",
+          "label": "banner img mob"
+        },
+         {
+          "type": "header",
+          "content": "text and img"
+        },
+         {
+          "id": "banner_text_img_img",
+          "type": "image_picker",
+          "label": "banner img"
+        },
+         {
+          "id": "banner_text_img_title",
+          "type": "text",
+          "label": "title"
+        },
+        {
+          "id": "banner_text_img_text",
+          "type": "text",
+          "label": "text"
+        },
+        {
+          "id": "url_4",
+          "type": "url",
+          "label": "url link"
+        }
+  ],
+  "blocks": [
+    {
+      "type": "slider",
+      "name": "slider item",
+      "settings": [
+        {
+          "id": "item_title",
+          "type": "text",
+          "label": "item title"
+        },
+        {
+          "id": "item_url",
+          "type": "url",
+          "label": "item link"
+        },
+        {
+          "id": "item_img",
+          "type": "image_picker",
+          "label": "item img"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

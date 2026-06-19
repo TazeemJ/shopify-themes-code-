@@ -1,0 +1,173 @@
+{%- if has_text -%}
+	<div class="hdt-site-top_nav hdt-site-top_nav_has_text hdt-flex hdt-align-center hdt-justify-end">
+
+		{%- if section.settings.enabled_user -%}
+			<div class="hdt-site-nav_icon hdt-site-nav_user lg:hdt-inline-flex hdt-align-center hdt-hidden">
+				<a class="hdt-inline-flex hdt-align-center hdt-relative" data-no-instant href="{{ routes.account_url }}"{% unless customer or request.page_type contains 'customers'  or settings.login_popup == false %} aria-controls="login-form-popup"{% endunless %}>
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 64 64" fill="currentColor"><path d="M56,64V57.48A8.43,8.43,0,0,0,47.56,49H16.44A8.43,8.43,0,0,0,8,57.48V64H.9V57.48A15.53,15.53,0,0,1,16.44,41.94H47.56A15.53,15.53,0,0,1,63.1,57.48V64Zm-23.47-27a18.66,18.66,0,0,1-13.11-5.43,18.54,18.54,0,0,1,0-26.22A18.53,18.53,0,0,1,51.07,18.51,18.52,18.52,0,0,1,32.54,37.05Zm0-30a11.44,11.44,0,1,0,8.09,3.35A11.36,11.36,0,0,0,32.54,7.07Z"/></svg>
+				  <span class="hdt-icon-text hdt-text-lg hdt-font-medium">{% if customer %}{{ 'customer.account.title' | t }}{% else %}{{ 'customer.account.login' | t }}{% endif %}</span>
+				</a>
+				{% comment %} <a class="hdt-inline-flex hdt-align-center hdt-relative" data-no-instant href="{{ routes.account_url }}"{% unless customer or request.page_type contains 'customers'  or settings.login_popup == false %} aria-controls="login-form-popup"{% endunless %}>
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 64 64" fill="currentColor"><path d="M56,64V57.48A8.43,8.43,0,0,0,47.56,49H16.44A8.43,8.43,0,0,0,8,57.48V64H.9V57.48A15.53,15.53,0,0,1,16.44,41.94H47.56A15.53,15.53,0,0,1,63.1,57.48V64Zm-23.47-27a18.66,18.66,0,0,1-13.11-5.43,18.54,18.54,0,0,1,0-26.22A18.53,18.53,0,0,1,51.07,18.51,18.52,18.52,0,0,1,32.54,37.05Zm0-30a11.44,11.44,0,1,0,8.09,3.35A11.36,11.36,0,0,0,32.54,7.07Z"/></svg>
+				  <span class="hdt-icon-text hdt-text-lg hdt-font-medium">{% if customer %}{{ 'customer.account.title' | t }}{% else %}{{ 'customer.account.login' | t }}{% endif %}</span>
+				</a> {% endcomment %}
+			</div>
+		{%- endif -%}
+		{%- if settings.compare_mode != "0" -%}
+			{%- if section.settings.enabled_compare -%}
+				<div class="hdt-site-nav_icon hdt-site-nav_compare lg:hdt-inline-flex hdt-align-center hdt-hidden">
+					<hdt-compare-a class="hdt-contents">
+					<a href="{{ routes.search_url }}/?view=compare" class="hdt-inline-flex hdt-align-center hdt-relative hdt-has-count-box">
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+						  <path d="M6.59 5.17L1.41 0L0 1.41L5.17 6.58L6.59 5.17ZM10.5 0L12.54 2.04L0 14.59L1.41 16L13.96 3.46L16 5.5V0H10.5ZM10.83 9.41L9.42 10.82L12.55 13.95L10.5 16H16V10.5L13.96 12.54L10.83 9.41Z"/>
+						</svg>
+						<span class="hdt-icon-text hdt-text-lg hdt-font-medium">{{ 'general.compare.compare_text' | t }}</span>
+					</a>
+					</hdt-compare-a>
+				</div>
+			{%- endif -%}
+		{%- endif -%}
+		{%- if settings.wishlist_mode != '0' -%}
+			{%- if section.settings.enabled_wishlist -%}
+				<div class="hdt-site-nav_icon hdt-site-nav_wishlist lg:hdt-inline-flex hdt-align-center hdt-hidden">
+					<hdt-wishlist-a class="hdt-contents">
+					<a href="{{ routes.search_url }}/?view=wishlist" class="hdt-inline-flex hdt-align-center hdt-relative hdt-has-count-box">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewBox="0 0 20 18" fill="currentColor">
+						  <path d="M9.90736 15.2534L9.80926 15.3515L9.70136 15.2534C5.04196 11.0256 1.96185 8.22997 1.96185 5.3951C1.96185 3.43324 3.43324 1.96185 5.3951 1.96185C6.90572 1.96185 8.37711 2.94278 8.897 4.27684H10.7215C11.2414 2.94278 12.7128 1.96185 14.2234 1.96185C16.1853 1.96185 17.6567 3.43324 17.6567 5.3951C17.6567 8.22997 14.5766 11.0256 9.90736 15.2534ZM14.2234 0C12.5166 0 10.8785 0.79455 9.80926 2.04033C8.74005 0.79455 7.10191 0 5.3951 0C2.37384 0 0 2.36403 0 5.3951C0 9.09319 3.33515 12.1243 8.38692 16.7052L9.80926 18L11.2316 16.7052C16.2834 12.1243 19.6185 9.09319 19.6185 5.3951C19.6185 2.36403 17.2447 0 14.2234 0Z"/>
+						</svg>
+						<span class="hdt-icon-text hdt-text-lg hdt-font-medium">{{ 'general.wishlist.wishlist_text' | t }}</span>
+					</a>
+				</hdt-wishlist-a>
+				</div>
+			{%- endif -%}
+		{%- endif -%}
+		<div class="hdt-site-nav_icon hdt-site-nav_search lg:hdt-hidden hdt-inline-flex hdt-align-center">
+			<a href="{{ routes.search_url }}" class="hdt-inline-flex hdt-align-center hdt-relative" aria-controls="drawer-search-form">
+				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+<path d="M15.2291 15.1635L11.2596 11.2574C12.2991 10.128 12.9378 8.63437 12.9378 6.99078C12.9373 3.47483 10.0413 0.625 6.46863 0.625C2.89598 0.625 0 3.47483 0 6.99078C0 10.5067 2.89598 13.3566 6.46863 13.3566C8.01226 13.3566 9.42805 12.8226 10.5401 11.935L14.5251 15.8565C14.7193 16.0478 15.0345 16.0478 15.2287 15.8565C15.4233 15.6653 15.4233 15.3548 15.2291 15.1635ZM6.46863 12.3771C3.44578 12.3771 0.99529 9.96559 0.99529 6.99078C0.99529 4.01596 3.44578 1.60441 6.46863 1.60441C9.4915 1.60441 11.942 4.01596 11.942 6.99078C11.942 9.96559 9.4915 12.3771 6.46863 12.3771Z" fill="black"/>
+</svg>
+			    <span class="header-iicon-txt">Search</span>
+			</a>
+		</div>
+
+		<div class="hdt-site-nav_icon hdt-site-nav_cart hdt-inline-flex hdt-align-center">
+			<a class="hdt-inline-flex hdt-align-center hdt-relative aa hdt-has-count-box" href="{{ routes.cart_url }}"{% if request.page_type != 'cart' %} aria-controls="CartDrawer"{% endif %}>
+				<!--<svg class="lg:hdt-block hdt-hidden" xmlns="http://www.w3.org/2000/svg" width="26" height="29" viewBox="0 0 26 29" fill="currentColor">
+				  <path d="M24.5556 29H1.44444C1.06135 29 0.693954 28.8472 0.423068 28.5753C0.152182 28.3034 0 27.9346 0 27.55V1.45C0 1.06544 0.152182 0.696623 0.423068 0.424695C0.693954 0.152767 1.06135 0 1.44444 0H24.5556C24.9386 0 25.306 0.152767 25.5769 0.424695C25.8478 0.696623 26 1.06544 26 1.45V27.55C26 27.9346 25.8478 28.3034 25.5769 28.5753C25.306 28.8472 24.9386 29 24.5556 29ZM23.1111 26.1V2.9H2.88889V26.1H23.1111ZM8.66667 5.8V8.7C8.66667 9.85369 9.12321 10.9601 9.93587 11.7759C10.7485 12.5917 11.8507 13.05 13 13.05C14.1493 13.05 15.2515 12.5917 16.0641 11.7759C16.8768 10.9601 17.3333 9.85369 17.3333 8.7V5.8H20.2222V8.7C20.2222 10.6228 19.4613 12.4669 18.1069 13.8265C16.7525 15.1862 14.9155 15.95 13 15.95C11.0845 15.95 9.24755 15.1862 7.89312 13.8265C6.53869 12.4669 5.77778 10.6228 5.77778 8.7V5.8H8.66667Z"/>
+				</svg>
+				 <svg class="lg:hdt-hidden hdt-block" xmlns="http://www.w3.org/2000/svg" width="17" height="18" viewBox="0 0 17 18" fill="currentColor">
+					<path d="M15.3 18H0.9C0.661305 18 0.432387 17.9052 0.263604 17.7364C0.0948211 17.5676 0 17.3387 0 17.1V0.9C0 0.661305 0.0948211 0.432387 0.263604 0.263604C0.432387 0.0948211 0.661305 0 0.9 0H15.3C15.5387 0 15.7676 0.0948211 15.9364 0.263604C16.1052 0.432387 16.2 0.661305 16.2 0.9V17.1C16.2 17.3387 16.1052 17.5676 15.9364 17.7364C15.7676 17.9052 15.5387 18 15.3 18ZM14.4 16.2V1.8H1.8V16.2H14.4ZM5.4 3.6V5.4C5.4 6.11608 5.68446 6.80284 6.19081 7.30919C6.69716 7.81554 7.38392 8.1 8.1 8.1C8.81608 8.1 9.50284 7.81554 10.0092 7.30919C10.5155 6.80284 10.8 6.11608 10.8 5.4V3.6H12.6V5.4C12.6 6.59347 12.1259 7.73807 11.282 8.58198C10.4381 9.42589 9.29347 9.9 8.1 9.9C6.90653 9.9 5.76193 9.42589 4.91802 8.58198C4.07411 7.73807 3.6 6.59347 3.6 5.4V3.6H5.4Z"/>
+				</svg> -->
+                <!-- <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                  <path d="M2.22095 2.22083H4.38761L7.26928 15.6758C7.37499 16.1686 7.64917 16.6091 8.04463 16.9215C8.4401 17.2339 8.9321 17.3987 9.43595 17.3875H20.0309C20.5241 17.3867 21.0021 17.2177 21.3862 16.9085C21.7703 16.5992 22.0374 16.1682 22.1434 15.6867L23.9309 7.63749H5.54678M9.75011 22.75C9.75011 23.3483 9.26509 23.8333 8.66678 23.8333C8.06847 23.8333 7.58345 23.3483 7.58345 22.75C7.58345 22.1517 8.06847 21.6667 8.66678 21.6667C9.26509 21.6667 9.75011 22.1517 9.75011 22.75ZM21.6668 22.75C21.6668 23.3483 21.1818 23.8333 20.5834 23.8333C19.9851 23.8333 19.5001 23.3483 19.5001 22.75C19.5001 22.1517 19.9851 21.6667 20.5834 21.6667C21.1818 21.6667 21.6668 22.1517 21.6668 22.75Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg> -->
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_30326_7440)">
+                <path d="M1.70825 1.70837H3.37492L5.59159 12.0584C5.6729 12.4374 5.88381 12.7763 6.18801 13.0166C6.49221 13.2569 6.87067 13.3837 7.25825 13.375H15.4083C15.7876 13.3744 16.1553 13.2444 16.4508 13.0066C16.7462 12.7687 16.9517 12.4371 17.0333 12.0667L18.4083 5.87504H4.26659M7.49992 17.5C7.49992 17.9603 7.12682 18.3334 6.66659 18.3334C6.20635 18.3334 5.83325 17.9603 5.83325 17.5C5.83325 17.0398 6.20635 16.6667 6.66659 16.6667C7.12682 16.6667 7.49992 17.0398 7.49992 17.5ZM16.6666 17.5C16.6666 17.9603 16.2935 18.3334 15.8333 18.3334C15.373 18.3334 14.9999 17.9603 14.9999 17.5C14.9999 17.0398 15.373 16.6667 15.8333 16.6667C16.2935 16.6667 16.6666 17.0398 16.6666 17.5Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_30326_7440">
+                <rect width="20" height="20" fill="white"/>
+                </clipPath>
+                </defs>
+                </svg>
+
+				<hdt-cart-count class="hdt-count-box hdt-absolute">{{ cart.item_count }}</hdt-cart-count>
+				<span class="header-iicon-txt">Cart</span>
+			</a>
+		</div>
+                      <div class="doubly-wrapper"></div>
+	</div>
+{%- else -%}
+	<div class="hdt-site-top_nav aa hdt-flex hdt-align-center hdt-justify-end">
+		{%- if section.settings.enabled_store_locator -%}
+			<div class="hdt-site-nav_icon store-locator-nav-itm hdt-site-nav_user lg:hdt-inline-flex md:hdt-inline-flex hdt-align-center hdt-hidden">
+				<a class="hdt-inline-flex hdt-align-center hdt-relative"  href="{{ section.settings.store_locator_link }}">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 15 21" fill="none">
+						<path d="M7.38809 0.25C3.31421 0.25 0 3.56421 0 7.63809C0 8.97925 0.601478 10.4217 0.626684 10.4825C0.820947 10.9436 1.20426 11.6598 1.48066 12.0796L6.54628 19.755C6.75359 20.0696 7.06041 20.25 7.38809 20.25C7.71578 20.25 8.0226 20.0696 8.2299 19.7554L13.296 12.0796C13.5728 11.6598 13.9557 10.9436 14.1499 10.4825C14.1751 10.4221 14.7762 8.97968 14.7762 7.63809C14.7762 3.56421 11.462 0.25 7.38809 0.25ZM13.3485 10.1453C13.1751 10.5586 12.8183 11.2248 12.5702 11.6012L7.50413 19.2769C7.40417 19.4286 7.37245 19.4286 7.27249 19.2769L2.20643 11.6012C1.95828 11.2248 1.60148 10.5581 1.42807 10.1448C1.42069 10.127 0.869187 8.79933 0.869187 7.63809C0.869187 4.04357 3.79357 1.11919 7.38809 1.11919C10.9826 1.11919 13.907 4.04357 13.907 7.63809C13.907 8.80106 13.3542 10.1322 13.3485 10.1453Z" fill="#313030"/>
+						<path d="M7.38809 3.72717C5.2312 3.72717 3.47675 5.48206 3.47675 7.63852C3.47675 9.79497 5.2312 11.5499 7.38809 11.5499C9.54498 11.5499 11.2994 9.79497 11.2994 7.63852C11.2994 5.48206 9.54498 3.72717 7.38809 3.72717ZM7.38809 10.6807C5.71099 10.6807 4.34593 9.31605 4.34593 7.63852C4.34593 5.96098 5.71099 4.59636 7.38809 4.59636C9.06519 4.59636 10.4302 5.96098 10.4302 7.63852C10.4302 9.31605 9.06519 10.6807 7.38809 10.6807Z" fill="#313030"/>
+					</svg>
+					<span class="header-iicon-txt">Store Locator</span>
+				</a>
+			</div>
+		{%- endif -%}
+
+		
+		<div class="hdt-site-nav_icon hdt-site-nav_search hdt-inline-flex hdt-align-center">
+			<a href="{{ routes.search_url }}" class="hdt-inline-flex hdt-align-center hdt-relative" aria-controls="drawer-search-form">
+				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+<path d="M15.2291 15.1635L11.2596 11.2574C12.2991 10.128 12.9378 8.63437 12.9378 6.99078C12.9373 3.47483 10.0413 0.625 6.46863 0.625C2.89598 0.625 0 3.47483 0 6.99078C0 10.5067 2.89598 13.3566 6.46863 13.3566C8.01226 13.3566 9.42805 12.8226 10.5401 11.935L14.5251 15.8565C14.7193 16.0478 15.0345 16.0478 15.2287 15.8565C15.4233 15.6653 15.4233 15.3548 15.2291 15.1635ZM6.46863 12.3771C3.44578 12.3771 0.99529 9.96559 0.99529 6.99078C0.99529 4.01596 3.44578 1.60441 6.46863 1.60441C9.4915 1.60441 11.942 4.01596 11.942 6.99078C11.942 9.96559 9.4915 12.3771 6.46863 12.3771Z" fill="black"/>
+</svg>
+			    <span class="header-iicon-txt">Search</span>
+			</a>
+		</div>
+		{%- if section.settings.enabled_user -%}
+			<div class="hdt-site-nav_icon hdt-site-nav_user lg:hdt-inline-flex md:hdt-inline-flex hdt-align-center hdt-hidden">
+				<a class="hdt-inline-flex hdt-align-center hdt-relative" data-no-instant href="{{ routes.account_url }}"{% unless customer or request.page_type contains 'customers' or settings.login_popup == false %} aria-controls="login-form-popup"{% endunless %}>
+					<svg xmlns="http://www.w3.org/2000/svg" width="15" height="18" viewBox="0 0 15 18" fill="none">
+<path d="M7.49994 8.4375C5.31244 8.4375 3.51556 6.64062 3.51556 4.45312C3.51556 2.26562 5.31244 0.46875 7.49994 0.46875C9.68744 0.46875 11.4843 2.26562 11.4843 4.45312C11.4843 6.64062 9.68744 8.4375 7.49994 8.4375ZM7.49994 1.40625C5.78119 1.40625 4.45306 2.73437 4.45306 4.45312C4.45306 6.17187 5.78119 7.5 7.49994 7.5C9.21869 7.5 10.5468 6.17187 10.5468 4.45312C10.5468 2.73437 9.21869 1.40625 7.49994 1.40625Z" fill="black"/>
+<path d="M12.9687 17.0312H2.03125C0.9375 17.0312 0 16.0938 0 15C0 12.1875 2.34375 9.84375 5.15625 9.84375H9.84375C12.6562 9.84375 15 12.1875 15 15C15 16.0938 14.0625 17.0312 12.9687 17.0312ZM5.15625 10.7813C2.8125 10.7813 0.9375 12.6562 0.9375 15C0.9375 15.625 1.40625 16.0937 2.03125 16.0937H12.9687C13.5937 16.0937 14.0625 15.625 14.0625 15C14.0625 12.6562 12.1875 10.7813 9.84375 10.7813H5.15625Z" fill="black"/>
+</svg>
+				   <span class="header-iicon-txt">Account</span>
+				</a>
+			</div>
+		{%- endif -%}
+		{%- if settings.compare_mode != "0" -%}
+			{%- if section.settings.enabled_compare -%}
+				<div class="hdt-site-nav_icon hdt-site-nav_compare lg:hdt-inline-flex md:hdt-inline-flex hdt-align-center hdt-hidden">
+					<hdt-compare-a class="hdt-contents">
+					<a href="{{ routes.search_url }}/?view=compare" class="hdt-inline-flex hdt-align-center hdt-relative hdt-has-count-box">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+						  <path d="M7.41375 5.81625L1.58625 0L0 1.58625L5.81625 7.4025L7.41375 5.81625ZM11.8125 0L14.1075 2.295L0 16.4137L1.58625 18L15.705 3.8925L18 6.1875V0H11.8125ZM12.1838 10.5863L10.5975 12.1725L14.1187 15.6938L11.8125 18H18V11.8125L15.705 14.1075L12.1838 10.5863Z" fill="currentColor"/>
+						</svg>
+					</a>
+					</hdt-compare-a>
+				</div>
+			{%- endif -%}
+		{%- endif -%}
+		{%- if settings.wishlist_mode != '0' -%}
+			{%- if section.settings.enabled_wishlist -%}
+				<div class="hdt-site-nav_icon hdt-site-nav_wishlist lg:hdt-inline-flex md:hdt-inline-flex hdt-align-center hdt-hidden">
+					<hdt-wishlist-a class="hdt-contents">
+					<a href="{{ routes.search_url }}/?view=wishlist" class="hdt-inline-flex hdt-align-center hdt-relative hdt-has-count-box">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewBox="0 0 20 18" fill="currentColor">
+						  <path d="M9.90736 15.2534L9.80926 15.3515L9.70136 15.2534C5.04196 11.0256 1.96185 8.22997 1.96185 5.3951C1.96185 3.43324 3.43324 1.96185 5.3951 1.96185C6.90572 1.96185 8.37711 2.94278 8.897 4.27684H10.7215C11.2414 2.94278 12.7128 1.96185 14.2234 1.96185C16.1853 1.96185 17.6567 3.43324 17.6567 5.3951C17.6567 8.22997 14.5766 11.0256 9.90736 15.2534ZM14.2234 0C12.5166 0 10.8785 0.79455 9.80926 2.04033C8.74005 0.79455 7.10191 0 5.3951 0C2.37384 0 0 2.36403 0 5.3951C0 9.09319 3.33515 12.1243 8.38692 16.7052L9.80926 18L11.2316 16.7052C16.2834 12.1243 19.6185 9.09319 19.6185 5.3951C19.6185 2.36403 17.2447 0 14.2234 0Z"/>
+						</svg>
+						<hdt-wishlist-count class="hdt-count-box hdt-absolute">0</hdt-wishlist-count>
+					</a>
+					</hdt-wishlist-a>
+				</div>
+			{%- endif -%}
+		{%- endif -%}
+		<div class="hdt-site-nav_icon hdt-site-nav_cart hdt-inline-flex hdt-align-center">
+			<a class="hdt-inline-flex hdt-align-center hdt-relative hdt-has-count-box" href="{{ routes.cart_url }}" data-no-instant {%- if request.page_type != 'cart' %} aria-controls="CartDrawer"{% endif %}>
+				<!-- <svg xmlns="http://www.w3.org/2000/svg" width="17" height="18" viewBox="0 0 17 18" fill="currentColor">
+					<path d="M15.3 18H0.9C0.661305 18 0.432387 17.9052 0.263604 17.7364C0.0948211 17.5676 0 17.3387 0 17.1V0.9C0 0.661305 0.0948211 0.432387 0.263604 0.263604C0.432387 0.0948211 0.661305 0 0.9 0H15.3C15.5387 0 15.7676 0.0948211 15.9364 0.263604C16.1052 0.432387 16.2 0.661305 16.2 0.9V17.1C16.2 17.3387 16.1052 17.5676 15.9364 17.7364C15.7676 17.9052 15.5387 18 15.3 18ZM14.4 16.2V1.8H1.8V16.2H14.4ZM5.4 3.6V5.4C5.4 6.11608 5.68446 6.80284 6.19081 7.30919C6.69716 7.81554 7.38392 8.1 8.1 8.1C8.81608 8.1 9.50284 7.81554 10.0092 7.30919C10.5155 6.80284 10.8 6.11608 10.8 5.4V3.6H12.6V5.4C12.6 6.59347 12.1259 7.73807 11.282 8.58198C10.4381 9.42589 9.29347 9.9 8.1 9.9C6.90653 9.9 5.76193 9.42589 4.91802 8.58198C4.07411 7.73807 3.6 6.59347 3.6 5.4V3.6H5.4Z"/>
+				</svg> -->
+                 <!-- <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" fill="none">
+                  <path d="M2.22095 2.22083H4.38761L7.26928 15.6758C7.37499 16.1686 7.64917 16.6091 8.04463 16.9215C8.4401 17.2339 8.9321 17.3987 9.43595 17.3875H20.0309C20.5241 17.3867 21.0021 17.2177 21.3862 16.9085C21.7703 16.5992 22.0374 16.1682 22.1434 15.6867L23.9309 7.63749H5.54678M9.75011 22.75C9.75011 23.3483 9.26509 23.8333 8.66678 23.8333C8.06847 23.8333 7.58345 23.3483 7.58345 22.75C7.58345 22.1517 8.06847 21.6667 8.66678 21.6667C9.26509 21.6667 9.75011 22.1517 9.75011 22.75ZM21.6668 22.75C21.6668 23.3483 21.1818 23.8333 20.5834 23.8333C19.9851 23.8333 19.5001 23.3483 19.5001 22.75C19.5001 22.1517 19.9851 21.6667 20.5834 21.6667C21.1818 21.6667 21.6668 22.1517 21.6668 22.75Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg> -->
+                {% comment %} <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_30326_7440)">
+                <path d="M1.70825 1.70837H3.37492L5.59159 12.0584C5.6729 12.4374 5.88381 12.7763 6.18801 13.0166C6.49221 13.2569 6.87067 13.3837 7.25825 13.375H15.4083C15.7876 13.3744 16.1553 13.2444 16.4508 13.0066C16.7462 12.7687 16.9517 12.4371 17.0333 12.0667L18.4083 5.87504H4.26659M7.49992 17.5C7.49992 17.9603 7.12682 18.3334 6.66659 18.3334C6.20635 18.3334 5.83325 17.9603 5.83325 17.5C5.83325 17.0398 6.20635 16.6667 6.66659 16.6667C7.12682 16.6667 7.49992 17.0398 7.49992 17.5ZM16.6666 17.5C16.6666 17.9603 16.2935 18.3334 15.8333 18.3334C15.373 18.3334 14.9999 17.9603 14.9999 17.5C14.9999 17.0398 15.373 16.6667 15.8333 16.6667C16.2935 16.6667 16.6666 17.0398 16.6666 17.5Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_30326_7440">
+                <rect width="20" height="20" fill="white"/>
+                </clipPath>
+                </defs>
+                </svg> {% endcomment %}
+
+				<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+<path d="M5.89069 14.9774C4.82594 14.9774 3.96283 15.8406 3.96283 16.9053C3.96283 17.97 4.82598 18.8331 5.89069 18.8331C6.95544 18.8331 7.81854 17.97 7.81854 16.9053C7.81859 15.8406 6.95544 14.9774 5.89069 14.9774ZM5.89069 17.9763C5.29917 17.9763 4.81966 17.4968 4.81966 16.9053C4.81966 16.3138 5.29917 15.8343 5.89069 15.8343C6.48221 15.8343 6.96171 16.3138 6.96171 16.9053C6.96175 17.4968 6.48221 17.9763 5.89069 17.9763Z" fill="black"/>
+<path d="M14.0306 14.9774C12.9659 14.9774 12.1028 15.8406 12.1028 16.9053C12.1028 17.97 12.9659 18.8331 14.0306 18.8331C15.0954 18.8331 15.9585 17.97 15.9585 16.9053C15.9585 15.8406 15.0954 14.9774 14.0306 14.9774ZM14.0306 17.9763C13.4391 17.9763 12.9596 17.4968 12.9596 16.9053C12.9596 16.3138 13.4391 15.8343 14.0306 15.8343C14.6222 15.8343 15.1017 16.3138 15.1017 16.9053C15.1017 17.4968 14.6222 17.9763 14.0306 17.9763Z" fill="black"/>
+<path d="M18.3791 3.73151C18.2898 3.63405 18.1678 3.57304 18.0363 3.56013L4.09139 3.36734L3.70582 2.18918C3.43419 1.4016 2.69666 0.869899 1.86361 0.861084H0.428417C0.191802 0.861084 0 1.05289 0 1.2895C0 1.52612 0.191802 1.71792 0.428417 1.71792H1.86361C2.32942 1.72821 2.73959 2.02731 2.89183 2.46766L5.61227 10.6718L5.39808 11.1645C5.15917 11.7806 5.23092 12.474 5.59087 13.0281C5.94737 13.5724 6.54713 13.9082 7.19744 13.9278H15.5302C15.7668 13.9278 15.9586 13.736 15.9586 13.4994C15.9586 13.2628 15.7668 13.071 15.5302 13.071H7.1974C6.83016 13.0618 6.49211 12.8686 6.29772 12.5569C6.10551 12.2489 6.06603 11.8696 6.19063 11.5286L6.36201 11.1431L15.3802 10.2005C16.3708 10.0914 17.1856 9.37097 17.4152 8.40117L18.4434 4.0956C18.4897 3.97161 18.4651 3.83217 18.3791 3.73151ZM16.5797 8.20843C16.4407 8.83271 15.9106 9.29319 15.2731 9.34374L6.36201 10.2648L4.36987 4.22418L17.5008 4.41696L16.5797 8.20843Z" fill="black"/>
+</svg>
+
+				<hdt-cart-count class="hdt-count-box hdt-absolute">{{ cart.item_count }}</hdt-cart-count>
+				<span class="header-iicon-txt">Cart</span>
+			</a>
+		</div>
+                      <div class="doubly-wrapper"></div>
+	</div>
+{%- endif -%}

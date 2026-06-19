@@ -1,0 +1,485 @@
+{%- comment -%}
+  Renders product media list.
+  Accepts:
+  - product: {Object} product object.
+  - class: {String} a class list
+  - un_no_pick
+  - selected_variant
+
+  Usage:
+  {%- render 'product-media' -%}
+{%- endcomment -%}
+
+{%- liquid
+  #assign selected_variant = product.selected_or_first_available_variant
+  assign selected_variant_featured_media = selected_variant.featured_media
+  assign group_media_obj = product.metafields.theme.group_media_obj.value
+  assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
+  assign desktop_media_layout = section.settings.desktop_media_layout
+  assign mobile_media_layout = section.settings.mobile_media_layout
+  if product.media.size < 1
+    assign desktop_media_layout = 'no_media_size'
+  elsif product.media.size == 1
+    assign desktop_media_layout = 'one_media_size'
+  endif
+  if desktop_media_layout == '2_columns'
+    assign desktop_columns = 2
+  else
+    assign desktop_columns = 1
+  endif
+  if mobile_media_layout == '2_columns'
+    assign mobile_columns = 2
+  else
+    assign mobile_columns = 1
+  endif
+  if section.settings.image != blank
+    assign desktop_media_layout = 'no_media_size'
+  endif
+  assign media_width = section.settings.media_width | divided_by: 100.0
+  assign models = product.media | where: 'media_type', 'model'
+  assign first_3d_model = models | first
+-%}
+
+{%- capture sizes -%}
+  (min-width: 1150px) {{ settings.page_width | minus: 100 | times: media_width | divided_by: desktop_columns | round }}px, (min-width: 768px) calc((100vw - 10rem) / 2), calc(100vw / {{ mobile_columns }} - 4rem)
+{%- endcapture -%}
+
+{%- if first_3d_model -%}
+<link rel="stylesheet" href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css" media="print" onload="this.media='all'; this.onload = null">
+{%- endif -%}
+
+<hdt-product-media section-id="{{ section.id }}" class="hdt-product-media hdt-product-media__layout-{{ desktop_media_layout }} hdt-mobile-media-layout--{{ mobile_media_layout }}" form="{{ product_form_id }}"{% if section.settings.enable_media_autoplay %} autoplay-media{% endif %}{% if variant_images.size > 0 and product.images.size > 1 and section.settings.use_select_varaint_change_media %} update-when-variant-change{% endif %} image-zoom="{{ section.settings.image_zoom }}" max-zoom="{{ section.settings.max_zoom_lightbox }}" zoom-options='{"type": "{{ section.settings.image_zoom_type }}","magnify": {{ section.settings.zoom_level }}}'{% if group_media_obj.size > 0 %} can-has-media-group{% endif %}>
+  {%- case desktop_media_layout -%}
+    {%- when 'no_media_size' -%}
+      {%- assign image = section.settings.image | default: settings.placeholder_img -%}
+      {%- if image != blank -%}
+        <div class="hdt-product-media__main hdt-ratio--{{ section.settings.image_ratio }}{% unless section.settings.image_size %} hdt-ratio--contain{% endunless %}">
+          <div class="hdt-ratio hdt-product__media" style="{% if section.settings.image_ratio == 'adapt_image' %}--aspect-ratioapt:{{ image.aspect_ratio }};{% endif %}--mw-media:{{ image.width }}px">
+            {{ image | image_url: width: image.width | image_tag: sizes: sizes, widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946', hdt-el: '' }}
+          </div>
+        </div>
+      {%- endif -%}
+    {%- when 'one_media_size' -%}
+      <div class="hdt-product-media__main hdt-ratio--{{ section.settings.image_ratio }}{% unless section.settings.image_size %} hdt-ratio--contain{% endunless %}">
+        {%- render 'media', product: product, media: product.media.first, lazy_load: false, sizes: sizes -%}
+      </div>
+
+    {%- when 'thumbnail_bottom' or 'thumbnail_left' or 'thumbnail_right' or 'without_thumbnails' -%}
+      <div class="hdt-product-media__main">
+        <hdt-slider id="slider-{{ section.id }}-{{ product.id }}" aria-controls="slider-thumb-{{ section.id }}-{{ product.id }}" autoheight class="hdt-slider hdt-slider-parent hdt-relative hdt-ratio--{{ section.settings.image_ratio }}{% unless section.settings.image_size %} hdt-ratio--contain{% endunless %} {% if section.settings.navUI %} hdt-slider-has-nav hdt-nav-btns-{{ section.settings.nav_des }} hdt-nav-middle_in{% endif %}" config='{
+    "autoHeight": true,
+    "slidesToScroll": 1,
+    "watchDrag": "onlyTypeImage",
+    "navUI": true,
+    "dotUI": true,
+    "slides": ".hdt-slider__slide:not([hidden])",
+    "startIndex": 0
+  }'>
+          <div class="hdt-slider__viewport">
+            <div class="hdt-slider__container">
+                {%- liquid
+                  for media in product.media
+                    assign lazy_load = false
+                    if media.position > 1
+                      assign lazy_load = true
+                    endif
+                    render 'media', product: product, media: media, selected_variant: selected_variant, un_no_pick: un_no_pick, position: media.position, group_media_obj: group_media_obj, variant_images: variant_images, class: 'hdt-slider__slide', autoplay: section.settings.enable_media_autoplay, loop: section.settings.enable_video_looping, lazy_load: lazy_load, sizes: sizes
+                  endfor
+                -%}
+            </div>
+          </div> 
+          {%- if section.settings.navUI -%}
+            <button class="hdt-slider__button hdt-slider-nav hdt-slider-btn_{{ section.settings.nav_des }} hdt-inline-flex hdt-align-center hdt-justify-center hdt-slider__button--prev hdt-absolute" type="button" aria-controls="slider-{{ section.id }}-{{ product.id }}" name="previous">
+              {%- if section.settings.nav_des != "simple" -%}
+                <svg xmlns="http://www.w3.org/2000/svg" width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M5.5 11L0 5.5L5.5 0L6.47625 0.97625L1.9525 5.5L6.47625 10.0238L5.5 11Z" fill="currentColor"/></svg>
+              {%- else -%}
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="14" viewBox="0 0 19 14" fill="none"><path d="M7.00033 14L8.63366 12.3083L4.49199 8.16667H18.667V5.83333H4.49199L8.63366 1.69167L7.00033 0L0.000326157 7L7.00033 14Z" fill="currentColor"/></svg>
+              {%- endif -%}
+            </button>
+            <button class="hdt-slider__button hdt-slider-nav hdt-slider-btn_{{ section.settings.nav_des }} hdt-inline-flex hdt-align-center hdt-justify-center hdt-slider__button--next hdt-absolute" type="button" aria-controls="slider-{{ section.id }}-{{ product.id }}" name="next">
+              {%- if section.settings.nav_des != "simple" -%}
+                <svg xmlns="http://www.w3.org/2000/svg" width="7" height="11" viewBox="0 0 7 11" fill="none"><path d="M1.5 11L7 5.5L1.5 0L0.52375 0.97625L5.0475 5.5L0.52375 10.0238L1.5 11Z" fill="currentColor"/></svg>
+              {%- else -%}
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="14" viewBox="0 0 19 14" fill="none"><path d="M11.6667 14L10.0333 12.3083L14.175 8.16667H0V5.83333H14.175L10.0333 1.69167L11.6667 0L18.6667 7L11.6667 14Z" fill="currentColor"/></svg>
+              {%- endif -%}
+            </button>
+          {%- endif -%}
+    {% if section.settings.show_slider_dots %}
+    <div hdt-slider-dots
+  aria-controls="slider-{{ section.id }}-{{ product.id }}"
+  class="my-slider-dots"></div>
+      {% endif %}
+        </hdt-slider>
+             
+
+      </div>
+      <div class="hdt-product-media__thumb hdt-text-center">
+        <hdt-slider-thumb {% if section.settings.enable_thumb_efect %} stagger {% endif %} id="slider-thumb-{{ section.id }}-{{ product.id }}"
+          aria-controls="slider-{{ section.id }}-{{ product.id }}"
+          autoheight class="hdt-slider hdt-ratio--{{ section.settings.image_ratio }}{% unless section.settings.image_size %} hdt-ratio--contain{% endunless %} hdt-slides-5 hdt-slide-spacing-10{% if mobile_media_layout != 'thumbnails' %} hdt-hidden lg:hdt-block{% endif %}"         config='{ 
+          "active": {% if mobile_media_layout != "thumbnails" %}false{% else %}true{% endif %},
+          "autoHeight": false,
+          "classNames": false,
+          "dragFree": false,
+          "slidesToScroll": 1,
+          "align": "center",
+          "axis": "x",
+          "slides": ".hdt-slider__slide:not([hidden])",
+          "startIndex": 0
+          {% if desktop_media_layout contains "thumbnail" %}
+            , "breakpoints": {
+                "(min-width: 1150px)": { 
+                  "active": true
+                  {% if desktop_media_layout == "thumbnail_left" or desktop_media_layout == "thumbnail_right" %}
+                    , "axis": "y",
+                    "watchSlides": false
+                  {% endif %}
+                }
+              }
+          {% endif %}
+        }'
+        >
+          <div class="hdt-slider__viewport">
+            <div class="hdt-slider__container">
+                {%- liquid
+                  for media in product.media
+                    render 'media-thumb', product: product, media: media, selected_variant: selected_variant, un_no_pick: un_no_pick, group_media_obj: group_media_obj, variant_images: variant_images, class: 'hdt-slider__slide', autoplay: section.settings.enable_media_autoplay, loop: section.settings.enable_video_looping, lazy_load: lazy_load
+                  endfor
+                -%}
+            </div>
+          </div>
+        </hdt-slider-thumb>
+        {%- if mobile_media_layout != 'thumbnails' -%}
+          <hdt-slider-counter class="hdt-slider-counter hdt-slider-fraction hdt-inline-flex hdt-align-center lg:hdt-hidden" slider="slider-{{ section.id }}-{{ product.id }}">
+            <button disabled name="previous" aria-controls="slider-{{ section.id }}-{{ product.id }}" class="no-js-hidden">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path></svg>
+            </button>
+            <span>
+              <span update-current class="hdt-slider-counter--current">1</span>
+              <span aria-hidden="true"> / </span>
+              <span class="sr-only">{{ 'general.slider.of' | t }}</span>
+              <span update-total class="hdt-slider-counter--total">{{ product.media.size }}</span>
+            </span>
+            <button disabled name="next" aria-controls="slider-{{ section.id }}-{{ product.id }}" class="no-js-hidden">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path></svg>
+            </button>
+          </hdt-slider-counter>
+        {%- endif -%}
+      </div>
+
+    {%- else -%}
+      <div class="hdt-product-media__main">
+        <hdt-slider id="slider-{{ section.id }}-{{ product.id }}" aria-controls="slider-thumb-{{ section.id }}-{{ product.id }}" autoheight class="hdt-slider hdt-ratio--{{ section.settings.image_ratio }}{% unless section.settings.image_size %} hdt-ratio--contain{% endunless %}" config='{ "active": true, "autoHeight": true, "slidesToScroll": 1, "watchDrag": "onlyTypeImage", "slides": ".hdt-slider__slide:not([hidden])", "navUI": true{% unless group_media_obj.size > 0 %}, "startIndex": {% if section.settings.show_first_media or un_no_pick == false %}0{% else %}{{ selected_variant_featured_media.position | default: 1 | minus: 1 }}{% endif %}{% endunless %}, "breakpoints": { "(min-width: 1150px)": { "active": false } } }'>
+          <div class="hdt-slider__viewport">
+            <div class="hdt-slider__container">
+                {%- liquid
+                 for media in product.media limit: 4
+                   assign lazy_load = false
+                   if media.position > 1
+                     assign lazy_load = true
+                   endif
+                   render 'media', product: product, media: media, selected_variant: selected_variant, un_no_pick: un_no_pick, position: media.position, group_media_obj: group_media_obj, variant_images: variant_images, class: 'hdt-slider__slide', autoplay: section.settings.enable_media_autoplay, loop: section.settings.enable_video_looping, lazy_load: lazy_load, sizes: sizes
+                 endfor
+                -%}
+            </div>
+          </div>
+        </hdt-slider>
+        {% if section.settings.show_slider_dots %}
+        <div hdt-slider-dots aria-controls="Slider-{{ section.id }}" class="my-slider-dots"></div>
+        {% endif %}
+        <hdt-slider-counter slider="Slider-{{ section.id }}">
+          <span update-current></span> / <span update-total></span>
+        </hdt-slider-counter>
+      </div>
+      <div class="hdt-product-media__thumb hdt-text-center lg:hdt-hidden">
+        {%- if mobile_media_layout == 'thumbnails' -%}
+          <hdt-slider-thumb {% if section.settings.enable_thumb_efect %} stagger {% endif %} id="slider-thumb-{{ section.id }}-{{ product.id }}" aria-controls="slider-{{ section.id }}-{{ product.id }}" autoheight class="hdt-slider hdt-ratio--{{ section.settings.image_ratio }}{% unless section.settings.image_size %} hdt-ratio--contain{% endunless %} hdt-slides-5 hdt-slide-spacing-10" config='{ "active": true, "autoHeight": false, "classNames": false, "containScroll": "trimSnaps", "dragFree": false, "slidesToScroll": 1, "align": "center", "axis": "x", "slides": ".hdt-slider__slide:not([hidden])", "breakpoints": { "(min-width: 1150px)": { "active": false } } }'>
+            <div class="hdt-slider__viewport">
+              <div class="hdt-slider__container">
+                  {%- liquid
+                    for media in product.media
+                      render 'media-thumb', product: product, media: media, selected_variant: selected_variant, un_no_pick: un_no_pick, group_media_obj: group_media_obj, variant_images: variant_images, class: 'hdt-slider__slide', autoplay: section.settings.enable_media_autoplay, loop: section.settings.enable_video_looping, lazy_load: lazy_load
+                    endfor
+                  -%}
+              </div>
+            </div>
+          </hdt-slider-thumb>
+        {%- else -%}
+        <hdt-slider-counter class="hdt-slider-counter hdt-slider-fraction hdt-inline-flex hdt-align-center" slider="slider-{{ section.id }}-{{ product.id }}">
+          <button disabled name="previous" aria-controls="slider-{{ section.id }}-{{ product.id }}" class="no-js-hidden">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path></svg>
+          </button>
+          <span>
+            <span update-current class="hdt-slider-counter--current">1</span>
+            <span aria-hidden="true"> / </span>
+            <span class="sr-only">{{ 'general.slider.of' | t }}</span>
+            <span update-total class="hdt-slider-counter--total">{{ product.media.size }}</span>
+          </span>
+          <button disabled name="next" aria-controls="slider-{{ section.id }}-{{ product.id }}" class="no-js-hidden">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path></svg>
+          </button>
+        </hdt-slider-counter>
+        {%- endif -%}
+      </div>
+
+  {%- endcase -%}
+
+{% if section.settings.show_three_image_design %}
+  <div class="products-image-other onlydeskop">
+    {% for media in product.media limit:4 %}
+      {% if media.media_type == 'image' and forloop.index > 1 %}
+        <img
+          src="{{ media | img_url: 'master' }}"
+          alt="{{ media.alt | escape }}"
+          {% if forloop.index == 2 %}
+            class="bigimage"
+          {% endif %}
+        >
+      {% endif %}
+    {% endfor %}
+  </div>
+<style>
+    .products-image-other {
+      display: grid;
+      grid-template-columns: repeat(2, 2fr);
+      gap: 25px;
+  }
+  .products-image-other img {
+     border-radius: 14px;
+        width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+   }
+  img.bigimage {
+    grid-column: span 2;
+    grid-row: span 1;
+    height: 348px;
+    object-fit: cover;
+    width: 100%;
+    object-position: center;
+  }
+    hdt-slider-thumb {
+      display: none !important;
+  }
+@media (max-width:768px){
+  .products-image-other.onlydeskop {
+      display: none;
+  }
+  .hdt-slider-fraction button[name="next"] {
+    right: 0;
+  }
+  .hdt-slider-fraction button[name="previous"] {
+      left: 0;
+  }
+  .hdt-slider-fraction button {
+      position: absolute;
+      top: 30%;
+      z-index: 9;
+      background: #ffffff;
+      border-radius: 50%;
+            border: 1px solid #ececec;
+  }
+  .hdt-slider-fraction.hdt-slider-counter>span {
+    display: none;
+  }
+}
+</style>
+{% endif %}
+
+{% if section.settings.cs_media_images != blank %}
+  <div class="cs-media-image onlydeskop">
+    {% if section.settings.cs_media_images != blank %}
+      <img src="{{ section.settings.cs_media_images | img_url: 'master' }}" class="cs-media">
+    {% endif %}
+    {% if section.settings.cs_media_images2 != blank %}
+      <img src="{{ section.settings.cs_media_images2 | img_url: 'master' }}" class="cs-media">
+    {% endif %}
+   {% if section.settings.cs_media_images3 != blank %}
+      <img src="{{ section.settings.cs_media_images3 | img_url: 'master' }}" class="cs-media">
+    {% endif %}
+   {% if section.settings.cs_media_images4 != blank %}
+      <img src="{{ section.settings.cs_media_images4 | img_url: 'master' }}" class="cs-media">
+    {% endif %}
+  </div>
+<style>
+  .cs-media-image.onlydeskop{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .cs-media-image.onlydeskop img{
+    width:25%;
+    height: auto;
+  }
+</style>
+                  
+{% endif %}
+
+{% assign testimonialsteps = product.metafields.custom.select_rivews.value %}
+<div class="testimonial-cardss swiperr desktoponly">
+    <div class="swiper-wrapper">
+      {% for step in testimonialsteps %}
+        <div class="review-card swiper-slide">
+          <div class="review-header">
+            <img src="{{ step.icon_image | img_url: 'master' }}" alt="{{ step.name }}" class="review-avatar12">
+            <div class="review-info">
+              <span class="review-name">
+                {{- step.name }}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g id="material-symbols:verified">
+                    <path id="Vector" d="M8.6 22.5L6.7 19.3L3.1 18.5L3.45 14.8L1 12L3.45 9.2L3.1 5.5L6.7 4.7L8.6 1.5L12 2.95L15.4 1.5L17.3 4.7L20.9 5.5L20.55 9.2L23 12L20.55 14.8L20.9 18.5L17.3 19.3L15.4 22.5L12 21.05L8.6 22.5ZM10.95 15.55L16.6 9.9L15.2 8.45L10.95 12.7L8.8 10.6L7.4 12L10.95 15.55Z" fill="black"></path>
+                  </g>
+                </svg>
+              </span>
+              <div class="review-stars">
+                <svg width="125" height="26" viewBox="0 0 125 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6.06763 22.7341L7.76034 15.4163L2.08325 10.4945L9.58325 9.84343L12.4999 2.94238L15.4166 9.84343L22.9166 10.4945L17.2395 15.4163L18.9322 22.7341L12.4999 18.8538L6.06763 22.7341Z" fill="black"/><path d="M31.0679 22.7336L32.7606 15.4159L27.0835 10.494L34.5835 9.84294L37.5002 2.94189L40.4168 9.84294L47.9168 10.494L42.2397 15.4159L43.9325 22.7336L37.5002 18.8534L31.0679 22.7336Z" fill="black"/><path d="M56.0676 22.7336L57.7603 15.4159L52.0833 10.494L59.5833 9.84294L62.4999 2.94189L65.4166 9.84294L72.9166 10.494L67.2395 15.4159L68.9322 22.7336L62.4999 18.8534L56.0676 22.7336Z" fill="black"/><path d="M81.0676 22.7336L82.7603 15.4159L77.0833 10.494L84.5833 9.84294L87.4999 2.94189L90.4166 9.84294L97.9166 10.494L92.2395 15.4159L93.9322 22.7336L87.4999 18.8534L81.0676 22.7336Z" fill="black"/><path d="M106.068 22.7336L107.761 15.4159L102.083 10.494L109.583 9.84294L112.5 2.94189L115.417 9.84294L122.917 10.494L117.24 15.4159L118.932 22.7336L112.5 18.8534L106.068 22.7336Z" fill="black"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="review-body">
+            <p>{{ step.text }}</p>
+            <img src="{{ product.featured_image | img_url: 'master' }}" class="product-rev-image">
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <!-- Add Pagination and Navigation
+    <div class="swiper-pagination"></div> -->
+  </div>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<style>
+  .review-header {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  width: 100%;
+  gap: 10px;
+}
+.price.price--large.price--on-sale.price--show-badge {
+    display: flex;
+    align-items: center;
+}
+.review-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.review-info {
+ display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.review-name {
+margin-right: 5px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: #000;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 160%;
+}
+.review-header img.review-avatar12 {
+    width: 60px;
+    height: 60px;
+        border-radius: 50%;
+}
+.verified-icon {
+  color: #1DA1F2; / Blue check mark color /
+}
+
+.review-stars {
+  margin-top: 5px;
+}
+
+.star {
+  font-size: 18px;
+}
+.review-body img {
+    width: 85px !important;
+}
+  .review-body p {
+    color: #000;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 160%;
+    width: 501.891px;
+    font-family: "Open Sans";
+}
+.review-body {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 0 10px;
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content:space-between;
+}
+.review-card {
+   background-image: url(https://cdn.shopify.com/s/files/1/1093/4358/files/pro-review-img.png?v=1750963579); 
+   /*   background-image: url(https://cdn.shopify.com/s/files/1/0682/2104/2983/files/Rectangle_240.png?v=1748977052);*/
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    display: inline-flex !important;
+    flex-direction: column;
+    padding: 48px 25px 20px 20px;
+    overflow: hidden;
+    /* margin-top: 20px; */
+}
+.testimonial-cardss {
+    width: 100%;
+    display: inline-block;
+    overflow: hidden;
+}
+.testimonial-cardss {
+    display: inline-block;
+    width: 100%;
+    overflow: hidden;
+    margin: 0 auto;
+}
+ .testimonial-cardss  .swiper-slide {
+    height: max-content !important;
+    flex-shrink: 1 !important;
+}
+
+  .swiper-wrapper {
+   height: max-content !important;
+}
+  
+.testimonial-cardss.swiper {
+    display: inline-block;
+    width: 100%;
+    overflow: hidden !important;
+    margin: 0 auto;
+}
+
+
+@media(max-width:749px){
+/* .review-body {
+    align-items: center;
+    flex-direction: column;
+} */
+    .review-body p {
+    width: 100%;
+      font-size: 12px;
+}
+  .review-body img {
+    width: 85px;
+}
+  .testimonial-cardss {
+    display: none;
+}
+  }
+</style>
+</hdt-product-media>
+{%- if first_3d_model -%}<script type="application/json" id="ModelJson-{{ section.id }}">{{ models | json }}</script>{% endif -%}

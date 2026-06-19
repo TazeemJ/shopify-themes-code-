@@ -1,0 +1,1669 @@
+<!-- Tabs-collections-carousel.liquid -->
+{{ 'hdt-tabs-collections.css' | asset_url | stylesheet_tag }}
+{%- comment -%}{{ 'hdt-card-products.css' | asset_url | stylesheet_tag }}{%- endcomment -%}
+{%- liquid
+  assign current_width = settings.page_width | append: 'px'
+  assign current_width_tb = '100vw'
+  assign current_width_mb = '100vw'
+  assign space_item = "30px"
+  assign space_item_tb = "15px"
+  assign space_item_mb = "15px" 
+
+  if section.settings.section_fullwidth
+    if section.settings.boxed_fullwidth
+      assign current_width = '100vw - 80px'
+      assign current_width_tb = '100vw - 40px'
+      assign current_width_mb = '100vw - 10px'
+    else
+      assign current_width = '100vw'
+    endif
+  endif
+  assign color_list = 'products.theme_settings.color' | t | downcase | strip | replace: ' ,', ',' | replace: ', ', ',' | split: ',' | uniq
+  assign size_list = 'products.theme_settings.size' | t | downcase | strip | replace: ' ,', ',' | replace: ', ', ',' | split: ',' | uniq 
+-%}
+<style>
+ {% if section.settings.hb_heading != blank %}
+.hdt-tabs-head.main-tabs-head {
+    display: none;
+}
+{% endif %}
+ {% if section.settings.section_bg_img != blank %}
+#shopify-section-{{ section.id }} {
+    background: url({{ section.settings.section_bg_img | img_url: 'master' }});
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: top;
+}
+@media (max-width: 999px){
+ #shopify-section-{{ section.id }} {
+    background-size: cover;
+   background-position: left;
+ }
+}
+#shopify-section-template--17212493299795__tabs_collections_carousel_HYrRHW .hdt-tabs-outline .hdt-tabs-list .hdt-tabs-item-title[aria-current=false] {
+    border-color: #b5c9c7 !important;
+    background: #b5c9c7 !important;
+}
+{% endif %}
+
+#shopify-section-{{ section.id }} .hdt-product-btns.hdt-absolute {
+    display: none;
+}
+  
+#shopify-section-{{ section.id }} .img-position-right {
+    flex-direction: row-reverse;
+}
+#shopify-section-{{ section.id }} .second-collection-products.hdt-collection-products {
+    margin-top: 60px;
+}
+#shopify-section-{{ section.id }} .hdt-tabs-outline .hdt-tabs-list .hdt-tabs-item-title[aria-current=true] {
+    border-color: #4D4A4A !important;
+    background: #4D4A4A !important;
+    color: #fff !important;
+     padding: var(--spacing-1-2) var(--spacing-2);
+    line-height: normal;
+}
+#shopify-section-{{ section.id }} .hdt-tabs-outline .hdt-tabs-list .hdt-tabs-item-title[aria-current=false] {
+    border-color: #f0e8e4 !important;
+    background: #f0e8e4 !important;
+    color: #4D4A4A !important;
+    padding: var(--spacing-1-2) var(--spacing-2);
+    border-radius: var(--rounded-button);
+    line-height: normal;
+}
+#shopify-section-{{ section.id }} .hdt-tabs-outline .hdt-tabs-list .hdt-tabs-item-title[aria-current=false]:hover, #shopify-section-{{ section.id }} .hdt-tabs-outline .hdt-tabs-list .hdt-tabs-item-title[aria-current=true]:hover {
+    background:#4D4A4A !important;
+}
+#shopify-section-{{ section.id }} .herbal-imgtext-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 50px 0 65px;
+  position: relative;
+  z-index: 2;
+  /* flex-wrap: wrap; */
+}
+#shopify-section-{{ section.id }} .herbal-imgtext-wrapper.image-right {
+  flex-direction: row-reverse;
+}
+#shopify-section-{{ section.id }} .herbal-tea-images {
+  /* flex: 1; */
+  display: flex;
+  gap: 20px;
+}
+#shopify-section-{{ section.id }} .herbal-image {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  object-fit: cover;
+}
+#shopify-section-{{ section.id }} .herbal-tea-content {
+  flex: 1;
+}
+#shopify-section-{{ section.id }} .herbal-tea-content h2 {
+  font-size: 52px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+#shopify-section-{{ section.id }} .herbal-tea-content .subtext {
+  margin-bottom: 25px;
+  color: #424141;
+  font-size: 20px;
+  max-width: 72%;
+}
+/* #shopify-section-{{ section.id }} .herbal-filters {
+  display: flex;
+  gap: 10px;
+  /* flex-wrap: wrap; */
+} */
+#shopify-section-{{ section.id }} .herbal-filter-button {
+  padding: 10px 18px;
+  background-color: #f5f5f5;
+  border-radius: 20px;
+  font-size: 14px;
+  text-decoration: none;
+  color: #333;
+}
+#shopify-section-{{ section.id }} .herbal-filter-button.active {
+  background-color: #333;
+  color: #fff;
+}
+
+#shopify-section-{{ section.id }} {
+  position: relative;
+} 
+#shopify-section-{{ section.id }} .absol-img {
+    width: {{ section.settings.absol_img_size }} !important;
+    position: absolute;
+    top: {{ section.settings.absol_pos_top }};
+    left: {{ section.settings.absol_pos_left }};
+    right: {{ section.settings.absol_pos_right }};
+    bottom: {{ section.settings.absol_pos_bottom }};
+    z-index: 1;
+}
+#shopify-section-{{ section.id }} .absol-img2 {
+    width: {{ section.settings.absol_img2_size }} !important;
+    position: absolute;
+    top: {{ section.settings.absol2_pos_top }};
+    left: {{ section.settings.absol2_pos_left }};
+    right: {{ section.settings.absol2_pos_right }};
+    bottom: {{ section.settings.absol2_pos_bottom }};
+}
+#shopify-section-{{ section.id }} .absol-img3 {
+    width: {{ section.settings.absol_img3_size }} !important;
+    position: absolute;
+    top: {{ section.settings.absol3_pos_top }};
+    left: {{ section.settings.absol3_pos_left }};
+    right: {{ section.settings.absol3_pos_right }};
+    bottom: {{ section.settings.absol3_pos_bottom }};
+}
+
+{%- if section.settings.use_pagination != "none" and section.settings.top_viewall_btn == true -%}
+#shopify-section-{{ section.id }} .herbal-imgtext-wrapper {
+  padding: 50px 0 0px !important;
+}
+#shopify-section-{{ section.id }} .hdt-slider-nav {--gap-arrow: 240px !important;}
+#shopify-section-{{ section.id }} .hdt-prs-footer.btm-viewall-btn{display: none !important;}
+@media (min-width: 1150px) {
+    #shopify-section-{{ section.id }} .hdt-prs-footer.hdt-pagination-wrapp.top-viewall-btn {
+      margin-top: 0 !important;  
+      margin-bottom: var(--pagination-distance);
+    }
+}
+@media (max-width: 1149px) {
+    #shopify-section-{{ section.id }} .hdt-prs-footer.hdt-pagination-wrapp.top-viewall-btn {
+      margin-top: 0 !important;  
+      margin-bottom: 20px;
+    }
+}
+{% endif %}
+  
+@media (max-width: 999px){
+/* #shopify-section-{{ section.id }} .absol-img {width:200px; top: 14%; }
+#shopify-section-{{ section.id }} .absol-img2 {width:200px; top: -3%; }
+#shopify-section-{{ section.id }} .absol-img3 {width:200px; top: 34%; } */
+  #shopify-section-{{ section.id }} .absol-img {
+    width: {{ section.settings.mbl_absol_img_size }};
+    position: absolute;
+    top: {{ section.settings.mbl_absol_pos_top }};
+    left: {{ section.settings.mbl_absol_pos_left }};
+    right: {{ section.settings.mbl_absol_pos_right }};
+    bottom: {{ section.settings.mbl_absol_pos_bottom }};
+  }
+  #shopify-section-{{ section.id }} .absol-img2 {
+    width: {{ section.settings.mbl_absol_img2_size }};
+    position: absolute;
+    top: {{ section.settings.mbl_absol2_pos_top }};
+    left: {{ section.settings.mbl_absol2_pos_left }};
+    right: {{ section.settings.mbl_absol2_pos_right }};
+    bottom: {{ section.settings.mbl_absol2_pos_bottom }};
+  }
+  #shopify-section-{{ section.id }} .absol-img3 {
+    width: {{ section.settings.mbl_absol_img3_size }};
+    position: absolute;
+    top: {{ section.settings.mbl_absol3_pos_top }};
+    left: {{ section.settings.mbl_absol3_pos_left }};
+    right: {{ section.settings.mbl_absol3_pos_right }};
+    bottom: {{ section.settings.mbl_absol3_pos_bottom }};
+  }
+
+  {% if section.settings.prod_title_center %}
+  #shopify-section-{{ section.id }} .hdt-card-product .hdt-card-product__info , #shopify-section-{{ section.id }} .hdt-card-product .hdt-price-wrapp  {
+    justify-content: center;
+    margin: 0 auto;
+  }
+  {% endif %}
+  
+  {% if section.settings.hide_mbl_cartbtn %}
+  #shopify-section-{{ section.id }} .hdt-product-btns.hdt-absolute {
+    display: none;
+  }
+  {% endif %}
+}
+
+@media (max-width: 999px){
+  #shopify-section-{{ section.id }} .herbal-imgtext-wrapper {
+    flex-wrap: wrap;
+    padding: 50px 0 30px;
+  }
+  #shopify-section-{{ section.id }} .herbal-tea-content {
+    max-width: 100%;
+    width: 100%;
+  }
+  #shopify-section-{{ section.id }} .herbal-tea-content h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+  }
+  #shopify-section-{{ section.id }} .herbal-tea-content .subtext {
+    margin-bottom: 25px;
+    font-size: 16px;
+    max-width: 100%;
+  }
+  #shopify-section-{{ section.id }} .hdt-tabs-outline .hdt-tabs-list .hdt-tabs-item-title[aria-current=true],
+  #shopify-section-{{ section.id }} .hdt-tabs-outline .hdt-tabs-list .hdt-tabs-item-title[aria-current=false] {
+    font-size: 16px !important;
+  }
+  #shopify-section-{{ section.id }} hdt-slider.hdt-slider-has-nav .hdt-slider__button {
+    display:flex !important;
+  }
+   #shopify-section-{{ section.id }} .hdt-card-product .hdt-card-product__info {
+    gap: 15px;
+  }
+   #shopify-section-{{ section.id }} .hdt-card-product .hdt-card-product__title,
+   #shopify-section-{{ section.id }} .hdt-card-product .hdt-price-wrapp hdt-price {
+    font-size: 16px;
+  }
+}
+</style>
+{%- style -%}#{{section.id}} .hdt-tabs-head{--tab-border-width:{{section.settings.border_width}}px}{% if section.settings.tabs_head_spacing>30 %}#{{section.id}} .hdt-tabs-head{--tabs-head-spacing:30px}@media(min-width:1150px){#{{section.id}} .hdt-tabs-head{--tabs-head-spacing:{{section.settings.tabs_head_spacing}}px}}{% else %}#{{section.id}} .hdt-tabs-head{--tabs-head-spacing:{{section.settings.tabs_head_spacing}}px}{% endif %}{% if section.settings.spacing_items>30 %}#{{section.id}} .hdt-tabs-head .hdt-tabs-slider{--slide-spacing:30px;gap:30px}@media(min-width:1150px){#{{section.id}} .hdt-tabs-head .hdt-tabs-slider{--slide-spacing:{{section.settings.spacing_items}}px;gap:{{section.settings.spacing_items}}px}}{% else %}#{{section.id}} .hdt-tabs-head .hdt-tabs-slider{--slide-spacing:{{section.settings.spacing_items}}px;gap:{{section.settings.spacing_items}}px}{% endif %}{%- endstyle -%}
+{%- capture sizes -%}
+  (min-width: 1150px) calc(({{ current_width }} -  ({{ space_item }} * ( {{ section.settings.col_dk }} - 1 ))) * 1 / {{ section.settings.col_dk }}),(min-width: 768px) calc( ({{ current_width_tb }} - ({{ space_item_tb }} * ( {{ section.settings.col_tb }} - 1 ))) * 1 / {{ section.settings.col_tb }}), calc( ({{ current_width_mb }} - ({{ space_item_mb }} * ( {{ section.settings.col_mb }} - 1 ) )) * 1 / {{ section.settings.col_mb }})
+{%- endcapture -%}
+
+{% if section.settings.absolute_img != blank %}
+<img class="absol-img" src="{{ section.settings.absolute_img | img_url: 'master' }}">
+{% endif %}
+{% if section.settings.absolute_img2 != blank %}
+<img class="absol-img2" src="{{ section.settings.absolute_img2 | img_url: 'master' }}">
+{% endif %}
+{% if section.settings.absolute_img3 != blank %}
+<img class="absol-img3" src="{{ section.settings.absolute_img3 | img_url: 'master' }}">
+{% endif %}
+
+<div id="{{ section.id }}" class="hdt-section-spacing hdt-s-gradient" style="--section-pt: {{ section.settings.padding_top }}px; --section-pb: {{ section.settings.padding_bottom }}px; --section-prate:{{ section.settings.padding_rate }};" color-scheme="{{ section.settings.color_scheme }}">
+  <div class="hdt-container{%- if section.settings.section_fullwidth -%}-full{% endif %}">
+    <div class="cs-tab-cont hdt-tabs-{{ section.settings.tabs_des }}">
+
+    {% if section.settings.image_position == 'right' %}
+      {% assign image_pos_class = 'right' %}
+    {% else %}
+      {% assign image_pos_class = 'left' %}
+    {% endif %}
+    {% if section.settings.hb_heading != blank %}
+      <div class="herbal-imgtext-wrapper img-position-{{ image_pos_class }}">
+        <div class="herbal-tea-images">
+          {% if section.settings.hb_image1 %}
+            <img src="{{ section.settings.hb_image1 | img_url: 'master' }}" alt="Image 1" class="herbal-image rounded-left" loading="lazy">
+          {% endif %}
+         {% comment %} {% if section.settings.hb_image2 %}
+            <img src="{{ section.settings.hb_image2 | img_url: 'master' }}" alt="Image 2" class="herbal-image rounded-right" loading="lazy">
+          {% endif %}{% endcomment %}
+        </div>
+        <div class="herbal-tea-content">
+          <h2>{{ section.settings.hb_heading }}</h2>
+          <div class="subtext">{{ section.settings.hb_subtext }}</div>
+          <div class="herbal-filters">
+            
+              <div class="hdt-tabs-head hdt-flex {% unless section.settings.heading_inline %}hdt-flex-col hdt-align-start {% else %}hdt-tabs-inline hdt-justify-between hdt-align-center{% endunless %}">
+                {% if section.settings.tabs_heading != blank %}
+                  <h4 class="hdt-{{ section.settings.heading_size }} hdt-truncate" hdt-reveal="slide-in" timeline>{{ section.settings.tabs_heading }}</h4>
+                {% endif %}
+                <hdt-tab id="Scroller-{{ section.id }}" class="hdt-tab hdt-tabs-list hdt-{{ section.blocks.size | at_most: 5 }}tab-item hdt-text-uppercase-{{ section.settings.text_transform }} hdt-flex {% unless section.settings.heading_inline %} hdt-row-grid--modify lg:hdt-justify-center{% else %} lg:hdt-justify-end{% endunless %}" aria-controls="{{ section.id }}-content">
+                  <hdt-slider id="Slider-{{ section.id }}" class="hdt-tabs-slider hdt-flex md:hdt-justify-center hdt-oh hdt-slider hdt-slider__dots_outline hdt-text-uppercase-{{ section.settings.text_transform }} lg:hdt-slides-10 md:hdt-slides-6 hdt-slides-3" config='{ "id": "Slider-{{ section.id }}", "navUI": false, "dotUI": true }' hdt-reveal="slide-in" timeline>
+                    <div class="hdt-slider__viewport hdt-relative">
+                      <div class="hdt-slider__container">
+                        {%- for block in section.blocks -%}
+                          <div class="hdt-slider__slide">
+                            {%- if block.type == "tab_item" -%}
+                              <button class="hdt-tabs-item-title hdt-inline-flex hdt-align-center hdt-justify-between hdt-relative hdt-text-{{ section.settings.tab_item_size }} hdt-font-{{ section.settings.tab_item_weight }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+                               {% if block.settings.title != blank %} <span class="hdt-collection-title-text hdt-truncate hdt-relative">{{ block.settings.title }}</span> {%- endif -%}
+                              </button>
+                            {%- else -%}
+                              <a class="hdt-tabs-item-title hdt-inline-flex hdt-align-center hdt-justify-between hdt-relative hdt-text-{{ section.settings.tab_item_size }} hdt-font-{{ section.settings.tab_item_weight }}" href="{{ block.settings.item_link }}">
+                               {% if block.settings.title != blank %}  <span class="hdt-collection-title-text hdt-truncate hdt-relative">{{ block.settings.title }}</span> {%- endif -%}
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">  <path d="M1.07692 10L0 8.92308L7.38462 1.53846H0.769231V0H10V9.23077H8.46154V2.61538L1.07692 10Z" fill="currentColor"/></svg>
+                              </a>
+                            {%- endif -%}
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+                  </hdt-slider>
+                </hdt-tab>
+              </div>
+              
+          </div>
+        </div>
+      </div>
+     {% endif %}
+      
+      <div class="hdt-tabs-head main-tabs-head hdt-flex {% unless section.settings.heading_inline %}hdt-flex-col hdt-align-center {% else %}hdt-tabs-inline hdt-justify-between hdt-align-center{% endunless %}">
+        {% if section.settings.tabs_heading != blank %}
+          <h4 class="hdt-{{ section.settings.heading_size }} hdt-truncate" hdt-reveal="slide-in" timeline>{{ section.settings.tabs_heading }}</h4>
+        {% endif %}
+        <hdt-tab id="Scroller-{{ section.id }}" class="hdt-tab hdt-tabs-list hdt-{{ section.blocks.size | at_most: 5 }}tab-item hdt-text-uppercase-{{ section.settings.text_transform }} hdt-flex {% unless section.settings.heading_inline %} hdt-row-grid--modify lg:hdt-justify-center{% else %} lg:hdt-justify-end{% endunless %}" aria-controls="{{ section.id }}-content">
+          <hdt-slider id="Slider-{{ section.id }}" class="hdt-tabs-slider hdt-flex md:hdt-justify-center hdt-oh hdt-slider hdt-slider__dots_outline hdt-text-uppercase-{{ section.settings.text_transform }} lg:hdt-slides-10 md:hdt-slides-6 hdt-slides-3" config='{ "id": "Slider-{{ section.id }}", "navUI": false, "dotUI": true }' hdt-reveal="slide-in" timeline>
+            <div class="hdt-slider__viewport hdt-relative">
+              <div class="hdt-slider__container">
+                {%- for block in section.blocks -%}
+                  <div class="hdt-slider__slide">
+                    {%- if block.type == "tab_item" -%}
+                      <button class="hdt-tabs-item-title hdt-inline-flex hdt-align-center hdt-justify-between hdt-relative hdt-text-{{ section.settings.tab_item_size }} hdt-font-{{ section.settings.tab_item_weight }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+                       {% if block.settings.title != blank %} <span class="hdt-collection-title-text hdt-truncate hdt-relative">{{ block.settings.title }}</span> {% endif %}
+                      </button>
+                    {%- else -%}
+                      <a class="hdt-tabs-item-title hdt-inline-flex hdt-align-center hdt-justify-between hdt-relative hdt-text-{{ section.settings.tab_item_size }} hdt-font-{{ section.settings.tab_item_weight }}" href="{{ block.settings.item_link }}">
+                       {% if block.settings.title != blank %} <span class="hdt-collection-title-text hdt-truncate hdt-relative">{{ block.settings.title }}</span> {% endif %}
+                          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">  <path d="M1.07692 10L0 8.92308L7.38462 1.53846H0.769231V0H10V9.23077H8.46154V2.61538L1.07692 10Z" fill="currentColor"/></svg>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                  {% if block.settings.hide_tab %} <style>button.hdt-tabs-item-title {display: none;}</style> {% endif %}          
+                {%- endfor -%}
+              </div>
+            </div>
+          </hdt-slider>
+        </hdt-tab>
+      </div>
+      <div id="{{ section.id }}-content">
+        {%- for block in section.blocks -%}
+          <div class="hdt-tab-item" tab-item {% if forloop.first %} tab-selected {% endif %}>
+
+            {% assign slider_id1 = block.id | append: '-a' %}
+            <hdt-slider id="Slider-{{ slider_id1 }}" class="hdt-collection-products hdt-slider__products hdt-collection-has-pr{{ section.settings.product_des }} hdt-slider hdt-slider-parent hdt-slide-spacing-x hdt-relative {% if section.settings.navUI %}hdt-slider-has-nav hdt-nav-btns-{{ section.settings.nav_des }} hdt-nav-{{ section.settings.nav_pos }}{% endif %} hdt-slider__dots_outline {% if section.settings.dotUI %} hdt-slider-has-dots-dk{% endif %} hdt-ratio--{{ section.settings.image_ratio }} {% unless section.settings.image_size %} hdt-ratio--contain{% endunless %} lg:hdt-slides-{{ section.settings.col_dk }} md:hdt-slides-{{ section.settings.col_tb }} hdt-slides-{{ section.settings.col_mb }}" config='{ "id": "Slider-{{ slider_id1 }}", "navUI": {{ section.settings.navUI }}, "dotUI": true, "navUICenter": true }'>
+              
+              {%- if section.settings.use_pagination != "none" and section.settings.top_viewall_btn == true -%}
+                <div data-wrap-lm class="hdt-prs-footer hdt-pagination-wrapp top-viewall-btn hdt-pagination-{{ section.settings.use_pagination }} hdt-flex hdt-justify-{{ section.settings.paginate_pos }}" timeline hdt-reveal="slide-in" style="--pagination-distance:{{ section.settings.dis_pagination }}px;">
+                    <a class="hdt-view-all-btn hdt-btn hdt-oh hdt-inline-flex hdt-align-center hdt-justify-center hdt-relative hdt-btn-{{ section.settings.btn_style }} hdt-font-{{ section.settings.btn_fw }}"  href="{{ block.settings.collection.url | default: routes.all_products_collection_url }}" hdt-reveal="slide-in" timeline>
+                      {% assign view_all_df = 'general.pagination.view_all' | t %}
+                      <span>{{ section.settings.btn_label | default: view_all_df | escape }}</span>
+                    </a>
+                </div>
+              {%- endif -%}
+
+              <div class="hdt-slider__viewport hdt-relative">
+                <div class="hdt-slider__container">
+                  {%- liquid 
+                    assign product_collection = block.settings.product_list | default: block.settings.collection.products
+                    if product_collection != blank
+                      case section.settings.product_des
+                        when '1'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product1', card_product: product, class: "hdt-slider__slide hdt-pr-style1", section_id: block.id, sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '2'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'right'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product2', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style2", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '3'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'left'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product3', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style3", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '4'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'left'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product4', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style4", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '5'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product5', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style5", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '6'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product6', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style6", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '7'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product7', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style7 hdt-relative", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '8'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product8', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style8", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '9'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product9', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style1 hdt-pr-style9", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '10'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product10', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style1 hdt-pr-style10", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '11'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list != blank
+                              assign product_url = product.url | within: block.settings.collection
+                            endunless
+                            render 'card-product11', card_product: product, section_id: section.id, class: "hdt-slider__slide hdt-pr-style1 hdt-pr-style11", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                      endcase
+                    else
+                      for i in (1..5)
+                        capture current
+                        cycle 1, 2 , 3, 4
+                        endcapture
+                        assign placeholder_image = 'product-apparel-' | append: current
+                        render 'card-product-placeholder', image_ratio: section.settings.image_ratio, placeholder_image: placeholder_image, section_id: block.id, class: "hdt-slider__slide"
+                      endfor
+                    endif
+                  -%}
+                </div>
+              </div>
+              {%- render 'nav_slider', section_id: slider_id1, nav_des: section.settings.nav_des -%}
+              {% if section.settings.dotUI %}
+              <div hdt-slider-dots class="hdt-slider__dots hdt-flex hdt-align-center hdt-justify-center" aria-controls="Slider-{{ slider_id1 }}"></div>
+              {% endif %}
+                
+              {%- if section.settings.use_pagination != "none" and section.settings.top_viewall_btn == false -%}
+                <div data-wrap-lm class="hdt-prs-footer hdt-pagination-wrapp hdt-pagination-{{ section.settings.use_pagination }} hdt-flex hdt-justify-{{ section.settings.paginate_pos }}" timeline hdt-reveal="slide-in" style="--pagination-distance:{{ section.settings.dis_pagination }}px;">
+                    <a class="hdt-view-all-btn hdt-btn hdt-oh hdt-inline-flex hdt-align-center hdt-justify-center hdt-relative hdt-btn-{{ section.settings.btn_style }} hdt-font-{{ section.settings.btn_fw }}"  href="{{ block.settings.collection.url | default: routes.all_products_collection_url }}" hdt-reveal="slide-in" timeline>
+                      {% assign view_all_df = 'general.pagination.view_all' | t %}
+                      <span>{{ section.settings.btn_label | default: view_all_df | escape }}</span>
+                    </a>
+                </div>
+              {%- endif -%} 
+            </hdt-slider>
+            
+            {% if block.settings.collection1 != blank or block.settings.product_list1 != blank %}
+            {% assign slider_id2 = block.id | append: '-b' %}
+            <hdt-slider id="Slider-{{ slider_id2 }}" class="second-collection-products hdt-collection-products hdt-slider__products hdt-collection-has-pr{{ section.settings.product_des }} hdt-slider hdt-slider-parent hdt-slide-spacing-x hdt-relative {% if section.settings.navUI %}hdt-slider-has-nav hdt-nav-btns-{{ section.settings.nav_des }} hdt-nav-{{ section.settings.nav_pos }}{% endif %} hdt-slider__dots_outline {% if section.settings.dotUI %} hdt-slider-has-dots-dk{% endif %} hdt-ratio--{{ section.settings.image_ratio }} {% unless section.settings.image_size %} hdt-ratio--contain{% endunless %} lg:hdt-slides-{{ section.settings.col_dk }} md:hdt-slides-{{ section.settings.col_tb }} hdt-slides-{{ section.settings.col_mb }}" config='{ "id": "Slider-{{ slider_id2 }}", "navUI": {{ section.settings.navUI }}, "dotUI": true, "navUICenter": true }'>
+              <div class="hdt-slider__viewport hdt-relative">
+                <div class="hdt-slider__container">
+                  {%- liquid 
+                    assign product_collection = block.settings.product_list1 | default: block.settings.collection1.products
+                    if product_collection != blank
+                      case section.settings.product_des
+                        when '1'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product1', card_product: product, class: "hdt-slider__slide hdt-pr-style1", section_id: block.id, sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '2'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'right'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product2', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style2", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '3'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'left'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product3', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style3", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '4'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'left'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product4', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style4", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '5'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product5', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style5", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '6'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product6', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style6", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '7'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product7', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style7 hdt-relative", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '8'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product8', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style8", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '9'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product9', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style1 hdt-pr-style9", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '10'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product10', card_product: product, section_id: block.id, class: "hdt-slider__slide hdt-pr-style1 hdt-pr-style10", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                        when '11'
+                          capture btn_wishlist_code
+                            if settings.wishlist_mode != '0'
+                              render 'btn-wishlist', class: 'hdt-card-product__btn-wishlist hdt-pr_btn', placement: 'top'
+                            endif
+                          endcapture
+                          for product in product_collection limit: 5
+                            unless settings.remove_collection_url or block.settings.product_list1 != blank
+                              assign product_url = product.url | within: block.settings.collection1
+                            endunless
+                            render 'card-product11', card_product: product, section_id: section.id, class: "hdt-slider__slide hdt-pr-style1 hdt-pr-style11", sizes: sizes, image_ratio: section.settings.image_ratio, color_list: color_list, size_list: size_list, product_url: product_url, btn_wishlist_code: btn_wishlist_code, show_vendor: section.settings.show_vendor
+                          endfor
+                      endcase
+                    else
+                      for i in (1..5)
+                        capture current
+                        cycle 1, 2 , 3, 4
+                        endcapture
+                        assign placeholder_image = 'product-apparel-' | append: current
+                        render 'card-product-placeholder', image_ratio: section.settings.image_ratio, placeholder_image: placeholder_image, section_id: block.id, class: "hdt-slider__slide"
+                      endfor
+                    endif
+                  -%}
+                </div>
+              </div>
+              {%- render 'nav_slider', section_id: slider_id2, nav_des: section.settings.nav_des -%}
+              {% if section.settings.dotUI %}
+              <div hdt-slider-dots class="hdt-slider__dots hdt-flex hdt-align-center hdt-justify-center" aria-controls="Slider-{{ slider_id2 }}"></div>
+              {% endif %}
+              {%- if section.settings.use_pagination_hide != "none" -%}
+                <div data-wrap-lm class="hdt-prs-footer btm-viewall-btn hdt-pagination-wrapp hdt-pagination-{{ section.settings.use_pagination }} hdt-flex hdt-justify-{{ section.settings.paginate_pos }}" timeline hdt-reveal="slide-in" style="--pagination-distance:{{ section.settings.dis_pagination }}px;">
+                    <a class="hdt-view-all-btn hdt-btn hdt-oh hdt-inline-flex hdt-align-center hdt-justify-center hdt-relative hdt-btn-{{ section.settings.btn_style }} hdt-font-{{ section.settings.btn_fw }}"  href="{{ block.settings.collection.url | default: routes.all_products_collection_url }}" hdt-reveal="slide-in" timeline>
+                      {% assign view_all_df = 'general.pagination.view_all' | t %}
+                      <span>{{ section.settings.btn_label | default: view_all_df | escape }}</span>
+                    </a>
+                </div>
+              {%- endif -%} 
+            </hdt-slider>
+            {% endif %}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.querySelector('#{{ section.id }}');
+    if (!section) return;
+
+    const tabButtons = section.querySelectorAll('.hdt-tabs-item-title');
+    const tabContents = section.querySelectorAll('.hdt-tab-item');
+    let clickedTabIndex = 0; // Track which tab is clicked/locked
+    let isHovering = false;
+    let hoverTimeout;
+
+    // Initialize - show first tab
+    if (tabContents.length > 0) {
+      tabContents[0].setAttribute('tab-selected', '');
+    }
+
+    tabButtons.forEach((button, index) => {
+      // Hover functionality
+      button.addEventListener('mouseenter', function() {
+        isHovering = true;
+        clearTimeout(hoverTimeout);
+        showTab(index, false); // false means it's just a hover, not a click
+      });
+
+      button.addEventListener('mouseleave', function() {
+        isHovering = false;
+        hoverTimeout = setTimeout(() => {
+          if (!isHovering) {
+            // Revert to clicked tab after hover
+            showTab(clickedTabIndex, false);
+          }
+        }, 200); // Small delay before reverting
+      });
+
+      // Click functionality - locks the tab
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        clickedTabIndex = index; // Update the locked tab
+        showTab(index, true); // true means it's a click
+      });
+    });
+
+    // Also handle hover on tab content to keep it visible
+    tabContents.forEach((content, index) => {
+      content.addEventListener('mouseenter', function() {
+        isHovering = true;
+        clearTimeout(hoverTimeout);
+      });
+
+      content.addEventListener('mouseleave', function() {
+        isHovering = false;
+        hoverTimeout = setTimeout(() => {
+          if (!isHovering) {
+            showTab(clickedTabIndex, false);
+          }
+        }, 200);
+      });
+    });
+
+    function showTab(index, isClick) {
+      // Update button states
+      tabButtons.forEach((btn, i) => {
+        if (i === index) {
+          btn.setAttribute('aria-current', 'true');
+        } else {
+          btn.setAttribute('aria-current', 'false');
+        }
+      });
+
+      // Update tab content visibility
+      tabContents.forEach((content, i) => {
+        if (i === index) {
+          content.setAttribute('tab-selected', '');
+          content.style.display = 'block';
+        } else {
+          content.removeAttribute('tab-selected');
+          content.style.display = 'none';
+        }
+      });
+    }
+  });
+</script>
+<style>
+  #shopify-section-{{ section.id }} .hdt-tab-item {
+  display: none;
+}
+#shopify-section-{{ section.id }} .hdt-tab-item[tab-selected] {
+  display: block;
+}
+#shopify-section-{{ section.id }} .hdt-tabs-item-title {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+</style>
+{% schema %}
+{
+  "name": "t:sections.tabs_collections.carousel_name",
+  "tag": "section",
+  "class": "hdt-section hdt-tabs-collections",
+  "disabled_on": {
+    "groups": [
+      "*"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "section_bg_img",
+      "label": "section Background Image"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_heading_options"
+    },
+    {
+      "type": "text",
+      "id": "tabs_heading",
+      "label": "t:sections.tabs_collections.settings.tabs_heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "text-lg",
+          "label": "t:sections.all.heading.heading_size.options.small"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading.heading_size.options.medium"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading.heading_size.options.large"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading.heading_size.options.extralarge"
+        }
+      ],
+      "label": "t:sections.all.heading.heading_size.label",
+      "default": "h4"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_inline",
+      "label": "t:sections.tabs_collections.settings.heading_inline",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "tabs_head_spacing",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "label": "t:sections.tabs_collections.settings.tabs_head_spacing.label",
+      "info": "t:sections.tabs_collections.settings.tabs_head_spacing.info",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "t:sections.tabs_collections.settings.options_tabs_list"
+    },
+    {
+      "type": "select",
+      "id": "tabs_des",
+      "label": "t:sections.tabs_collections.settings.tabs_des.label",
+      "options": [
+        {
+          "value": "underline",
+          "label": "t:sections.tabs_collections.settings.tabs_des.underline.label"
+        },
+        {
+          "value": "outline",
+          "label": "t:sections.tabs_collections.settings.tabs_des.outline.label"
+        }
+      ],
+      "default": "underline"
+    },
+    {
+      "type": "select",
+      "id": "tab_item_size",
+      "options": [
+        {
+          "value": "lg",
+          "label": "t:sections.tabs_collections.settings.tab_item_size.option_1.label"
+        },
+        {
+          "value": "xl",
+          "label": "Medium"
+        },
+        {
+          "value": "2xl",
+          "label": "t:sections.tabs_collections.settings.tab_item_size.option_2.label"
+        },
+        {
+          "value": "4xl",
+          "label": "t:sections.tabs_collections.settings.tab_item_size.option_3.label"
+        }
+      ],
+      "label": "t:sections.tabs_collections.settings.tab_item_size.label",
+      "default": "lg"
+    },
+    {
+      "type": "select",
+      "id": "tab_item_weight",
+      "options": [
+        {
+          "value": "normal",
+          "label": "t:sections.tabs_collections.settings.tab_item_weight.option_1.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.tabs_collections.settings.tab_item_weight.option_2.label"
+        },
+        {
+          "value": "semibold",
+          "label": "t:sections.tabs_collections.settings.tab_item_weight.option_3.label"
+        },
+        {
+          "value": "extrabold",
+          "label": "t:sections.tabs_collections.settings.tab_item_weight.option_4.label"
+        }
+      ],
+      "label": "t:sections.tabs_collections.settings.tab_item_weight.label",
+      "default": "medium"
+    },
+    {
+      "type": "checkbox",
+      "id": "text_transform",
+      "label": "t:sections.tabs_collections.settings.text_transform",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "t:sections.tabs_collections.settings.border_width",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "spacing_items",
+      "min": 10,
+      "max": 70,
+      "step": 1,
+      "label": "t:sections.tabs_collections.settings.spacing_items.label",
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "t:sections.tabs_collections.settings.options_products"
+    },
+    {
+      "type": "select",
+      "id": "product_des",
+      "label": "t:sections.collection_products.settings.product_des",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "6",
+          "label": "6"
+        },
+        {
+          "value": "7",
+          "label": "7"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "9",
+          "label": "9"
+        },
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "11",
+          "label": "11"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt_image",
+          "label": "t:sections.all.images.ratio.adapt_image.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.images.ratio.square.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.images.ratio.portrait.label"
+        },
+        {
+          "value": "asos",
+          "label": "t:sections.all.images.ratio.asos.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.all.images.ratio.landscape.label"
+        },
+        {
+          "value": "custom-pr",
+          "label": "t:sections.all.images.ratio.custom.label"
+        }
+      ],
+      "label": "t:sections.all.images.ratio.label",
+      "default": "adapt_image"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_size",
+      "label": "t:sections.all.images.size.cover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:sections.collection_products.settings.show_vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "prod_title_center",
+      "label": "Product Content Center (mobile)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mbl_cartbtn",
+      "label": "Hide Product Cart Button (mobile)",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:sections.tabs_collections.settings.options_layout"
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "label": "t:sections.all.limit",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "col_dk",
+      "label": "t:sections.all.items_row.desktop",
+      "default": "4",
+      "options": [
+        {
+          "label": "2",
+          "value": "2"
+        },
+        {
+          "label": "3",
+          "value": "3"
+        },
+        {
+          "label": "4",
+          "value": "4"
+        },
+        {
+          "label": "5",
+          "value": "5"
+        },
+        {
+          "label": "6",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "col_tb",
+      "label": "t:sections.all.items_row.tablet",
+      "default": "2",
+      "options": [
+        {
+          "label": "1",
+          "value": "1"
+        },
+        {
+          "label": "2",
+          "value": "2"
+        },
+        {
+          "label": "3",
+          "value": "3"
+        },
+        {
+          "label": "4",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "col_mb",
+      "label": "t:sections.all.items_row.mobile",
+      "default": "1",
+      "options": [
+        {
+          "label": "1",
+          "value": "1"
+        },
+        {
+          "label": "2",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Image Text Content Settings"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Position",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "hb_image1",
+      "label": "Image 1"
+    },
+    {
+      "type": "text",
+      "id": "hb_heading",
+      "label": "Heading",
+      "default": "Herbal Teas"
+    },
+    {
+      "type": "richtext",
+      "id": "hb_subtext",
+      "label": "Subtext",
+      "default": "<p>Sip your way to wellness with our carefully crafted herbal teas...</p>"
+    },
+    
+    {
+      "type": "header",
+      "content": "t:sections.all.slider.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "navUI",
+      "label": "t:sections.all.slider.navUI",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "nav_des",
+      "label": "t:sections.all.slider.nav_des.label",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.all.slider.nav_des.options.default"
+        },
+        {
+          "value": "outline",
+          "label": "t:sections.all.slider.nav_des.options.outline"
+        },
+        {
+          "value": "simple",
+          "label": "t:sections.all.slider.nav_des.options.simple"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "nav_pos",
+      "label": "t:sections.all.slider.nav_pos.label",
+      "info": "t:sections.all.slider.nav_pos.info",
+      "options": [
+        {
+          "value": "middle_in",
+          "label": "t:sections.all.slider.nav_pos.options.middle_in"
+        },
+        {
+          "value": "middle_out",
+          "label": "t:sections.all.slider.nav_pos.options.middle_out"
+        }
+      ],
+      "default": "middle_in"
+    },
+    {
+      "type": "checkbox",
+      "id": "dotUI",
+      "label": "t:sections.all.slider.dotUI",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "use_pagination",
+      "label": "t:sections.all.pagination.pagination_value.label",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.pagination.pagination_value.none.label"
+        },
+        {
+          "value": "view-all",
+          "label": "t:sections.all.pagination.pagination_value.view_all.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "paginate_pos",
+      "label": "t:sections.all.pagination.paginate_pos.label",
+      "default": "center",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.all.pagination.paginate_pos.option_1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.pagination.paginate_pos.option_2.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.all.pagination.paginate_pos.option_3.label"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "dis_pagination",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "t:sections.all.pagination.dis_pagination.label",
+      "default": 30
+    },
+    {
+      "type": "checkbox",
+      "id": "top_viewall_btn",
+      "label": "Top View All Button",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "t:sections.tabs_collections.settings.btn_label.label",
+      "info": "t:sections.tabs_collections.settings.btn_label.info"
+    },
+    {
+      "type": "select",
+      "id": "btn_style",
+      "label": "t:sections.all.button.settings.style.label",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:sections.all.button.settings.style.options.option_1"
+        },
+        {
+          "value": "outline",
+          "label": "t:sections.all.button.settings.style.options.option_2"
+        },
+        {
+          "value": "link",
+          "label": "t:sections.all.button.settings.style.options.option_3"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "select",
+      "id": "btn_fw",
+      "label": "t:sections.all.button.settings.font_weight.label",
+      "options": [
+        {
+          "value": "normal",
+          "label": "t:sections.all.button.settings.font_weight.options.option_1"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.all.button.settings.font_weight.options.option_2"
+        },
+        {
+          "value": "semibold",
+          "label": "t:sections.all.button.settings.font_weight.options.option_3"
+        },
+        {
+          "value": "bold",
+          "label": "t:sections.all.button.settings.font_weight.options.option_4"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section_layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "section_fullwidth",
+      "label": "t:sections.all.section_fullwidth",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "background-1"
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img",
+      "label": "Absolute Image"
+    },
+    {
+      "type": "text",
+      "id": "absol_img_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img2",
+      "label": "Absolute Image 2"
+    },
+    {
+      "type": "text",
+      "id": "absol_img2_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img2_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img3",
+      "label": "Absolute Image 3"
+    },
+    {
+      "type": "text",
+      "id": "absol_img3_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol3_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol3_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol3_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol3_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img3_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol3_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol3_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol3_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol3_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_rate",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:sections.all.padding.padding_rate",
+      "default": 75
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab_item",
+      "name": "t:sections.tabs_collections.blocks.tab_item.label",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.tabs_collections.blocks.tab_item.title",
+          "default": "Tab title"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_tab",
+          "label": "Hide Tabs",
+          "default": false
+        },
+        {
+          "id": "collection",
+          "type": "collection",
+          "label": "t:sections.tabs_collections.blocks.tab_item.collection"
+        },
+        {
+          "type": "product_list",
+          "id": "product_list",
+          "label": "t:sections.collection_products.settings.product_list.label",
+          "info": "t:sections.collection_products.settings.product_list.info"
+        },
+        {
+          "id": "collection1",
+          "type": "collection",
+          "label": "Select Collection 2"
+        },
+        {
+          "type": "product_list",
+          "id": "product_list1",
+          "label": "Products list 2",
+          "info": "t:sections.collection_products.settings.product_list.info"
+        }
+      ]
+    },
+    {
+      "type": "other_link",
+      "name": "t:sections.tabs_collections.blocks.other_link.label",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.tabs_collections.blocks.other_link.title",
+          "default": "Tab title"
+        },
+        {
+          "id": "item_link",
+          "type": "url",
+          "label": "t:sections.tabs_collections.blocks.other_link.url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.tabs_collections.carousel_name",
+      "blocks": [
+        {
+          "type": "tab_item"
+        },
+        {
+          "type": "tab_item"
+        },
+        {
+          "type": "tab_item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

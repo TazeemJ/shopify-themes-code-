@@ -1,0 +1,86 @@
+{% if section.blocks.size > 0 %}
+<div class="kp-shop-by-category">
+    <div class="container">
+        <div class="row">
+            <div class="kp-shop-by-category-content">
+                <h3 class="kp-shop-by-category__sub-title">{{section.settings.collectionse_sub_title}}</h3>
+                <h2 class="kp-shop-by-category__title">{{section.settings.collectionse_title}}</h2>
+                <div class="kp-shop-category-wrap">
+                {% for block in section.blocks %}
+                  {% if block.type == 'home-collections' %}                   
+                      <div class="kp-category-block">
+                        <a href="{{block.settings.collectionse_url}}" class="kp-category-block__link">                          
+                          <span class="kp-category-image-wrapper" style="--outline-color: #fff;">
+                            <figure>
+                              <img                                
+                               
+                                src="{{ block.settings.collections_img | img_url: '315x315' }}"
+                                {% comment %} src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" {% endcomment %}
+                                alt="{{  block.settings.collections_img.alt }}">
+                            </figure>
+                              <span class="button">
+                                {{block.settings.collections_btn}}	
+                              </span>
+                          </span>
+                          <div class="title-wrap">
+                              <h3 class="title">{{block.settings.collectionse_text}}</h3>
+                          </div>
+		                    </a>                     
+                      </div>
+                  {% endif %}      
+                {% endfor %}                                               
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "home collections",
+   
+    "settings": [
+      {
+          "id": "collectionse_sub_title",
+          "type": "text",
+          "label": "collections sub title"
+        },
+        {
+          "id": "collectionse_title",
+          "type": "text",
+          "label": "collections title"
+        }
+    ],
+    "blocks": [
+    {
+      "type": "home-collections",
+      "name": "collections",
+      "settings": [
+        {
+          "id": "collectionse_text",
+          "type": "text",
+          "label": "collections text"
+        },
+        {
+          "id": "collectionse_url",
+          "type": "url",
+          "label": "collections url"
+        },
+        {
+          "id": "collections_img",
+          "type": "image_picker",
+          "label": "collections img"
+        },
+        {
+          "id": "collections_btn",
+          "type": "text",
+          "label": "collections btn",
+          "default": "View More"
+        }
+      ]
+    }
+  ]
+}
+
+{% endschema %}

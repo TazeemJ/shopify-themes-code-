@@ -1,0 +1,461 @@
+<div class="radius-section relative">
+  <div class="section-pricing">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="margin-bottom margin-xlarge">
+          <h2 words-slide-up="" text-split="" class="heading-style-c5 text-align-center">
+            {{ section.settings.heading }}
+          </h2>
+        </div>
+
+        {% for block in section.blocks %}
+          <div class="pricing-component _2">
+            <!-- LEFT SIDE -->
+
+            <div class="pricing-left">
+              <div class="pricing-top">
+                <div class="margin-bottom margin-small">
+                  <h3 class="heading-style-c10">{{ block.settings.left_title }}</h3>
+                </div>
+                <div class="old-price-wrap">
+                  <p class="text-size-medium text-weight-bold">{{ block.settings.left_price1 }}</p>
+                  <div class="old-price-line pointer-events-off"></div>
+                </div>
+                <div class="flex-left gap-0-5">
+                  <div class="text-size-large">{{ block.settings.money_sign }}</div>
+                  <div class="text-size-xxhuge text-weight-bold">{{ block.settings.left_price2 }}</div>
+                </div>
+              </div>
+              <div class="price-list-item">
+                <img
+                  src="{{ block.settings.icon_1 | img_url: 'master' }}"
+                  loading="lazy"
+                  alt=""
+                  class="price-check"
+                >
+                <p class="text-size-medium">{{ block.settings.icon_text1 }}</p>
+              </div>
+              <div class="price-list-item">
+                <img
+                  src="{{ block.settings.icon_2 | img_url: 'master' }}"
+                  loading="lazy"
+                  alt=""
+                  class="price-check"
+                >
+                <p class="text-size-medium">{{ block.settings.icon_text2 }}</p>
+              </div>
+              <div class="price-list-item">
+                <img
+                  src="{{ block.settings.icon_3 | img_url: 'master' }}"
+                  loading="lazy"
+                  alt=""
+                  class="price-check"
+                >
+                <p class="text-size-medium">{{ block.settings.icon_text3 }}</p>
+              </div>
+              <div class="pricing-bottom">
+                <div class="pricing-play pricing-vid-playing">
+                  <a href="{{ block.settings.view-link }}" class="view-pt-link">{{ block.settings.view_portfolio }}</a>
+                </div>
+                <a href="{{ block.settings.connect_btn_link }}" class="cta is--full w-inline-block">
+                  <div class="cta-inner is--between">
+                    <div class="text-size-large">{{ block.settings.connect_btn }}</div>
+                    <div class="cta-arrow-box">
+                      <div class="cta-arrow-of">
+                        <img
+                          src="{{ block.settings.cta_img1 | img_url: 'master' }}"
+                          loading="lazy"
+                          alt=""
+                          class="cta-arrow arr-2"
+
+                        ><img
+                          src="{{ block.settings.cta_img2 | img_url: 'master' }}"
+                          loading="lazy"
+                          alt=""
+                          class="cta-arrow arr-1"
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <!-- ----------------------------------------------------------------------------------- -->
+            {% if block.settings.right_slider %}
+              <!-- Swiper Slider Integration -->
+              <div class="pricing-right">
+                <div class="swiper-containerss price-3d-slider">
+                  <div class="swiper-wrapper">
+                    <!-- Slider Items -->
+                    {% if block.settings.right_slider_img1 != blank %}
+                      <div class="swiper-slide price-3d-item">
+                        <img
+                          src="{{ block.settings.right_slider_img1 | img_url: 'master' }}"
+                          loading="lazy"
+                          alt=""
+                          class="price-img2"
+                        >
+                      </div>
+                    {% endif %}
+
+                    {% if block.settings.right_slider_img2 != blank %}
+                      <div class="swiper-slide price-3d-item">
+                        <img
+                          src="{{ block.settings.right_slider_img2 | img_url: 'master' }}"
+                          loading="lazy"
+                          alt=""
+                          class="price-img2"
+                        >
+                      </div>
+                    {% endif %}
+
+                    {% if block.settings.right_slider_img3 != blank %}
+                      <div class="swiper-slide price-3d-item">
+                        <img
+                          src="{{ block.settings.right_slider_img3 | img_url: 'master' }}"
+                          loading="lazy"
+                          alt=""
+                          class="price-img2"
+                        >
+                      </div>
+                    {% endif %}
+
+                    {% if block.settings.right_slider_img4 != blank %}
+                      <div class="swiper-slide price-3d-item">
+                        <img
+                          src="{{ block.settings.right_slider_img4 | img_url: 'master' }}"
+                          loading="lazy"
+                          alt=""
+                          class="price-img2"
+                        >
+                      </div>
+                    {% endif %}
+
+                    {% if block.settings.right_slider_img5 != blank %}
+                      <div class="swiper-slide price-3d-item">
+                        <img
+                          src="{{ block.settings.right_slider_img5 | img_url: 'master' }}"
+                          loading="lazy"
+                          alt=""
+                          class="price-img2"
+                        >
+                      </div>
+                    {% endif %}
+
+                    {% if block.settings.right_slider_img6 != blank %}
+                      <div class="swiper-slide price-3d-item">
+                        <img
+                          src="{{ block.settings.right_slider_img6 | img_url: 'master' }}"
+                          loading="lazy"
+                          alt=""
+                          class="price-img2"
+                        >
+                      </div>
+                    {% endif %}
+
+                    {% if block.settings.right_slider_img7 != blank %}
+                      <div class="swiper-slide price-3d-item">
+                        <img
+                          src="{{ block.settings.right_slider_img7 | img_url: 'master' }}"
+                          loading="lazy"
+                          alt=""
+                          class="price-img2"
+                          height=""
+                          width=""
+                        >
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="price-nav">
+                  <div class="swiper-arrows-wrapper">
+                    <div price-prev="" class="swiper-button button-prev2">
+                      <div class="swiper-icon-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                          <rect x="50" y="50" width="50" height="50" rx="8" transform="rotate(-180 50 50)" fill="#e6e6e6" fill-opacity="0.48"/>
+                          <path d="M32.5 40L17.5 25L32.5 10" stroke="black" stroke-width="3"/>
+                        </svg>
+                      </div>
+                      <!-- <div class="text-size-medium">Prev</div> -->
+                    </div>
+                    <div price-next="" class="swiper-button button-next2">
+                      <!-- <div class="text-size-medium">Next</div> -->
+                      <div class="swiper-icon-2 icon-next-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="51" height="51" viewBox="0 0 51 51" fill="none">
+                          <rect x="0.5" y="0.5" width="50" height="50" rx="8" fill="#e6e6e6" fill-opacity="0.48"/>
+                          <path d="M18 10.5L33 25.5L18 40.5" stroke="black" stroke-width="3"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            {% else %}
+              <div class="pricing-right _2">
+                <div
+                  data-poster-url="64dcf2472ced385dfa68406f/64f2369232bc6c02876e7718_price-2-poster-00001.jpg"
+                  data-video-urls="{{ block.settings.video_url }}"
+                  data-autoplay="true"
+                  data-loop="true"
+                  data-wf-ignore="true"
+                  class="pricing-bg-video w-background-video w-background-video-atom"
+                >
+                  <video
+                    id="d64d8e85-f945-7a71-afb1-eddf161db7d4-video"
+                    autoplay=""
+                    loop=""
+                    style="background-image:url(&quot;64dcf2472ced385dfa68406f/64f2369232bc6c02876e7718_price-2-poster-00001.jpg&quot;)"
+                    muted=""
+                    playsinline=""
+                    data-wf-ignore="true"
+                    data-object-fit="cover"
+                  >
+                    <source
+                      src="{{ block.settings.video_url }}"
+                      data-wf-ignore="true"
+                    >
+                  </video>
+                </div>
+                <!--
+                  <div class="price-nav">
+                    <div class="swiper-arrows-wrapper">
+                      <div price-prev="" class="swiper-button button-prev2">
+                        <div class="swiper-icon"></div>
+                        <div class="text-size-medium">Prev</div>
+                      </div>
+                      <div price-next="" class="swiper-button button-next2">
+                        <div class="text-size-medium">Next</div>
+                        <div class="swiper-icon icon-next"></div>
+                      </div>
+                    </div>
+                  </div>
+                -->
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+      #shopify-section-{{ section.id }} .radius-section {
+          border-radius: 1.5rem 1.5rem 0 0;
+      }
+      #shopify-section-{{ section.id }} .swiper-slide {
+          cursor: grab;
+          flex: none !important;
+          height: 100%;
+      }
+      #shopify-section-{{ section.id }} .pricing-right:hover .price-nav{display: block !important;}
+      #shopify-section-{{ section.id }} .price-nav {
+        top: 40%;
+        right: 0rem;
+        z-index: 1;
+        width: 100%;
+    }
+      #shopify-section-{{ section.id }} .swiper-arrows-wrapper {
+        align-items: center;
+        justify-content: space-between !important;
+        width: 95%;
+        margin: 0 auto;
+    }
+    #shopify-section-{{ section.id }} .swiper-button.button-prev2, #shopify-section-{{ section.id }} .swiper-button.button-next2 {
+      background-color: transparent;
+  }
+  #shopify-section-{{ section.id }} .price-list-item {
+    padding: 20px;
+}
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var swiper = new Swiper(".swiper-containerss", {
+      slidesPerView: 1,
+      spaceBetween: 10,
+      loop: false,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button.button-next2",
+        prevEl: ".swiper-button.button-prev2",
+      },
+      autoplay: {
+        delay: 3000, // Time in milliseconds between slide transitions
+        disableOnInteraction: false, // Continue autoplay after user interaction
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 1,
+          spaceBetween: 20,
+        },
+        1024: {
+          slidesPerView: 1,
+          spaceBetween: 30,
+        },
+      },
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Custom 3d sec 2",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "Block",
+      "name": "Block",
+      "settings": [
+    {
+      "type": "header",
+      "content": "Left Side"
+    },
+    {
+      "type": "text",
+      "id":"left_title",
+      "label":"Title",
+    },
+    {
+      "type": "text",
+      "id":"left_price1",
+      "label":"Price 1",
+    },
+     {
+      "type": "text",
+      "id":"money_sign",
+      "label":"Currency",
+    },
+    {
+      "type": "text",
+      "id":"left_price2",
+      "label":"Price 2",
+    },
+    {
+      "type": "image_picker",
+      "id":"icon_1",
+      "label":"Icon 1",
+    },
+    {
+      "type": "textarea",
+      "id":"icon_text1",
+      "label":"Text 1",
+    },
+    {
+      "type": "image_picker",
+      "id":"icon_2",
+      "label":"Icon 2",
+    },
+    {
+      "type": "textarea",
+      "id":"icon_text2",
+      "label":"Text 2",
+    },
+    {
+      "type": "image_picker",
+      "id":"icon_3",
+      "label":"Icon 3",
+    },
+    {
+      "type": "textarea",
+      "id":"icon_text3",
+      "label":"Text 3",
+    },
+    {
+      "type": "text",
+      "id":"view_portfolio",
+      "label":"View Button",
+    },
+    {
+      "type": "url",
+      "id":"view-link",
+      "label":"View Button Link",
+    },
+    {
+      "type": "text",
+      "id":"connect_btn",
+      "label":"CTA Label",
+    },
+    {
+      "type": "url",
+      "id":"connect_btn_link",
+      "label":"CTA Link",
+    },
+    {
+      "type": "image_picker",
+      "id":"cta_img1",
+      "label":"CTA Image 1",
+    },
+    {
+      "type": "image_picker",
+      "id":"cta_img2",
+      "label":"CTA Image 2",
+    },
+    {
+      "type": "header",
+      "content": "Right Side"
+    },
+    {
+      "type": "checkbox",
+      "id":"right_slider",
+      "label":"Right Side Slider",
+    },
+    {
+      "type": "image_picker",
+      "id":"right_slider_img1",
+      "label":"Slider Image 1",
+    },
+    {
+      "type": "image_picker",
+      "id":"right_slider_img2",
+      "label":"Slider Image 2",
+    },
+    {
+      "type": "image_picker",
+      "id":"right_slider_img3",
+      "label":"Slider Image 3",
+    },
+    {
+      "type": "image_picker",
+      "id":"right_slider_img4",
+      "label":"Slider Image 4",
+    },
+    {
+      "type": "image_picker",
+      "id":"right_slider_img5",
+      "label":"Slider Image 5",
+    },
+    {
+      "type": "image_picker",
+      "id":"right_slider_img6",
+      "label":"Slider Image 6",
+    },
+    {
+      "type": "image_picker",
+      "id":"right_slider_img7",
+      "label":"Slider Image 7",
+    },
+    {
+      "type": "text",
+      "id":"video_url",
+      "label":"Video Url",
+    },
+   ],
+  },
+],
+
+"presets": [
+  {
+    "name": "Custom 3d sec 2",
+  }
+  ]
+}
+{% endschema %}

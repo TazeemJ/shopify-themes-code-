@@ -1,0 +1,321 @@
+{% liquid
+  assign s = section.settings
+  assign use_mobile_slider = s.enable_mobile_slider
+  assign use_desktop_slider = s.enable_desktop_slider
+
+  if use_mobile_slider or use_desktop_slider
+    assign use_slider = true
+  else
+    assign use_slider = false
+  endif
+
+  if s.bg_image != blank
+    assign has_bg_image = true
+  else
+    assign has_bg_image = false
+  endif
+
+  assign container_max = s.container_max | default: 1200
+%}
+<section
+  id="behemoths-{{ section.id }}"
+  class="behemoths"
+  style="
+    padding-top: {{ s.pad_top }}px;
+    padding-bottom: {{ s.pad_bottom }}px;
+    {% if has_bg_image %}
+      --be-section-bg-image: url('{{ s.bg_image | image_url: width: 3840 }}');
+    {% else %}
+      --be-section-bg-image: none;
+    {% endif %}
+    --be-section-bg: {{ s.bg_color }};
+    --be-title-color: {{ s.title_color }};
+    --be-subtitle-color: {{ s.subtitle_color }};
+    --be-card-title-color: {{ s.title_color }};
+    --be-card-subtitle-color: {{ s.card_subtitle_color }};
+    --be-card-copy-color: {{ s.card_copy_color }};
+    --be-title-size: {{ s.title_size }}px;
+    --be-title-size-m: {{ s.title_size_mobile }}px;
+    --be-subtitle-size: {{ s.subtitle_size }}px;
+    --be-subtitle-size-m: {{ s.subtitle_size_mobile }}px;
+    --be-container: {{ container_max }}px;
+  "
+  data-mobile-slider="{{ use_mobile_slider }}"
+  data-desktop-slider="{{ use_desktop_slider }}"
+>
+  <div class="behemoths__bg"></div>
+  <div class="behemoths__inner">
+    {% if s.title_before != blank %}
+      <h2 class="behemoths__title">
+        {{ s.title_before }}
+        {% if s.title_highlight != blank %}
+          <span class="behemoths__hl">{{ s.title_highlight }}</span>
+        {% endif %}
+        {{ s.title_after }}
+      </h2>
+    {% endif %}
+
+    {% if s.subtitle != blank %}
+      <p class="behemoths__subtitle">{{ s.subtitle }}</p>
+    {% endif %}
+
+    <div class="behemoths__wrap {% if use_slider %}swiper behemoths__swiper{% else %}behemoths__grid{% endif %}">
+      <div class="{% if use_slider %}swiper-wrapper{% else %}behemoths__grid-inner{% endif %}">
+        {% for block in section.blocks %}
+          {% assign b = block.settings %}
+          <div
+            class="{% if use_slider %}swiper-slide{% else %}behemoths__col{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            <article
+              class="be-card"
+              style="
+                --halo-from: {{ b.halo_from }};
+                --halo-to: {{ b.halo_to }};
+                --halo-opacity: {{ b.halo_opacity | divided_by: 100.0 }};
+                --halo-size: {{ b.halo_size }}px;
+              "
+            >
+              {% if b.image != blank %}
+                <div class="be-card__media">
+                  <img src="{{ b.image | image_url: width: 700 }}" alt="{{ b.title }}" loading="lazy">
+                </div>
+              {% endif %}
+              {% if b.title != blank %}
+                <h3 class="be-card__title">{{ b.title }}</h3>
+              {% endif %}
+              {% if b.subtitle != blank %}
+                <div class="be-card__subtitle">{{ b.subtitle }}</div>
+              {% endif %}
+              {% if b.copy != blank %}
+                <p class="be-card__copy">{{ b.copy }}</p>
+              {% endif %}
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if use_slider %}
+        <div class="behemoths__nav">
+          {% if s.show_arrows %}
+            <button class="behemoths__arrow behemoths__prev" aria-label="Prev"></button>
+            <button class="behemoths__arrow behemoths__next" aria-label="Next"></button>
+          {% endif %}
+          {% if s.show_pagination %}
+            <div class="behemoths__pagination"></div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+/* Floating animation for images */
+@keyframes floatAnimation {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+#behemoths-{{ section.id }} .be-card__media img {
+  animation: floatAnimation 3s ease-in-out infinite;
+}
+
+
+
+  #behemoths-{{ section.id }} {
+    position: relative;
+    background: var(--be-section-bg);
+    overflow: hidden;
+  }
+  #behemoths-{{ section.id }} .behemoths__bg {
+    position: absolute;
+    inset: 0;
+    background: var(--be-section-bg);
+    {% if has_bg_image %}background-image: var(--be-section-bg-image); background-size: fill; background-position:center;{% endif %}
+  }
+  #behemoths-{{ section.id }} .behemoths__inner {
+    max-width: var(--be-container);
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+    position: relative;
+  }
+  #behemoths-{{ section.id }} .behemoths__title {
+    color: var(--be-title-color);
+    font-size: 48px; 
+        font-family: 'Sergio Trendy';
+      max-width: 76%;
+      margin: 0 auto;
+      font-weight: 400;
+  }
+  #behemoths-{{ section.id }} .behemoths__hl {
+    background: linear-gradient(90deg, #FF6A00, #FFE000);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  #behemoths-{{ section.id }} .behemoths__subtitle {
+      color: var(--be-subtitle-color);
+      opacity: 1;
+      margin-bottom: 30px;
+      font-size: 15px;
+      margin-top: 10px;
+  }
+  #behemoths-{{ section.id }} .behemoths__grid-inner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  #behemoths-{{ section.id }} .be-card {
+    position: relative;
+    text-align: center;
+  }
+  #behemoths-{{ section.id }} .be-card__halo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--halo-size);
+    height: var(--halo-size);
+    transform: translate(-50%, -40%);
+    border-radius: 50%;
+    background: radial-gradient(var(--halo-from), transparent 70%), radial-gradient(var(--halo-to), transparent 95%);
+    filter: blur(18px);
+  }
+  #behemoths-{{ section.id }} .be-card__title {
+        color: var(--be-card-title-color);
+      font-weight: 400;
+      margin-top: 10px;
+      font-size: 20px;
+      font-family: 'Sergio Trendy';
+      text-transform:uppercase;
+  }
+  #behemoths-{{ section.id }} .be-card__subtitle {
+     color: var(--be-card-title-color);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  #behemoths-{{ section.id }} .be-card__copy {
+        color: var(--be-card-title-color);
+      font-size: 15px;
+      max-width: 200px;
+      margin: 7px auto 0;
+  }
+  @media (max-width: 768px) {
+    #behemoths-{{ section.id }} .behemoths__grid-inner {
+             grid-template-columns: 1fr 1fr;
+          gap: 10px;
+    }
+    #behemoths-{{ section.id }} .behemoths__title {
+    font-size: 28px !important; 
+      max-width: 100%;
+  }
+  #behemoths-{{ section.id }} {  padding-top: 0px !important;
+  }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const section = document.getElementById('behemoths-{{ section.id }}');
+    if (!section) return;
+    const wantsMobile = section.dataset.mobileSlider === 'true';
+    const wantsDesktop = section.dataset.desktopSlider === 'true';
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const shouldInit = (isMobile && wantsMobile) || (!isMobile && wantsDesktop);
+
+    if (shouldInit && window.Swiper) {
+      const swiperEl = section.querySelector('.behemoths__swiper');
+      if (swiperEl) {
+        new Swiper(swiperEl, {
+          slidesPerView: isMobile ? 1 : 3,
+          spaceBetween: 24,
+          pagination: { el: section.querySelector('.behemoths__pagination'), clickable: true },
+          navigation: {
+            nextEl: section.querySelector('.behemoths__next'),
+            prevEl: section.querySelector('.behemoths__prev'),
+          },
+          loop: true,
+        });
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Custom Image Text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_before",
+      "label": "Title (before highlight)",
+      "default": "Scaling Stores to 9 Figure"
+    },
+    { "type": "text", "id": "title_highlight", "label": "Highlighted word", "default": "Behemoths" },
+    { "type": "text", "id": "title_after", "label": "Title (after highlight)" },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Engineered to engage, attract, and convert your visitors into customers."
+    },
+    { "type": "color", "id": "title_color", "label": "Title color", "default": "#FFFFFF" },
+    { "type": "color", "id": "subtitle_color", "label": "Subtitle color", "default": "#CFCFCF" },
+    { "type": "range", "id": "title_size", "label": "Title size (desktop px)", "min": 24, "max": 80, "default": 48 },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "Title size (mobile px)",
+      "min": 16,
+      "max": 48,
+      "default": 28
+    },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#0E0E0E" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+    { "type": "range", "id": "pad_top", "label": "Padding top", "min": 0, "max": 200, "step": 10, "default": 60 },
+    { "type": "range", "id": "pad_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 10, "default": 70 },
+    {
+      "type": "range",
+      "id": "container_max",
+      "label": "Max width",
+      "min": 900,
+      "max": 1600,
+      "step": 10,
+      "default": 1200
+    },
+    { "type": "checkbox", "id": "enable_mobile_slider", "label": "Enable slider on mobile", "default": true },
+    { "type": "checkbox", "id": "enable_desktop_slider", "label": "Enable slider on desktop", "default": false },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
+    { "type": "checkbox", "id": "show_pagination", "label": "Show pagination", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Top small heading", "default": "TIME LINE" },
+        { "type": "text", "id": "subtitle", "label": "Main label" },
+        { "type": "textarea", "id": "copy", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Image Text",
+      "blocks": [
+        { "type": "product", "settings": { "title": "TIME LINE" } },
+        { "type": "product", "settings": { "title": "DR. SQUATCH" } },
+        { "type": "product", "settings": { "title": "GOOD LIFE" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

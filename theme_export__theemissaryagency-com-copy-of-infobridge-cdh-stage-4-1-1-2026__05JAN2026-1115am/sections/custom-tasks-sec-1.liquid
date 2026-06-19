@@ -1,0 +1,462 @@
+<div class="overflow-hidden">
+  <div class="section-home-header">
+    <div class="top-radius">
+      <div class="container-large">
+        <div class="home-header_component">
+          <div class="v-flex-center z-index-1">
+            <div class="margin-bottom margin-small">
+              <h2 class="heading-style-c11 text-align-center">{{ section.settings.sub_title }}</h2>
+              <div class="subheading-style-c11 cont-text text-align-center">{{ section.settings.sub_content }}</div>
+            </div>
+            <div class="margin-bottom margin-xhuge is--plus">
+              <div class="heading-plus-row">
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa68409a_hplus.svg"
+                  loading="lazy"
+                  alt="Main Image"
+                  class="header-plus"
+                >
+
+                <div class="heading-block">
+                  <h1 class="heading-style-c1">{{ section.settings.title }}</h1>
+                </div>
+                
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa68409a_hplus.svg"
+                  loading="lazy"
+                  alt="Small Image"
+                  class="header-plus is--second"
+                >
+              </div>
+            </div>
+
+            {% if section.settings.bottom_image != blank %}
+              <img
+                src="{{ section.settings.bottom_image | img_url: 'master' }}"
+                loading="lazy"
+                alt="Bg Image"
+                class="cs-bottom-img blurry--hero" width="{{ section.settings.cs_img_size }}" height="auto"
+              >
+            {% endif %}
+              <img
+                src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Ellipse_4382.png?v=1762533004"
+                loading="lazy"
+                alt="Bg Image"
+                class="blurry-elipse" width="{{ section.settings.cs_img_size }}" height="auto"
+              >
+
+
+
+            {% if section.settings.btn_text != blank or section.settings.btn_text2 != blank %}
+            <div class="btn-div padding-bottom padding-xlarge">
+              {% if section.settings.btn_text != blank %}
+              <a href="{{ section.settings.cta_link }}" class="cta w-inline-block">
+                <div class="cta-inner">
+                  <div class="text-size-large">{{ section.settings.btn_text }}</div>
+                  <div class="cta-arrow-box">
+                    <div class="cta-arrow-of">
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Vector_1.png?v=1761326861"
+                        loading="lazy"
+                        alt="CTA Arrow"
+                        class="cta-arrow arr-2"
+                      >
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Vector_1.png?v=1761326861"
+                        loading="lazy"
+                        alt="CTA Arrow"
+                        class="cta-arrow arr-1"
+                      >
+                    </div>
+                  </div>
+                </div>
+              </a>
+              {% endif %}
+              
+              {% comment %} {% if section.settings.btn_text2 != blank %}
+               <a href="{{ section.settings.cta_link2 }}" class="cta w-inline-block cta-btm-btn">
+                <div class="cta-inner">
+                  <div class="text-size-large">{{ section.settings.btn_text2 }}</div>
+                   <!-- <div class="cta-arrow-box">
+                   <div class="cta-arrow-of">
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg"
+                        loading="lazy"
+                        alt="CTA Arrow"
+                        class="cta-arrow arr-2"
+                      >
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg"
+                        loading="lazy"
+                        alt="CTA Arrow"
+                        class="cta-arrow arr-1"
+                      >
+                    </div>
+                  </div> -->
+                </div>
+              </a>
+              {% endif %}  {% endcomment %}
+            </div>
+            {% endif %}
+
+            
+
+            {%- if section.settings.show_searchbar -%}
+               <div class="custom_search cs-searchbar">
+                 <div class="template-search__search">
+                    {%- if settings.predictive_search_enabled -%}
+                      <predictive-search data-loading-text="{{ 'accessibility.loading' | t }}">
+                    {%- endif -%}
+                    <main-search>
+                      <form action="{{ routes.search_url }}" method="get" role="search" class="search">
+                        <div class="field">
+                          <input
+                            class="search__input field__input"
+                            id="Search-In-Template"
+                            type="search"
+                            name="q"
+                            value="{{ search.terms | escape }}"
+                            placeholder="{{ 'general.search.search' | t }}"
+                            {%- if settings.predictive_search_enabled -%}
+                              role="combobox"
+                              aria-expanded="false"
+                              aria-owns="predictive-search-results"
+                              aria-controls="predictive-search-results"
+                              aria-haspopup="listbox"
+                              aria-autocomplete="list"
+                              autocorrect="off"
+                              autocomplete="off"
+                              autocapitalize="off"
+                              spellcheck="false"
+                            {%- endif -%}
+                          >
+                          <label class="field__label" for="Search-In-Template">Search category or product name</label>
+                          <input name="options[prefix]" type="hidden" value="last">
+            
+                          {%- if settings.predictive_search_enabled -%}
+                            <div class="predictive-search predictive-search--search-template" tabindex="-1" data-predictive-search>
+                              {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+                            </div>
+            
+                            <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+                          {%- endif -%}
+            
+                          <button
+                            type="reset"
+                            class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+                            aria-label="{{ 'general.search.reset' | t }}"
+                          >
+                            <span class="svg-wrapper">
+                              {{- 'icon-reset.svg' | inline_asset_content -}}
+                            </span>
+                          </button>
+                          <button type="submit" class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+                            {% if section.settings.show_text %}
+                              Search
+                            {% else %}  
+                            <span class="svg-wrapper">
+                              {{- 'icon-search.svg' | inline_asset_content -}}
+                            </span>
+                          {% endif %}
+                          </button>
+                        </div>
+                      </form>
+                    </main-search>
+                    {%- if settings.predictive_search_enabled -%}
+                      </predictive-search>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {% endif %}
+            
+                  {% if section.settings.shadow_image3 != blank %}
+                      <img src="{{ section.settings.shadow_image3 | img_url: 'master' }}" loading="lazy" alt="Shadow Image 3" class="hero-d1" />
+                  {% endif %}
+                  {% if section.settings.shadow_image4 != blank %}
+                      <img src="{{ section.settings.shadow_image4 | img_url: 'master' }}" loading="lazy" alt="Shadow Image 4" class="hero-d4" />
+                  {% endif %}
+          </div>
+          
+        </div>
+      </div>
+      {% if section.settings.bg_image != blank %}
+        <img
+          src="{{ section.settings.bg_image | img_url: 'master' }}"
+          loading="lazy"
+          alt="Bg Image"
+          class="blurry blurry--hero"
+        >
+      {% endif %}
+    
+    </div>
+  </div>
+</div>
+<style>
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} h1.heading-style-c1 {
+      color: #fff;
+  }
+  }
+#shopify-section-{{ section.id }} {
+      background-color: #000;
+}
+{% if section.settings.sec_bg_image != blank %}
+#shopify-section-{{ section.id }} {
+    background-image: url('{{ section.settings.sec_bg_image | img_url: 'master' }}');
+    background-repeat: no-repeat;
+    background-size: cover;
+      background-position: 100% 80%;
+  background-color: transparent !important;
+}
+#shopify-section-{{ section.id }} .top-radius {
+   background-color: transparent !important;
+}
+{% endif %}
+#shopify-section-{{ section.id }} .blurry-elipse {
+    object-fit: contain;
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    /* height: 592px; */
+}
+#shopify-section-{{ section.id }} .v-flex-center.z-index-1 {
+    position: relative;
+}
+#shopify-section-{{ section.id }} .top-radius {
+   background-color: transparent !important;
+}
+{% if section.settings.cs_img_size != blank %}
+#shopify-section-{{ section.id }} img.cs-bottom-img.blurry--hero {
+    width: {{ section.settings.cs_img_size }};
+    margin: 0 auto;
+}
+#shopify-section-{{ section.id }} .home-header_component {
+    text-align: center;
+}
+{% endif %}
+  
+#shopify-section-{{ section.id }} .cta-btm-btn .cta-inner {
+    padding: 16px 30px;
+    width: 290px;
+    text-align: center;
+    justify-content: center;
+    font-weight: 400;
+}
+#shopify-section-{{ section.id }} .cta-btm-btn .cta-inner .text-size-large {
+    font-size: 16px;
+}
+#shopify-section-{{ section.id }} .margin-bottom.margin-xhuge.is--plus {
+    display: none;
+}
+#shopify-section-{{ section.id }} .heading-style-c11 {
+    font-family: 'Sergio Trendy' !important;
+    font-size: 57px !important;
+    font-weight: 400;
+    line-height: 1.1;
+    background: linear-gradient(95deg, #fff060, #d1eb81, #a3e6a2, #47dde3, #a0cedb, #ccc7d6, #f8c0d2, #f6abc3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    max-width: 95%;
+    margin: 0 auto;
+}
+#shopify-section-{{ section.id }} .subheading-style-c11.cont-text {
+  font-family: 'Ae';
+  font-size: 20px;
+  text-align: center;
+  margin: 35px auto 70px;
+  max-width: 100%;
+  color:#fff;
+}
+#shopify-section-{{ section.id }} .custom_search.cs-searchbar {
+    max-width: 100%;
+    width: 100%;
+    margin: 25px auto 20px;
+    z-index:1;
+}
+#shopify-section-{{ section.id }} .btn-div.padding-xlarge {
+    padding: 0 0 2rem !important;
+}
+
+
+  #shopify-section-{{ section.id }} .cta-arrow {
+    transition: none;
+  }
+  #shopify-section-{{ section.id }} .text-size-large {
+    font-size: 25.756px;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: 0.258px;
+  }
+  #shopify-section-{{ section.id }} a.cta.w-inline-block {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Bebas Neue";
+    gap: 10px;
+    color: #000;
+    padding: 15px 10px 15px 25px;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    isolation: isolate;
+    border-radius: 17px;
+    background: radial-gradient(76.16% 76.16% at 31.97% 19.67%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.00) 69.79%, rgba(255, 255, 255, 0.00) 100%), #F8BE3B;
+    box-shadow: 0 -2.033px 5.422px 0 rgba(255, 255, 255, 0.25) inset, 4.067px 6.1px 6.1px 0 rgba(255, 255, 255, 0.10) inset, 0 1.356px 1.356px 0 rgba(255, 255, 255, 0.60) inset, -6.778px -8.133px 12.2px 0 rgba(0, 0, 0, 0.25) inset, 2.033px 2.711px 5.422px 0 rgba(255, 255, 255, 0.70) inset, 0 11.522px 15.589px 0 rgba(10, 10, 10, 0.25);
+    filter: drop-shadow(1.757px 16.691px 27.233px rgba(0, 0, 0, 0.50));
+  }
+
+  
+@media screen and (max-width: 1000px) {
+#shopify-section-{{ section.id }} .heading-style-c11 {
+    font-size: 28px !important;
+  }
+}
+@media screen and (max-width: 750px) {
+  #shopify-section-{{ section.id }} input#Search-In-Template,
+  #shopify-section-{{ section.id }} .predictive-search__item--term {
+    font-size: 14px !important;
+  }
+  #shopify-section-{{ section.id }} .btn-div.padding-xlarge {
+    padding: 2rem 0 2rem !important;
+  }
+  #shopify-section-{{ section.id }} a.cta.w-inline-block {
+    padding: 5px 10px 5px 15px;
+    border-radius: 10px;
+  }
+  #shopify-section-{{ section.id }} .blurry-elipse {
+    top: 40%
+}
+  #shopify-section-{{ section.id }} .cta-inner {
+    padding-left: 1rem;
+  }
+  #shopify-section-{{ section.id }} .cta-arrow-box {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  #shopify-section-{{ section.id }} .text-size-large {
+    font-size: 20.756px;
+  }
+  #shopify-section-{{ section.id }} .heading-style-c11 {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+  #shopify-section-{{ section.id }} .subheading-style-c11.cont-text {
+    font-size: 14px !important;
+    margin: 18px auto 15px !important;
+    max-width: 92% !important;
+  }
+  #shopify-section-{{ section.id }} .cta-btm-btn .cta-inner .text-size-large {
+    font-size: 14px;
+  }
+  #shopify-section-{{ section.id }} .cta-btm-btn .cta-inner {
+    padding: 9px 25px !important;
+    width: 200px !important;
+  }
+  #shopify-section-{{ section.id }} img.cs-bottom-img.blurry--hero {
+    width: 100% !important;
+  }
+  #shopify-section-{{ section.id }} .cs-searchbar label.field__label {
+    font-size: 12px;
+  }
+  #shopify-section-{{ section.id }} .custom_search.cs-searchbar button.search__button.field__button {
+    height: 35px;
+    padding: 0 35px;
+    font-size: 12px;
+  }
+}
+</style>
+{% schema %}
+{
+  "name": "Custom tasks sec 1",
+  "settings": [
+    {
+      "id": "sec_bg_image",
+      "type": "image_picker",
+      "label": "Section Background Image"
+    },
+    {
+      "id": "bg_image",
+      "type": "image_picker",
+      "label": "Animation Background Image"
+    },
+    
+        {
+      "id": "shadow_image3",
+      "type": "image_picker",
+      "label": "Shadow Image 3"
+    },
+    {
+      "id": "shadow_image4",
+      "type": "image_picker",
+      "label": "Shadow Image 4"
+    },
+    {
+      "id": "sub_title",
+      "type": "text",
+      "label": "Subtitle",
+      "default": "Dedicated Developers For"
+    },
+    {
+      "id": "sub_content",
+      "type": "richtext",
+      "label": "Content",
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Heading",
+      "default": "YOUR TASKS"
+    },
+    {
+      "id": "btn_text",
+      "type": "text",
+      "label": "Button Text",
+      "default": "let’s connect"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Button Link"
+    },
+    {
+      "id": "btn_text2",
+      "type": "text",
+      "label": "Button Text 2",
+      "default": "let’s connect"
+    },
+    {
+      "id": "cta_link2",
+      "type": "url",
+      "label": "Button Link 2"
+    },
+    {
+      "id": "show_searchbar",
+      "type": "checkbox",
+      "label": "Show Searchbar",
+      "default": false
+    },
+    {
+      "id": "show_text",
+      "type": "checkbox",
+      "label": "Show Searchbar Button Text",
+      "default": false
+    },
+    {
+      "id": "bottom_image",
+      "type": "image_picker",
+      "label": "Bottom Image"
+    },
+    {
+      "id": "cs_img_size",
+      "type": "text",
+      "label": "Image Size (in %)",
+    },
+  ],
+  "presets": [
+    {
+      "name": "Custom tasks sec 1",
+    }
+  ]
+  }
+{% endschema %}

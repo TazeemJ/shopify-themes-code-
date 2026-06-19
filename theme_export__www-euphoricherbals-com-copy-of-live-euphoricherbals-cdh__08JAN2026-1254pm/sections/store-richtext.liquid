@@ -1,0 +1,127 @@
+<div class="no-store-container">
+  <div class="no-store-box">
+    <h2 class="no-store-heading">{{ section.settings.heading }}</h2>
+    <p class="no-store-subtext">{{ section.settings.subtext }}</p>
+    <a href="{{ section.settings.button_link }}" class="no-store-btn">
+      {{ section.settings.button_text }}
+    </a>
+  </div>
+</div>
+
+<style>
+ #shopify-section-{{ section.id }} {
+   position: relative;
+  } 
+.no-store-container {
+    position: absolute;
+    top: -120px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+}
+  .no-store-box {
+    max-width: 60%;
+        margin: 0 auto;
+    text-align: center;
+    background: #e3dbd7;
+    border-radius: 40px;
+    padding: 40px 90px;
+    box-shadow: 0 0 0 1px transparent;
+  }
+
+  .no-store-heading {
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 20px;
+        color: #000;
+  }
+
+  .no-store-subtext {
+    font-size: 16px;
+    color: #000;
+    line-height: 1.5;
+    max-width: 76%;
+    margin: 0 auto 30px;
+  }
+  
+  @media(min-width:1000px) {
+   .no-store-subtext {
+     font-size: 16px;
+     color: #000;
+     line-height: 1.5;
+     max-width: 76%;
+     margin: 0 auto 30px;
+   }
+  }
+
+  .no-store-btn {
+    display: inline-block;
+    padding: 12px 32px;
+    background-color: #3d3735;
+    color: #fff;
+    border-radius: 9999px;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s ease;
+  }
+
+  .no-store-btn:hover {
+    background-color: #2a2524;
+  }
+  
+@media(max-width: 999px) {
+  .no-store-box {
+      max-width: 90%;
+    padding:30px 20px;
+  }
+  .no-store-heading {
+    font-size: 20px;
+  }
+  .no-store-subtext {
+    font-size: 12px;
+    max-width: 100%;
+    margin: 0 auto 20px;
+  }
+  .no-store-btn {
+    font-size: 14px;
+  }
+}
+</style>
+{% schema %}
+{
+  "name": "Store Richtext",
+  "tag": "section",
+  "class": "no-store-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "No Store Near You? Let’s Change That!"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Interested in having an Euphoric Herbals Apothecary in your town or wellness space? We’d love to collaborate—with retailers, healing centers, farmers’ markets, and community hubs."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Tell Us More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Richtext"
+    }
+  ]
+}
+{% endschema %}

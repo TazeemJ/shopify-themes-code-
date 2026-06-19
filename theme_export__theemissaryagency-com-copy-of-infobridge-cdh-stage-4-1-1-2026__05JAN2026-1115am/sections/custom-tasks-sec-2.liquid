@@ -1,0 +1,201 @@
+<section class="task-offers">
+  <div class="container-medium">
+    <div class="padding-section-large">
+      {% for block in section.blocks %}
+        <div class="task-offer-wrap">
+          <div class="task-offer">
+            <div class="task-offer-title-row">
+              <h3 class="task-offer-title">{{ block.settings.offer_title }}</h3>
+              <div class="task-offer-price-col">
+                <div class="task-offer-price">{{ block.settings.offer_price }}</div>
+                <div class="task-offer-time">{{ block.settings.offer_time }}</div>
+              </div>
+            </div>
+            <div class="task-faq-wrap">
+              <div class="faq-wrap">
+                <div class="faq-question">
+                  <div class="faq-q-text">{{ block.settings.faq_1_question }}</div>
+                  <div class="faq-plus-wrap">
+                    <div class="faq-plus-l"></div>
+                    <div class="faq-plus"></div>
+                  </div>
+                </div>
+                <div class="faq-answer">
+                  <p class="faq-answer-text">{{ block.settings.faq_1_answer }}</p>
+                </div>
+              </div>
+              <div class="faq-wrap">
+                <div class="faq-question">
+                  <div class="faq-q-text">{{ block.settings.faq_2_question }}</div>
+                  <div class="faq-plus-wrap">
+                    <div class="faq-plus-l"></div>
+                    <div class="faq-plus"></div>
+                  </div>
+                </div>
+                <div class="faq-answer">
+                  <p class="faq-answer-text">{{ block.settings.faq_2_answer }}</p>
+                </div>
+              </div>
+              <div class="faq-wrap">
+                <div class="faq-question">
+                  <div class="faq-q-text">{{ block.settings.faq_3_question }}</div>
+                  <div class="faq-plus-wrap">
+                    <div class="faq-plus-l"></div>
+                    <div class="faq-plus"></div>
+                  </div>
+                </div>
+                <div class="faq-answer">
+                  <p class="faq-answer-text">{{ block.settings.faq_3_answer }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="task-bottom-row">
+              <div class="task-bottom-col">
+                {% if block.settings.cta_trust != blank %}
+                  <img
+                    src="{{ block.settings.cta_trust | img_url: 'master' }}"
+                    loading="lazy"
+                    alt="Task bottom stars"
+                    class="task-bottom-stars"
+                  >
+                {% endif %}
+
+                <div>{{ block.settings.bottom_text }}</div>
+              </div>
+              <a href="{{ block.settings.cta_link }}" class="cta white">
+                <div class="cta-inner">
+                  <div class="text-size-large">{{ block.settings.cta_text }}</div>
+                  <div class="cta-arrow-box dark">
+                    <div class="cta-arrow-of">
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64ee015c59bc783b959bf9aa_arr-up_2_16fd7325-09fe-4b87-bde3-7d176f764429.svg"
+                        loading="lazy"
+                        alt="CTA Arrow"
+                        class="cta-arrow arr-2"
+                      >
+                      <img
+                        src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64ee015c59bc783b959bf9aa_arr-up_2_16fd7325-09fe-4b87-bde3-7d176f764429.svg"
+                        loading="lazy"
+                        alt="CTA Arrow"
+                        class="cta-arrow arr-1"
+                      >
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<style>
+    #shopify-section-{{ section.id }} .task-offer-wrap {;
+      margin-bottom: 50px;
+    }
+    #shopify-section-{{ section.id }} .task-offers {
+    background: black;
+  }
+</style>
+{% schema %}
+{
+  "name": "Custom tasks sec 2",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "offer_block",
+      "name": "Offer Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "offer_title",
+          "label": "Offer Title",
+          "default": "BY THE HOUR"
+        },
+        {
+          "type": "text",
+          "id": "offer_price",
+          "label": "Offer Price",
+          "default": "$75/"
+        },
+        {
+          "type": "text",
+          "id": "offer_time",
+          "label": "Offer Time",
+          "default": "Hour"
+        },
+        {
+          "type": "textarea",
+          "id": "faq_1_question",
+          "label": "FAQ 1 Question",
+          "default": "On-Demand Assistance"
+        },
+        {
+          "type": "textarea",
+          "id": "faq_1_answer",
+          "label": "FAQ 1 Answer",
+          "default": "Best for brands with a quick need for on-demand help. Get immediate solutions for urgent tasks and ensure your store runs smoothly."
+        },
+        {
+          "type": "textarea",
+          "id": "faq_2_question",
+          "label": "FAQ 2 Question",
+          "default": "Lightning-Fast Development"
+        },
+        {
+          "type": "textarea",
+          "id": "faq_2_answer",
+          "label": "FAQ 2 Answer",
+          "default": "Our company specializes in lightning-fast development with 1-2 business-day turnarounds. We have a team of expert developers committed to quality and exceptional customer service."
+        },
+        {
+          "type": "textarea",
+          "id": "faq_3_question",
+          "label": "FAQ 3 Question",
+          "default": "Certified Experts"
+        },
+        {
+          "type": "textarea",
+          "id": "faq_3_answer",
+          "label": "FAQ 3 Answer",
+          "default": "Partner with certified Shopify/WEBFLOW experts and partners. We ensure personalized solutions that drive results."
+        },
+        {
+          "type": "image_picker",
+          "id": "cta_trust",
+          "label": "Rating image"
+        },
+        {
+          "type": "text",
+          "id": "bottom_text",
+          "label": "Bottom text",
+          "default": "Guaranted ROI"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "CTA Link"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA Text",
+          "default": "Let’s Connect"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom tasks sec 2",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "offer_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

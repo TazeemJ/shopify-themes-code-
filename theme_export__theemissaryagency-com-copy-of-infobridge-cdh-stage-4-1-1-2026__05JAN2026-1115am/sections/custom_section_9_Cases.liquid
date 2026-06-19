@@ -1,0 +1,436 @@
+<div class="section-cases" id="section-{{ section.id }}">
+  <div class="container-large">
+    <div class="padding-section-large">
+      <div class="margin-bottom margin-large">
+        <h2 class="heading-style-c7 text-align-center">{{ section.settings.heading }}</h2>
+      </div>
+
+      <!-- DESKTOP VIEW -->
+      <div class="cases-desktop">
+        <div class="w-dyn-list">
+          <div role="list" class="w-dyn-items">
+            {% for block in section.blocks %}
+              <div role="listitem" class="case-item w-dyn-item">
+                {% render 'case-block', block: block, section_id: section.id %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE VIEW SLIDER -->
+      <div class="cases-mobile swiper-container">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide">
+              <div class="case-item">
+                {% render 'case-block', block: block, section_id: section.id %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="swiper-arrows-wrapper is--bangers">
+          <div class="cases-mobile_slider swiper-button-prev">
+            <div class="swiper-icon"></div>
+            <div class="text-size-medium">Prev</div>
+          </div>
+          <div class="cases-mobile_slider swiper-button-next">
+            <div class="text-size-medium">Next</div>
+            <div class="swiper-icon icon-next"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.innerWidth <= 768) {
+      // Outer main mobile slider
+      new Swiper('#section-{{ section.id }} .cases-mobile.swiper-container', {
+        slidesPerView: 1,
+        spaceBetween: 0,
+        loop: false,
+        navigation: {
+          nextEl: '#section-{{ section.id }} .cases-mobile_slider.swiper-button-next',
+          prevEl: '#section-{{ section.id }} .cases-mobile_slider.swiper-button-prev'
+        }
+      });
+
+      // Inner mobile sliders (gallery images)
+      document.querySelectorAll('#section-{{ section.id }} .image_gride_slider_mobile').forEach(function (el) {
+        new Swiper(el, {
+          slidesPerView: 3,
+          spaceBetween: 10,
+          loop: false,
+          navigation: {
+            nextEl: el.querySelector('.sub-slider-next'),
+            prevEl: el.querySelector('.sub-slider-prev')
+          }
+        });
+      });
+    }
+  });
+</script>
+
+<script>
+$(document).ready(function () {
+  $('.case-bar').each(function () {
+    $(this).data('collapsed-height', $(this).css('height'));
+  });
+
+  $(document).on('click', '.case-plus', function () {
+    var $bar = $(this).closest('.case-bar');
+    var $item = $bar.closest('.case-item');
+
+    // Collapse others
+    $('.case-item').not($item).each(function () {
+      var $otherBar = $(this).find('.case-bar');
+      $otherBar.css('height', $otherBar.data('collapsed-height') || '12%');
+      $otherBar.find('.case-bar-outer').show();
+      $otherBar.find('.case-cont-outer').hide();
+      $otherBar.find('.case-close').hide();
+    });
+
+    // Expand this one
+    $bar.css('height', '35rem');
+    $bar.find('.case-bar-outer').hide();
+    $bar.find('.case-cont-outer').show();
+    $bar.find('.case-close').show();
+
+    // ✅ Fade out navigation arrows instead of hiding
+    $('.cases-mobile_slider').css('opacity', '0');
+  });
+
+  $(document).on('click', '.case-close', function () {
+    var $bar = $(this).closest('.case-bar');
+    $bar.css('height', $bar.data('collapsed-height') || '12%');
+    $bar.find('.case-bar-outer').show();
+    $bar.find('.case-cont-outer').hide();
+    $bar.find('.case-close').hide();
+
+    // ✅ Fade in navigation arrows
+    $('.cases-mobile_slider').css('opacity', '1');
+  });
+});
+</script>
+
+
+
+<style>
+  .case-cell_neww img {
+    width: 100%;
+}
+  .cases-mobile_slider.swiper-button-next:after, .cases-mobile_slider.swiper-button-prev:after, .sub-slider-next:after, .sub-slider-prev:after {
+    display: none;
+}
+.image_gride_slider_mobile {
+  display: none;
+}
+.cases-mobile_slider.swiper-button-next, .cases-mobile_slider.swiper-button-prev, .sub-slider-next, .sub-slider-prev {
+    width: 66px;
+    border-radius: 6px !important;
+    padding: 5px 5px !important;
+    height: auto !important;
+    gap: 5px;
+      background: black !important;
+
+
+}
+  .cases-mobile_slider.swiper-button-next .text-size-medium, .cases-mobile_slider.swiper-button-prev .text-size-medium, .sub-slider-next .text-size-medium, .sub-slider-prev .text-size-medium {
+    font-size: 12px;
+}
+
+  .cases-mobile_slider.swiper-button-prev {
+    width: 56px;
+    border-radius: 6px !important;
+    padding: 5px 5px !important;
+    height: auto !important;
+    gap: 5px;
+}
+@media screen and (max-width: 768px) {
+  .case-cell_neww img {
+           width: 100px;
+        height: 100px;
+        object-fit: cover;
+}
+  .cases-desktop {
+    display: none;
+  }
+
+  .image_gride_slider_mobile {
+    display: block;
+    margin-top: 10px;
+    position: relative;
+            overflow: hidden;
+  }
+
+  .image_gride_slider_mobile .swiper-wrapper {
+    display: flex;
+  }
+
+  .image_gride_slider_mobile .swiper-slide {
+    width: calc(100% / 3 - 10px);
+    flex-shrink: 0;
+  }
+
+  .sub-slider-prev,
+  .sub-slider-next {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 8px;
+    border-radius: 50%;
+  }
+    .image_gride_slider_mobile .swiper-button-prev, .image_gride_slider_mobile .sub-slider-next {
+        top: 75% !important;
+    }
+  .sub-slider-prev {
+    left: -10px;
+  }
+
+  .sub-slider-next {
+    right: -10px;
+  }
+}
+/* Default: show desktop only */
+#section-{{ section.id }} .cases-desktop {
+  display: grid;
+}
+#section-{{ section.id }} .cases-mobile {
+  display: none;
+}
+.case-cell_new {
+    border-radius: .5rem;
+    align-items: flex-start;
+    padding-top: 65%;
+    position: relative;
+    overflow: hidden;
+}
+  .case-grid_new{
+        grid-column-gap: 1rem;
+    grid-row-gap: 1rem;
+    flex: 1;
+    grid-template-rows: auto auto;
+    grid-template-columns: 8fr;
+    grid-auto-columns: 1fr;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .image_gride_slider {
+    display: grid
+;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+/* Mobile view styles */
+@media screen and (max-width: 768px) {
+  #section-{{ section.id }} .cases-desktop {
+    display: none;
+  }
+
+  #section-{{ section.id }} .cases-mobile {
+    display: block;
+    position: relative;
+  }
+
+  #section-{{ section.id }} .swiper-wrapper {
+    display: flex;
+  }
+
+  #section-{{ section.id }} .cases-mobile .swiper-slide {
+    /* width: 100% !important; */
+    flex-shrink: 0;
+    box-sizing: border-box;
+  }
+
+  #section-{{ section.id }} .case-item {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #section-{{ section.id }} .swiper-button-prev,
+  #section-{{ section.id }} .swiper-button-next {
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+
+  #section-{{ section.id }} .swiper-button-prev {
+    left: 10px;
+  }
+
+  #section-{{ section.id }} .swiper-button-next {
+    right: 10px;
+  }
+}
+
+
+
+</style>
+{% schema %}
+{
+  "name": "Custom chases Section 9",
+  "settings": [
+    {
+        "type": "text",
+        "id": "heading",
+        "label": "Top Heading"
+      },
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+        "type": "image_picker",
+        "id": "mainimage",
+        "label": "Main Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "thumimage",
+        "label": "Thumbnail Image"
+      },
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Block Title"
+      },
+      {
+        "type": "text",
+        "id": "textcenter",
+        "label": "Center Text"
+      },
+      {
+        "type": "text",
+        "id": "topheading",
+        "label": "Top Heading"
+      },
+      {
+        "type": "text",
+        "id": "category",
+        "label": "Category Label"
+      },
+      {
+        "type": "text",
+        "id": "Beverage",
+        "label": "Category Content"
+      },
+      {
+        "type": "text",
+        "id": "services",
+        "label": "Services Label"
+      },
+      {
+        "type": "text",
+        "id": "services1",
+        "label": "Service 1"
+      },
+      {
+        "type": "text",
+        "id": "services2",
+        "label": "Service 2"
+      },
+      {
+        "type": "text",
+        "id": "services3",
+        "label": "Service 3"
+      },
+      {
+        "type": "text",
+        "id": "services4",
+        "label": "Service 4"
+      },
+      {
+        "type": "text",
+        "id": "services5",
+        "label": "Service 5"
+      },
+      {
+        "type": "text",
+        "id": "services6",
+        "label": "Service 6"
+      },
+      {
+        "type": "text",
+        "id": "year",
+        "label": "Year Label"
+      },
+      {
+        "type": "text",
+        "id": "yeartime",
+        "label": "Year Content"
+      },
+      {
+        "type": "text",
+        "id": "category_name",
+        "label": "Category Name"
+      },
+      {
+        "type": "textarea",
+        "id": "category_description",
+        "label": "Category Description"
+      },
+      {
+        "type": "image_picker",
+        "id": "galleryimages_1",
+        "label": "Gallery Image 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "galleryimages_2",
+        "label": "Gallery Image 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "galleryimages_3",
+        "label": "Gallery Image 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "galleryimages_4",
+        "label": "Gallery Image 4"
+      },
+      {
+        "type": "image_picker",
+        "id": "galleryimages_5",
+        "label": "Gallery Image 5"
+      },
+      {
+        "type": "image_picker",
+        "id": "galleryimages_6",
+        "label": "Gallery Image 6"
+      },
+      {
+        "type": "image_picker",
+        "id": "galleryimages_7",
+        "label": "Gallery Image 7"
+      }
+
+      ]
+    }
+  ],
+   "presets": [
+  {
+    "name": "Custom chases Section 9",
+    "blocks": [
+
+    ]
+  }
+],
+}
+{% endschema %}

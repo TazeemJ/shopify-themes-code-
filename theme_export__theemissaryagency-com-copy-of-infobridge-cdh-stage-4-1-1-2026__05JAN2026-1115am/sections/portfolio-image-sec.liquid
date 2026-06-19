@@ -1,0 +1,160 @@
+<style>
+#shopify-section-{{ section.id }} .sty-4 {
+    margin: 2% 5%;
+}
+  #shopify-section-{{ section.id }} .sty-55 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+  }
+  
+  #shopify-section-{{ section.id }} .sty-55 div {
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+  }
+  
+  #shopify-section-{{ section.id }} .sty-55 img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  
+  @media (max-width: 990px) {
+    #shopify-section-{{ section.id }} .sty-55 {
+    grid-template-columns: 1fr 1fr;
+    }
+    #shopify-section-{{ section.id }} .sty-4 {
+    margin: 0px;
+}
+  }
+
+</style>
+ <div class="sty-4">
+            <div role="list" class="sty-55">
+                {% for block in section.blocks %}
+                    {% if block.settings.image != blank %}
+                        <div role="listitem" class="style-{{ forloop.index }} {{ block.settings.custom_class }}">
+                            <img 
+                                src="{{ block.settings.image | img_url: 'master' }}" 
+                                loading="eager" 
+                                alt="{{ block.settings.alt_text }}" 
+                                class="style-{{ forloop.index }} portfolio-img-block" width="100%" height="100%"
+                            />
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+                  <a id="w-node-_1f86679e-5359-cdb8-79c6-db388af79ce2-8af79cd2" href="{{ section.settings.btn_link }}" class="portfolio_button portfolio-image-sec">           
+                   <div class="cta-inner nav--cta-inner portfolio_btn portfolio-image-sec cta is--nav w-inline-block">
+                      <div class="text-size-medium">{{ section.settings.btn_label }}</div>
+                      <div class="cta-arrow-box nav-arrow-box">
+                        <div class="cta-arrow-of nav--cta-arrow-of">
+                          <img src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg" loading="lazy" alt="" class="cta-arrow arr-2">
+                          <img src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg" loading="lazy" alt="" class="cta-arrow arr-1">
+                        </div>
+                      </div>
+                    </div>
+                   </a>
+   </div>
+        <!-- <div class="sty-18">
+            <div role="list" class="sty-19"></div>
+            <div class="sty-20">
+                {% if section.blocks.size == 0 %}
+                    <div class="sty-21">No items found.</div>
+                {% endif %}
+            </div>
+        </div> -->
+        <style>
+{% if section.settings.design %}
+ #shopify-section-{{ section.id }} .sty-55 div {
+   padding-top: 25px;
+}
+  #shopify-section-{{ section.id }} .sty-55 {
+   display: block !important;
+    column-count: 3;
+    gap: 25px !important;
+}
+  #shopify-section-{{ section.id }} .portfolio-img-block{
+  border: 2px solid #ddd;
+}  
+  @media (max-width: 990px) {
+    #shopify-section-{{ section.id }} .sty-55 {
+  column-count: 2;
+    }
+   }
+{% endif %}
+#shopify-section-{{ section.id }} .portfolio_btn.portfolio-image-sec.cta.is--nav.w-inline-block {
+    max-width: 100%;
+    width: 20%;
+    padding: 20px 11px;
+    margin: 33px auto;
+    justify-content: center;
+    align-items: center;
+    animation: pulsee 1.5s infinite;
+}   
+  @media screen and (max-width: 991px) {
+   #shopify-section-{{ section.id }} .cta.is--nav {
+        display: flex !important; 
+    }
+    #shopify-section-{{ section.id }} .portfolio_btn.portfolio-image-sec.cta.is--nav.w-inline-block {
+    width: 40%;
+    padding: 15px 11px;
+    }
+}        
+        </style>
+{% schema %}
+{
+  "name": "Portfolio image sec",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "design",
+      "label": "Custom design",
+      "default": false
+    },
+     {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label",
+      "default": "Book a Call"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Upload Image"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "default": "Little Hunter Email Design"
+        },
+        {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom Class"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Portfolio image sec",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

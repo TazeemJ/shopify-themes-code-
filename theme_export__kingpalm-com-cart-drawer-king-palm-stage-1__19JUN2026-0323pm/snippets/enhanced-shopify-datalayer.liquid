@@ -1,0 +1,146 @@
+(function() {
+  class EnhancedShopifyDataLayer {
+    constructor() {
+      window.dataLayer = window.dataLayer || [];
+      
+      // Configuration options
+      this.config = {
+        eventPrefix: '',
+        formattedItemId: true,
+        dataSchema: {
+          ecommerce: {
+            show: true
+          },
+          dynamicRemarketing: {
+            show: false,
+            business_vertical: 'retail'
+          }
+        },
+        selectors: {
+          addToWishList: {
+            icon: '',
+            gridItem: '',
+            productLink: 'a[href*="/products/"]'
+          },
+          quickView: {
+            element: '',
+            gridItem: '',
+            productLink: 'a[href*="/products/"]'
+          },
+          miniCart: {
+            button: ['a[href="/cart"]'],
+            triggeredOn: 'click'
+          },
+          beginCheckout: [
+            'input[name="checkout"]',
+            'button[name="checkout"]',
+            'a[href="/checkout"]',
+            '.additional-checkout-buttons'
+          ],
+          shopifyDirectCheckout: [
+            '.shopify-payment-button'
+          ]
+        },
+        cartBehavior: {
+          isAddToCartRedirect: false,
+          isAjaxCartIncrementDecrement: true
+        }
+      };
+
+      // Initialize data
+      this.cart = {{ cart | json }};
+      this.countryCode = "{{ shop.address.country_code }}";
+      this.storeURL = "{{ shop.secure_url }}";
+      
+      // Set up data collection
+      this.initializeDataCollection();
+      
+      // Store country code for later use
+      localStorage.setItem('shopCountryCode', this.countryCode);
+    }
+
+    initializeDataCollection() {
+      this.collectCustomerData();
+      this.setupAjaxInterception();
+      this.collectSearchPageData();
+      this.setupMiniCartTracking();
+      this.setupCheckoutTracking();
+
+      {% if template contains 'cart' %}
+        this.collectCartPageData();
+      {% endif %}
+
+      {% if template contains 'product' %}
+        this.collectProductPageData();
+      {% endif %}
+
+      {% if template contains 'collection' %}
+        this.collectCollectionPageData();
+      {% endif %}
+      
+      this.setupWishlistTracking();
+      this.setupQuickViewTracking();
+      this.setupFormTracking();
+      this.setupPhoneClickTracking();
+      this.setupEmailClickTracking();
+    }
+
+    // Existing methods would follow here, renamed and refactored as needed
+    // ...
+
+    pushToDataLayer(event, data) {
+      const self = this;
+      dataLayer.push({ 'ecommerce': null });
+      const dataLayerPayload = {
+        "event": this.config.eventPrefix + event,
+        'ecommerce': {
+          'currency': this.cart.currency,
+          'items': data.items.map((item, index) => {
+            // Item mapping logic here
+            // ...
+          })
+        }
+      };
+
+      // Additional logic for value, list_id, list_name, search_term
+      // ...
+
+      if(self.config.dataSchema.dynamicRemarketing && self.config.dataSchema.dynamicRemarketing.show) {
+        // Dynamic remarketing setup
+        // ...
+      }
+
+      if(!self.config.dataSchema.ecommerce || !self.config.dataSchema.ecommerce.show) {
+        delete dataLayerPayload['ecommerce'];
+      }
+
+      dataLayer.push(dataLayerPayload);
+    }
+
+    // Utility methods
+    debounce(delay, func) {
+      let timeoutId;
+      return function(...args) {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => func.apply(this, args), delay);
+      };
+    }
+
+    updateCart() {
+      fetch("/cart.js")
+        .then(response => response.json())
+        .then(data => {
+          this.cart = data;
+        });
+    }
+  }
+
+  // Initialize the Enhanced Shopify Data Layer
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      new EnhancedShopifyDataLayer();
+    } catch(error) {
+      console.error("Error initializing Enhanced Shopify Data Layer:", error);
+    }
+  });
+})();

@@ -1,0 +1,340 @@
+{{ 'custom_filter.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-filter.js' | asset_url }}" defer="defer"></script>
+
+<div class="page-width">
+  <div class="filter-bar-only">
+    <div class="dropdown-wrapper">
+      <button class="dropdown-btn open_filter" data-toggle="filter-main">
+        FILTER BY <span style="font-size: 16px; margin-left: 5px;">&#x21C6;</span>
+      </button>
+    </div>
+
+    <div class="dropdown-wrapper">
+      <button class="dropdown-btn" data-toggle="price">PRICE <span class="dropdown-caret">⌵</span></button>
+      <div class="dropdown-menu" id="price-menu">
+        <div class="dropdown-item" 
+           data-value="0-25" data-type="price">$0 - $25</div>
+        <div class="dropdown-item" data-type="price" data-value="25-50">$25 - $50</div>
+        <div class="dropdown-item" data-type="price" data-value="50-100">$50 - $100</div>
+        <div class="dropdown-item" data-type="price" data-value="100+">$100+</div>
+      </div>
+    </div>
+    <div class="dropdown-wrapper">
+      <button class="dropdown-btn" data-toggle="brand">BRAND <span class="dropdown-caret">⌵</span></button>
+      <div class="dropdown-menu" id="brand-menu">
+        <div class="dropdown-item" data-type="brand" data-value="sumo">SUMO</div>
+        <div class="dropdown-item" data-type="brand" data-value="half-bakd">HALF BAK'D</div>
+        <div class="dropdown-item" data-type="brand" data-value="sauced">SAUCED</div>
+      </div>
+    </div>
+    <div class="dropdown-wrapper">
+      <button class="dropdown-btn" data-toggle="availability">
+        AVAILABILITY <span class="dropdown-caret">⌵</span>
+      </button>
+      <div class="dropdown-menu" id="availability-menu">
+        <div class="dropdown-item" data-type="availability" data-value="in-stock">In Stock</div>
+        <div class="dropdown-item" data-type="availability" data-value="in-stock">Out of Stock</div>
+      </div>
+    </div>
+
+    <div class="dropdown-wrapper">
+      <button class="dropdown-btn" data-toggle="rating">RATING <span class="dropdown-caret">⌵</span></button>
+      <div class="dropdown-menu" id="rating-menu">
+        <div class="dropdown-item" data-value="4+">★★★★ & Up</div>
+        <div class="dropdown-item" data-value="3+">★★★ & Up</div>
+        <div class="dropdown-item" data-value="any">Any Rating</div>
+      </div>
+    </div>
+
+    <div class="dropdown-wrapper">
+      <button class="dropdown-btn" data-toggle="collection">Collection <span class="dropdown-caret">⌵</span></button>
+      <div class="dropdown-menu" id="collection-menu">
+        {% for collection in collections %}
+          {% unless collection.handle == 'frontpage' or collection.handle == 'all' %}
+            <div class="dropdown-item" data-type="collection" data-value="{{ collection.handle }}">
+              {{ collection.title }}
+            </div>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="dropdown-wrapper" style="margin-left: auto;">
+      <button class="dropdown-btn sort-btn" data-toggle="sort">
+        SORT BY <span style="font-size: 16px; margin-left: 5px;">&#x21C5;</span>
+      </button>
+      <div class="dropdown-menu" id="sort-menu" style="right: 0; left: auto;">
+        <div class="dropdown-item"  data-type="rating" data-sort-value="best-selling">Best Selling</div>
+        <div class="dropdown-item" data-type="rating" data-sort-value="price-asc">Price: Low to High</div>
+        <div class="dropdown-item" data-type="rating" data-sort-value="price-desc">Price: High to Low</div>
+        <div class="dropdown-item" data-type="rating" data-sort-value="date-desc">Newest Arrivals</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="page-width">
+  <div id="collection_list_show"></div>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="simple-filter-sidebar">
+
+  <div class="sf-header">
+    <h2>FILTER</h2>
+    <button class="sf-close">✕</button>
+  </div>
+
+  <!-- PRICE -->
+  <div class="sf-block">
+    <div class="sf-toggle">PRICE</div>
+    <div class="sf-content">
+      <div class="sf-item" data-type="price" data-value="0-25">$0 - $25</div>
+      <div class="sf-item" data-type="price" data-value="25-50">$25 - $50</div>
+      <div class="sf-item" data-type="price" data-value="50-100">$50 - $100</div>
+      <div class="sf-item" data-type="price" data-value="100+">$100+</div>
+    </div>
+  </div>
+
+  <!-- BRAND -->
+  <div class="sf-block">
+    <div class="sf-toggle">BRAND</div>
+    <div class="sf-content">
+      <div class="sf-item" data-type="brand" data-value="sumo">SUMO</div>
+      <div class="sf-item" data-type="brand" data-value="half-bakd">HALF BAK'D</div>
+      <div class="sf-item" data-type="brand" data-value="sauced">SAUCED</div>
+    </div>
+  </div>
+
+  <!-- AVAILABILITY -->
+  <div class="sf-block">
+    <div class="sf-toggle">AVAILABILITY</div>
+    <div class="sf-content">
+      <div class="sf-item" data-type="availability" data-value="in-stock">In Stock</div>
+      <div class="sf-item" data-type="availability" data-value="out-of-stock">Out of Stock</div>
+    </div>
+  </div>
+
+  <!-- RATING -->
+  <div class="sf-block">
+    <div class="sf-toggle">RATING</div>
+    <div class="sf-content">
+      <div class="sf-item" data-type="rating" data-value="4+">★★★★ & Up</div>
+      <div class="sf-item" data-type="rating" data-value="3+">★★★ & Up</div>
+      <div class="sf-item" data-type="rating" data-value="any">Any Rating</div>
+    </div>
+  </div>
+
+  <!-- COLLECTION -->
+  <div class="sf-block">
+    <div class="sf-toggle">COLLECTION</div>
+    <div class="sf-content">
+      {% for collection in collections %}
+        {% unless collection.handle == 'frontpage' or collection.handle == 'all' %}
+          <div class="sf-item" data-type="collection" data-value="{{ collection.handle }}">
+            {{ collection.title }}
+          </div>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- SORT -->
+  <div class="sf-block">
+    <div class="sf-toggle">SORT BY</div>
+    <div class="sf-content">
+      <div class="sf-item" data-type="sort" data-value="best-selling">Best Selling</div>
+      <div class="sf-item" data-type="sort" data-value="price-asc">Price: Low to High</div>
+      <div class="sf-item" data-type="sort" data-value="price-desc">Price: High to Low</div>
+      <div class="sf-item" data-type="sort" data-value="date-desc">Newest Arrivals</div>
+    </div>
+  </div>
+
+  <div class="sf-footer">
+    <button class="sf-clear">CLEAR ALL</button>
+    <button class="sf-apply">APPLY FILTER</button>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrappers = document.querySelectorAll('.dropdown-wrapper');
+
+    wrappers.forEach((wrapper) => {
+      const button = wrapper.querySelector('.dropdown-btn');
+      const menu = wrapper.querySelector('.dropdown-menu');
+
+      if (button && menu) {
+        button.addEventListener('click', (event) => {
+          event.stopPropagation();
+
+          document.querySelectorAll('.dropdown-menu.active').forEach((openMenu) => {
+            if (openMenu !== menu) {
+              openMenu.classList.remove('active');
+            }
+          });
+
+          menu.classList.toggle('active');
+        });
+
+        menu.querySelectorAll('.dropdown-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            menu.classList.remove('active');
+          });
+        });
+      }
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.dropdown-menu.active').forEach((openMenu) => {
+        openMenu.classList.remove('active');
+      });
+    });
+  });
+</script>
+
+
+{% schema %}
+{
+  "name": "Dynamic Sidebar Filter",
+  "tag": "section",
+  "class": "section-side-bar-product-grid",
+
+  "blocks": [
+    {
+      "type": "brand_block",
+      "name": "Brand Filter",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "brands",
+          "label": "Brand Logos"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Block Title",
+          "default": "BRAND"
+        }
+      ]
+    },
+    {
+      "type": "collection_pill",
+      "name": "Collection Filter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Block Title",
+          "default": "COLLECTION"
+        },
+        {
+          "type": "text",
+          "id": "options",
+          "label": "Options (comma separated)",
+          "default": "SUMO Collection, SAUCE'D Collection, Private Reserve"
+        }
+      ]
+    },
+    {
+      "type": "size_pill",
+      "name": "Size / Potency Filter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Block Title",
+          "default": "SIZE / POTENCY"
+        },
+        {
+          "type": "text",
+          "id": "options",
+          "label": "Options (comma separated)",
+          "default": "1g, 2g, 3.5g"
+        }
+      ]
+    },
+    {
+      "type": "strain_pill",
+      "name": "Strain Filter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Block Title",
+          "default": "STRAIN"
+        },
+        {
+          "type": "text",
+          "id": "options",
+          "label": "Options (comma separated)",
+          "default": "Hybrid, Indica, Sativa"
+        }
+      ]
+    },
+    {
+      "type": "effect_pill",
+      "name": "Effect Filter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Block Title",
+          "default": "EFFECT"
+        },
+        {
+          "type": "text",
+          "id": "options",
+          "label": "Options (comma separated)",
+          "default": "Relax, Sleep, Focus"
+        }
+      ]
+    },
+    {
+      "type": "cannabinoid_pill",
+      "name": "Cannabinoid Type Filter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Block Title",
+          "default": "CANNABINOID TYPE"
+        },
+        {
+          "type": "text",
+          "id": "options",
+          "label": "Options (comma separated)",
+          "default": "Type 1, Type 2, Type 3"
+        }
+      ]
+    },
+    {
+      "type": "price_block",
+      "name": "Price Filter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Block Title",
+          "default": "PRICE"
+        },
+        {
+          "type": "number",
+          "id": "min_price",
+          "label": "Minimum Price",
+          "default": 0
+        },
+        {
+          "type": "number",
+          "id": "max_price",
+          "label": "Maximum Price",
+          "default": 500
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Sidebar Filter",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,123 @@
+  {{ 'block-slider.min.css' | asset_url | stylesheet_tag}}
+ {% if section.settings.title %}
+  <section class="holder-block-slider hidden"> 
+   <div class="container">
+    <div class="row">
+      <h2>{{section.settings.title}}</h2>
+      <p>{{section.settings.text}}</p>
+    </div>
+   </div>
+   <div class="block-slider">
+    {% for block in section.blocks %}
+      {% if block.type == 'slider' %}
+        <div>
+          <div class="desc">
+            <figure>
+              <img src="{{ block.settings.slider_img | img_url: 'master' }}" alt="{{  block.settings.slider_img.alt }}">
+            </figure>
+            <img class="img-text" src="{{ block.settings.slider_img-text | img_url: 'master' }}" alt="{{  block.settings.slider_img-text.alt }}" >             
+            <p>{{block.settings.slider_text}}</p>
+          </div>
+        </div> 
+      {% endif %}      
+    {% endfor %} 
+   </div>
+  </section>
+
+  <script>
+    $(document).ready(function() {
+      $(function() {
+        let $slider = $(".block-slider");
+
+        $slider.on('init afterChange', function(event, slick, currentSlide) {
+          let $slides = $(slick.$slides);
+          $slides.removeClass('is-middle'); 
+
+          if (slick.slideCount === 3) {
+            $slides.eq(1).addClass('is-middle');
+          }
+        });
+
+        $slider.slick({
+          arrows: false,
+          dots: false,
+          centerMode: true,
+          centerPadding: '0',
+          slidesToShow: 3,
+          responsive: [
+            {
+              breakpoint: 767,
+              settings: {
+                dots: true,
+                slidesToShow: 1,
+                centerPadding: '100px',
+              },
+            },
+          ],
+        });
+
+       $(".block-slider").find('[aria-hidden]').removeAttr('aria-hidden');
+        $(".block-slider").find('[tabindex]').removeAttr('tabindex');
+        $(".block-slider").on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+        setTimeout(() => {
+            // slick.$slides.removeAttr('aria-hidden');
+            // slick.$slides.removeAttr('tabindex'); 
+            $(".block-slider").find('[aria-hidden]').removeAttr('aria-hidden');
+            $(".block-slider").find('[tabindex]').removeAttr('tabindex');
+        }, 500);
+        });
+      });
+    });
+  </script>
+ {% endif %}
+
+
+
+{% schema %}
+  {
+    "name": "slider",
+   
+    "settings": [        
+        {
+        "id": "title",
+        "type": "text",
+        "label": "title"
+    },
+     {
+        "id": "text",
+        "type": "text",
+        "label": "text"
+    }
+    ],
+    "blocks": [
+        {
+          "type": "slider",
+          "name": "slider item",
+          "settings": [           
+            {
+              "id": "slider_text",
+              "type": "textarea",
+              "label": "slider item text"
+            },
+           
+            {
+              "id": "slider_img",
+              "type": "image_picker",
+              "label": "slider item img"
+            },
+             {
+              "id": "slider_img-text",
+              "type": "image_picker",
+              "label": "slider item img text"
+            }
+          ]
+        }
+      ],
+    "presets": [
+    {
+      "name": "Slider"
+    }
+  ]
+}
+
+{% endschema %}

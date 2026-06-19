@@ -1,0 +1,162 @@
+<!-- sections/get-100-off.liquid -->
+<section
+  class="get-discount-section"
+  style="background-image: url({{ section.settings.bg_image | image_url: width: 1600 }});"
+>
+  <div class="discount-box">
+    <div class="discount-text">
+      <h3>{{ section.settings.heading | newline_to_br }}</h3>
+    </div>
+    <div class="discount-details">
+      <div class="dis-content">{{ section.settings.description }}</div>
+      <a href="{{ section.settings.button_link }}" class="discount-button">{{ section.settings.button_label }}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .get-discount-section {
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    padding: 120px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .discount-box {
+    background-color: #4e2462;
+    color: #fff;
+    padding: 30px 50px;
+    border-radius: 20px;
+    max-width: 1100px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .discount-text h3 {
+    font-size: 38px;
+    line-height: 1.4;
+    font-weight: 900;
+    font-family: "Boston";
+  }
+  .discount-text h3 b {
+      font-size: 54px;
+  }
+  .dis-content p, .dis-content li {
+      font-size: 16px;
+  }
+  .discount-text {
+      display: flex;
+      align-items: center;
+  }
+  .discount-text strong {
+    font-size: 32px;
+    display: block;
+  }
+  .discount-details {
+    max-width: 600px;
+    border-left: 2px dashed #fff;
+    padding-left: 25px;
+  }
+  .discount-details ul {
+    padding-left: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+        list-style: disc;
+  }
+  .discount-details ul li {
+    margin-bottom: 5px;
+  }
+  .discount-details .disclaimer {
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-bottom: 15px;
+  }
+  .discount-button {
+    display: inline-block;
+    background: #f8eede;
+    color: #2d1c3b;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+        margin-top: 20px;
+      width: 100%;
+      text-align: center;
+  }
+  @media (max-width: 768px) {
+    .discount-box {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+    .get-discount-section {
+    background-size: cover;
+    background-position: left;
+    }
+    .discount-details {
+    max-width: 600px;
+    border-left: none;
+    border-top: 2px dashed #fff;
+    padding-top: 25px;
+      padding-left: 0px;
+
+    }
+    .discount-text {
+      justify-content: center;}
+    .dis-content {
+      text-align: left;
+    }
+    .discount-text h3 b {
+      font-size: 50px !important;
+  }
+  }
+
+  div#shopify-section-template--24336957767975__custom_discount_section_DN4ArL {
+      background: linear-gradient(184deg, #fef6db, #ffffff);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Discount Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "GET A\nADDITIONAL\n$100 OFF"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Text",
+      "default": "Click here for more details"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discount Banner",
+      "category": "Promotions",
+
+    }
+  ]
+}
+{% endschema %}

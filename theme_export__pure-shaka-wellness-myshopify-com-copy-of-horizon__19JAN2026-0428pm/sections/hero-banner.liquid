@@ -1,0 +1,244 @@
+<style>
+.hero-main{
+      padding: 50px 0px;
+  padding-top:100px;
+  
+}
+.hero-box{
+  display:flex;
+  gap:20px;
+  max-width: 1440px;
+  margin: auto;
+}
+.hero-left, .hero-right{
+  width:50%;
+}
+.hero-left{
+  padding-left:70px;
+}
+.hero-left h1{
+    font-family: 'Sofia Pro';
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 120%;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    padding-top: 12px;
+    margin-bottom: 20px;
+}
+.hero-left p{
+      font-family: arial;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: #FFFFFF;
+    padding-bottom: 25px;
+}
+
+.hero-list{
+  display:flex;
+  flex-wrap: wrap;
+  column-gap:30px;
+  row-gap:16px;
+}
+.hero-list li {
+  position: relative;
+  padding-left: 30px;
+  font-size:22px;
+  font-weight:400;
+  line-height:150%;
+  color:#FFFFFF;
+}
+.hero-list li::before {
+  content: "";
+  position: absolute;
+  top: 6;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  background-image: url('{{ section.settings.check_icon | image_url }}');
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.hero-btn {
+  margin-top: 50px;
+}
+.hero-right img{
+  max-width: 1000px;
+  height: 557px;
+}
+
+/* ===========================
+   MOBILE ONLY
+=========================== */
+@media (max-width: 768px) {
+  .hero-main{
+    padding-top:50px;
+    height:auto !important;
+  }
+  .hero-box{
+    flex-direction:column;
+  }
+  .hero-left,
+  .hero-right{
+    width:100%;
+  }
+  .hero-left{
+    padding:0 20px;
+    text-align:center;
+  }
+  .hero-left h1{
+    font-size:34px;
+    text-align:left;
+  }
+  .hero-left p{
+    font-size:18px;
+    text-align:left;
+    padding-top:10px;
+  }
+  .hero-list{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .hero-list li{
+    font-size:18px;
+  }
+  .hero-btn{
+    margin-top:30px;
+  }
+  .hero-right{
+    margin-top:30px;
+    text-align:center;
+  }
+  .hero-right img{
+    width:100%;
+    height:auto;
+    max-width:100%;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px){
+  .hero-left h1{
+    font-size:28px;
+  }
+  .hero-left p{
+    font-size:16px;
+  }
+  .hero-list li{
+    font-size:16px;
+  }
+}
+</style>
+
+<div class="hero-main"
+  style="
+    background-image:url('{{ section.settings.bg_image | image_url }}');
+    background-size:cover;
+    background-position:center;
+    min-height:680px;
+  "
+>
+  <div class="hero-box">
+
+    <div class="hero-left">
+      <h1>{{ section.settings.heading }}</h1>
+
+      <p>{{ section.settings.description }}</p>
+
+      <ul class="hero-list">
+        {% for block in section.blocks %}
+          <li>{{ block.settings.list_text }}</li>
+        {% endfor %}
+      </ul>
+
+      <div class="hero-btn">
+        <a href="{{ section.settings.button_link }}" class="primary-btn">
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      {% if section.settings.product_image != blank %}
+        <img
+          src="{{ section.settings.product_image | image_url }}"
+          alt="{{ section.settings.heading }}"
+          class="hero-product-img"
+        >
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "hero-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Right Product Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "check_icon",
+      "label": "List Icon (Check)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Elevate Every Day with Pure Shaka"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description Text"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "list_item",
+      "name": "List Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "list_text",
+          "label": "List Text",
+          "default": "No Medical Card Needed"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        { "type": "list_item" },
+        { "type": "list_item" },
+        { "type": "list_item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

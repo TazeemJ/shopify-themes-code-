@@ -1,0 +1,114 @@
+<div class="case-img-mobile">
+  <img src="{{ block.settings.mainimage | img_url: 'master' }}" loading="lazy" alt="" class="case-img">
+</div>
+
+<div case-bar="" data-w-id="{{ block.id }}" class="case-bar">
+  <div class="case-bar-outer">
+    <div class="case-bar-inner">
+      <div class="case-thumb-flex">
+        <div style="background-image:url('{{ block.settings.thumimage | img_url: 'master' }}')" class="case-thumb"></div>
+        <h3 class="case-title">{{ block.settings.text }}</h3>
+      </div>
+      <div class="text-size-large">{{ block.settings.textcenter }}</div>
+      <div class="case-plus">
+        <div class="plus">
+          <div class="plus-line"></div>
+          <div class="plus-line x-line-second"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-cont-outer">
+    <div class="case-cont">
+      <div class="margin-bottom margin-small">
+        <div class="flex-between-center">
+          <h3 class="case-title is--cont">{{ block.settings.topheading }}</h3>
+        </div>
+      </div>
+      <div class="hr-dark"></div>
+      <div class="case-grid_new">
+        <div class="case-cell_new">
+          <div class="case-cell-inner">
+            <div class="case-cell-inner-col">
+              <div>
+                <div class="text-size-small text-style-allcaps">{{ block.settings.category }}</div>
+                <div class="text-size-small text-color-grey">{{ block.settings.Beverage }}</div>
+              </div>
+              <div>
+                <div class="text-size-small text-style-allcaps">{{ block.settings.services }}</div>
+                <div class="text-rich-text w-richtext">
+                  <ul role="list">
+                    {% for i in (1..6) %}
+                      {% assign key = 'services' | append: i %}
+                      {% if block.settings[key] != blank %}
+                        <li>{{ block.settings[key] }}</li>
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <div class="text-size-small text-style-allcaps">{{ block.settings.year }}</div>
+                <div class="text-size-small text-color-grey">{{ block.settings.yeartime }}</div>
+              </div>
+            </div>
+            <div class="case-cell-inner-col">
+              <div>
+                <div class="text-size-small text-style-allcaps">{{ block.settings.category_name }}</div>
+                <div class="text-size-small text-color-grey">{{ block.settings.category_description }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Desktop image grid -->
+<div class="image_gride_slider cases-desktop">
+  {% for i in (1..7) %}
+    {% assign img = 'galleryimages_' | append: i %}
+    {% if block.settings[img] != blank %}
+      <div class="case-cell">
+        <a href="#" class="case-img w-inline-block w-lightbox">
+           <img src="{{ block.settings[img] | img_url: 'master' }}" loading="lazy" alt="Gallery Image" />
+        </a>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<!-- Mobile slider -->
+<!-- Mobile image slider (inside each block) -->
+<div class="image_gride_slider_mobile swiper-container">
+  <div class="swiper-wrapper">
+    {% for i in (1..7) %}
+      {% assign img = 'galleryimages_' | append: i %}
+      {% if block.settings[img] != blank %}
+        <div class="swiper-slide case-cell_neww">
+          <a href="#" class="case-img_new w-inline-block w-lightbox">
+            <img src="{{ block.settings[img] | img_url: 'master' }}" loading="lazy" alt="Gallery Image" />
+          </a>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- Navigation arrows -->
+  <div class="swiper-arrows-wrapper">
+    <div class="sub-slider-prev swiper-button-prev">← Prev</div>
+    <div class="sub-slider-next swiper-button-next">Next →</div>
+  </div>
+</div>
+
+      </div>
+      <div class="hr-dark"></div>
+    </div>
+  </div>
+
+  <div data-w-id="{{ section_id }}" class="case-close">
+    <div class="case-close-inner">
+      <div class="text-size-medium">Close</div>
+      <div class="minus"></div>
+    </div>
+  </div>
+</div>
+
+<img src="{{ block.settings.mainimage | img_url: 'master' }}" loading="lazy" alt="" class="case-image-main">

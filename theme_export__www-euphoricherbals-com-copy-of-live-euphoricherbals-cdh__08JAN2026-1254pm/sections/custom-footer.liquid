@@ -1,0 +1,178 @@
+{%- comment -%}
+  Custom Footer with 6 Columns (5 Menu + 1 Logo/Social)
+  Includes background image support
+{%- endcomment -%}
+<style>
+  
+  .hdt-footer-main{
+    color:#fff;
+  }
+  .hdt-section-inner{
+    padding:20px;
+  }
+</style>
+<div 
+  class="hdt-section-inner hdt-section-{{ section.id }} hdt-footer hdt-s-gradient hdt-section-spacing" 
+  color-scheme="{{ section.settings.color_scheme }}"
+  style="
+    --spacing_top:{{ section.settings.spacing_top }}px;
+    background-image: url({{ section.settings.footer_bg | image_url: width: 1920 }});
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  "
+
+>
+  <div class="hdt-footer-overlay" style="position:absolute; inset:0; background:rgba(0,0,0,0.6); z-index:0;"></div>
+  <div class="hdt-footer-main hdt-relative" style="--padding-t-main:{{ section.settings.padding-t-main }}px; --padding-bt-main:{{ section.settings.padding-bt-main }}px; z-index:1; position:relative;">
+    <div class="hdt-container hdt-row-flex lg:hdt-flex-cols-6 md:hdt-flex-cols-2 hdt-grid-cols-1 hdt-footer-column">
+
+      {%- for block in section.blocks -%}
+        {%- assign pd_item = block.settings.padding_inner | remove: 'px ' | split: ',' -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            <div class="hdt-footer-menu hdt-col-block hdt-col" style="--cus-width:{{ block.settings.custom_w_dk }}%;">
+              {%- if block.settings.heading_menu != blank -%}
+                <h6 class="{{ section.settings.heading_fs }} {{ section.settings.text_weight }}">{{ block.settings.heading_menu }}</h6>
+              {%- endif -%}
+              {%- if block.settings.menu != blank -%}
+                <ul>
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- when 'social' -%}
+            <div class="hdt-footer-social hdt-col-block hdt-col" style="--cus-width:{{ block.settings.custom_w_dk }}%;">
+              {% if block.settings.image_sm %}
+                <img src="{{ block.settings.image_sm | image_url }}" width="120" alt="Logo">
+              {% endif %}
+              {% if block.settings.enable_social %}
+                {%- render 'social_sharing', socials_style: block.settings.socials_style, socials_size: block.settings.socials_size -%}
+              {% endif %}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Footer with Background",
+  "class": "hdt-footer-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "footer_bg",
+      "label": "Footer Background Image"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme"
+    },
+    {
+      "type": "range",
+      "id": "spacing_top",
+      "label": "Top spacing",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-t-main",
+      "label": "Padding Top",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bt-main",
+      "label": "Padding Bottom",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "heading_fs",
+      "label": "Heading Font Size",
+      "default": "hdt-text-base",
+      "options": [
+        { "value": "hdt-text-base", "label": "Base" },
+        { "value": "hdt-text-lg", "label": "Large" },
+        { "value": "hdt-text-xl", "label": "Extra Large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_weight",
+      "label": "Heading Font Weight",
+      "default": "hdt-font-medium",
+      "options": [
+        { "value": "hdt-font-normal", "label": "Normal" },
+        { "value": "hdt-font-medium", "label": "Medium" },
+        { "value": "hdt-font-bold", "label": "Bold" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu Column",
+      "settings": [
+        { "type": "text", "id": "heading_menu", "label": "Menu Heading" },
+        { "type": "link_list", "id": "menu", "label": "Menu" },
+        { "type": "text", "id": "custom_w_dk", "label": "Desktop Width %", "default": "16" },
+        { "type": "text", "id": "padding_inner", "label": "Padding", "default": "30px,30px,30px,30px" }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Logo / Social",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image_sm", "label": "Logo Image" },
+        { "type": "checkbox", "id": "enable_social", "label": "Show Social Links", "default": true },
+        { "type": "select", "id": "socials_style", "label": "Social Style", "default": "default", "options": [
+          { "value": "default", "label": "Default" },
+          { "value": "outline", "label": "Outline" },
+          { "value": "simple", "label": "Simple" }
+        ] },
+        { "type": "select", "id": "socials_size", "label": "Social Icon Size", "default": "medium", "options": [
+          { "value": "small", "label": "Small" },
+          { "value": "medium", "label": "Medium" },
+          { "value": "large", "label": "Large" }
+        ] },
+        { "type": "text", "id": "custom_w_dk", "label": "Desktop Width %", "default": "20" },
+        { "type": "text", "id": "padding_inner", "label": "Padding", "default": "30px,30px,30px,30px" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer with 6 Columns",
+      "category": "Footer",
+      "blocks": [
+        { "type": "menu" },
+        { "type": "menu" },
+        { "type": "menu" },
+        { "type": "menu" },
+        { "type": "menu" },
+        { "type": "social" }
+      ]
+    }
+  ]
+}
+{% endschema %}

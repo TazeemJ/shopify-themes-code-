@@ -1,0 +1,452 @@
+{%- assign variant = product.selected_or_first_available_variant -%}
+{%- assign selling_plan = variant.selling_plan_allocations | first -%}
+{%- assign reg_price = variant.price | money -%}
+{%- assign compare_price = variant.compare_at_price | money -%}
+
+{%- assign sub_price = selling_plan.price | money -%}
+{%- assign price_diff = variant.price | minus: selling_plan.price -%}
+{%- assign discount_percent = price_diff | times: 100 | divided_by: variant.price | round -%}
+{%- assign has_discount = false -%}
+{% if selling_plan.price < variant.price %}
+  {%- assign has_discount = true -%}
+{% endif %}
+
+<div class="purchase-options">
+  <!-- Subscribe & Save -->
+  <label class="option-card subscription {% if product.selling_plan_groups[0].selling_plan_selected %}selected{% endif %}">
+    <input type="radio" name="purchase_type" {% if product.selling_plan_groups[0].selling_plan_selected %}checked{% endif %}>
+    <div class="recommended-tag">Save 20% Forever</div>
+    <div class="option-header">
+      <div class="left">
+        <div class="option-title">Subscribe & Save</div>
+        <div class="option-subtitle">
+          {% if has_discount %}
+            Save <span class="highlight-red">{{ discount_percent }}% OFF</span>
+          {% else %}
+            Save <span class="highlight-red">20% OFF</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="right">
+        <div class="price-wrapper">
+          {% if has_discount %}
+            <span class="price-strike">{{ reg_price }}</span>
+            <span class="price">{{ sub_price }}</span>
+          {% else %}
+            <span class="price">{{ reg_price }}</span>
+          {% endif %}
+        </div>
+        <div class="price-note">Best Saving Offer</div>
+      </div>
+    </div>
+    </label>
+    {% if variant.selling_plan_allocations.size > 0 %}
+        <div class="frequency-selector">
+        <label class="frequency-label">Delivery Frequency</label>
+        <select name="selling_plan" id="selling_plan_selector" class="frequency-dropdown" style="display:none;">
+            {% for allocation in variant.selling_plan_allocations %}
+            {% assign plan = allocation.selling_plan %}
+            {% assign alloc_price = allocation.price %}
+            {% assign pct = 0 %}
+            {% if alloc_price and variant.price > 0 %}
+                {% assign diff = variant.price | minus: alloc_price %}
+                {% assign pct = diff | times: 100.0 | divided_by: variant.price | round %}
+            {% endif %}
+            <option
+                value="{{ plan.id }}"
+                data-sub-price="{{ alloc_price }}"
+                data-discount-type="percentage"
+                data-discount="{{ pct | times: 0.01 | replace: ',', '.' }}"
+                data-discount-display="{{ pct }}%"
+                {% if forloop.first %}selected{% endif %}
+            >
+                {{ plan.name }}
+            </option>
+            {% endfor %}
+        </select>
+        <div class="frequency-buttons">
+            {% for allocation in variant.selling_plan_allocations %}
+            {% assign plan = allocation.selling_plan %}
+            {% assign alloc_price = allocation.price %}
+            {% assign pct = 0 %}
+            {% if alloc_price and variant.price > 0 %}
+                {% assign diff = variant.price | minus: alloc_price %}
+                {% assign pct = diff | times: 100.0 | divided_by: variant.price | round %}
+            {% endif %}
+            <button
+                type="button"
+                class="frequency-button{% if forloop.first %} is-active{% endif %}"
+                data-value="{{ plan.id }}"
+                data-discount="{{ pct | times: 0.01 | replace: ',', '.' }}"
+                data-discount-display="{{ pct }}%"
+            >
+                {{ plan.name }}
+            </button>
+            {% endfor %}
+        </div>
+        </div>
+    {% endif %}
+    <div class="option-details">
+      <ul class="benefits">
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+            <g clip-path="url(#clip0_37086_465)">
+            <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_37086_465">
+            <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+            </clipPath>
+            </defs>
+          </svg>
+          <span class="highlight">FREE SHIPPING</span> on first order
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+            <g clip-path="url(#clip0_37086_465)">
+            <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_37086_465">
+            <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+            </clipPath>
+            </defs>
+          </svg>
+          <b>No Contract</b>cancel easily
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+            <g clip-path="url(#clip0_37086_465)">
+            <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_37086_465">
+            <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+            </clipPath>
+            </defs>
+          </svg>
+          <span class="highlight">{{ discount_percent }}% OFF</span> on future orders
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+            <g clip-path="url(#clip0_37086_465)">
+            <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_37086_465">
+            <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+            </clipPath>
+            </defs>
+          </svg>
+          <span class="highlight">OUT OF STOCK PROTECTION</span>
+        </li>
+      </ul>
+    </div>
+
+
+  <!-- One Time Purchase -->
+  <label class="option-card{% unless product.selected_selling_plan %} selected{% endunless %} onetime">
+    <input type="radio" name="purchase_type"{% unless product.selected_selling_plan %} checked{% endunless %}>
+    <div class="first-time-tag">First time buyer?</div>
+    <div class="option-header">
+      <div class="left">
+        <div class="option-title">One Time Purchase</div>
+      </div>
+      <div class="right">
+        <div class="price-wrapper">
+          {% if compare_price != blank and variant.compare_at_price > variant.price %}
+            <span class="price-strike">{{ compare_price }}</span>
+          {% endif %}
+          <span class="price">{{ reg_price }}</span>
+        </div>
+      </div>
+    </div>
+  </label>
+</div>
+
+<style>
+.shopify-app-block.recharge-subscription-widget {
+  display: none;
+}
+.purchase-options {
+  font-family: 'Helvetica Neue', sans-serif;
+  color: #000;
+  max-width: 600px;
+  margin: auto;
+}
+
+.option-card {
+  background: #fff;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  padding: 20px 20px 16px 55px;
+  margin-bottom: 16px;
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.option-card.selected {
+  border-color: #000;
+}
+.subscription.selected+.frequency-selector {
+    display: block !important;
+}
+.subscription.selected+.frequency-selector+.option-details{
+ display:block !important;
+}
+
+.option-card input[type="radio"] {
+  position: absolute;
+  left: 20px;
+  top: 24px;
+  width: 18px;
+  height: 18px;
+  accent-color: #000;
+  border: 2px solid #000;
+  border-radius: 50%;
+}
+
+.option-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.option-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.option-subtitle {
+  font-size: 14px;
+  color: #e60000;
+  font-weight: 500;
+}
+
+.highlight-red {
+  color: #e60000;
+  font-weight: bold;
+}
+
+.price-wrapper {
+    text-align: right;
+    text-align: right;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.price-strike {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 16px;
+  display: block;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #000;
+  display: block;
+  margin-top: -2px;
+}
+
+.price-note {
+  font-size: 13px;
+  color: #777;
+  text-align: right;
+  margin-top: 4px;
+}
+
+.option-details {
+  {% comment %} border-top: 1px solid #ccc; {% endcomment %}
+  margin-top: 16px;
+  padding-top: 16px;
+  font-size: 14px;
+  margin-left: -35px;
+}
+.frequency-selector {
+  margin-top: 16px;
+  margin-left: -35px;
+}
+
+.frequency-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+.frequency-dropdown {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.benefit {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.icon {
+  font-size: 16px;
+}
+.recommended-tag,
+.first-time-tag {
+  position: absolute;
+  top: -15px;
+  right: 8px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.recommended-tag {
+  background: #111;
+  color: #fff;
+}
+
+.first-time-tag {
+  background: #eee;
+  color: #000;
+}
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const customRadios = document.querySelectorAll('input[name="purchase_type"]');
+    const customCards = document.querySelectorAll('.option-card');
+    const customSelect = document.querySelector('select[name="selling_plan"]');
+    const freqButtons = document.querySelectorAll('.frequency-button');
+
+    function syncCustom(customIndex) {
+      customRadios.forEach((radio, i) => {
+        radio.checked = i === customIndex;
+        customCards[i].classList.toggle('selected', i === customIndex);
+      });
+    }
+
+    function setActiveFrequencyButton(val) {
+      freqButtons.forEach(b => b.classList.toggle('is-active', b.dataset.value === val));
+    }
+
+    function syncSeal(customIndex) {
+      const sealOneRadio = document.querySelector('.sls-option[value="one_time"]');
+      const sealSubRadio = document.querySelector('.sls-option[data-type="subscription"]');
+
+      if (customIndex === 0 && sealSubRadio) {
+        sealSubRadio.checked = true;
+        sealSubRadio.dispatchEvent(new Event('change', { bubbles: true }));
+        resetFrequencyToFirst();
+      }
+      if (customIndex === 1 && sealOneRadio) {
+        sealOneRadio.checked = true;
+        sealOneRadio.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    function resetFrequencyToFirst() {
+      const sealSelect = document.querySelector('.sls-select[name="subs_interval"]');
+      if (customSelect && customSelect.options.length > 0) {
+        customSelect.selectedIndex = 0;
+        customSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        setActiveFrequencyButton(customSelect.value);
+      }
+      if (sealSelect && sealSelect.options.length > 0) {
+        sealSelect.selectedIndex = 0;
+        sealSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    function setupSync() {
+      const sealOneRadio = document.querySelector('.sls-option[value="one_time"]');
+      const sealSubRadio = document.querySelector('.sls-option[data-type="subscription"]');
+      const sealSelect = document.querySelector('.sls-select[name="subs_interval"]');
+      if (!sealOneRadio || !sealSubRadio) return false;
+
+      // Sync Seal → Custom cards
+      sealSubRadio.addEventListener('change', () => syncCustom(0));
+      sealOneRadio.addEventListener('change', () => syncCustom(1));
+
+      // Custom purchase type radios
+      customRadios.forEach((radio, i) => {
+        radio.addEventListener('change', () => {
+          if (radio.checked) {
+            syncCustom(i);
+            syncSeal(i);
+          }
+        });
+      });
+
+      // Hidden select → Seal + buttons
+      if (customSelect) {
+        customSelect.addEventListener('change', () => {
+          const sealSelect = document.querySelector('.sls-select[name="subs_interval"]');
+          if (sealSelect) {
+            sealSelect.value = customSelect.value;
+            sealSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          setActiveFrequencyButton(customSelect.value);
+        });
+      }
+
+      // Buttons → Hidden select + Seal
+      freqButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (customSelect) {
+            customSelect.value = btn.dataset.value;
+            customSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          setActiveFrequencyButton(btn.dataset.value);
+        });
+      });
+
+      // Seal select → Hidden select + buttons
+      if (sealSelect) {
+        sealSelect.addEventListener('change', () => {
+          if (customSelect) {
+            customSelect.value = sealSelect.value;
+            setActiveFrequencyButton(customSelect.value);
+          }
+        });
+      }
+
+      syncCustom(1);
+      syncSeal(1);
+      return true;
+    }
+
+    let tries = 0;
+    const maxTries = 10;
+    const interval = setInterval(() => {
+      if (setupSync()) {
+        clearInterval(interval);
+      } else if (++tries >= maxTries) {
+        clearInterval(interval);
+        console.warn("Seal widget not detected in time");
+      }
+    }, 300);
+  });
+</script>
+
+
+{% schema %}
+{
+  "name": "_custom-subscription",
+  "tag": null,
+  "blocks": [],
+  "settings": [
+
+  ],
+  "presets": [
+    {
+      "name": "_custom-subscription"
+    }
+  ]
+}
+{% endschema %}

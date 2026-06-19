@@ -1,0 +1,361 @@
+<style>
+.star-strip {
+  padding: 80px 0;
+  background-color: {{ section.settings.sec_bg_color }};
+  color: #000;
+}
+{% if section.settings.show_bg_img %}
+.star-strip {
+  padding: 80px 0 150px;
+  background: url({{ section.settings.bg_img | img_url: 'master' }});
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: cover;
+}
+@media (max-width: 768px) {
+.star-strip {
+    padding: 80px 0;
+  }
+}
+{% endif %}
+
+
+/* .star-strip .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+} */
+.section-title {
+  font-family: "Libre Baskerville", serif;
+  text-align: center;
+  font-size: 52px;
+  font-weight: 400;
+  margin-bottom: 50px;
+  color: #000;
+}
+.swiper {
+  padding-bottom: 30px;
+}
+.swiper-slide.star-strip-card {
+  /* border-radius: 12px; */
+  padding: 25px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  border-right: 1px solid #d1d1d1;
+  /* box-shadow: 0 4px 10px rgba(0,0,0,0.06); */
+}
+.star-strip-card img.product-img {
+  /* width: 110px;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 8px; */
+  width: 136.891px;
+height: 136.891px;
+aspect-ratio: 136.89/136.89;
+  border-radius: 7.301px;
+background: url(<path-to-image>) lightgray 50% / cover no-repeat;
+}
+.card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-content .stars {
+  color: #f5a623;
+  font-size: 14px;
+  margin-bottom: 5px;
+  width: 19.067px;
+height: 19.067px;
+}
+.card-content .review-title {
+  /* font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 6px; */
+  color: #000;
+
+font-family: "Libre Baskerville";
+font-size: 19.773px;
+font-style: normal;
+font-weight: 400;
+line-height: 140%; /* 27.682px */
+letter-spacing: 0.198px;
+}
+.card-content .review-description {
+  /* font-size: 15px;
+  color: #444;
+  line-height: 1.5;
+  margin-bottom: 14px; */
+  color: #000;
+
+font-family: "Libre Baskerville";
+font-size: 14px;
+font-style: italic;
+font-weight: 400;
+line-height: 160%; /* 22.4px */
+letter-spacing: 0.14px;
+      margin-bottom: 6px;
+}
+.reviewer-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reviewer-info img.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.reviewer-info .name {
+  font-size: 14px;
+  color: #222;
+  font-weight: 500;
+}
+#shopify-section-{{ section.id }} .swiper-navigation-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+      width: max-content;
+    margin: 30px auto 0;
+}
+#shopify-section-{{ section.id }} .swiper-button-prev , 
+#shopify-section-{{ section.id }} .swiper-button-next {
+    position: relative !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: calc(var(--swiper-navigation-size) / 44 * 27) !important;
+    height: var(--swiper-navigation-size) !important;
+    --swiper-navigation-size: 10px !important;
+    border: 1px solid #000;
+    border-radius: 50%;
+    padding: 12px;
+    color: #000 !important;
+    font-weight: 600;
+}
+#shopify-section-{{ section.id }} .swiper-pagination.swiper-pagination-bullets,
+#shopify-section-{{ section.id }} .swiper-pagination-bullets.swiper-pagination-horizontal {
+    width: max-content;
+    margin: 0 auto;
+    position: relative !important;
+    left: 0;
+    right: 0;
+    top: -4px;
+}
+#shopify-section-{{ section.id }} .swiper-pagination-bullet-active {background: #B39183 !important;}
+/* .swiper-button-prev,
+.swiper-button-next {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #aaa;
+  background: #fff;
+  color: #000;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+.swiper-button-next {
+  background: #222;
+  color: #fff;
+  border-color: #222;
+}
+
+.swiper-pagination {
+  display: flex;
+  gap: 8px;
+}
+.swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: #dcdcdc;
+  border-radius: 50%;
+  opacity: 1;
+}
+.swiper-pagination-bullet-active {
+  background-color: #b97d64;
+} */
+
+@media (max-width: 768px) {
+  .star-strip-card img.product-img {
+   width: 100px;
+    height: 110px;
+    }
+  .swiper-slide.star-strip-card {
+    /* flex-direction: column; */
+    align-items: center;
+    text-align: center;
+  }
+  .card-content {
+    align-items: flex-start;
+  }
+ .star-strip h2.section-title {
+    font-size: 22px;
+     margin-bottom: 20px;
+  }
+  .card-content .review-title {
+    font-size: 14px;
+  }
+  .card-content .review-description {
+    text-align: left;
+    font-size: 11px;
+  }
+  
+}
+</style>
+
+<div class="star-strip">
+  <div class="hdt-container{% if section.settings.full_width_section %}-full{% endif %}">
+    {% if section.settings.title != blank %}
+      <h2 class="section-title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    <div class="swiper star-strip-swiper">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          <div class="swiper-slide star-strip-card">
+            <img class="product-img" src="{{ block.settings.product_image | image_url: width: 300 }}" alt="Product">
+            <div class="card-content">
+              <div class="stars">★★★★★</div>
+              <div class="review-title">{{ block.settings.review_title }}</div>
+              <div class="review-description">{{ block.settings.review_description }}</div>
+              <div class="reviewer-info">
+                {% if block.settings.avatar %}
+                  <img class="avatar" src="{{ block.settings.avatar | image_url: width: 60 }}" alt="Reviewer">
+                {% endif %}
+                {% if block.settings.reviewer_name %}
+                  <div class="name">{{ block.settings.reviewer_name }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div> 
+    </div> -->
+
+     <div class="swiper-navigation-wrapper">
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+     </div>
+  </div>
+</div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+ document.addEventListener('DOMContentLoaded', function () {
+  new Swiper('.star-strip-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    loop: true,
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev'
+    },
+    breakpoints: {
+      768: {
+        slidesPerView: 2
+      },
+      1024: {
+        slidesPerView: 3
+      }
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Customer Love Notes",
+  "settings": [
+    {
+      "type": "color",
+      "id": "sec_bg_color",
+      "label": "Section Background Color",
+      "default": "#F9F0EC"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bg_img",
+      "label": "Show Background Image",
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_img",
+      "label": "Background Image",
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_section",
+      "label": "Section Full-width",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Love Notes from our customers"
+    }
+    
+  ],
+  "max_blocks": 10,
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "review_title",
+          "label": "Review Title"
+        },
+        {
+          "type": "textarea",
+          "id": "review_description",
+          "label": "Review Description"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Reviewer Avatar"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Love Notes",
+      "settings": {
+        "title": "Love Notes from our customers"
+      },
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

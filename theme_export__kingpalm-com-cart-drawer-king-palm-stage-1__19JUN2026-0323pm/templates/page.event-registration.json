@@ -1,0 +1,12 @@
+{
+  "wrapper": "div.kp-event-registration",
+  "sections": {
+    "event-registration": {
+      "type": "event-registration",
+      "settings": {}
+    }
+  },
+  "order": [
+    "event-registration"
+  ]
+}

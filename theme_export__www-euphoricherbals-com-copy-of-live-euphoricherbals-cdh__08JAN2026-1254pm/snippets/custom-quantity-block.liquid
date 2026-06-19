@@ -1,0 +1,677 @@
+<div class="product-options-custom">
+  <h2 class="custom-heading-product">
+    {{ block.settings.heading }}
+    {% if block.settings.heading_new != blank %}
+    <span class="custom_top_heading">{{ block.settings.heading_new }}</span>
+    {% endif %}
+  </h2>
+  <div class="product-options">
+    {%- if block.settings.toptitle2 != blank or block.settings.topheading2 != blank -%}
+      <div
+        class="product-option active product-option-3"
+        data-class="gift_buy-0"
+        data-quantity="{{ block.settings.topquantity2 }}"
+        data-discount="{{ block.settings.toptitle2 | remove: 'Save ' | replace: '%', '' }}"
+        data-gift="{{ block.settings.gift2 }}"
+      >
+        {%- if block.settings.toptitle2 != blank -%}
+          <span class="best-deal">{{ block.settings.toptitle2 }}</span>
+        {%- endif -%}
+        <input
+          type="radio"
+          id="option3"
+          name="product_option"
+          value="option3"
+          style="opacity: 0;"
+        >
+        <div class="quantity_image">
+          {% if block.settings.image2 != blank %} <img src="{{ block.settings.image2 | img_url: 'master' }}">{% endif %}
+        </div>
+        <label class="op-label" for="option3">
+           <div class="op-content-box">
+                <div id="option3" class="check-mark" style="display:none;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M19.5 3H4.5C4.10218 3 3.72064 3.15804 3.43934 3.43934C3.15804 3.72064 3 4.10218 3 4.5V19.5C3 19.8978 3.15804 20.2794 3.43934 20.5607C3.72064 20.842 4.10218 21 4.5 21H19.5C19.8978 21 20.2794 20.842 20.5607 20.5607C20.842 20.2794 21 19.8978 21 19.5V4.5C21 4.10218 20.842 3.72064 20.5607 3.43934C20.2794 3.15804 19.8978 3 19.5 3ZM10.5 16.125L6.75 12.4072L7.9425 11.25L10.5 13.7595L16.0568 8.25L17.25 9.43275L10.5 16.125Z" fill="#5B4D3F"/>
+                  </svg>
+                </div>
+                <div id="option3" class="uncheck-mark" style="display:none;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="3.5" width="16" height="16" rx="1" stroke="#5B4D3F" stroke-width="2"/>
+                  </svg>
+                </div>
+          
+            <div class="op-content">
+              <h3>{{ block.settings.topheading2 }}</h3>
+              <p class="sub-title" >{{ block.settings.topheadingpar2 }}</p>
+            </div>
+          </div>
+          <p class="op-price">
+            <span
+              class="cut-price"
+              style="display:none;"
+              data-cut-price="{% if product.compare_at_price > product.selected_or_first_available_variant.price %}{{ product.compare_at_price | money | remove: '<span class=money>' | remove: '</span>'  }}{% endif %}"
+            >
+              {%- if product.compare_at_price > product.selected_or_first_available_variant.price %}{{ product.compare_at_price | money  | remove: '<span class=money>' | remove: '</span>' }}{% endif -%}
+            </span>
+            <span
+              class="original-price"
+              data-original-price="{{ product.selected_or_first_available_variant.price | money | remove: '<span class=money>' | remove: '</span>'  -}}"
+              data-discount-price="{{ product.selected_or_first_available_variant.price | money | remove: '<span class=money>' | remove: '</span>'  -}}"
+            >
+              {{- product.selected_or_first_available_variant.price | money | remove: '<span class=money>' | remove: '</span>'  -}}
+            </span>
+            
+          </p>
+        </label>
+      </div>
+    {%- endif -%}
+
+    <div
+      class="product-option product-option-0"
+      data-class="gift_buy-1"
+      data-quantity="{{ block.settings.topquantity0 }}"
+      data-discount="{{ block.settings.toptitle0 | remove: 'Save ' | replace: '%','' | default: 0 }}"
+      data-gift="{{ block.settings.gift0 }}"
+    >
+      {%- if block.settings.toptitle0 != blank -%}
+        <span class="best-deal">{{ block.settings.toptitle0 }}</span>
+      {%- endif -%}
+      <input
+        type="radio"
+        id="option0"
+        name="product_option"
+        value="option0"
+        style="opacity: 0;"
+      >
+      <div class="quantity_image">
+        {% if block.settings.image0 != blank %} <img src="{{ block.settings.image0 | img_url: 'master' }}">{% endif %}
+      </div>
+      <label class="op-label" for="option0">
+        <div class="op-content-box">
+                <div id="option0" class="check-mark" style="display:none;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M19.5 3H4.5C4.10218 3 3.72064 3.15804 3.43934 3.43934C3.15804 3.72064 3 4.10218 3 4.5V19.5C3 19.8978 3.15804 20.2794 3.43934 20.5607C3.72064 20.842 4.10218 21 4.5 21H19.5C19.8978 21 20.2794 20.842 20.5607 20.5607C20.842 20.2794 21 19.8978 21 19.5V4.5C21 4.10218 20.842 3.72064 20.5607 3.43934C20.2794 3.15804 19.8978 3 19.5 3ZM10.5 16.125L6.75 12.4072L7.9425 11.25L10.5 13.7595L16.0568 8.25L17.25 9.43275L10.5 16.125Z" fill="#5B4D3F"/>
+                  </svg>
+                </div>
+                <div id="option0" class="uncheck-mark" style="display:none;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="3.5" width="16" height="16" rx="1" stroke="#5B4D3F" stroke-width="2"/>
+                  </svg>
+                </div>
+        
+            <div class="op-content">
+              <h3>{{ block.settings.topheading0 }}</h3>
+              <p class="sub-title" >{{ block.settings.topheadingpar0 }}</p>
+            </div>
+       </div>
+        <p class="op-price">
+          <span
+              class="cut-price"
+            style="display:none;"
+              data-cut-price="{{ product.selected_or_first_available_variant.price | times: 2 | money | remove: '<span class=money>' | remove: '</span>'  -}}"
+            >
+              {{ product.selected_or_first_available_variant.price | times: 2 | money | remove: '<span class=money>' | remove: '</span>'  -}}
+            </span>
+          <span
+            class="original-price"
+            data-original-price="{{ product.selected_or_first_available_variant.price | times: 2 | times: 80 | divided_by: 100 | money | remove: '<span class=money>' | remove: '</span>' }}"
+            data-discount-price="{{ product.selected_or_first_available_variant.price | times: 2 | times: 80 | divided_by: 100 | money | remove: '<span class=money>' | remove: '</span>' }}"
+          >
+            {{ product.selected_or_first_available_variant.price | times: 2 | times: 80 | divided_by: 100 | money | remove: '<span class=money>' | remove: '</span>' }}
+          </span>
+          
+        </p>
+      </label>
+    </div>
+
+    <div
+      class="product-option product-option-1"
+      data-class="gift_buy-2"
+      data-quantity="{{ block.settings.topquantity }}"
+      data-discount="{{ block.settings.toptitle | remove: 'Save ' | replace: '%',''  | default: 0  }}"
+      data-gift="{{ block.settings.gift }}"
+    >
+      {%- if block.settings.toptitle != blank -%}
+        <span class="best-deal">{{ block.settings.toptitle }}</span>
+      {%- endif -%}
+      <input
+        type="radio"
+        id="option1"
+        name="product_option"
+        value="option1"
+        style="opacity: 0;"
+        checked
+      >
+      <div class="quantity_image">
+        {% if block.settings.image != blank %} <img src="{{ block.settings.image | img_url: 'master' }}">{% endif %}
+      </div>
+      <label class="op-label" for="option1">
+        <div class="op-content-box">
+                <div id="option1" class="check-mark" style="display:none;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M19.5 3H4.5C4.10218 3 3.72064 3.15804 3.43934 3.43934C3.15804 3.72064 3 4.10218 3 4.5V19.5C3 19.8978 3.15804 20.2794 3.43934 20.5607C3.72064 20.842 4.10218 21 4.5 21H19.5C19.8978 21 20.2794 20.842 20.5607 20.5607C20.842 20.2794 21 19.8978 21 19.5V4.5C21 4.10218 20.842 3.72064 20.5607 3.43934C20.2794 3.15804 19.8978 3 19.5 3ZM10.5 16.125L6.75 12.4072L7.9425 11.25L10.5 13.7595L16.0568 8.25L17.25 9.43275L10.5 16.125Z" fill="#5B4D3F"/>
+                  </svg>
+                </div>
+                <div id="option1" class="uncheck-mark" style="display:none;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="3.5" width="16" height="16" rx="1" stroke="#5B4D3F" stroke-width="2"/>
+                  </svg>
+               </div>
+        
+              <div class="op-content">
+              <h3>{{ block.settings.topheading }}</h3>
+              <p class="sub-title" >{{ block.settings.topheadingpar }}</p>
+              </div>
+        </div>
+        <p class="op-price">
+          <span
+            class="cut-price"
+            style="display:none;"
+            data-cut-price="{{ product.selected_or_first_available_variant.price | times: 3 | money | remove: '<span class=money>' | remove: '</span>' -}}"
+          >
+            {{ product.selected_or_first_available_variant.price | times: 3 | money | remove: '<span class=money>' | remove: '</span>' -}}
+          </span>
+          <span
+            class="original-price"
+            data-original-price="{{ product.selected_or_first_available_variant.price | times: 3 | times: 75 | divided_by: 100 | money | remove: '<span class=money>' | remove: '</span>' }}"
+            data-discount-price="{{ product.selected_or_first_available_variant.price | times: 3 | times: 75 | divided_by: 100 | money | remove: '<span class=money>' | remove: '</span>' }}"
+          >
+            {{ product.selected_or_first_available_variant.price | times: 3 | times: 75 | divided_by: 100 | money | remove: '<span class=money>' | remove: '</span>' }}
+          </span>
+        </p>
+      </label>
+    </div>
+
+    {%- if block.settings.toptitle1 != blank -%}
+      <div
+        class="product-option product-option-2"
+        data-class="gift_buy-4"
+        data-quantity="{{ block.settings.topquantity1 }}"
+        data-discount="{{ block.settings.toptitle1 | remove: 'Save ' | replace: '%',''  | default: 0  }}"
+        data-gift="{{ block.settings.gift1 }}"
+      >
+        <span class="best-deal">{{ block.settings.toptitle1 }}</span>
+        <input
+          type="radio"
+          id="option2"
+          name="product_option"
+          value="option2"
+          style="opacity: 0;"
+        >
+        <div class="quantity_image">
+          {% if block.settings.image1 != blank %} <img src="{{ block.settings.image1 | img_url: 'master' }}">{% endif %}
+        </div>
+        <label class="op-label" for="option2">
+          <div class="op-content-box">
+                <div id="option2" class="check-mark" style="display:none;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M19.5 3H4.5C4.10218 3 3.72064 3.15804 3.43934 3.43934C3.15804 3.72064 3 4.10218 3 4.5V19.5C3 19.8978 3.15804 20.2794 3.43934 20.5607C3.72064 20.842 4.10218 21 4.5 21H19.5C19.8978 21 20.2794 20.842 20.5607 20.5607C20.842 20.2794 21 19.8978 21 19.5V4.5C21 4.10218 20.842 3.72064 20.5607 3.43934C20.2794 3.15804 19.8978 3 19.5 3ZM10.5 16.125L6.75 12.4072L7.9425 11.25L10.5 13.7595L16.0568 8.25L17.25 9.43275L10.5 16.125Z" fill="#5B4D3F"/>
+                  </svg>
+                </div>
+                <div id="option2" class="uncheck-mark" style="display:none;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="3.5" width="16" height="16" rx="1" stroke="#5B4D3F" stroke-width="2"/>
+                  </svg>
+               </div>
+          
+              <div class="op-content">
+                <h3>{{ block.settings.topheading1 }}</h3>
+                <p class="sub-title" >{{ block.settings.topheadingpar1 }}</p>
+              </div>
+          </div>
+          <p class="op-price">
+            <span class="cut-price" data-cut-price="{% if product.compare_at_price > product.selected_or_first_available_variant.price %}{{ product.compare_at_price | times: 6 | money| remove: '<span class=money>' | remove: '</span>' }}{% endif %}" style="display:none;">
+              {%- if product.compare_at_price > product.selected_or_first_available_variant.price -%}
+                {{- product.compare_at_price | times: 6 | money | remove: '<span class=money>' | remove: '</span>' -}}
+              {%- endif -%}
+            </span>
+            <span
+              class="original-price"
+              data-original-price="{{ product.selected_or_first_available_variant.price | times: 6 | money | remove: '<span class=money>' | remove: '</span>' -}}"
+              data-discount-price="{{ product.selected_or_first_available_variant.price | times: 6 | money | remove: '<span class=money>' | remove: '</span>' -}}"
+            >
+              {{- product.selected_or_first_available_variant.price | times: 6 | money | remove: '<span class=money>' | remove: '</span>' -}}
+            </span>
+          </p>
+        </label>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                  function initQuantityUpdater() {
+                    const quantityInput = document.querySelector('.hdt-quantity__input[name="quantity"]');
+                    const defaultOption = document.querySelector('.product-option.active input[type="radio"]');
+                    function updateQuantity(selectedOption) {
+                      let newQuantity;
+                      switch (selectedOption.value) {
+                        case "option0":
+                          newQuantity = "{{ block.settings.topquantity0 }}";
+                          break;
+                        case "option1":
+                          newQuantity = "{{ block.settings.topquantity }}";
+                          break;
+                        case "option2":
+                          newQuantity = "{{ block.settings.topquantity1 }}";
+                          break;
+                        default:
+                          newQuantity = "{{ block.settings.topquantity2 }}";
+                      }
+                      quantityInput.value = newQuantity;
+                      quantityInput.setAttribute("value", newQuantity);
+                      quantityInput.setAttribute("data-cart-quantity", newQuantity);
+          
+                      // Trigger the `change` event
+                      const changeEvent = new Event("change", { bubbles: true });
+                      quantityInput.dispatchEvent(changeEvent);
+                    }
+          
+                    // Set default quantity if an active option exists
+                    if (defaultOption) {
+                      updateQuantity(defaultOption);
+                    }
+                  }
+          
+                  function attachRadioChangeListeners() {
+                    document.querySelectorAll(".product-option input[type='radio']").forEach((radio) => {
+                      radio.addEventListener("change", function () {
+                        document.querySelectorAll(".product-option").forEach((option) => {
+                          option.classList.remove("active");
+                        });
+                        this.closest(".product-option").classList.add("active");
+                        initQuantityUpdater(this);
+                        
+                      });
+                    });
+                    
+                  }
+          
+                  // Initial setup
+                  setTimeout(function () {
+                    attachRadioChangeListeners();
+                  }, 100);
+          
+                  // Reinitialize after AJAX content load
+                  document.addEventListener("ajax:content-loaded", function () {
+                    initQuantityUpdater();
+                    attachRadioChangeListeners();
+                  });
+                });
+          
+                document.addEventListener("click", (event) => {
+                  const option = event.target.closest(".product-option");
+                  if (option) {
+                    const productWrapper = option.closest(".hdt-product-info-wrapp");
+                    if (productWrapper) {
+                      const standardButton = productWrapper.querySelector(".hdt-product.hdt-btn.hdt-oh");
+                      const submitButton = productWrapper.querySelector(".hdt-product-form__submit");
+                      const buyButtons = productWrapper.querySelector(".hdt-buy-buttons");
+                      const iconGiftItems = productWrapper.querySelectorAll(".icon-with-text.gift-items");
+          
+                      
+                        if (standardButton) standardButton.classList.remove("hidden");
+                        if (submitButton) submitButton.classList.add("hidden");
+                        if (buyButtons) buyButtons.classList.add("hidden");
+                      
+                    }
+                  }
+                });
+          
+                document.querySelectorAll(".tab-btn").forEach((button) => {
+                  button.addEventListener("click", () => {
+                    const tabId = button.getAttribute("data-tab");
+                    const quantityOptions = document.querySelectorAll(".product-options-custom");
+                    const giftItemOptions = document.querySelectorAll(".gift_items");
+                    const buyButtons = document.querySelectorAll(".hdt-buy-buttons");
+                    const buyButtonVariety = document.querySelectorAll(".product-addcartvarity");
+                    const activeOption = document.querySelector(".product-options .product-option.active");
+          
+                    // Show or hide elements based on the selected tab
+                    if (tabId === "tab1") {
+                      quantityOptions.forEach((option) => {
+                        option.style.display = "block";
+                      });
+          
+                      giftItemOptions.forEach((option) => {
+                        if (activeOption) {
+                          const gselectedClass = activeOption.dataset.class;
+                          const closestOption = option.closest(`.${gselectedClass}`);
+                          if (closestOption) closestOption.style.display = "block";
+                        }
+                      });
+          
+                      buyButtons.forEach((button) => {
+                        button.style.display = "block";
+                      });
+          
+                      buyButtonVariety.forEach((button) => {
+                        button.style.display = "none";
+                      });
+                    } else {
+                      quantityOptions.forEach((option) => {
+                        option.style.display = "none";
+                      });
+          
+                      giftItemOptions.forEach((option) => {
+                        if (activeOption) {
+                          const gselectedClass = activeOption.dataset.class;
+                          const closestOption = option.closest(`.${gselectedClass}`);
+                          if (closestOption) closestOption.style.display = "none";
+                        }
+                      });
+          
+                      buyButtons.forEach((button) => {
+                        button.style.display = "none";
+                      });
+          
+                      buyButtonVariety.forEach((button) => {
+                        button.style.display = "flex";
+                      });
+                    }
+          
+                    // Toggle active button
+                    document.querySelectorAll(".tab-btn").forEach((btn) => btn.classList.remove("active"));
+                    button.classList.add("active");
+          
+                    // Show active tab content
+                    document.querySelectorAll(".tab-pane").forEach((tab) => tab.classList.remove("active"));
+                    document.getElementById(tabId).classList.add("active");
+          
+                    // Initialize or update Swiper instance for the active tab
+                    let swiperInstance = document.querySelector(".melt-prod-swiper").swiper;
+                    if (!swiperInstance) {
+                      swiperInstance = new Swiper(".melt-prod-swiper", {
+                        slidesPerView: 3,
+                        spaceBetween: 40,
+                        pagination: {
+                          el: ".swiper-pagination",
+                          clickable: true,
+                        },
+                      });
+                    }
+                    swiperInstance.update();
+                  });
+                });
+  </script>
+
+  <style>
+.product-options-custom .active label {
+    /* background: #fbeac5; */
+   border: 4px solid #5B4D3F;
+}
+.product-options-custom label {
+    padding: 20px;
+    border-radius: 12px;
+    /* background: #E9DFEC; */
+    width: 100%;
+    border: 2px solid #5B4D3F;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.quantity_image {
+    padding: 20px;
+    border-radius: 6px;
+    background: #E9DFEC;
+    width: 100%;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 2px dashed;
+    margin-bottom: 20px;
+      display: none;
+}
+        .product-option.active .quantity_image {
+        border: 3px dashed #000;
+        box-shadow: 0px 2.293px 20px 0px rgb(0 0 0 / 13%);
+          background: #1C1663;
+    }
+    .product-block-quantity-selector {
+      display: none;
+    }
+  .product-option {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+        flex-direction: column;
+  }
+.product-option img {
+    padding: 0;
+    border-radius: 6px;
+    background: #E9DFEC;
+    width: 100%;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 2px dashed;
+}
+.product-option.active img {
+    border: 3px dashed #000;
+    box-shadow: 0px 2.293px 20px 0px rgb(0 0 0 / 13%);
+  }
+.product-option .best-deal {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    margin: 0 auto;
+    display: inline-flex;
+    padding:8px 12px;
+    justify-content: center;
+    align-items: center;
+    gap: 11.463px;
+    border-radius: 0 10px 0 10px;
+    background: #5B4D3F;
+    /* width: 84px;
+    height: 21px; */
+    flex-shrink: 0;
+    color: #FFF;
+    -webkit-text-stroke-width: 0px;
+    -webkit-text-stroke-color: #FFF;
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 111%;
+  }
+  .product-options {
+    width: 100%;
+    justify-content: center;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 40px;
+    max-width: 100%;
+    margin: 0 auto;
+        flex-direction: column;
+  }
+  .product-option h3 {
+    color: #5B4D3F;
+    text-align: left;
+    font-size:20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+  .op-price .original-price {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .product-option .sub-title {
+    font-size: 14px !important;
+  }
+  .product-option p {
+    gap: 5px;
+    margin-top: 5px;
+    display: flex;
+    color: #5B4D3F;
+
+    font-size: 11.756px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    align-items: center;
+    justify-content: center;
+  }
+    .product-option p {
+    color: #5B4D3F;
+    text-align: center;
+    -webkit-text-stroke-width: 0.3px;
+    /* -webkit-text-stroke-color: #BE0EE3; */
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 134%;
+}
+  .product-option .cut-price {
+    text-decoration: line-through;
+    color: #666;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .quantity-selector {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .quantity-selector input[type="number"] {
+    width: 60px;
+    padding: 5px;
+    font-size: 16px;
+  }
+  .product-option .product-option {
+    margin-top: 0 !important;
+  }
+  .custom-heading-product {
+    color: #000;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 20px;
+  }
+  .product-option input[type="radio"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0 !important;
+  }
+  .width50 {
+    width: 48% !important;
+  }
+    span.custom_top_heading
+  {
+    margin-left: 10px;
+    background: #BE0EE3;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    display: inline flex;
+  }
+
+/* 
+.product-option.product-option-3 #option3.uncheck-mark  { display: block !important; }
+.product-option.product-option-3.active #option3.check-mark  { display: block !important; }
+
+.product-option.product-option-0 #option0.uncheck-mark  { display: block !important; }
+.product-option.product-option-0.active #option0.check-mark  { display: block !important; }
+
+.product-option.product-option-1 #option1.uncheck-mark  { display: block !important; }
+.product-option.product-option-1.active #option1.check-mark  { display: block !important; }
+
+.product-option.product-option-2 #option2.uncheck-mark  { display: block !important; }
+.product-option.product-option-2.active #option2.check-mark  { display: block !important; } */
+.op-content-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+@media (min-width: 300px) and (max-width: 749px) {
+  .product-options-custom label {
+    padding: 20px 10px;
+  }
+  .op-content-box {
+    gap: 10px;
+  }
+        span.custom_top_heading
+       {
+          margin-left: 5px;
+             font-size: 12px;
+       }
+        .custom-heading-product {
+        font-size: 16px;
+        }
+        .product-option {
+         /*  width: 31.33%;
+          height: 60px !important; */
+        }
+        .op-price .original-price {
+          font-size: 18px;
+          font-weight: 700;
+        }
+        .product-option p {
+          font-size: 9px !important;
+        }
+        .product-option .cut-price {
+          font-size: 12px !important;
+        }
+        .product-option h3 {
+          font-size: 18px;
+        }
+        .product-option .best-deal {
+          font-size: 8px;
+        }
+        .h-\[var\(--spacer-height\)\] {
+          --spacer-height: 0rem !important;
+        }
+        /* .product-options-custom {
+padding: 0px 25px;
+        } */
+      }
+  </style>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  function updateCheckMarks() {
+    document.querySelectorAll(".product-option").forEach((option) => {
+      const radio = option.querySelector("input[type='radio']");
+      const id = radio.id;
+
+      const checkMark = option.querySelector(`#${id}.check-mark`);
+      const uncheckMark = option.querySelector(`#${id}.uncheck-mark`);
+
+      if (radio.checked) {
+        option.classList.add("active");
+        if (checkMark) checkMark.style.display = "block";
+        if (uncheckMark) uncheckMark.style.display = "none";
+      } else {
+        option.classList.remove("active");
+        if (checkMark) checkMark.style.display = "none";
+        if (uncheckMark) uncheckMark.style.display = "block";
+      }
+    });
+  }
+
+  // Initial state
+  updateCheckMarks();
+
+  // Attach listeners
+  document.querySelectorAll(".product-option input[type='radio']").forEach((radio) => {
+    radio.addEventListener("change", updateCheckMarks);
+  });
+});
+</script>
+

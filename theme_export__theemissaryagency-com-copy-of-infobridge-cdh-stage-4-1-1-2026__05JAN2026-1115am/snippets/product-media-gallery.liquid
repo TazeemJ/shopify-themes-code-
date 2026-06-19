@@ -1,0 +1,1171 @@
+{% comment %}
+  Renders a product media gallery. Should be used with 'media-gallery.js'
+  Also see 'product-media-modal'
+
+  Accepts:
+  - product: {Object} Product liquid object
+  - variant_images: {Array} Product images associated with a variant
+  - limit: {Number} (optional) When passed, limits the number of media items to render
+
+  Usage:
+  {% render 'product-media-gallery' %}
+{% endcomment %}
+
+{%- liquid
+  if section.settings.hide_variants and variant_images.size == product.media.size
+    assign single_media_visible = true
+  endif
+
+  if limit == 1
+    assign single_media_visible = true
+  endif
+
+  assign media_count = product.media.size
+  if section.settings.hide_variants and media_count > 1 and variant_images.size > 0
+    assign media_count = media_count | minus: variant_images.size | plus: 1
+  endif
+
+  if media_count == 1 or single_media_visible
+    assign single_media_visible_mobile = true
+  endif
+
+  if media_count == 0 or single_media_visible_mobile or section.settings.mobile_thumbnails == 'show' or section.settings.mobile_thumbnails == 'columns' and media_count < 3
+    assign hide_mobile_slider = true
+  endif
+
+  if section.settings.media_size == 'large'
+    assign media_width = 0.65
+  elsif section.settings.media_size == 'medium'
+    assign media_width = 0.55
+  elsif section.settings.media_size == 'small'
+    assign media_width = 0.45
+  endif
+-%}
+
+<media-gallery
+  id="MediaGallery-{{ section.id }}"
+  role="region"
+  {% if section.settings.enable_sticky_info %}
+    class="product__column-sticky"
+  {% endif %}
+  aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
+  data-desktop-layout="{{ section.settings.gallery_layout }}"
+>
+  <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
+  <slider-component id="GalleryViewer-{{ section.id }}" class="slider-mobile-gutter">
+    <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
+      {{ 'accessibility.skip_to_product_info' | t }}
+    </a>
+    <ul
+      id="Slider-Gallery-{{ section.id }}"
+      class="product__media-list contains-media grid grid--peek list-unstyled slider slider--mobile"
+      role="list"
+    >
+      {%- if product.selected_or_first_available_variant.featured_media != null -%}
+        {%- assign featured_media = product.selected_or_first_available_variant.featured_media -%}
+        <li
+          id="Slide-{{ section.id }}-{{ featured_media.id }}"
+          class="product__media-item grid__item slider__slide is-active{% if single_media_visible %} product__media-item--single{% endif %}{% if featured_media.media_type != 'image' %} product__media-item--full{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          data-media-id="{{ section.id }}-{{ featured_media.id }}"
+        >
+          {%- assign media_position = 1 -%}
+          {% render 'product-thumbnail',
+            media: featured_media,
+            media_count: media_count,
+            position: media_position,
+            desktop_layout: section.settings.gallery_layout,
+            mobile_layout: section.settings.mobile_thumbnails,
+            loop: section.settings.enable_video_looping,
+            modal_id: section.id,
+            xr_button: true,
+            media_width: media_width,
+            media_fit: section.settings.media_fit,
+            constrain_to_viewport: section.settings.constrain_to_viewport,
+            lazy_load: false
+          %}
+        </li>
+      {%- endif -%}
+      {%- for media in product.media -%}
+        {% if media_position >= limit
+          or media_position >= 1
+          and section.settings.hide_variants
+          and variant_images contains media.src
+        %}
+          {% continue %}
+        {% endif %}
+
+        {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
+          <li
+            id="Slide-{{ section.id }}-{{ media.id }}"
+            class="product__media-item grid__item slider__slide{% if single_media_visible %} product__media-item--single{% endif %}{% if product.selected_or_first_available_variant.featured_media == nil and forloop.index == 1 %} is-active{% endif %}{% if media.media_type != 'image' %} product__media-item--full{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+            data-media-id="{{ section.id }}-{{ media.id }}"
+          >
+            {%- liquid
+              assign media_position = media_position | default: 0 | plus: 1
+              assign lazy_load = false
+              if media_position > 1
+                assign lazy_load = true
+              endif
+            -%}
+            {% render 'product-thumbnail',
+              media: media,
+              media_count: media_count,
+              position: media_position,
+              desktop_layout: section.settings.gallery_layout,
+              mobile_layout: section.settings.mobile_thumbnails,
+              loop: section.settings.enable_video_looping,
+              modal_id: section.id,
+              xr_button: true,
+              media_width: media_width,
+              media_fit: section.settings.media_fit,
+              constrain_to_viewport: section.settings.constrain_to_viewport,
+              lazy_load: lazy_load
+            %}
+          </li>
+        {%- endunless -%}
+      {%- endfor -%}
+    </ul>
+    <div class="slider-buttons quick-add-hidden{% if hide_mobile_slider %} small-hide{% endif %}">
+      <button
+        type="button"
+        class="slider-button slider-button--prev"
+        name="previous"
+        aria-label="{{ 'general.slider.previous_slide' | t }}"
+      >
+        <span class="svg-wrapper">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+      </button>
+      <div class="slider-counter caption">
+        <span class="slider-counter--current">1</span>
+        <span aria-hidden="true"> / </span>
+        <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+        <span class="slider-counter--total">{{ media_count }}</span>
+      </div>
+      <button
+        type="button"
+        class="slider-button slider-button--next"
+        name="next"
+        aria-label="{{ 'general.slider.next_slide' | t }}"
+      >
+        <span class="svg-wrapper">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+      </button>
+    </div>
+  </slider-component>
+
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'media_images' -%}
+        <div class="portfolio-list">
+          <div class="padding-section-largee">
+            <div class="portfolio-collection-list-wrap w-dyn-list">
+              <!-- Desktop Grid Layout -->
+              <div
+                fs-cmsload-resetix="true"
+                fs-cmsload-element="list"
+                fs-cmsload-mode="load-under"
+                role="list"
+                class="portfolio-collection-list w-dyn-items"
+              >
+                {% assign video_files = product.metafields.custom.product_video.value %}
+                {% assign image_files = product.metafields.custom.product_images.value %}
+                {% if image_files or video_files %}
+                  {%- if image_files -%}
+                    {%- for file in image_files -%}
+                      <div role="listitem" class="portfolio-collection-list-item w-dyn-item">
+                        <img
+                          src="{{ file | img_url: 'master' }}"
+                          loading="eager"
+                          class="portfolio-item-img {{ file.filename | handle }}"
+                          style="transition: transform 16s linear;"
+                        >
+                      </div>
+                    {%- endfor -%}
+                  {%- endif -%}
+
+                  {%- if video_files -%}
+                    {%- for file in video_files -%}
+                      {% assign video_id = 'video-' | append: forloop.index %}
+                      <div role="listitem" class="portfolio-collection-list-item w-dyn-item">
+                        {{
+                          file
+                          | video_tag:
+                            image_size: '1100x',
+                            autoplay: false,
+                            loop: true,
+                            playsinline: true,
+                            controls: false,
+                            muted: false,
+                            id: video_id,
+                            class: 'portfolio-item-video',
+                            style: 'width:100%;'
+                        }}
+                        <button class="video-mute-btn" data-target="{{ video_id }}" aria-label="Toggle Mute">
+                          <svg
+                            width="19"
+                            height="15"
+                            viewBox="0 0 19 15"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path d="M9.22852 1.12744L0.958245 7.55987L9.22852 13.9923V1.12744Z" stroke="black" stroke-width="1.38134" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.1095 5.04155C13.8738 4.74161 13.4396 4.68951 13.1397 4.92517C12.8398 5.16084 12.7877 5.59503 13.0233 5.89497L14.1095 5.04155ZM17.002 10.9588C17.2377 11.2587 17.6719 11.3108 17.9718 11.0752C18.2718 10.8395 18.3239 10.4053 18.0882 10.1054L17.002 10.9588ZM18.0882 5.89497C18.3239 5.59503 18.2718 5.16084 17.9718 4.92517C17.6719 4.68951 17.2377 4.74161 17.002 5.04155L18.0882 5.89497ZM13.0233 10.1054C12.7877 10.4053 12.8398 10.8395 13.1397 11.0752C13.4396 11.3108 13.8738 11.2587 14.1095 10.9588L13.0233 10.1054ZM13.5664 5.46826L13.0233 5.89497L15.0127 8.42689L15.5558 8.00018L16.0989 7.57346L14.1095 5.04155L13.5664 5.46826ZM15.5558 8.00018L15.0127 8.42689L17.002 10.9588L17.5451 10.5321L18.0882 10.1054L16.0989 7.57346L15.5558 8.00018ZM15.5558 8.00018L16.0989 8.42689L18.0882 5.89497L17.5451 5.46826L17.002 5.04155L15.0127 7.57346L15.5558 8.00018ZM17.5451 5.46826L17.002 5.04155L13.0233 10.1054L13.5664 10.5321L14.1095 10.9588L18.0882 5.89497L17.5451 5.46826Z" fill="black"></path>
+                          </svg>
+                        </button>
+                        <button class="video-pause-btn" data-target="{{ video_id }}" aria-label="Toggle Play">⏸</button>
+                      </div>
+                    {%- endfor -%}
+                  {%- endif -%}
+                {% endif %}
+
+                {% comment %}
+                  {% assign image_forloop_index = 0 %}
+                  {% for i in (1..10) %}
+                    {% assign image_forloop_index = image_forloop_index | plus: 1 %}
+                    {% assign blockvideocount = "video" | append: i %}
+                    {% assign blockimagecount = "image" | append: i %}
+                    {% if block.settings[blockvideocount] != blank %}
+                      <div role="listitem" class="portfolio-collection-list-item w-dyn-item" >
+                           {% assign video_id = 'video-' | append: forloop.index %}
+                            {{ block.settings[blockvideocount] | video_tag:
+                                  image_size: '1100x',
+                                  autoplay: false,
+                                  loop: true,
+                                  playsinline: true,
+                                  controls: false,
+                                  muted: false,
+                                  id: video_id,
+                                  class: 'portfolio-item-video',
+                                  style: 'width:100%;'
+                                }}
+                                <button class="video-mute-btn" data-target="{{ video_id }}" aria-label="Toggle Mute"><svg width="19" height="15" viewBox="0 0 19 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.22852 1.12744L0.958245 7.55987L9.22852 13.9923V1.12744Z" stroke="black" stroke-width="1.38134" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.1095 5.04155C13.8738 4.74161 13.4396 4.68951 13.1397 4.92517C12.8398 5.16084 12.7877 5.59503 13.0233 5.89497L14.1095 5.04155ZM17.002 10.9588C17.2377 11.2587 17.6719 11.3108 17.9718 11.0752C18.2718 10.8395 18.3239 10.4053 18.0882 10.1054L17.002 10.9588ZM18.0882 5.89497C18.3239 5.59503 18.2718 5.16084 17.9718 4.92517C17.6719 4.68951 17.2377 4.74161 17.002 5.04155L18.0882 5.89497ZM13.0233 10.1054C12.7877 10.4053 12.8398 10.8395 13.1397 11.0752C13.4396 11.3108 13.8738 11.2587 14.1095 10.9588L13.0233 10.1054ZM13.5664 5.46826L13.0233 5.89497L15.0127 8.42689L15.5558 8.00018L16.0989 7.57346L14.1095 5.04155L13.5664 5.46826ZM15.5558 8.00018L15.0127 8.42689L17.002 10.9588L17.5451 10.5321L18.0882 10.1054L16.0989 7.57346L15.5558 8.00018ZM15.5558 8.00018L16.0989 8.42689L18.0882 5.89497L17.5451 5.46826L17.002 5.04155L15.0127 7.57346L15.5558 8.00018ZM17.5451 5.46826L17.002 5.04155L13.0233 10.1054L13.5664 10.5321L14.1095 10.9588L18.0882 5.89497L17.5451 5.46826Z" fill="black"></path></svg></button>
+                                <button class="video-pause-btn" data-target="{{ video_id }}" aria-label="Toggle Play">⏸</button>
+                      </div>
+                    {% elsif block.settings[blockimagecount] != blank %}
+                      <div role="listitem" class="portfolio-collection-list-item item-{{ image_forloop_index }} w-dyn-item" >
+                        <img src="{{ block.settings[blockimagecount] | img_url: 'master' }}" loading="eager" class="portfolio-item-img {{ block.settings[blockimagecount].name | handle }}" style="transition: transform 16s linear;" >
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                {% endcomment %}
+                {%- for block in section.blocks -%}
+                  {%- case block.type -%}
+                    {%- when 'media_images_slider' -%}
+                      <div class="stats-slider swiper">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide stat-card">
+                            <div class="stat-percentage">
+                              <span class="stat-number">{{ block.settings.percentage }}</span
+                              ><span class="percent-symbol">%</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="stat-text">
+                              {{ block.settings.description | newline_to_br }}
+                            </div>
+                          </div>
+
+                          <div class="swiper-slide stat-card">
+                            <div class="stat-percentage">
+                              <span class="stat-number">{{ block.settings.percentage1 }}</span
+                              ><span class="percent-symbol">%</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="stat-text">
+                              {{ block.settings.description1 | newline_to_br }}
+                            </div>
+                          </div>
+
+                          <div class="swiper-slide stat-card">
+                            <div class="stat-percentage">
+                              <span class="stat-number">{{ block.settings.percentage2 }}</span
+                              ><span class="percent-symbol">%</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="stat-text">
+                              {{ block.settings.description2 | newline_to_br }}
+                            </div>
+                          </div>
+
+                          <div class="swiper-slide stat-card">
+                            <div class="stat-percentage">
+                              <span class="stat-number">{{ block.settings.percentage3 }}</span
+                              ><span class="percent-symbol">%</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="stat-text">
+                              {{ block.settings.description3 | newline_to_br }}
+                            </div>
+                          </div>
+
+                          <div class="swiper-slide stat-card">
+                            <div class="stat-percentage">
+                              <span class="stat-number">{{ block.settings.percentage4 }}</span
+                              ><span class="percent-symbol">%</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="stat-text">
+                              {{ block.settings.description4 | newline_to_br }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="swiper-pagination stat-pagination"></div>
+                      </div>
+                  {%- endcase -%}
+                {% endfor %}
+              </div>
+
+              <!-- Mobile Swiper Slider -->
+              <div class="swiper-container mobile-only">
+                <div class="swiper-wrapper">
+                  {% assign video_files = product.metafields.custom.product_video.value %}
+                  {% assign image_files = product.metafields.custom.product_images.value %}
+                  {% if image_files or video_files %}
+                    {%- if image_files -%}
+                      {%- for file in image_files -%}
+                        <div class="swiper-slide portfolio-collection-list-item item-{{ image_forloop_index }} w-dyn-item">
+                          <img
+                            src="{{ file | img_url: 'master' }}"
+                            loading="eager"
+                            class="portfolio-item-img {{ file.filename | handle }}"
+                            style="transition: transform 16s linear;"
+                          >
+                        </div>
+                      {%- endfor -%}
+                    {%- endif -%}
+
+                    {%- if video_files -%}
+                      {%- for file in video_files -%}
+                        {% assign video_id = 'video-' | append: forloop.index %}
+                        <div class="swiper-slide portfolio-collection-list-item w-dyn-item">
+                          <div class="swiper-slide portfolio-collection-list-item w-dyn-item">
+                            <div class="video-wrapper" style="position: relative;">
+                              {{
+                                file
+                                | video_tag:
+                                  image_size: '1100x',
+                                  autoplay: false,
+                                  loop: true,
+                                  playsinline: true,
+                                  controls: false,
+                                  muted: false,
+                                  id: video_id,
+                                  class: 'portfolio-item-video',
+                                  style: 'width:100%;'
+                              }}
+                              <button class="video-mute-btn" data-target="{{ video_id }}" aria-label="Toggle Mute">
+                                <svg
+                                  width="19"
+                                  height="15"
+                                  viewBox="0 0 19 15"
+                                  fill="none"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <path d="M9.22852 1.12744L0.958245 7.55987L9.22852 13.9923V1.12744Z" stroke="black" stroke-width="1.38134" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.1095 5.04155C13.8738 4.74161 13.4396 4.68951 13.1397 4.92517C12.8398 5.16084 12.7877 5.59503 13.0233 5.89497L14.1095 5.04155ZM17.002 10.9588C17.2377 11.2587 17.6719 11.3108 17.9718 11.0752C18.2718 10.8395 18.3239 10.4053 18.0882 10.1054L17.002 10.9588ZM18.0882 5.89497C18.3239 5.59503 18.2718 5.16084 17.9718 4.92517C17.6719 4.68951 17.2377 4.74161 17.002 5.04155L18.0882 5.89497ZM13.0233 10.1054C12.7877 10.4053 12.8398 10.8395 13.1397 11.0752C13.4396 11.3108 13.8738 11.2587 14.1095 10.9588L13.0233 10.1054ZM13.5664 5.46826L13.0233 5.89497L15.0127 8.42689L15.5558 8.00018L16.0989 7.57346L14.1095 5.04155L13.5664 5.46826ZM15.5558 8.00018L15.0127 8.42689L17.002 10.9588L17.5451 10.5321L18.0882 10.1054L16.0989 7.57346L15.5558 8.00018ZM15.5558 8.00018L16.0989 8.42689L18.0882 5.89497L17.5451 5.46826L17.002 5.04155L15.0127 7.57346L15.5558 8.00018ZM17.5451 5.46826L17.002 5.04155L13.0233 10.1054L13.5664 10.5321L14.1095 10.9588L18.0882 5.89497L17.5451 5.46826Z" fill="black"></path>
+                                </svg>
+                              </button>
+                              <button class="video-pause-btn" data-target="{{ video_id }}" aria-label="Toggle Play">
+                                ⏸
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      {%- endfor -%}
+                    {%- endif -%}
+                  {% endif %}
+
+                  {% comment %}
+                    {% assign image_forloop_index = 0 %}
+                    {% for i in (1..10) %}
+                      {% assign image_forloop_index = image_forloop_index | plus: 1 %}
+                      {% assign blockvideocount = "video" | append: i %}
+                      {% assign blockimagecount = "image" | append: i %}
+                      {% if block.settings[blockvideocount] != blank %}
+                        <div class="swiper-slide portfolio-collection-list-item w-dyn-item">
+                            <div class="swiper-slide portfolio-collection-list-item w-dyn-item">
+                              <div class="video-wrapper" style="position: relative;">
+                                {% assign video_id = 'video-' | append: forloop.index %}
+
+                                {{ block.settings[blockvideocount] | video_tag:
+                                  image_size: '1100x',
+                                  autoplay: false,
+                                  loop: true,
+                                  playsinline: true,
+                                  controls: false,
+                                  muted: false,
+                                  id: video_id,
+                                  class: 'portfolio-item-video',
+                                  style: 'width:100%;'
+                                }}
+
+                                <!-- Mute Button -->
+                                <button class="video-mute-btn" data-target="{{ video_id }}" aria-label="Toggle Mute">🔇</button>
+
+                                <!-- Pause/Play Button -->
+                                <button class="video-pause-btn" data-target="{{ video_id }}" aria-label="Toggle Play">⏸</button>
+                              </div>
+                            </div>
+                          </div>
+
+                      {% elsif block.settings[blockimagecount] != blank %}
+                        <div class="swiper-slide portfolio-collection-list-item item-{{ image_forloop_index }} w-dyn-item">
+                          <img
+                            src="{{ block.settings[blockimagecount] | img_url: 'master' }}"
+                            loading="eager"
+                            class="portfolio-item-img {{ block.settings[blockimagecount].name | handle }}" style="transition: transform 16s linear;"
+                          >
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  {% endcomment %}
+                </div>
+
+                <div class="swiper-arrows-wrapper is--bangers slider-controls">
+                  <div class="slider-prev swiper-button-prev custom-prev-btn">
+                    <div class="swiper-icon"></div>
+                    <div class="text-size-medium">Prev</div>
+                  </div>
+                  <div class="slider-next swiper-button-next custom-next-btn">
+                    <div class="text-size-medium">Next</div>
+                    <div class="swiper-icon icon-next"></div>
+                  </div>
+                </div>
+              </div>
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'media_images_slider' -%}
+                    <div class="stats-slider swiper mobile-only">
+                      <div class="swiper-wrapper">
+                        <div class="swiper-slide stat-card">
+                          <div class="stat-percentage">
+                            <span class="stat-number">{{ block.settings.percentage }}</span
+                            ><span class="percent-symbol">%</span>
+                          </div>
+                          <hr class="divider">
+                          <div class="stat-text">
+                            {{ block.settings.description | newline_to_br }}
+                          </div>
+                        </div>
+
+                        <div class="swiper-slide stat-card">
+                          <div class="stat-percentage">
+                            <span class="stat-number">{{ block.settings.percentage1 }}</span
+                            ><span class="percent-symbol">%</span>
+                          </div>
+                          <hr class="divider">
+                          <div class="stat-text">
+                            {{ block.settings.description1 | newline_to_br }}
+                          </div>
+                        </div>
+
+                        <div class="swiper-slide stat-card">
+                          <div class="stat-percentage">
+                            <span class="stat-number">{{ block.settings.percentage2 }}</span
+                            ><span class="percent-symbol">%</span>
+                          </div>
+                          <hr class="divider">
+                          <div class="stat-text">
+                            {{ block.settings.description2 | newline_to_br }}
+                          </div>
+                        </div>
+
+                        <div class="swiper-slide stat-card">
+                          <div class="stat-percentage">
+                            <span class="stat-number">{{ block.settings.percentage3 }}</span
+                            ><span class="percent-symbol">%</span>
+                          </div>
+                          <hr class="divider">
+                          <div class="stat-text">
+                            {{ block.settings.description3 | newline_to_br }}
+                          </div>
+                        </div>
+
+                        <div class="swiper-slide stat-card">
+                          <div class="stat-percentage">
+                            <span class="stat-number">{{ block.settings.percentage4 }}</span
+                            ><span class="percent-symbol">%</span>
+                          </div>
+                          <hr class="divider">
+                          <div class="stat-text">
+                            {{ block.settings.description4 | newline_to_br }}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="swiper-pagination stat-pagination"></div>
+                    </div>
+                {%- endcase -%}
+              {% endfor %}
+            </div>
+          </div>
+          <script>
+            document.addEventListener('DOMContentLoaded', function () {
+              new Swiper('.stats-slider', {
+                loop: true,
+                pagination: {
+                  el: '.stat-pagination',
+                  clickable: true,
+                },
+              });
+            });
+          </script>
+
+          <style>
+              .swiper-pagination.stat-pagination {
+                position: absolute;
+                top: 10%;
+                left: 2%;
+                text-align: left;
+                width: max-content;
+                height: max-content;
+            }
+              span.swiper-pagination-bullet.swiper-pagination-bullet-active {
+                width: 26px;
+                border-radius: 10px;
+            }
+            .stats-slider {
+              width: 100%;
+              overflow: hidden !important;
+            }
+
+            .stat-card {
+              background-color: #0075c9;
+              color: white;
+              padding: 30px 20px;
+              border-radius: 15px;
+              text-align: center;
+              display: flex;
+              flex-direction: column;
+              justify-content: flex-start !important;
+              height: 500px !important;
+              position: relative !important;
+            }
+            .portfolio-collection-list-item {
+                border-radius: .5em;
+                height: 500px !important;
+                position: relative;
+                overflow: hidden;
+            }
+              .portfolio-collection-list-wrap .swiper-pagination.stat-pagination {
+                top: 5%;
+                left: 5%;
+            }
+            .stat-card-header {
+              display: flex;
+              gap: 8px;
+              margin-bottom: 20px;
+              justify-content: flex-start;
+            }
+
+            .stat-card-header .dot {
+              width: 8px;
+              height: 8px;
+              background: white;
+              border-radius: 50%;
+            }
+
+            .stat-percentage {
+              font-size: 80px;
+              font-weight: 500;
+              display: flex;
+              align-items: flex-start;
+              justify-content: flex-start;
+              line-height: 1;
+              margin-bottom: 10px;
+            }
+
+            .stat-number {
+                 font-size: 120px;
+                padding: 64px 0;
+                text-align: left;
+            }
+
+            .percent-symbol {
+                font-size: 44px;
+                padding-top: 81px;
+                margin-left: 4px;
+            }
+
+            .divider {
+              border: none;
+              border-top: 1px solid white;
+              width: 100%;
+              margin: 10px auto 20px;
+              opacity: 0.6;
+            }
+
+            .stat-text {
+                  font-size: 20px;
+                line-height: 1.5;
+                text-align: left;.5;
+            }
+
+            .stat-pagination {
+              position: absolute;
+              bottom: 15px;
+              left: 0;
+              right: 0;
+              text-align: center;
+            }
+
+            .swiper-pagination-bullet {
+              background: white;
+              opacity: 0.5;
+            }
+
+            .swiper-pagination-bullet-active {
+              opacity: 1;
+            }
+            .video-wrapper {
+                        position: relative;
+                      }
+
+                      .video-mute-btn, .video-pause-btn {
+                position: absolute;
+                top: 10px;
+                background: white;
+                color: black;
+                border-radius: 50%;
+                padding: 6px 10px;
+                font-size: 14px;
+                z-index: 2;
+                border: none;
+                cursor: pointer;
+                box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+                display: flex
+            ;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 30px;
+                padding: 0;
+            }
+                      .video-mute-btn {
+                        left: 10px;
+                      }
+
+                      .video-pause-btn {
+                        right: 10px;
+                      }
+
+                                   .slider-next, .slider-prev {
+                          width: 66px !important;
+                          border-radius: 6px !important;
+                          padding: 5px 5px !important;
+                          height: auto !important;
+                          gap: 5px;
+                            background: black !important;
+                             display: flex;
+                      }
+                      .slider-next .text-size-medium, .slider-prev .text-size-medium{
+                          font-size: 12px;
+                      }
+                      .custom-next-btn:after, .custom-prev-btn::after {
+                        display:none;
+                      }
+                      .portfolio-item-video {
+                        object-fit: cover;
+                        width: 100%;
+                        height: 100%;
+                      }
+
+                      .portfolio-collection-list {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 20px;
+                      }
+
+                      /* Mobile-specific Swiper display */
+                      .swiper-container {
+                        display: none;
+                      }
+
+                      @media only screen and (max-width: 767px) {
+                        #shopify-section-{{ section.id }} .mobile-only .swiper-wrapper {
+                          height: 400px !important;
+                        }
+                        .portfolio-collection-list {
+                          display: none !important;
+                        }
+                        .swiper-container.mobile-only {
+                          display: block;
+                          overflow: hidden;
+                          position: relative;
+                          width: 100%;
+                          min-height: 300px;
+                          margin-bottom: 30px;
+                        }
+                         #shopify-section-{{ section.id }}  .portfolio-collection-list-item {
+                        width: 100% !important;
+                        display: flex !important        ;
+                    }
+                      }
+
+                      .swiper-slide {
+                        width: 100%;
+                      }
+
+                      .custom-prev-btn,
+                      .custom-next-btn {
+                        background: rgba(0, 0, 0, 0.6);
+                        color: white;
+                        padding: 10px;
+                        border-radius: 50%;
+                        position: absolute;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        z-index: 10;
+                        cursor: pointer;
+                      }
+
+                      .custom-prev-btn {
+                        left: 10px;
+                      }
+
+                      .custom-next-btn {
+                        right: 10px;
+                      }
+          </style>
+
+          <!-- Swiper CDN -->
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+          <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+          <!-- Scripts -->
+          <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          // Mute toggle
+          document.querySelectorAll('.video-mute-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const video = document.getElementById(btn.dataset.target);
+              if (video) {
+                video.muted = !video.muted;
+                btn.innerHTML = video.muted
+                  ? `<svg width="19" height="15" viewBox="0 0 19 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.22852 1.12744L0.958245 7.55987L9.22852 13.9923V1.12744Z" stroke="black" stroke-width="1.38134" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14.1095 5.04155C13.8738 4.74161 13.4396 4.68951 13.1397 4.92517C12.8398 5.16084 12.7877 5.59503 13.0233 5.89497L14.1095 5.04155ZM17.002 10.9588C17.2377 11.2587 17.6719 11.3108 17.9718 11.0752C18.2718 10.8395 18.3239 10.4053 18.0882 10.1054L17.002 10.9588ZM18.0882 5.89497C18.3239 5.59503 18.2718 5.16084 17.9718 4.92517C17.6719 4.68951 17.2377 4.74161 17.002 5.04155L18.0882 5.89497ZM13.0233 10.1054C12.7877 10.4053 12.8398 10.8395 13.1397 11.0752C13.4396 11.3108 13.8738 11.2587 14.1095 10.9588L13.0233 10.1054ZM13.5664 5.46826L13.0233 5.89497L15.0127 8.42689L15.5558 8.00018L16.0989 7.57346L14.1095 5.04155L13.5664 5.46826ZM15.5558 8.00018L15.0127 8.42689L17.002 10.9588L17.5451 10.5321L18.0882 10.1054L16.0989 7.57346L15.5558 8.00018ZM15.5558 8.00018L16.0989 8.42689L18.0882 5.89497L17.5451 5.46826L17.002 5.04155L15.0127 7.57346L15.5558 8.00018ZM17.5451 5.46826L17.002 5.04155L13.0233 10.1054L13.5664 10.5321L14.1095 10.9588L18.0882 5.89497L17.5451 5.46826Z" fill="black"></path></svg>`
+                  : `<svg width="19" height="15" viewBox="0 0 19 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.22852 1.12744L0.958245 7.55987L9.22852 13.9923V1.12744Z" stroke="black" stroke-width="1.38134" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+              }
+            });
+          });
+        
+          // Play/Pause toggle
+          document.querySelectorAll('.video-pause-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const video = document.getElementById(btn.dataset.target);
+              if (video) {
+                if (video.paused) {
+                  video.play();
+                  btn.innerHTML = '⏸';
+                } else {
+                  video.pause();
+                  btn.innerHTML = '▶️';
+                }
+              }
+            });
+          });
+        });
+          document.addEventListener('DOMContentLoaded', function () {
+            // Mobile Swiper Init
+            if (window.innerWidth < 768) {
+              new Swiper('.swiper-container.mobile-only', {
+                slidesPerView: 1,
+                spaceBetween: 10,
+                navigation: {
+                  nextEl: '.custom-next-btn',
+                  prevEl: '.custom-prev-btn',
+                },
+                loop: false,
+              });
+            }
+
+            // Image hover scroll effect
+            const images = document.querySelectorAll(".portfolio-item-img");
+            images.forEach((img) => {
+              img.addEventListener("mouseover", () => {
+                const imgHeight = img.scrollHeight;
+                const wrapperHeight = img.parentElement.offsetHeight;
+                const scrollDistance = imgHeight - wrapperHeight;
+                img.style.transform = `translateY(-${scrollDistance}px)`;
+              });
+              img.addEventListener("mouseout", () => {
+                img.style.transform = "translateY(0)";
+              });
+            });
+
+            // Load more button logic (if any present)
+            function loadMorePortfolioItems(button) {
+              const parentWrap = button.closest('.portfolio-collection-list-wrap');
+              const hiddenItems = parentWrap.querySelectorAll('.portfolio-collection-list-item[style="display:none;"], .portfolio-3d-collection-list-item[style="display:none;"]');
+              let counter = 0;
+              hiddenItems.forEach((item) => {
+                if (counter < 6) {
+                  item.style.display = 'block';
+                  counter++;
+                }
+              });
+              if (parentWrap.querySelectorAll('.portfolio-collection-list-item[style="display:none;"], .portfolio-3d-collection-list-item[style="display:none;"]').length === 0) {
+                button.style.display = 'none';
+              }
+            }
+
+            const loadMoreButtons = document.querySelectorAll('.w-pagination-next.btn-load-more');
+            if (loadMoreButtons.length) {
+              const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    const loadMoreButton = entry.target;
+                    loadMorePortfolioItems(loadMoreButton);
+                  }
+                });
+              }, {
+                root: null,
+                threshold: 0.5
+              });
+
+              loadMoreButtons.forEach((button) => {
+                observer.observe(button);
+              });
+            }
+          });
+          </script>
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+
+  {%- if first_3d_model -%}
+    <button
+      class="button button--full-width product__xr-button"
+      type="button"
+      aria-label="{{ 'products.product.xr_button_label' | t }}"
+      data-shopify-xr
+      data-shopify-model3d-id="{{ first_3d_model.id }}"
+      data-shopify-title="{{ product.title | escape }}"
+      data-shopify-xr-hidden
+    >
+      <span class="svg-wrapper">
+        {{- 'icon-3d-model.svg' | inline_asset_content -}}
+      </span>
+      {{ 'products.product.xr_button' | t }}
+    </button>
+  {%- endif -%}
+  {%- liquid
+    assign is_not_limited_to_single_item = false
+    if limit == null or limit > 1
+      assign is_not_limited_to_single_item = true
+    endif
+  -%}
+  {%- if is_not_limited_to_single_item
+    and media_count > 1
+    and section.settings.gallery_layout contains 'thumbnail'
+    or section.settings.mobile_thumbnails == 'show'
+  -%}
+    <slider-component
+      id="GalleryThumbnails-{{ section.id }}"
+      class="thumbnail-slider slider-mobile-gutter quick-add-hidden{% unless section.settings.gallery_layout contains 'thumbnail' %} medium-hide large-up-hide{% endunless %}{% if section.settings.mobile_thumbnails != 'show' %} small-hide{% endif %}{% if media_count <= 3 %} thumbnail-slider--no-slide{% endif %}"
+    >
+      <button
+        type="button"
+        class="slider-button slider-button--prev{% if media_count <= 3 %} small-hide{% endif %}{% if media_count <= 4 %} medium-hide large-up-hide{% endif %}"
+        name="previous"
+        aria-label="{{ 'general.slider.previous_slide' | t }}"
+        aria-controls="GalleryThumbnails-{{ section.id }}"
+        data-step="3"
+      >
+        <span class="svg-wrapper">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+      </button>
+      <ul
+        id="Slider-Thumbnails-{{ section.id }}"
+        class="thumbnail-list list-unstyled slider slider--mobile{% if section.settings.gallery_layout == 'thumbnail_slider' %} slider--tablet-up{% endif %}"
+      >
+        {%- capture sizes -%}
+          (min-width: {{ settings.page_width }}px) calc(({{ settings.page_width | minus: 100 | times: media_width | round }} - 4rem) / 4),
+          (min-width: 990px) calc(({{ media_width | times: 100 }}vw - 4rem) / 4),
+          (min-width: 750px) calc((100vw - 15rem) / 8),
+          calc((100vw - 8rem) / 3)
+        {%- endcapture -%}
+
+        {%- if featured_media != null -%}
+          {%- liquid
+            capture media_index
+              if featured_media.media_type == 'model'
+                increment model_index
+              elsif featured_media.media_type == 'video' or featured_media.media_type == 'external_video'
+                increment video_index
+              elsif featured_media.media_type == 'image'
+                increment image_index
+              endif
+            endcapture
+            assign media_index = media_index | plus: 1
+          -%}
+          <li
+            id="Slide-Thumbnails-{{ section.id }}-0"
+            class="thumbnail-list__item slider__slide{% if section.settings.hide_variants and variant_images contains featured_media.src %} thumbnail-list_item--variant{% endif %}"
+            data-target="{{ section.id }}-{{ featured_media.id }}"
+            data-media-position="{{ media_index }}"
+          >
+            {%- capture thumbnail_id -%}
+              Thumbnail-{{ section.id }}-0
+            {%- endcapture -%}
+            <button
+              class="thumbnail global-media-settings global-media-settings--no-shadow"
+              aria-label="{%- if featured_media.media_type == 'image' -%}{{ 'products.product.media.load_image' | t: index: media_index }}{%- elsif featured_media.media_type == 'model' -%}{{ 'products.product.media.load_model' | t: index: media_index }}{%- elsif featured_media.media_type == 'video' or featured_media.media_type == 'external_video' -%}{{ 'products.product.media.load_video' | t: index: media_index }}{%- endif -%}"
+              aria-current="true"
+              aria-controls="GalleryViewer-{{ section.id }}"
+              aria-describedby="{{ thumbnail_id }}"
+            >
+              {{
+                featured_media.preview_image
+                | image_url: width: 416
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: sizes,
+                  widths: '54, 74, 104, 162, 208, 324, 416',
+                  id: thumbnail_id,
+                  alt: featured_media.alt
+                | escape
+              }}
+            </button>
+          </li>
+        {%- endif -%}
+        {%- for media in product.media -%}
+          {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
+            {%- liquid
+              capture media_index
+                if media.media_type == 'model'
+                  increment model_index
+                elsif media.media_type == 'video' or media.media_type == 'external_video'
+                  increment video_index
+                elsif media.media_type == 'image'
+                  increment image_index
+                endif
+              endcapture
+              assign media_index = media_index | plus: 1
+            -%}
+            <li
+              id="Slide-Thumbnails-{{ section.id }}-{{ forloop.index }}"
+              class="thumbnail-list__item slider__slide{% if section.settings.hide_variants and variant_images contains media.src %} thumbnail-list_item--variant{% endif %}"
+              data-target="{{ section.id }}-{{ media.id }}"
+              data-media-position="{{ media_index }}"
+            >
+              {%- if media.media_type == 'model' -%}
+                <span class="thumbnail__badge" aria-hidden="true">
+                  <span class="svg-wrapper">
+                    {{- 'icon-3d-model.svg' | inline_asset_content -}}
+                  </span>
+                </span>
+              {%- elsif media.media_type == 'video' or media.media_type == 'external_video' -%}
+                <span class="thumbnail__badge" aria-hidden="true">
+                  <span class="svg-wrapper">
+                    {{- 'icon-play.svg' | inline_asset_content -}}
+                  </span>
+                </span>
+              {%- endif -%}
+              {%- capture thumbnail_id -%}
+                Thumbnail-{{ section.id }}-{{ forloop.index }}
+              {%- endcapture -%}
+              <button
+                class="thumbnail global-media-settings global-media-settings--no-shadow"
+                aria-label="{%- if media.media_type == 'image' -%}{{ 'products.product.media.load_image' | t: index: media_index }}{%- elsif media.media_type == 'model' -%}{{ 'products.product.media.load_model' | t: index: media_index }}{%- elsif media.media_type == 'video' or media.media_type == 'external_video' -%}{{ 'products.product.media.load_video' | t: index: media_index }}{%- endif -%}"
+                {% if media == product.selected_or_first_available_variant.featured_media
+                  or product.selected_or_first_available_variant.featured_media == null
+                  and forloop.index == 1
+                %}
+                  aria-current="true"
+                {% endif %}
+                aria-controls="GalleryViewer-{{ section.id }}"
+                aria-describedby="{{ thumbnail_id }}"
+              >
+                {{
+                  media.preview_image
+                  | image_url: width: 416
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: sizes,
+                    widths: '54, 74, 104, 162, 208, 324, 416',
+                    id: thumbnail_id,
+                    alt: media.alt
+                  | escape
+                }}
+              </button>
+            </li>
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+      <button
+        type="button"
+        class="slider-button slider-button--next{% if media_count <= 3 %} small-hide{% endif %}{% if media_count <= 4 %} medium-hide large-up-hide{% endif %}"
+        name="next"
+        aria-label="{{ 'general.slider.next_slide' | t }}"
+        aria-controls="GalleryThumbnails-{{ section.id }}"
+        data-step="3"
+      >
+        <span class="svg-wrapper">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+      </button>
+    </slider-component>
+  {%- endif -%}
+
+  {% assign testimonialsteps = product.metafields.custom.select_rivews.value %}
+  <div class="testimonial-cardss swiper onlydeskop ">
+    <div class="swiper-wrapper">
+      {% for step in testimonialsteps %}
+        <div class="review-card swiper-slide">
+          <div class="review-header">
+            <img src="{{ step.icon_image | img_url: 'master' }}" alt="{{ step.name }}" class="review-avatar">
+            <div class="review-info">
+              <span class="review-name">
+                {{- step.name }}
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g id="material-symbols:verified">
+                    <path id="Vector" d="M8.6 22.5L6.7 19.3L3.1 18.5L3.45 14.8L1 12L3.45 9.2L3.1 5.5L6.7 4.7L8.6 1.5L12 2.95L15.4 1.5L17.3 4.7L20.9 5.5L20.55 9.2L23 12L20.55 14.8L20.9 18.5L17.3 19.3L15.4 22.5L12 21.05L8.6 22.5ZM10.95 15.55L16.6 9.9L15.2 8.45L10.95 12.7L8.8 10.6L7.4 12L10.95 15.55Z" fill="black"></path>
+                  </g>
+                </svg>
+              </span>
+              <div class="review-stars">
+                <svg width="125" height="26" viewBox="0 0 125 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6.06763 22.7341L7.76034 15.4163L2.08325 10.4945L9.58325 9.84343L12.4999 2.94238L15.4166 9.84343L22.9166 10.4945L17.2395 15.4163L18.9322 22.7341L12.4999 18.8538L6.06763 22.7341Z" fill="black"/><path d="M31.0679 22.7336L32.7606 15.4159L27.0835 10.494L34.5835 9.84294L37.5002 2.94189L40.4168 9.84294L47.9168 10.494L42.2397 15.4159L43.9325 22.7336L37.5002 18.8534L31.0679 22.7336Z" fill="black"/><path d="M56.0676 22.7336L57.7603 15.4159L52.0833 10.494L59.5833 9.84294L62.4999 2.94189L65.4166 9.84294L72.9166 10.494L67.2395 15.4159L68.9322 22.7336L62.4999 18.8534L56.0676 22.7336Z" fill="black"/><path d="M81.0676 22.7336L82.7603 15.4159L77.0833 10.494L84.5833 9.84294L87.4999 2.94189L90.4166 9.84294L97.9166 10.494L92.2395 15.4159L93.9322 22.7336L87.4999 18.8534L81.0676 22.7336Z" fill="black"/><path d="M106.068 22.7336L107.761 15.4159L102.083 10.494L109.583 9.84294L112.5 2.94189L115.417 9.84294L122.917 10.494L117.24 15.4159L118.932 22.7336L112.5 18.8534L106.068 22.7336Z" fill="black"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="review-body">
+            <p>{{ step.text }}</p>
+            <!--
+              {%- assign featured_media = product.selected_or_first_available_variant.featured_media -%}
+              <img src="{{ product.featured_media }}" class="custom-te-img">
+            -->
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <!-- Add Pagination and Navigation -->
+    <div class="swiper-pagination"></div>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <style>
+             #shopify-section-{{ section.id }} .review-header {
+             display: flex;
+             align-items: center;
+             padding: 20px 10px 10px 10px;
+           }
+           #shopify-section-{{ section.id }} .price.price--large.price--on-sale.price--show-badge {
+               display: flex;
+               align-items: center;
+           }
+           #shopify-section-{{ section.id }} .review-avatar {
+             width: 50px;
+             height: 50px;
+             border-radius: 50%;
+             margin-right: 15px;
+           }
+
+           #shopify-section-{{ section.id }} .review-info {
+            display: flex;
+               justify-content: space-between;
+               width: 100%;
+           }
+
+           #shopify-section-{{ section.id }} .review-name {
+             font-weight: bold;
+             margin-right: 5px;
+                 display: flex;
+               gap: 5px;
+               align-items: center;
+           }
+
+          #shopify-section-{{ section.id }} verified-icon {
+             color: #1DA1F2; /* Blue check mark color */
+           }
+
+           #shopify-section-{{ section.id }} .review-stars {
+             margin-top: 5px;
+           }
+
+           #shopify-section-{{ section.id }} .star {
+             font-size: 18px;
+           }
+
+           #shopify-section-{{ section.id }} .review-body {
+             margin-top: 15px;
+             font-size: 16px;
+             line-height: 1.5;
+                 padding: 0 10px;
+                 /* display: flex; */
+                 gap: 20px;
+          align-items: center;
+                 justify-content: space-between;
+           }
+          img.custom-te-img {
+          width: 150px;
+      }
+           #shopify-section-{{ section.id }} .review-card {
+               background-image: url({% if block.settings.image != blank %}{{ block.settings.image | img_url: 'master' }}{% else %} https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Rectangle_240.svg?v=1748259326{% endif %});
+               background-size: cover;
+               background-repeat: no-repeat;
+               border-radius: 25px;
+               display: inline-flex !important;
+               flex-direction: column;
+               padding: 36px 40px;
+               overflow: hidden;
+               /* margin-top: 20px; */
+           }
+           #shopify-section-{{ section.id }} .testimonial-cardss {
+               width: 100%;
+               display: inline-block;
+               overflow: hidden;
+           }
+           #shopify-section-{{ section.id }} .testimonial-cardss {
+               display: inline-block;
+               width: 100%;
+               overflow: hidden;
+               margin: 0 auto;
+           }
+            #shopify-section-{{ section.id }} .testimonial-cardss  .swiper-slide {
+               height: max-content !important;
+           }
+
+             #shopify-section-{{ section.id }} .swiper-wrapper {
+              height: max-content !important;
+           }
+
+           #shopify-section-{{ section.id }} .testimonial-cardss.swiper {
+               display: inline-block;
+               width: 100%;
+               overflow: hidden !important;
+               margin: 0 auto;
+           }
+          #shopify-section-{{ section.id }} .review-body p {
+              max-width: 100%;
+              text-align: left;
+          }
+    </style>
+    <script>
+         var swiper = new Swiper('.swiper', {
+        slidesPerView: 1,
+        spaceBetween: 10,
+        loop: true,
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        breakpoints: {
+          640: {
+            slidesPerView: 1,
+          },
+          768: {
+            slidesPerView: 1,
+          },
+          1024: {
+            slidesPerView: 1,
+          },
+        },
+      });
+    </script>
+  </div>
+</media-gallery>

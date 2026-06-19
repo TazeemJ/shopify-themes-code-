@@ -1,0 +1,1681 @@
+{% comment %}
+  Testimonial Video Grid Section - Optimized for Video Performance
+  Displays testimonials with images, videos, and reviews in a responsive grid layout
+  Videos play inline, images display in portrait
+{% endcomment %}
+
+<style>
+    .testimonial-video-grid {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+      background-color: {{ section.settings.background_color }};
+      {% if section.settings.background_image %}
+        background-image: url('{{ section.settings.background_image | img_url: 'master' }}');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      {% endif %}
+    }
+
+    .testimonial-video-grid .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .testimonial-video-grid .testimonial-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.5fr 1fr;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      gap: {{ section.settings.grid_gap }}px;
+    }
+
+    .testimonial-video-grid .testimonial-item,
+    .testimonial-video-grid .testimonial-item-mobile {
+      position: relative;
+      border-radius: {{ section.settings.border_radius }}px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      contain: layout style paint;
+    }
+
+    /* Disable hover transform when video is playing to prevent lag */
+    .testimonial-video-grid .testimonial-item:not(.video-active):hover {
+      transform: scale(1.02);
+    }
+    
+    .testimonial-video-grid .testimonial-item:not(.video-active) {
+      transition: transform 0.3s ease;
+    }
+    
+    /* Remove all transitions when video is playing */
+    .testimonial-video-grid .testimonial-item.video-active {
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .testimonial-video-grid .testimonial-item img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      max-height: 100%;
+    }
+
+    .testimonial-video-grid .testimonial-item video,
+    .testimonial-video-grid .testimonial-item-mobile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: {{ section.settings.border_radius }}px;
+      /* GPU acceleration for smooth video playback */
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      /* Ensure poster covers properly */
+      background-color: #000;
+    }
+
+    /* Ensure video poster fills container */
+    .testimonial-video-grid .video-wrapper video[poster] {
+      object-fit: cover;
+    }
+
+    .testimonial-video-grid .testimonial-item-mobile img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Video wrapper optimized for performance */
+    .testimonial-video-grid .video-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 9 / 12;
+      contain: layout style paint;
+      isolation: isolate;
+    }
+
+    .testimonial-video-grid .video-wrapper video {
+      cursor: pointer;
+      will-change: auto;
+    }
+    
+    /* Only add will-change when actually playing */
+    .testimonial-video-grid .video-wrapper.playing video {
+      will-change: contents;
+    }
+
+    .testimonial-video-grid .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.1);
+      opacity: 1;
+      pointer-events: none;
+      /* Simplified transition - only opacity */
+      transition: opacity 0.2s ease;
+    }
+
+    .testimonial-video-grid .video-wrapper.playing .video-overlay {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .testimonial-video-grid .play-button {
+      width: 60px;
+      height: 60px;
+      background: {{ section.settings.play_button_color }};
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+      filter: drop-shadow(0 3.204px 3.204px rgba(122, 45, 51, 0.60));
+      /* GPU layer for play button */
+      transform: translateZ(0);
+    }
+
+    /* Only apply hover effect when not playing */
+    .testimonial-video-grid .video-wrapper:not(.playing):hover .play-button {
+      transform: translateZ(0) scale(1.1);
+      transition: transform 0.3s ease;
+    }
+
+    .testimonial-video-grid .play-button::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 18px solid #7E2F35;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      margin-left: 4px;
+    }
+
+    .testimonial-video-grid .review-card {
+      padding: {{ section.settings.review_card_padding }}px;
+      border-radius: {{ section.settings.border_radius }}px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: relative;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.40);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-around;
+      max-width: 100% !important;
+      gap: 0;
+    }
+
+    .testimonial-video-grid .stars {
+      color: {{ section.settings.star_color }};
+      font-size: {{ section.settings.star_size_desktop }}px;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-video-grid .review-title {
+      font-family: 'Sergio Trendy' !important;
+      background: linear-gradient(95deg, #fff060, #d1eb81, #a3e6a2, #47dde3, #a0cedb, #ccc7d6, #f8c0d2, #f6abc3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: {{ section.settings.title_size_desktop }}px;
+      font-weight: {{ section.settings.title_weight }};
+      color: {{ section.settings.title_color }};
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+
+    .testimonial-video-grid .review-text {
+      font-size: {{ section.settings.text_size_desktop }}px;
+      color: {{ section.settings.text_color }};
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-video-grid .review-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: {{ section.settings.author_size_desktop }}px;
+      color: {{ section.settings.author_color }};
+      font-weight: {{ section.settings.author_weight }};
+    }
+
+    .testimonial-video-grid .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      background: {{ section.settings.verified_badge_bg }};
+      border-radius: 12px;
+      font-size: 12px;
+      color: {{ section.settings.verified_badge_color }};
+    }
+
+    .testimonial-video-grid .verified-icon {
+      width: 16px;
+      height: 16px;
+      background: {{ section.settings.verified_icon_color }};
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: white;
+    }
+
+    /* Slider Styles */
+    .testimonial-video-grid .testimonial-slider {
+      display: none;
+    }
+
+    .testimonial-video-grid .testimonial-row-slider {
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .testimonial-video-grid .testimonial-row-slider:last-child {
+      margin-bottom: 0;
+    }
+
+    .testimonial-video-grid .slider-wrapper {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .testimonial-video-grid .slider-track {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      /* Use transform for better performance */
+      will-change: transform;
+    }
+    
+    /* Only transition when not playing video */
+    .testimonial-video-grid .slider-track:not(.video-playing) {
+      transition: transform 0.3s ease;
+    }
+
+    /* Navigation Arrows */
+    .testimonial-video-grid .slider-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      width: max-content;
+      position: absolute;
+      bottom: 10px;
+      right: 20px;
+    }
+
+    .testimonial-video-grid .slider-arrow {
+      display: flex;
+      background: 0;
+      padding: 0;
+      border: none;
+      cursor: pointer;
+    }
+
+    .testimonial-video-grid .slider-arrow:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* Tablet Styles */
+    @media screen and (max-width: 1024px) {
+      .testimonial-video-grid {
+        padding-top: {{ section.settings.padding_top_tablet }}px;
+        padding-bottom: {{ section.settings.padding_bottom_tablet }}px;
+      }
+
+      .testimonial-video-grid .testimonial-row {
+        grid-template-columns: 1fr 1fr 1.2fr 1fr;
+        gap: {{ section.settings.grid_gap_tablet }}px;
+      }
+
+      .testimonial-video-grid .stars {
+        font-size: {{ section.settings.star_size_tablet }}px;
+      }
+
+      .testimonial-video-grid .review-text {
+        font-size: {{ section.settings.text_size_tablet }}px;
+      }
+
+      .testimonial-video-grid .review-author {
+        font-size: {{ section.settings.author_size_tablet }}px;
+      }
+    }
+
+    /* Mobile Styles */
+    @media screen and (max-width: 768px) {
+      .testimonial-video-grid .verified-badge {
+        padding: 0;
+        font-size: 8px;
+      }
+      
+      .testimonial-video-grid {
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+      }
+
+      {% if section.settings.enable_mobile_slider %}
+        .testimonial-video-grid .testimonial-grid {
+          display: none;
+        }
+
+        .testimonial-video-grid .testimonial-slider {
+          display: block;
+        }
+
+        .testimonial-video-grid .testimonial-item-mobile {
+          flex: 0 0 calc(50% - 5px);
+          max-width: calc(50% - 5px);
+          min-width: calc(50% - 5px);
+        }
+
+        .testimonial-video-grid .review-card.testimonial-item-mobile {
+          flex: 0 0 calc(50% - 5px);
+          min-width: calc(50% - 5px);
+        }
+      {% else %}
+        .testimonial-video-grid .testimonial-row {
+          grid-template-columns: 1fr;
+          gap: {{ section.settings.grid_gap_mobile }}px;
+        }
+      {% endif %}
+
+      .testimonial-video-grid .stars {
+        font-size: {{ section.settings.star_size_mobile }}px;
+        margin-bottom: 10px;
+      }
+
+      .testimonial-video-grid .review-title {
+        font-size: {{ section.settings.title_size_mobile }}px;
+        margin-bottom: 10px;
+      }
+
+      .testimonial-video-grid .review-text {
+        font-size: {{ section.settings.text_size_mobile }}px;
+      }
+
+      .testimonial-video-grid .review-author {
+        font-size: {{ section.settings.author_size_mobile }}px;
+      }
+
+      .testimonial-video-grid .play-button {
+        width: 50px;
+        height: 50px;
+      }
+
+      .testimonial-video-grid .play-button::after {
+        border-left-width: 14px;
+        border-top-width: 10px;
+        border-bottom-width: 10px;
+      }
+
+      .testimonial-video-grid .review-card {
+        padding: {{ section.settings.review_card_padding_mobile }}px;
+      }
+      
+      .testimonial-item-mobile.item-1 {
+        order: 4;
+      }
+      .review-card.testimonial-item-mobile {
+        order: 2;
+      }
+      .testimonial-item-mobile.item-2 {
+        order: 3;
+      }
+      .testimonial-item-mobile.item-3 {
+        order: 1;
+      }
+      .testimonial-video-grid .slider-arrow svg {
+        width: 24px;
+        height: 22px;
+      }
+      .testimonial-video-grid .slider-nav {
+        gap: 5px;
+      }
+    }
+
+    {% comment %} New Css for Slider Buttons {% endcomment %}
+     /* Testimonial Slider Navigation - Position Under Slider */
+
+@media screen and (max-width: 768px) {
+  /* Container adjustments */
+  .testimonial-video-grid .testimonial-row-slider {
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 30px;
+  }
+
+  /* Position navigation under the slider */
+  .testimonial-video-grid .slider-nav {
+    position: absolute;
+    {% comment %} bottom: -50px; {% endcomment %}
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+    z-index: 10;
+  }
+
+  /* Remove previous positioning */
+  .testimonial-video-grid .slider-nav {
+    right: auto !important;
+    margin-top: 0;
+  }
+
+  /* Button styling */
+  .testimonial-video-grid .slider-arrow {
+    display: flex;
+    background: transparent;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .testimonial-video-grid .slider-arrow:active {
+    transform: scale(0.9);
+  }
+
+  .testimonial-video-grid .slider-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .testimonial-video-grid .slider-arrow svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+  }
+
+  /* Ensure slider track doesn't overlap buttons */
+  .testimonial-video-grid .slider-wrapper {
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .testimonial-video-grid .slider-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+}
+
+/* Alternative: If you want glassmorphism style for buttons */
+@media screen and (max-width: 768px) {
+  .testimonial-video-grid .slider-nav.glass-style {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 10px 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .testimonial-video-grid .slider-nav.glass-style .slider-arrow {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .testimonial-video-grid .slider-nav.glass-style .slider-arrow:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+   .testimonial-video-grid .slider-nav {
+     bottom: -15px;
+  }
+  .testimonial-video-grid .testimonial-item, .testimonial-video-grid .testimonial-item-mobile{
+      background: #ffffff00;
+      
+  }
+  .testimonial-video-grid .testimonial-item video, .testimonial-video-grid .testimonial-item-mobile video{
+      border-radius:15px;
+  }
+
+}
+
+ 
+/* Very small screens */
+@media screen and (max-width: 400px) {
+  .testimonial-video-grid .slider-nav {
+    gap: 8px;
+    bottom: -15px;
+  }
+
+  .testimonial-video-grid .slider-arrow svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+</style>
+
+<div class="testimonial-video-grid">
+  <div class="container">
+    <!-- Desktop/Tablet Grid -->
+    <div class="testimonial-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'testimonial_row' %}
+          <div class="testimonial-row" {{ block.shopify_attributes }}>
+            {% if block.settings.image_1 or block.settings.video_url_1 %}
+              <div class="testimonial-item">
+                {% if block.settings.video_url_1 != blank %}
+                  <div class="video-wrapper">
+                    <video 
+                      {% if block.settings.video_poster_1 %}
+                        poster="{{ block.settings.video_poster_1 | img_url: '800x' }}"
+                        preload="none"
+                      {% else %}
+                        preload="metadata"
+                      {% endif %}
+                      playsinline 
+                      lazyload
+                      muted
+                    >
+                      <source src="{{ block.settings.video_url_1 }}" type="video/mp4">
+                      Your browser does not support the video tag.
+                    </video>
+                    <div class="video-overlay">
+                      <div class="play-button"></div>
+                    </div>
+                  </div>
+                {% elsif block.settings.image_1 %}
+                  <img
+                    src="{{ block.settings.image_1 | img_url: '800x' }}"
+                    alt="{{ block.settings.image_1.alt | default: 'Testimonial' }}"
+                    loading="lazy"
+                  >
+                {% endif %}
+              </div>
+            {% endif %}
+
+            {% if block.settings.image_2 or block.settings.video_url_2 %}
+              <div class="testimonial-item">
+                {% if block.settings.video_url_2 != blank %}
+                  <div class="video-wrapper">
+                    <video 
+                      {% if block.settings.video_poster_2 %}
+                        poster="{{ block.settings.video_poster_2 | img_url: '800x' }}"
+                        preload="none"
+                      {% else %}
+                        preload="metadata"
+                      {% endif %}
+                      playsinline 
+                      lazyload
+                      muted
+                    >
+                      <source src="{{ block.settings.video_url_2 }}" type="video/mp4">
+                      Your browser does not support the video tag.
+                    </video>
+                    <div class="video-overlay">
+                      <div class="play-button"></div>
+                    </div>
+                  </div>
+                {% elsif block.settings.image_2 %}
+                  <img
+                    src="{{ block.settings.image_2 | img_url: '800x' }}"
+                    alt="{{ block.settings.image_2.alt | default: 'Testimonial' }}"
+                    loading="lazy"
+                  >
+                {% endif %}
+              </div>
+            {% endif %}
+
+            {% if block.settings.show_review %}
+              <div class="review-card">
+                <div class="stars">{{ block.settings.star_rating }}</div>
+                <h3 class="review-title">{{ block.settings.review_title }}</h3>
+                <p class="review-text">{{ block.settings.review_text }}</p>
+                <div class="review-author">
+                  {{ block.settings.author_name }}
+                  {% if block.settings.show_verified %}
+                    <span class="verified-badge">
+                      <span class="verified-icon">✓</span>
+                      Verified Buyer
+                    </span>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+
+            <div class="testimonial-item">
+              {% if block.settings.video_url_3 != blank %}
+                <div class="video-wrapper">
+                  <video 
+                    {% if block.settings.video_poster_3 %}
+                      poster="{{ block.settings.video_poster_3 | img_url: '800x' }}"
+                      preload="none"
+                    {% else %}
+                      preload="metadata"
+                    {% endif %}
+                    playsinline 
+                    lazyload
+                    muted
+                  >
+                    <source src="{{ block.settings.video_url_3 }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                  <div class="video-overlay">
+                    <div class="play-button"></div>
+                  </div>
+                </div>
+              {% elsif block.settings.image_3 %}
+                <img
+                  src="{{ block.settings.image_3 | img_url: '800x' }}"
+                  alt="{{ block.settings.image_3.alt | default: 'Testimonial' }}"
+                  loading="lazy"
+                >
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Mobile Slider - Each row slides independently -->
+    {% if section.settings.enable_mobile_slider %}
+      <div class="testimonial-slider">
+        {% for block in section.blocks %}
+          {% if block.type == 'testimonial_row' %}
+            <div class="testimonial-row-slider" data-block-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              <div class="slider-wrapper">
+                <div class="slider-track">
+                  {% if block.settings.image_1 or block.settings.video_url_1 %}
+                    <div class="testimonial-item-mobile item-1">
+                      {% if block.settings.video_url_1 != blank %}
+                        <div class="video-wrapper">
+                          <video 
+                            {% if block.settings.video_poster_1 %}
+                              poster="{{ block.settings.video_poster_1 | img_url: '800x' }}"
+                              preload="none"
+                            {% else %}
+                              preload="metadata"
+                            {% endif %}
+                            playsinline 
+                            lazyload
+                            muted
+                          >
+                            <source src="{{ block.settings.video_url_1 }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                          </video>
+                          <div class="video-overlay">
+                            <div class="play-button"></div>
+                          </div>
+                        </div>
+                      {% elsif block.settings.image_1 %}
+                        <img
+                          src="{{ block.settings.image_1 | img_url: '800x' }}"
+                          alt="{{ block.settings.image_1.alt | default: 'Testimonial' }}"
+                          loading="lazy"
+                        >
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.show_review %}
+                    <div class="review-card testimonial-item-mobile">
+                      <div class="stars">{{ block.settings.star_rating }}</div>
+                      <h3 class="review-title">{{ block.settings.review_title }}</h3>
+                      <p class="review-text">{{ block.settings.review_text }}</p>
+                      <div class="review-author">
+                        {{ block.settings.author_name }}
+                        {% if block.settings.show_verified %}
+                          <span class="verified-badge">
+                            <span class="verified-icon">✓</span>
+                            Verified Buyer
+                          </span>
+                        {% endif %}
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.image_2 or block.settings.video_url_2 %}
+                    <div class="testimonial-item-mobile item-2">
+                      {% if block.settings.video_url_2 != blank %}
+                        <div class="video-wrapper">
+                          <video 
+                            {% if block.settings.video_poster_2 %}
+                              poster="{{ block.settings.video_poster_2 | img_url: '800x' }}"
+                              preload="none"
+                            {% else %}
+                              preload="metadata"
+                            {% endif %}
+                            playsinline 
+                            lazyload
+                            muted
+                          >
+                            <source src="{{ block.settings.video_url_2 }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                          </video>
+                          <div class="video-overlay">
+                            <div class="play-button"></div>
+                          </div>
+                        </div>
+                      {% elsif block.settings.image_2 %}
+                        <img
+                          src="{{ block.settings.image_2 | img_url: '800x' }}"
+                          alt="{{ block.settings.image_2.alt | default: 'Testimonial' }}"
+                          loading="lazy"
+                        >
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.image_3 or block.settings.video_url_3 %}
+                    <div class="testimonial-item-mobile item-3">
+                      {% if block.settings.video_url_3 != blank %}
+                        <div class="video-wrapper">
+                          <video 
+                            {% if block.settings.video_poster_3 %}
+                              poster="{{ block.settings.video_poster_3 | img_url: '800x' }}"
+                              preload="none"
+                            {% else %}
+                              preload="metadata"
+                            {% endif %}
+                            playsinline 
+                            lazyload
+                            muted
+                          >
+                            <source src="{{ block.settings.video_url_3 }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                          </video>
+                          <div class="video-overlay">
+                            <div class="play-button"></div>
+                          </div>
+                        </div>
+                      {% elsif block.settings.image_3 %}
+                        <img
+                          src="{{ block.settings.image_3 | img_url: '800x' }}"
+                          alt="{{ block.settings.image_3.alt | default: 'Testimonial' }}"
+                          loading="lazy"
+                        >
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="slider-nav">
+                <button class="slider-arrow slider-arrow-prev" aria-label="Previous slide">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g filter="url(#filter0_d_63050_4096)">
+                    <circle cx="10.8657" cy="10.8657" r="10.431" transform="matrix(-1 0 0 1 23.4688 0)" fill="white" stroke="white" stroke-width="0.869253"/>
+                    <path d="M7.19141 10.8523L15.3312 15.5518V6.1528L7.19141 10.8523Z" fill="#7E2F35"/>
+                    </g>
+                    <defs>
+                    <filter id="filter0_d_63050_4096" x="-0.000225186" y="0" width="25.2075" height="25.2085" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                    <feOffset dy="1.73851"/>
+                    <feGaussianBlur stdDeviation="0.869253"/>
+                    <feComposite in2="hardAlpha" operator="out"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.478431 0 0 0 0 0.176471 0 0 0 0 0.2 0 0 0 0.6 0"/>
+                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_63050_4096"/>
+                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_63050_4096" result="shape"/>
+                    </filter>
+                    </defs>
+                  </svg>
+                </button>
+                <button class="slider-arrow slider-arrow-next" aria-label="Next slide">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g filter="url(#filter0_d_63050_4093)">
+                    <circle cx="12.6039" cy="10.8657" r="10.431" fill="white" stroke="white" stroke-width="0.869253"/>
+                    <path d="M18.0156 10.8523L9.87585 15.5518V6.1528L18.0156 10.8523Z" fill="#7E2F35"/>
+                    </g>
+                    <defs>
+                    <filter id="filter0_d_63050_4093" x="-0.000225186" y="0" width="25.2075" height="25.2085" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                    <feOffset dy="1.73851"/>
+                    <feGaussianBlur stdDeviation="0.869253"/>
+                    <feComposite in2="hardAlpha" operator="out"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.478431 0 0 0 0 0.176471 0 0 0 0 0.2 0 0 0 0.6 0"/>
+                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_63050_4093"/>
+                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_63050_4093" result="shape"/>
+                    </filter>
+                    </defs>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+
+{% comment %} <script>
+document.querySelectorAll('.video-wrapper').forEach(wrapper => {
+  wrapper.addEventListener('click', function () {
+
+    // If already loaded → just play
+    if (wrapper.classList.contains('loaded')) {
+      const video = wrapper.querySelector('video');
+      if (video.paused) video.play();
+      return;
+    }
+
+    const videoUrl = wrapper.dataset.video;
+    const posterUrl = wrapper.dataset.poster;
+
+    // Remove placeholder img
+    wrapper.querySelector('.video-placeholder')?.remove();
+
+    // Create video element dynamically
+    const video = document.createElement('video');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('muted', '');
+    video.setAttribute('controls', '');
+    video.setAttribute('poster', posterUrl);
+
+    const source = document.createElement('source');
+    source.src = videoUrl;
+    source.type = "video/mp4";
+
+    video.appendChild(source);
+    wrapper.appendChild(video);
+
+    wrapper.classList.add('loaded');
+
+    // Hide play overlay
+    wrapper.querySelector('.video-overlay').style.opacity = 0;
+
+    // Play video
+    video.play();
+  });
+});
+</script> {% endcomment %}
+
+
+
+<script>
+  (function() {
+    'use strict';
+    
+    // Track currently playing video globally
+    let currentlyPlaying = null;
+
+    // Optimized Video Player with Performance Enhancements
+    function initializeVideoPlayers() {
+      const videoWrappers = document.querySelectorAll('.testimonial-video-grid .video-wrapper');
+      
+      videoWrappers.forEach(wrapper => {
+        const video = wrapper.querySelector('video');
+        const testimonialItem = wrapper.closest('.testimonial-item, .testimonial-item-mobile');
+        const sliderTrack = wrapper.closest('.slider-track');
+        
+        if (!video) return;
+        
+        // Preload video on hover for faster playback start
+        wrapper.addEventListener('mouseenter', function() {
+          if (video.preload === 'none') {
+            video.preload = 'metadata';
+          }
+        }, { once: true });
+        
+        // Touch start to preload on mobile
+        wrapper.addEventListener('touchstart', function() {
+          if (video.preload === 'none') {
+            video.preload = 'metadata';
+          }
+        }, { once: true, passive: true });
+
+        // Click handler with performance optimizations
+        wrapper.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          if (video.paused) {
+            // Stop any currently playing video
+            if (currentlyPlaying && currentlyPlaying !== video) {
+              stopVideo(currentlyPlaying);
+            }
+            
+            playVideo(video, wrapper, testimonialItem, sliderTrack);
+          } else {
+            stopVideo(video);
+          }
+        });
+        
+        // Video event handlers
+        video.addEventListener('ended', function() {
+          stopVideo(video);
+        });
+        
+        video.addEventListener('pause', function() {
+          wrapper.classList.remove('playing');
+          if (testimonialItem) testimonialItem.classList.remove('video-active');
+          if (sliderTrack) sliderTrack.classList.remove('video-playing');
+          if (currentlyPlaying === video) currentlyPlaying = null;
+        });
+        
+        video.addEventListener('play', function() {
+          wrapper.classList.add('playing');
+          if (testimonialItem) testimonialItem.classList.add('video-active');
+          if (sliderTrack) sliderTrack.classList.add('video-playing');
+          currentlyPlaying = video;
+        });
+        
+        // Handle video errors gracefully
+        video.addEventListener('error', function() {
+          console.warn('Video failed to load:', video.src);
+          wrapper.classList.remove('playing');
+          if (testimonialItem) testimonialItem.classList.remove('video-active');
+        });
+      });
+    }
+    
+    function playVideo(video, wrapper, testimonialItem, sliderTrack) {
+      // Add active classes before playing
+      wrapper.classList.add('playing');
+      if (testimonialItem) testimonialItem.classList.add('video-active');
+      if (sliderTrack) sliderTrack.classList.add('video-playing');
+      
+      // Unmute and play
+      video.muted = false;
+      
+      // Use requestAnimationFrame to ensure DOM updates before play
+      requestAnimationFrame(() => {
+        const playPromise = video.play();
+        
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              currentlyPlaying = video;
+            })
+            .catch(error => {
+              // If autoplay fails, try muted playback
+              console.warn('Playback failed, trying muted:', error);
+              video.muted = true;
+              video.play().catch(e => {
+                console.error('Muted playback also failed:', e);
+                wrapper.classList.remove('playing');
+                if (testimonialItem) testimonialItem.classList.remove('video-active');
+                if (sliderTrack) sliderTrack.classList.remove('video-playing');
+              });
+            });
+        }
+      });
+    }
+    
+    function stopVideo(video) {
+      const wrapper = video.closest('.video-wrapper');
+      const testimonialItem = video.closest('.testimonial-item, .testimonial-item-mobile');
+      const sliderTrack = video.closest('.slider-track');
+      
+      video.pause();
+      video.currentTime = 0;
+      
+      if (wrapper) wrapper.classList.remove('playing');
+      if (testimonialItem) testimonialItem.classList.remove('video-active');
+      if (sliderTrack) sliderTrack.classList.remove('video-playing');
+      
+      if (currentlyPlaying === video) currentlyPlaying = null;
+    }
+    
+    // Stop all videos helper
+    function stopAllVideos() {
+      document.querySelectorAll('.testimonial-video-grid video').forEach(video => {
+        if (!video.paused) {
+          stopVideo(video);
+        }
+      });
+    }
+
+    // Initialize video players
+    initializeVideoPlayers();
+
+    // Mobile Slider Functionality
+    {% if section.settings.enable_mobile_slider %}
+      function initMobileSliders() {
+        if (window.innerWidth > 768) return;
+        
+        const sliderBlocks = document.querySelectorAll('.testimonial-row-slider');
+        
+        sliderBlocks.forEach((sliderBlock) => {
+          const sliderTrack = sliderBlock.querySelector('.slider-track');
+          const prevBtn = sliderBlock.querySelector('.slider-arrow-prev');
+          const nextBtn = sliderBlock.querySelector('.slider-arrow-next');
+          
+          if (!sliderTrack) return;
+          
+          const items = Array.from(sliderTrack.children);
+          const totalItems = items.length;
+          const itemsPerSlide = 2;
+          const totalSlides = Math.ceil(totalItems / itemsPerSlide);
+          
+          let currentSlide = 0;
+          let startX = 0;
+          let currentX = 0;
+          let isDragging = false;
+
+          function updateSlider(animate = true) {
+            // Pause videos when sliding
+            if (animate) {
+              stopAllVideos();
+            }
+            
+            if (!animate) {
+              sliderTrack.style.transition = 'none';
+            }
+            
+            const offset = -(currentSlide * 100);
+            sliderTrack.style.transform = `translateX(${offset}%)`;
+            
+            if (!animate) {
+              // Force reflow then restore transition
+              sliderTrack.offsetHeight;
+              sliderTrack.style.transition = '';
+            }
+            
+            if (prevBtn) prevBtn.disabled = currentSlide === 0;
+            if (nextBtn) nextBtn.disabled = currentSlide >= totalSlides - 1;
+          }
+
+          function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+              currentSlide++;
+              updateSlider();
+            }
+          }
+
+          function prevSlide() {
+            if (currentSlide > 0) {
+              currentSlide--;
+              updateSlider();
+            }
+          }
+
+          if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+          if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+          // Optimized touch handling
+          sliderTrack.addEventListener('touchstart', (e) => {
+            // Don't interfere with video controls
+            if (e.target.closest('.video-wrapper')) return;
+            
+            startX = e.touches[0].clientX;
+            isDragging = true;
+          }, { passive: true });
+
+          sliderTrack.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentX = e.touches[0].clientX;
+          }, { passive: true });
+
+          sliderTrack.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            
+            const diff = startX - currentX;
+            
+            if (Math.abs(diff) > 50) {
+              if (diff > 0) {
+                nextSlide();
+              } else {
+                prevSlide();
+              }
+            }
+            
+            isDragging = false;
+          }, { passive: true });
+
+          updateSlider(false);
+        });
+      }
+      
+      // Initialize sliders
+      initMobileSliders();
+      
+      // Reinitialize on resize
+      let resizeTimeout;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          stopAllVideos();
+          initMobileSliders();
+        }, 250);
+      });
+    {% endif %}
+    
+    // Pause videos when page is hidden (tab switch)
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopAllVideos();
+      }
+    });
+    
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Testimonial Video Grid",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Grid Gap (Desktop)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_tablet",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Grid Gap (Tablet)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Grid Gap (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top (Tablet)",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom (Tablet)",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "header",
+      "content": "Review Card Styling"
+    },
+    {
+      "type": "range",
+      "id": "review_card_padding",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Review Card Padding (Desktop)",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "review_card_padding_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Review Card Padding (Mobile)",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Star Rating"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Color",
+      "default": "#FFD700"
+    },
+    {
+      "type": "range",
+      "id": "star_size_desktop",
+      "min": 12,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Star Size (Desktop)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "star_size_tablet",
+      "min": 12,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Star Size (Tablet)",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "star_size_mobile",
+      "min": 0,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Star Size (Mobile)",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Review Title"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "min": 14,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Size (Desktop)",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "title_size_tablet",
+      "min": 14,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Size (Tablet)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title Size (Mobile)",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Title Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "header",
+      "content": "Review Text"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "range",
+      "id": "text_size_desktop",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Text Size (Desktop)",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "text_size_tablet",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Text Size (Tablet)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Text Size (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Author Name"
+    },
+    {
+      "type": "color",
+      "id": "author_color",
+      "label": "Author Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "author_size_desktop",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Author Size (Desktop)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "author_size_tablet",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Author Size (Tablet)",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "author_size_mobile",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Author Size (Mobile)",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "author_weight",
+      "label": "Author Font Weight",
+      "options": [
+        { "value": "300", "label": "Light" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "header",
+      "content": "Verified Badge"
+    },
+    {
+      "type": "color",
+      "id": "verified_badge_bg",
+      "label": "Badge Background",
+      "default": "rgba(255, 255, 255, 0.1)"
+    },
+    {
+      "type": "color",
+      "id": "verified_badge_color",
+      "label": "Badge Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "verified_icon_color",
+      "label": "Verified Icon Color",
+      "default": "#4169E1"
+    },
+    {
+      "type": "header",
+      "content": "Play Button"
+    },
+    {
+      "type": "color",
+      "id": "play_button_color",
+      "label": "Play Button Color",
+      "default": "#FF1493"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mobile_slider",
+      "label": "Enable Mobile Slider",
+      "default": true,
+      "info": "Show testimonials in a swipeable slider on mobile (2 items at a time)"
+    },
+    {
+      "type": "header",
+      "content": "Navigation Arrows"
+    },
+    {
+      "type": "color",
+      "id": "arrow_bg_color",
+      "label": "Arrow Background Color",
+      "default": "rgba(255, 255, 255, 0.2)"
+    },
+    {
+      "type": "color",
+      "id": "arrow_hover_bg_color",
+      "label": "Arrow Hover Background",
+      "default": "rgba(255, 255, 255, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial_row",
+      "name": "Testimonial Row",
+      "settings": [
+        {
+          "type": "header",
+          "content": "First Item (Left)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Image 1"
+        },
+        {
+          "type": "text",
+          "id": "video_url_1",
+          "label": "Video URL 1",
+          "info": "Enter video URL (mp4, webm, etc.)"
+        },
+        {
+          "type": "image_picker",
+          "id": "video_poster_1",
+          "label": "Video 1 Poster Image",
+          "info": "Thumbnail shown before video plays"
+        },
+        {
+          "type": "header",
+          "content": "Second Item (Middle)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Image 2"
+        },
+        {
+          "type": "text",
+          "id": "video_url_2",
+          "label": "Video URL 2",
+          "info": "Enter video URL (mp4, webm, etc.)"
+        },
+        {
+          "type": "image_picker",
+          "id": "video_poster_2",
+          "label": "Video 2 Poster Image",
+          "info": "Thumbnail shown before video plays"
+        },
+        {
+          "type": "header",
+          "content": "Third Item (Right) - Review or Image/Video"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_review",
+          "label": "Show Review Card",
+          "default": true,
+          "info": "If disabled, shows image/video instead"
+        },
+        {
+          "type": "text",
+          "id": "star_rating",
+          "label": "Star Rating",
+          "default": "★★★★★",
+          "info": "Use star symbols: ★★★★★"
+        },
+        {
+          "type": "text",
+          "id": "review_title",
+          "label": "Review Title",
+          "default": "Hanzla is the best one to work with"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "If you ever work with someone, go with hanzla at this agency, he is the best project manager! we've been working with him specifically for 2 years now, great experience."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Ramesh A."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_verified",
+          "label": "Show Verified Badge",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Image 3 (always shown as 4th item)"
+        },
+        {
+          "type": "text",
+          "id": "video_url_3",
+          "label": "Video URL 3 (for 4th item)",
+          "info": "Enter video URL (mp4, webm, etc.)"
+        },
+        {
+          "type": "image_picker",
+          "id": "video_poster_3",
+          "label": "Video 3 Poster Image",
+          "info": "Thumbnail shown before video plays"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial Video Grid",
+      "blocks": [
+        {
+          "type": "testimonial_row",
+          "settings": {
+            "star_rating": "★★★★★",
+            "review_title": "Hanzla is the best one to work with",
+            "review_text": "If you ever work with someone, go with hanzla at this agency, he is the best project manager! we've been working with him specifically for 2 years now, great experience.",
+            "author_name": "Ramesh A.",
+            "show_verified": true
+          }
+        },
+        {
+          "type": "testimonial_row",
+          "settings": {
+            "star_rating": "★★★★★",
+            "review_title": "Hanzla is the best one to work with",
+            "review_text": "If you ever work with someone, go with hanzla at this agency, he is the best project manager! we've been working with him specifically for 2 years now, great experience.",
+            "author_name": "Ramesh A.",
+            "show_verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

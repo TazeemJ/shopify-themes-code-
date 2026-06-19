@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "page-full-width": {
+      "type": "page-full-width",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page-full-width"
+  ]
+}

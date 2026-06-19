@@ -1,0 +1,311 @@
+{% comment %}
+  Section: Hero Banner
+{% endcomment %}
+
+<section class="hero-banner" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+
+  {% if section.settings.bg_image_desktop != blank %}
+    <div class="hero-banner__bg hero-banner__bg--desktop" style="background-image: url('{{ section.settings.bg_image_desktop | img_url: '1800x' }}');"></div>
+  {% endif %}
+
+  {% if section.settings.bg_image_mobile != blank %}
+    <div class="hero-banner__bg hero-banner__bg--mobile" style="background-image: url('{{ section.settings.bg_image_mobile | img_url: '800x' }}');"></div>
+  {% endif %}
+
+  <div class="hero-banner__overlay" style="background-color: rgba(0,0,0,{{ section.settings.overlay_opacity | divided_by: 100.0 }});"></div>
+
+  <div class="hero-banner__content">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="hero-banner__heading" style="color: {{ section.settings.heading_color }};">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.description != blank %}
+      <p class="hero-banner__description" style="color: {{ section.settings.description_color }};">{{ section.settings.description }}</p>
+    {% endif %}
+
+    {% if section.settings.button_text != blank %}
+      <a class="hero-banner__btn" href="{{ section.settings.button_url }}" style="background-color: {{ section.settings.button_bg_color }}; color: {{ section.settings.button_text_color }}; border-color: {{ section.settings.button_bg_color }};">{{ section.settings.button_text }}</a>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    background-color: #111;
+  }
+.hero-banner__bg {
+  position: relative;
+}
+
+.hero-banner__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:rgb(0 0 0 / 80%);
+  z-index: 1;
+}
+  .hero-banner__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+    display:block !important;
+  }
+
+  .hero-banner__bg--mobile {
+    display: none;
+  }
+
+  .hero-banner__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-banner__content {
+    position: relative;
+    z-index: 2;
+    max-width: 945px;
+    width: 100%;
+    padding: 0 24px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .hero-banner__heading {
+    margin: 0 0 18px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    font-size: {{ section.settings.heading_size }}px;
+  }
+
+  .hero-banner__description {
+    margin: 0 auto 28px;
+    line-height: 1.5;
+    font-weight: 400;
+    font-size: {{ section.settings.description_size }}px;
+  }
+
+  .hero-banner__btn {
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: clamp(14px, 1.6vw, 22px);
+    width: 100%;
+    max-width: 280px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.2s ease;
+  }
+
+  .hero-banner__btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 989px) {
+    .hero-banner__heading {
+      font-size: clamp(22px, 4.5vw, 40px);
+    }
+    .hero-banner__description {
+      font-size: clamp(13px, 2vw, 16px);
+    }
+    .hero-banner__btn {
+      font-size: clamp(13px, 2vw, 18px);
+    }
+  }
+
+  @media (max-width: 749px) {
+    .hero-banner__bg--desktop {
+      display: none;
+    }
+    .hero-banner__bg--mobile {
+      display: block;
+    }
+    .hero-banner__content {
+      padding: 0 20px;
+    }
+    .hero-banner__heading {
+      font-size: clamp(20px, 6.5vw, 32px);
+      margin: 0 0 14px;
+    }
+    .hero-banner__description {
+      font-size: clamp(13px, 3.5vw, 16px);
+      margin: 0 auto 22px;
+    }
+    .hero-banner__btn {
+      font-size: clamp(13px, 3.5vw, 16px);
+      padding: 13px 30px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-banner__heading {
+      font-size: clamp(18px, 6vw, 26px);
+    }
+    .hero-banner__description {
+      font-size: 13px;
+    }
+    .hero-banner__btn {
+      font-size: 13px;
+      padding: 12px 24px;
+      max-width: 240px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "hero-banner-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Background Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_desktop",
+      "label": "Desktop Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Mobile Background Image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Dark Overlay Opacity (%)",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 55
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text",
+      "default": "Premium Hemp You Can Trust."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size (px)",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "default": 44
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description Text",
+      "default": "Responsibly sourced, carefully crafted, and quality-tested to deliver a reliable hemp experience every time. Designed for those who value purity, consistency, and premium products."
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description Font Size (px)",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#e8e8e8"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#1a5c47"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

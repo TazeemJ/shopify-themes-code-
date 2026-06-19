@@ -1,0 +1,1058 @@
+{% include 'shogun-content-handler' %}
+<!doctype html>
+{%- liquid
+  assign iso_code = request.locale.iso_code
+  assign config_rtl = settings.right_to_left | default: 'enable-with-list'
+  assign is_rtl = false
+  assign dir = 'ltr'
+  if config_rtl == 'enable-with-list'
+    assign iso_code_ck = iso_code | split: '-' | first | append: ';' | prepend: ';'
+    assign lis_rtl = ';ae;ar;arc;bqi;ckb;dv;fa;glk;ha;he;kwh;ks;ku;mzn;nqo;pnb;ps;sd;ug;ur;yi;'
+    if lis_rtl contains iso_code_ck
+      assign is_rtl = true
+      assign dir = 'rtl'
+    endif
+  elsif config_rtl == 'enable'
+    assign is_rtl = true
+    assign dir = 'rtl'
+  endif
+-%}
+<html
+  class="no-js hdt-pr-img__effect-{{ settings.effect_secondary_image }} hdt-badge__shape-{{ settings.badge_shape }} dir--{{ dir }}{% if request.design_mode %} shopify-design-mode{% endif %}{% if settings.minimal_products %} hdt-minimal-products{% endif %}{% if settings.hidden_badges %} hdt-hidden-pr-badges{% endif %}{% if settings.hidden_quickview %} hdt-hidden-products-quickview{% endif %}{% if settings.hidden_wishlist %} hdt-hidden-products-wishlist{% endif %}{% if settings.hidden_compare %} hdt-hidden-products-compare{% endif %}{% if settings.uppercase_title %} hdt-pr-uppercase_title{% endif %}"
+  lang="{{ request.locale.iso_code }}"
+  dir="{{ dir }}"
+>
+  <head>
+    {%- unless template == 'product.only_config' and request.design_mode == false -%}
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <meta name="theme-color" content="">
+      <link rel="canonical" href="{{ canonical_url }}">
+
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet"
+      >
+
+      {%- if settings.favicon != blank -%}
+        <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+        <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">
+      {%- endif -%}
+      {%- if settings.library_font == 'shopify' -%}
+        {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+          <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+        {%- endunless -%}
+      {%- endif -%}
+
+      <title>
+        {{ page_title }}
+        {%- if current_tags %} &ndash; {{ 'general.meta.tag' | t }} "{{ current_tags | join: ', ' }}"{% endif -%}
+        {%- if current_page != 1 %}
+          &ndash; {{ 'general.meta.page' | t }}
+          {{ current_page -}}
+        {%- endif -%}
+        {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      </title>
+
+      {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+
+      {%- liquid
+        render 'social-meta-tags'
+        render 'css-variables', is_rtl: is_rtl
+        echo 'theme.css' | asset_url | stylesheet_tag
+        if request.page_type == 'policy'
+          echo 'hdt-policy.css' | asset_url | stylesheet_tag
+        endif
+        render 'js-head'
+      -%}
+      {{ content_for_header }}
+    {%- endunless -%}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    {{ 'shahzaib.css' | asset_url | stylesheet_tag }}
+
+    <!-- Gem_Page_Header_Script -->
+    {% render 'gem-app-header-scripts' %}
+    <!-- End_Gem_Page_Header_Script -->
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+  function getQueryParam(param) {
+    var urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+  }
+
+  var campaignId = getQueryParam('_j');
+  if (campaignId) {
+    fetch('{{ 'Affiliate_info.json' | file_url }}')
+      .then(response => response.json())
+      .then(data => {
+        // Normalize keys to lowercase
+        var normalizedData = {};
+        for (var key in data) {
+          normalizedData[key.toLowerCase()] = data[key];
+        }
+
+        // Use the lowercase version of campaignId
+        var affiliateInfo = normalizedData[campaignId.toLowerCase()];
+        if (affiliateInfo) {
+          var affiliateBox = document.createElement('div');
+          affiliateBox.style = "position: absolute; top: 55px; left: 0; right: 0; background-color: #472353; color: #F9F5F0; padding: 13px 13px; text-align: center; z-index: 50;";
+          var displayContent = '';
+          var phoneDisplay = affiliateInfo.phone ? `<a href='tel:${affiliateInfo.phone}' style='color: #F9F5F0; text-decoration: none;'>${affiliateInfo.phone}</a>` : 'No Phone Provided';
+          var emailDisplay = affiliateInfo.email ? `<a href='mailto:${affiliateInfo.email}' style='color: #F9F5F0; text-decoration: none;'>${affiliateInfo.email}</a>` : 'No Email Provided';
+          
+          if (affiliateInfo.company) {
+            displayContent = `${affiliateInfo.company}&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;${phoneDisplay}&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;${emailDisplay}`;
+          } else {
+            displayContent = `${affiliateInfo.name}&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;${phoneDisplay}&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;${emailDisplay}`;
+          }
+
+          affiliateBox.innerHTML = displayContent;
+          document.body.appendChild(affiliateBox);
+        }
+      })
+      .catch(error => console.error('Error loading affiliate data:', error));
+  }
+});
+    </script>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.location.pathname === '/pages/contact') {
+    function getQueryParam(param) {
+      var urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    var campaignId = getQueryParam('_j');
+    if (campaignId) {
+      fetch('{{ 'Affiliate_info.json' | file_url }}')
+        .then(response => response.json())
+        .then(data => {
+          var affiliateInfo = data[campaignId];
+          if (affiliateInfo) {
+            if (affiliateInfo.email) {
+              var emailElement = document.querySelector('a[href^="mailto:"]');
+              if (emailElement) {
+                emailElement.href = `mailto:${affiliateInfo.email}`;
+                emailElement.innerHTML = `<span class="top_text hdt-flex hdt-s-text2">Email Address</span><img src="https://cdn.shopify.com/s/files/1/0682/2104/2983/files/2.png?v=1698006689" alt="Email Icon" style="display: block; margin: 0 auto 5px;width:80px; height:80px">
+                ${affiliateInfo.email}`;
+                const parentBox = emailElement.closest('.hdt-icon-box__item');
+                if (parentBox) {
+                  const contentEl = parentBox.querySelector('.hdt-icon-box__content');
+                  if (contentEl) contentEl.style.display = 'none';
+                }
+                // Apply the specific style
+                if (emailElement.classList.contains('hdt-icon-box__inner') && emailElement.classList.contains('hdt-block')) {
+                  emailElement.style.color = '#472353';
+                  emailElement.style.fontWeight = '700';
+                  emailElement.style.fontSize = '15.79px';
+                }
+              }
+            }
+            if (affiliateInfo.phone) {
+              var phoneElement = document.querySelector('a[href^="tel:"]');
+              if (phoneElement) {
+                phoneElement.href = `tel:${affiliateInfo.phone}`;
+                phoneElement.innerHTML = `<span class="top_text hdt-flex hdt-s-text2">Phone Number</span><img src="https://cdn.shopify.com/s/files/1/0682/2104/2983/files/1_6b923575-ed56-42bb-91f7-0c314097f1e3.png?v=1698006689" alt="Phone Icon" style="display: block; margin: 0 auto 5px; width:80px; height:80px">
+                ${affiliateInfo.phone}`;
+                const parentBox = phoneElement.closest('.hdt-icon-box__item');
+                if (parentBox) {
+                  const contentEl = parentBox.querySelector('.hdt-icon-box__content');
+                  if (contentEl) contentEl.style.display = 'none';
+                }
+                // Apply the specific style
+                if (phoneElement.classList.contains('hdt-icon-box__inner') && phoneElement.classList.contains('hdt-block')) {
+                  phoneElement.style.color = '#472353';
+                  phoneElement.style.fontWeight = '700';
+                  phoneElement.style.fontSize = '15.79px';
+                }
+              }
+            }
+          }
+        })
+        .catch(error => console.error('Error loading affiliate data:', error));
+    }
+  }
+});
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        function appendUTMParamsToLinks() {
+          var queryParams = window.location.search;
+          if (queryParams) {
+            var links = document.querySelectorAll('a');
+            links.forEach(function (link) {
+              var currentHref = link.href;
+              if (currentHref && !currentHref.includes('#') && !currentHref.includes('mailto:')) {
+                var newHref = new URL(currentHref, window.location.origin);
+                var existingSearchParams = new URLSearchParams(newHref.search);
+                var newSearchParams = new URLSearchParams(queryParams);
+                for (const [key, value] of newSearchParams) {
+                  if (!existingSearchParams.has(key)) {
+                    existingSearchParams.set(key, value);
+                  }
+                }
+                newHref.search = existingSearchParams.toString();
+                link.href = newHref.toString();
+              }
+            });
+          }
+        }
+        appendUTMParamsToLinks();
+      });
+    </script>
+
+    {% render 'shogun-head' %}
+  </head>
+  <body class="hdt-page-type-{{ request.page_type }}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %} template-{{ template.name }} template-{{ template.suffix }}">
+    {%- render 'js-variables' -%}
+    {%- unless template == 'product.only_config' and request.design_mode == false -%}
+      {%- if request.page_type == 'index' or request.page_type == 'policy' -%}
+        <h1 class="hdt-hidden">{{ page_title | default: shop.name }}</h1>
+      {%- endif -%}
+      {%- render 's-dom-temp' -%}
+      <a class="skip-to-content-link button sr-only" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
+      {%- sections 'header-group' -%}
+    {%- endunless -%}
+    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {%- if request.page_type == 'policy' -%}
+        {%- section 'main-heading' -%}
+      {%- endif -%}
+      {{ content_for_layout }}
+    </main>
+
+    {%- unless template == 'product.only_config' and request.design_mode == false -%}
+      {%- sections 'footer-group' -%}
+
+      <!-- Google Tag Manager NEW Biomat Shopify -->
+      <script>
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-TKDNX2SH');
+      </script>
+      <!-- End Google Tag Manager -->
+
+      <!-- Google tag (gtag.js) -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=AW-1007687940"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-1007687940');
+      </script>
+
+      <!-- Google tag (gtag.js) -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-7Q8XNP5K7D"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'G-7Q8XNP5K7D');
+      </script>
+
+      <!-- Hotjar Tracking Code for my site -->
+      <script>
+        (function (h, o, t, j, a, r) {
+          h.hj =
+            h.hj ||
+            function () {
+              (h.hj.q = h.hj.q || []).push(arguments);
+            };
+          h._hjSettings = { hjid: 3848665, hjsv: 6 };
+          a = o.getElementsByTagName('head')[0];
+          r = o.createElement('script');
+          r.async = 1;
+          r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+          a.appendChild(r);
+        })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+      </script>
+
+      {%- liquid
+        sections 'system-group'
+        if settings.enable_compare_popup
+          render 'compare-offcanvas'
+        endif
+        # theme-check-disable NestedSnippet
+        render 'system-bottom'
+        # theme-check-enable NestedSnippet
+        render 'structured-data'
+      -%}
+    {%- endunless -%}
+    <script>
+      (() => {
+        // Delegate all .upsell-variant-select change events
+        document.addEventListener('change', (e) => {
+          if (!e.target.matches('.upsell-variant-select')) return;
+
+          const select = e.target;
+          const card = select.closest('.hdt-minicart-recommendations__item');
+          if (!card) return;
+
+          const form = card.querySelector('form[action^="/cart/add"]');
+          const hidden = form?.querySelector('input[name="id"]');
+          const jsonEl = card.querySelector('.upsell-variants-json');
+          if (!form || !hidden || !jsonEl) return;
+
+          // parse variants and find the newly selected one
+          const variants = JSON.parse(jsonEl.textContent);
+          const newId = parseInt(select.value, 10);
+          hidden.value = newId;
+          const selected = variants.find((v) => v.id === newId);
+
+          console.log('Now selectedVariant is', selected);
+
+          // update the in-card price if you have a .upsell-price .price element
+          const priceEl = card.querySelector('.upsell-price .price');
+          if (priceEl) {
+            priceEl.textContent = window.Shopify
+              ? Shopify.formatMoney(selected.price, window.Shopify.money_format)
+              : (selected.price / 100).toFixed(2);
+          }
+        });
+
+        // Immediately set the correct variant-id on page load (optional)
+        function syncInitialVariants() {
+          document.querySelectorAll('.hdt-minicart-recommendations__item').forEach((card) => {
+            const select = card.querySelector('.upsell-variant-select');
+            const form = card.querySelector('form[action^="/cart/add"]');
+            const hidden = form?.querySelector('input[name="id"]');
+            if (select && hidden) {
+              hidden.value = select.value;
+            }
+          });
+        }
+
+        document.addEventListener('DOMContentLoaded', syncInitialVariants);
+      })();
+    </script>
+
+    <!-- Gem_Page_Footer_Script -->
+    {%- liquid
+      assign gpTemplateSuffix = template.suffix
+      assign arrSplitSuffix = gpTemplateSuffix | split: '-'
+      if gpTemplateSuffix contains 'gem-' and gpTemplateSuffix contains '-template' and arrSplitSuffix.size == 3
+        assign isV6GpTemplate = true
+      endif
+      assign gpShopMeta = shop.metafields.gempages
+      if gpShopMeta
+        if gpShopMeta['productV6-default'] == 'true' and request.page_type == 'product'
+          assign isProductDefault = true
+        endif
+        if gpShopMeta['collectionV6-default'] == 'true' and request.page_type == 'collection'
+          assign isCollectionDefault = true
+        endif
+        if gpShopMeta['indexV6-default'] == 'true' and request.page_type == 'index'
+          assign isIndexDefault = true
+        endif
+        if isProductDefault or isCollectionDefault or isIndexDefault or isPreviewV6
+          assign isV6GpTemplate = true
+        endif
+      endif
+    %}
+    {% if isV6GpTemplate %}
+      {% render 'gem-app-footer-scripts', GEM_FOOTER_SCRIPT: GEM_FOOTER_SCRIPT %}
+    {% endif %}
+    <!-- End_Gem_Page_Footer_Script -->
+    {% comment %} <script>
+      (function () {
+        if (window.__TIER_BAR_ACTIVE__) return;
+        window.__TIER_BAR_ACTIVE__ = true;
+        console.log('[TierBar] Initialized ✅');
+
+        const DEBOUNCE_MS = 250;
+        let evalInFlight = false,
+          evalQueued = false;
+        let lastSpend = null;
+        const giftAdded = { t1: false, t3: false };
+        let giftLock = false; // prevents double gift add/remove
+
+        const debounce = (fn, ms = DEBOUNCE_MS) => {
+          let t;
+          return (...a) => {
+            clearTimeout(t);
+            t = setTimeout(() => fn(...a), ms);
+          };
+        };
+
+        const moneyFmt = (dollars) => {
+          try {
+            const fmt = window.theme?.moneyFormat || window.theme?.settings?.moneyFormat || '${{amount}}';
+            return Shopify.formatMoney(Math.round(dollars * 100), fmt);
+          } catch {
+            return `$${dollars.toFixed(2)}`;
+          }
+        };
+
+        async function getCart() {
+          const r = await fetch(`${Shopify.routes.root}cart.js`);
+          const json = await r.json();
+          console.log('[TierBar] Cart fetched:', json);
+          return json;
+        }
+
+        const spendExcludingGifts = (cart) => {
+          let cents = 0;
+          (cart.items || []).forEach((it) => {
+            const isGift =
+              it.properties && (it.properties._free_gift === 'Tier 1' || it.properties._free_gift === 'Tier 3');
+            if (!isGift) cents += it.final_line_price || 0;
+          });
+          return cents / 100;
+        };
+
+        const getRefs = () => {
+          const root = document.getElementById('tiered-progress-bar');
+          if (!root) {
+            console.warn('[TierBar] Progress bar not found');
+            return null;
+          }
+          return {
+            root,
+            fill: root.querySelector('.trpb-bar-fill'),
+            msg: root.querySelector('.trpb-msg'),
+            steps: root.querySelectorAll('.trpb-step'),
+            cfg: {
+              t1: +root.dataset.tier1Threshold || 0,
+              t2: +root.dataset.tier2Threshold || 0,
+              t3: +root.dataset.tier3Threshold || 0,
+              tier1Id: (root.dataset.tier1Id || '').replace(/"/g, ''),
+              tier3Id: (root.dataset.tier3Id || '').replace(/"/g, ''),
+              labelTier1: root.dataset.labelTier1 || 'Free Gift',
+              labelTier2: root.dataset.freeShippingLabel || 'Free Shipping',
+              labelTier3: root.dataset.labelTier3 || 'Premium Gift',
+              awayText: root.dataset.awayText || 'You are ${amount} away from',
+              unlockedText: root.dataset.unlockedText || 'Unlocked!',
+            },
+          };
+        };
+
+        const setStepsActive = (steps, n) => steps.forEach((el, i) => el.classList.toggle('active', i < n));
+
+        const setVisual = (total) => {
+          const refs = getRefs();
+          if (!refs) return;
+          const { cfg, fill, msg, steps } = refs;
+          let progress = 0,
+            text = '',
+            need = 0;
+
+          if (cfg.t3 && total >= cfg.t3) {
+            setStepsActive(steps, 3);
+            progress = 100;
+            text = `🎉 All rewards ${cfg.unlockedText}`;
+          } else if (cfg.t2 && total >= cfg.t2) {
+            setStepsActive(steps, 2);
+            progress = 66.6 + ((total - cfg.t2) / (cfg.t3 - cfg.t2 || 1)) * 33.3;
+            need = Math.max(0, cfg.t3 - total);
+            text = `${cfg.labelTier2} ${cfg.unlockedText} · ${cfg.awayText.replace('${amount}', moneyFmt(need))} ${
+              cfg.labelTier3
+            }.`;
+          } else if (cfg.t1 && total >= cfg.t1) {
+            setStepsActive(steps, 1);
+            progress = 33.3 + ((total - cfg.t1) / (cfg.t2 - cfg.t1 || 1)) * 33.3;
+            need = Math.max(0, cfg.t2 - total);
+            text = `${cfg.labelTier1} ${cfg.unlockedText} · ${cfg.awayText.replace('${amount}', moneyFmt(need))} ${
+              cfg.labelTier2
+            }.`;
+          } else {
+            setStepsActive(steps, 0);
+            progress = Math.min(33.3, (total / (cfg.t1 || 1)) * 33.3);
+            need = Math.max(0, cfg.t1 - total);
+            text = `${cfg.awayText.replace('${amount}', moneyFmt(need))} ${cfg.labelTier1}.`;
+          }
+
+          if (fill) fill.style.width = Math.min(100, Math.max(0, progress)) + '%';
+          if (msg) msg.textContent = text;
+          console.log('[TierBar] Updated visual:', { total, progress, text });
+        };
+
+        async function waitForProgressBar() {
+          for (let i = 0; i < 20; i++) {
+            const el = document.getElementById('tiered-progress-bar');
+            if (el) return el;
+            await new Promise((r) => setTimeout(r, 100));
+          }
+          return null;
+        }
+
+        /* ===== GIFT MANAGEMENT ===== */
+        async function ensureGift(id, label, shouldAdd) {
+          if (!id || giftLock) return;
+          const sectionId = 'sections--17901367328851__cart-drawer'; // your theme section id
+          giftLock = true;
+          try {
+            const cart = await getCart();
+            const line = (cart.items || []).find((i) => i.variant_id == id && i.properties?._free_gift === label);
+
+            // --- Add gift ---
+            if (shouldAdd && !line) {
+              console.log(`[TierBar] Adding gift ${label} (${id})`);
+              const res = await fetch(`${Shopify.routes.root}cart/add.js`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  id: Number(id),
+                  quantity: 1,
+                  properties: { _free_gift: label },
+                  sections: [sectionId],
+                }),
+              });
+              await res.json().catch(() => {});
+              const updated = await getCart();
+              setTimeout(async () => {
+                // Dispatches a custom event that mimics Shopify's "cart changed" signal
+                document.dispatchEvent(new CustomEvent('cart:change', { detail: { cart: updated } }));
+
+                // Dispatches a separate event to refresh any cart-related UI components
+                document.dispatchEvent(new CustomEvent('cart:refresh'));
+
+                // Logs confirmation in the console
+                console.log('refresh card drawer');
+              }, 500);
+
+              await waitForProgressBar();
+
+              // ✅ Update bar right after free gift is added
+              runUpdate(updated);
+            }
+
+            // --- Remove gift ---
+            if (!shouldAdd && line) {
+              console.log(`[TierBar] Removing gift ${label}`);
+              const res = await fetch(`${Shopify.routes.root}cart/change.js`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  id: line.key,
+                  quantity: 0,
+                  sections: [sectionId],
+                }),
+              });
+              await res.json().catch(() => {});
+              const updated = await getCart();
+              setTimeout(async () => {
+                // Dispatches a custom event that mimics Shopify's "cart changed" signal
+                document.dispatchEvent(new CustomEvent('cart:change', { detail: { cart: updated } }));
+
+                // Dispatches a separate event to refresh any cart-related UI components
+                document.dispatchEvent(new CustomEvent('cart:refresh'));
+
+                // Logs confirmation in the console
+                console.log('refresh card drawer');
+              }, 500);
+              await waitForProgressBar();
+              // ✅ Update bar right after free gift is removed
+              runUpdate(updated);
+            }
+          } catch (err) {
+            console.warn('ensureGift error:', err);
+          } finally {
+            giftLock = false;
+          }
+        }
+
+        async function syncGifts(spend, cfg) {
+          const needT1 = cfg.t1 && cfg.tier1Id && spend >= cfg.t1;
+          const needT3 = cfg.t3 && cfg.tier3Id && spend >= cfg.t3;
+          if (needT1 !== giftAdded.t1) {
+            giftAdded.t1 = needT1;
+            await ensureGift(cfg.tier1Id, 'Tier 1', needT1);
+          }
+          if (needT3 !== giftAdded.t3) {
+            giftAdded.t3 = needT3;
+            await ensureGift(cfg.tier3Id, 'Tier 3', needT3);
+          }
+        }
+
+        async function runUpdate(passedCart) {
+          if (evalInFlight) {
+            evalQueued = true;
+            return;
+          }
+          evalInFlight = true;
+          try {
+            const refs = getRefs();
+            if (!refs) {
+              evalInFlight = false;
+              return;
+            }
+            const { cfg } = refs;
+            const cart = passedCart || (await getCart());
+            const spend = spendExcludingGifts(cart);
+            lastSpend = spend;
+            console.log('[TierBar] Spend:', spend);
+            setVisual(spend);
+            await syncGifts(spend, cfg);
+          } catch (e) {
+            console.warn('tier bar update error:', e);
+          } finally {
+            evalInFlight = false;
+            if (evalQueued) {
+              evalQueued = false;
+              runUpdate();
+            }
+          }
+        }
+
+        const debouncedUpdate = debounce(runUpdate, 300);
+
+        /* --- Listen to cart change events --- */
+        document.addEventListener('cart:change', (e) => debouncedUpdate(e?.detail?.cart));
+        document.addEventListener('cart:refresh', () => debouncedUpdate());
+        document.addEventListener('cart:drawer:render', () => debouncedUpdate());
+        document.addEventListener('cart:drawer:change', () => debouncedUpdate());
+        document.addEventListener('shopify:section:load', () => debouncedUpdate());
+        document.addEventListener('theme:loading:done', () => debouncedUpdate());
+
+        /* --- Product Add/Remove Listeners --- */
+        document.addEventListener('click', async function (e) {
+          // Remove button
+          if (e.target.closest('.hdt-mini-cart__remove')) {
+            console.log('[TierBar] Detected remove click');
+            setTimeout(async () => {
+              const cart = await getCart();
+              runUpdate(cart); // ✅ refresh bar after product removed
+            }, 500);
+          }
+          // Add to cart button
+          if (e.target.closest('.hdt-product-form__submit')) {
+            console.log('[TierBar] Detected add click');
+            setTimeout(async () => {
+              const cart = await getCart();
+              runUpdate(cart); // ✅ refresh bar after product added
+            }, 800);
+          }
+        });
+
+        (async () => {
+          await waitForProgressBar();
+          runUpdate();
+        })();
+      })();
+    </script> {% endcomment %}
+
+    <style>
+      .trpb-bar-fill {
+        transition: width 0.6s ease;
+      }
+    </style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Handle "Upgrade to Subscription" button click
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.upgrade-subscription-btn');
+    if (!btn) return;
+
+    const container = btn.closest('.rebuy-cart__flyout-item-subscription');
+    const line = Number(container.dataset.line);
+    const select = document.querySelector(`.subscription-selector[data-line="${line}"]`);
+
+    if (!select) return;
+
+    // UI: Hide button, show dropdown
+    container.style.display = 'none';
+    select.style.display = 'block';
+
+    // Optional: Auto-select first subscription plan
+    const firstPlan = [...select.options].find(opt => opt.value !== 'onetime');
+    if (firstPlan) {
+      select.value = firstPlan.value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+
+
+  // Handle subscription selector changes
+  document.addEventListener('change', async (e) => {
+    const sel = e.target.closest('.subscription-selector');
+    if (!sel) return;
+
+    const line = Number(sel.dataset.line);
+    const sellingPlan = sel.value === 'onetime' ? null : Number(sel.value);
+
+    try {
+      const cart = await fetch('/cart.js').then((r) => r.json());
+      const item = cart.items[line - 1];
+      if (!item) return console.error(`Line ${line} not found.`);
+
+      const body = {
+        id: item.key,
+        quantity: item.quantity,
+        selling_plan: sellingPlan,
+      };
+
+      await fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+
+      document.dispatchEvent(new CustomEvent('cart:refresh'));
+      console.log(`✅ Line ${line} updated to → ${sellingPlan ? 'Subscription' : 'One-time'}`);
+    } catch (err) {
+      console.error('❌ Failed to update selling plan:', err);
+    }
+  });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Handle variant selector changes (same style as upgrade subscription)
+  document.addEventListener('change', async (e) => {
+    const sel = e.target.closest('.variant-selector');
+    if (!sel) return;
+
+    const line = Number(sel.dataset.line);
+    const newVariantId = Number(sel.value);
+
+    try {
+      // Get current cart and item details
+      const cart = await fetch('/cart.js').then((r) => r.json());
+      const item = cart.items[line - 1];
+      if (!item) return console.error(`Line ${line} not found.`);
+
+      // Prepare update body (same quantity, new variant)
+      const body = {
+        id: item.key, // old variant key
+        quantity: 0, // remove old variant first
+      };
+
+      // Remove old variant first
+      await fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+
+      // Add the new variant with same quantity
+      await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: newVariantId,
+          quantity: item.quantity,
+          properties: item.properties || {},
+          selling_plan: item.selling_plan_allocation
+            ? item.selling_plan_allocation.selling_plan.id
+            : null,
+        }),
+      });
+
+      // Trigger refresh (no reload)
+      document.dispatchEvent(new CustomEvent('cart:refresh'));
+      console.log(`✅ Line ${line} updated → Variant ${newVariantId}`);
+
+    } catch (err) {
+      console.error('❌ Failed to update variant:', err);
+    }
+  });
+});
+</script>
+
+
+
+
+  
+
+<script>
+(function() {
+  if (window.__COMPLEMENTARY_SLIDER_READY__) return;
+  window.__COMPLEMENTARY_SLIDER_READY__ = true;
+
+  console.log('[Complementary Slider] Watcher started ✅');
+
+  function initComplementarySlider() {
+    const wrapper = document.querySelector('.cart-complementary-wrapper');
+    const container = wrapper?.querySelector('.hdt-mini-cart__sroll .hdt-slider__container');
+    const nextBtn = wrapper?.querySelector('.hdt-mini-cart__sroll .hdt-slider-next');
+    const prevBtn = wrapper?.querySelector('.hdt-mini-cart__sroll .hdt-slider-prev');
+
+    if (!container || !nextBtn || !prevBtn) return;
+
+    nextBtn.onclick = null;
+    prevBtn.onclick = null;
+
+    const slideWidth = container.children[0]?.offsetWidth || 200;
+
+    nextBtn.addEventListener('click', () => {
+      container.scrollBy({ left: slideWidth + 16, behavior: 'smooth' });
+    });
+    prevBtn.addEventListener('click', () => {
+      container.scrollBy({ left: -(slideWidth + 16), behavior: 'smooth' });
+    });
+
+    console.log('[Complementary Slider] Initialized ✅');
+  }
+
+  // --- INITIAL LOAD
+  document.addEventListener('DOMContentLoaded', () => setTimeout(initComplementarySlider, 500));
+
+  // --- SHOPIFY EVENTS
+  ['shopify:section:load', 'cart:refresh', 'cart:change', 'ajaxCart:updated'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      console.log(`[Complementary Slider] ${evt} detected`);
+      setTimeout(initComplementarySlider, 600);
+    });
+  });
+
+  // --- OBSERVE CHANGES
+  function observeCartDrawer() {
+    const drawer = document.querySelector('.hdt-mini-cart__sroll');
+    if (!drawer) return console.warn('[Complementary Slider] Drawer not found');
+
+    const observer = new MutationObserver(() => {
+      clearTimeout(window.__sliderReInit);
+      window.__sliderReInit = setTimeout(initComplementarySlider, 400);
+    });
+
+    observer.observe(drawer, { childList: true, subtree: true });
+    console.log('[Complementary Slider] MutationObserver active ✅');
+  }
+
+  // Wait until drawer exists
+  const waitDrawer = setInterval(() => {
+    const drawer = document.querySelector('.hdt-mini-cart__sroll');
+    if (drawer) {
+      clearInterval(waitDrawer);
+      observeCartDrawer();
+    }
+  }, 400);
+
+  // --- INTERCEPT FETCH (to catch AJAX updates)
+  const originalFetch = window.fetch;
+  window.fetch = async (...args) => {
+    const res = await originalFetch(...args);
+    const url = (args[0] && args[0].toString()) || '';
+    if (url.includes('/cart') || url.includes('/cart.js')) {
+      console.log('[Complementary Slider] Detected cart AJAX update via fetch');
+      setTimeout(initComplementarySlider, 600);
+    }
+    return res;
+  };
+})();
+</script>
+<script>
+// Lactation Sample Product Quantity Limiter (Optimized & Crash-Free)
+// Limits max quantity to 2 per customer
+
+(function () {
+  'use strict';
+
+  const MAX_QUANTITY = 2;
+  const PRODUCT_HANDLE = 'lactation-sample';
+  const LACTATION_VARIANT_IDS = [
+    '41337729351763', // Lush Leche
+    '41337729318995', // Dairy Diva
+    '41337729384531', // Dairy Fairy
+    '41337729286227'  // Milk Machine
+  ];
+
+  // Add CSS for disabled state (once)
+  if (!document.getElementById('lactation-style')) {
+    const style = document.createElement('style');
+    style.id = 'lactation-style';
+    style.textContent = `
+      .lactation-disabled {
+        opacity: 0.5 !important;
+        cursor: not-allowed !important;
+        pointer-events: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function getLactationQuantityInCart() {
+    let totalQuantity = 0;
+    document.querySelectorAll('.hdt-mini-cart__item, .cart-item').forEach(item => {
+      const link = item.querySelector(`a[href*="/products/${PRODUCT_HANDLE}"]`);
+      if (link) {
+        const input = item.querySelector('.hdt-quantity-input, input[name="updates[]"]');
+        if (input) totalQuantity += parseInt(input.value) || 0;
+      }
+    });
+    return totalQuantity;
+  }
+
+  function updateCartItemControls() {
+    const totalQty = getLactationQuantityInCart();
+    document.querySelectorAll('.hdt-mini-cart__item, .cart-item').forEach(item => {
+      const link = item.querySelector(`a[href*="/products/${PRODUCT_HANDLE}"]`);
+      if (!link) return;
+
+      const input = item.querySelector('.hdt-quantity-input, input[name="updates[]"]');
+      const plus = item.querySelector('.hdt-quantity__button.is--plus');
+      const minus = item.querySelector('.hdt-quantity__button.is--minus');
+
+      if (!input) return;
+
+      input.setAttribute('max', MAX_QUANTITY);
+      const current = parseInt(input.value) || 1;
+
+      if (plus) {
+        if (totalQty >= MAX_QUANTITY) {
+          plus.classList.add('lactation-disabled');
+          plus.setAttribute('disabled', 'disabled');
+        } else {
+          plus.classList.remove('lactation-disabled');
+          plus.removeAttribute('disabled');
+        }
+      }
+
+      if (minus) {
+        if (current <= 1) {
+          minus.setAttribute('disabled', 'disabled');
+        } else {
+          minus.removeAttribute('disabled');
+        }
+      }
+    });
+  }
+
+  function updateAddToCartButton() {
+    if (!window.location.pathname.includes(`/products/${PRODUCT_HANDLE}`)) return;
+    const addBtn = document.querySelector('button[name="add"], .product-form__submit');
+    const qtyInput = document.querySelector('.quantity__input, input[name="quantity"]');
+    if (!addBtn || !qtyInput) return;
+
+    const currentCartQty = getLactationQuantityInCart();
+    const remaining = Math.max(0, MAX_QUANTITY - currentCartQty);
+    qtyInput.setAttribute('max', remaining || 1);
+
+    if (currentCartQty >= MAX_QUANTITY) {
+      addBtn.setAttribute('disabled', 'disabled');
+      addBtn.classList.add('lactation-disabled');
+      addBtn.textContent = `Maximum Quantity Reached (${MAX_QUANTITY})`;
+    } else {
+      addBtn.removeAttribute('disabled');
+      addBtn.classList.remove('lactation-disabled');
+      if (addBtn.textContent.includes('Maximum')) addBtn.textContent = 'Add to Cart';
+    }
+
+    const inputVal = parseInt(qtyInput.value) || 1;
+    if (inputVal + currentCartQty > MAX_QUANTITY) {
+      qtyInput.value = remaining || 1;
+    }
+  }
+
+  function interceptAddToCart() {
+    document.addEventListener('submit', function (e) {
+      const form = e.target.closest('form[action*="/cart/add"]');
+      if (!form) return;
+
+      const variantId = form.querySelector('select[name="id"], input[name="id"]')?.value;
+      if (!variantId || !LACTATION_VARIANT_IDS.includes(variantId)) return;
+
+      const qtyInput = form.querySelector('input[name="quantity"]');
+      const requested = parseInt(qtyInput?.value || 1);
+      const current = getLactationQuantityInCart();
+
+      if (current + requested > MAX_QUANTITY) {
+        e.preventDefault();
+        alert(`You can only order up to ${MAX_QUANTITY} samples.`);
+      }
+    });
+  }
+
+  function interceptCartQuantityChange() {
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('.hdt-quantity__button');
+      if (!btn) return;
+      const item = btn.closest('.hdt-mini-cart__item, .cart-item');
+      const link = item?.querySelector(`a[href*="/products/${PRODUCT_HANDLE}"]`);
+      if (!link) return;
+
+      const totalQty = getLactationQuantityInCart();
+      if (btn.classList.contains('is--plus') && totalQty >= MAX_QUANTITY) {
+        e.preventDefault();
+        e.stopPropagation();
+        alert(`You can only have up to ${MAX_QUANTITY} lactation samples in your cart.`);
+      }
+    });
+
+    document.addEventListener('input', function (e) {
+      if (!e.target.matches('.hdt-quantity-input')) return;
+      const item = e.target.closest('.hdt-mini-cart__item, .cart-item');
+      const link = item?.querySelector(`a[href*="/products/${PRODUCT_HANDLE}"]`);
+      if (!link) return;
+
+      if (parseInt(e.target.value) > MAX_QUANTITY) e.target.value = MAX_QUANTITY;
+    });
+  }
+
+  function init() {
+    updateCartItemControls();
+    updateAddToCartButton();
+    interceptAddToCart();
+    interceptCartQuantityChange();
+
+    // Observe cart changes safely (no infinite loop)
+    const cartContainer = document.querySelector('#CartDrawer, .cart-drawer, .mini-cart');
+    if (cartContainer) {
+      const observer = new MutationObserver(() => {
+        observer.disconnect();
+        requestAnimationFrame(() => {
+          updateCartItemControls();
+          updateAddToCartButton();
+          observer.observe(cartContainer, { childList: true, subtree: true });
+        });
+      });
+      observer.observe(cartContainer, { childList: true, subtree: true });
+    }
+
+    document.addEventListener('cart:updated', () => {
+      setTimeout(() => {
+        updateCartItemControls();
+        updateAddToCartButton();
+      }, 150);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+<style>
+  .stamped-container ul.stamped-tabs li.active {
+    color: #000 !important;
+}
+.stamped-summary-actions-newquestion:before, .stamped-summary-actions-newreview:before, .stamped-summary-actions-mobile-filter i:before, .stamped-summary-actions-clear:before {
+    color: #000 !important;
+}
+[data-widget-type=masonry] .stamped-verified-badge {
+    color: #080046 !important;
+}
+.fa-star, .fa-star-o, .fa-star-half-o, .stamped-fa-star, .stamped-fa-star-o, .stamped-fa-star-half-o
+ {
+    color: #f5a623 !important;
+}
+</style>
+  </body>
+</html>

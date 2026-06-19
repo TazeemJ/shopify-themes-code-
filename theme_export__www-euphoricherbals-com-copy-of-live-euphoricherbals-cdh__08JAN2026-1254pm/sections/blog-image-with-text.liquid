@@ -1,0 +1,438 @@
+{% if section.settings.absolute_img != blank %}
+<img class="absol-img" src="{{ section.settings.absolute_img | img_url: 'master' }}">
+{% endif %}
+{% if section.settings.absolute_img2 != blank %}
+<img class="absol-img2" src="{{ section.settings.absolute_img2 | img_url: 'master' }}">
+{% endif %}
+
+<section id="shopify-section-{{ section.id }}" class="featured-article-section"
+  style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; background-color: {{ section.settings.bg_color }}; {% if section.settings.bg_image %}background-image: url({{ section.settings.bg_image | img_url: '1500x' }}); background-size: cover;background-position: bottom; background-repeat: no-repeat;{% endif %}">
+  <div class="hdt-container">
+    <div class="content-wrapper image-{{ section.settings.image_position }}">
+      <div class="text-block">
+        <span class="tag">{{ section.settings.tag }}</span>
+        <h2 style="color: {{ section.settings.title_color }}; font-size: {{ section.settings.title_size }}px;">
+          {{ section.settings.title }}
+        </h2>
+        <p class="description" style="color: {{ section.settings.desc_color }};">
+          {{ section.settings.description }}
+        </p>
+        {% if section.settings.button_url != blank and section.settings.button_text != blank %}
+          <a href="{{ section.settings.button_url }}" class="btn main-btn">{{ section.settings.button_text }}</a>
+        {% endif %}
+      </div>
+
+      <div class="image">
+        <img src="{{ section.settings.image | img_url: '800x' }}" alt="Feature Image">
+        {% if section.settings.btm_button_url != blank and section.settings.btm_button_text != blank %}
+          <a href="{{ section.settings.btm_button_url }}" class="btn mbl-bottom-btn">{{ section.settings.btm_button_text }}</a>
+          <style>
+            @media (max-width: 768px) {
+             #shopify-section-{{ section.id }} .btn.main-btn { display: none; }
+            }
+          </style>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#shopify-section-{{ section.id }} {
+  position: relative;
+} 
+#shopify-section-{{ section.id }} .absol-img {
+    width: {{ section.settings.absol_img_size }} !important;
+    position: absolute;
+    top: {{ section.settings.absol_pos_top }};
+    left: {{ section.settings.absol_pos_left }};
+    right: {{ section.settings.absol_pos_right }};
+    bottom: {{ section.settings.absol_pos_bottom }};
+    z-index: 1;
+}
+#shopify-section-{{ section.id }} .absol-img2 {
+    width: {{ section.settings.absol_img2_size }} !important;
+    position: absolute;
+    top: {{ section.settings.absol2_pos_top }};
+    left: {{ section.settings.absol2_pos_left }};
+    right: {{ section.settings.absol2_pos_right }};
+    bottom: {{ section.settings.absol2_pos_bottom }};
+  z-index: 1;
+}
+
+@media (max-width: 999px){
+  #shopify-section-{{ section.id }} .absol-img {
+    width: {{ section.settings.mbl_absol_img_size }} !important;
+    position: absolute;
+    top: {{ section.settings.mbl_absol_pos_top }};
+    left: {{ section.settings.mbl_absol_pos_left }};
+    right: {{ section.settings.mbl_absol_pos_right }};
+    bottom: {{ section.settings.mbl_absol_pos_bottom }};
+  }
+  #shopify-section-{{ section.id }} .absol-img2 {
+    width: {{ section.settings.mbl_absol_img2_size }} !important;
+    position: absolute;
+    top: {{ section.settings.mbl_absol2_pos_top }};
+    left: {{ section.settings.mbl_absol2_pos_left }};
+    right: {{ section.settings.mbl_absol2_pos_right }};
+    bottom: {{ section.settings.mbl_absol2_pos_bottom }};
+  }
+}
+  
+  #shopify-section-{{ section.id }} .content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-direction: row;
+  }
+  #shopify-section-{{ section.id }} .content-wrapper.image-left {
+    flex-direction: row-reverse;
+  }
+  #shopify-section-{{ section.id }} .text-block {
+    flex: 1;
+  }
+  #shopify-section-{{ section.id }} .image {
+    flex: 1;
+    text-align: center;
+    margin-bottom: -35px;
+  }
+  #shopify-section-{{ section.id }} .image img {
+    max-width: 100%;
+    border-radius: 25px;
+        position: relative;
+    z-index: 2;
+  }
+  #shopify-section-{{ section.id }} .tag {
+    background: #ffffffab;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 14px;
+    margin-bottom: 25px;
+        color: #000;
+  }
+  #shopify-section-{{ section.id }} .text-block h2 {
+    margin: 0 0 10px;
+    font-weight: 400;
+    max-width: 90%;
+        line-height: 42px;
+  }
+  #shopify-section-{{ section.id }} .text-block p {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  #shopify-section-{{ section.id }} .btn {
+    display: inline-block;
+    padding: 10px 50px;
+    border: 1px solid #000;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 30px;
+    color: #000;
+  }
+
+@media (min-width:769px){
+ #shopify-section-{{ section.id }} a.btn.mbl-bottom-btn {
+    display: none;
+ }
+}
+@media (max-width: 768px) {
+    #shopify-section-{{ section.id }} .featured-article-section {
+        background-position: left;
+              padding-top: 40px !important;
+    }
+    #shopify-section-{{ section.id }} .content-wrapper {
+      flex-direction: column !important;
+    }
+    #shopify-section-{{ section.id }} .image {
+        margin-bottom: 60px;
+    }
+    #shopify-section-{{ section.id }} .text-block h2 {
+      font-size: 22px !important;
+      max-width: 100%;
+    }
+    #shopify-section-{{ section.id }} .text-block p {
+        font-size: 13px !important;
+    }
+    #shopify-section-{{ section.id }} .tag {
+        font-size: 10px !important;
+        margin-bottom: 10px !important;
+    }
+    #shopify-section-{{ section.id }} .btn {
+        padding: 6px 20px;
+        font-size: 13px !important;
+    }
+    #shopify-section-{{ section.id }} a.btn.mbl-bottom-btn {
+        margin-top: 40px;
+        width: 100%;
+        padding: 12px 20px;
+        font-weight: 700 !important;
+    }
+    #shopify-section-template--17212492873811__blog_image_with_text_kkgRP9.featured-article-section {
+        padding-top: 100px !important;
+    }
+    #shopify-section-template--17212492873811__blog_image_with_text_kkgRP9 .image {
+        margin-bottom: 20px;
+    }
+  }
+</style>
+
+
+
+{% schema %}
+{
+  "name": "Blog Image with text",
+  "tag": "section",
+  "class": "section-feature-article",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Feature Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag (e.g. Remedies)",
+      "default": "Remedies"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Navigating Postpartum: Natural Remedies for New Mums"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "The postpartum journey can be both beautiful and overwhelming. Your body and mind need time and care to heal after childbirth."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Read More"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Bottom Button",
+    },
+    {
+      "type": "text",
+      "id": "btm_button_text",
+      "label": "Mobile Bottom Button Text",
+      "default": "Read More"
+    },
+    {
+      "type": "url",
+      "id": "btm_button_url",
+      "label": "Mobile Bottom Button URL"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f3e7dd"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image (Optional)"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Font Size",
+      "min": 20,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description Text Color",
+      "default": "#222222"
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img",
+      "label": "Absolute Image"
+    },
+    {
+      "type": "text",
+      "id": "absol_img_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img2",
+      "label": "Absolute Image 2"
+    },
+    {
+      "type": "text",
+      "id": "absol_img2_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img2_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+  ],
+  "presets": [
+    {
+      "name": "Blog Image with text"
+    }
+  ]
+}
+{% endschema %}

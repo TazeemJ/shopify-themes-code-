@@ -1,0 +1,165 @@
+
+
+<section class="pure-shaka-hero"
+  style="background-image:url({{ section.settings.bg_image | img_url: '2000x' }});">
+
+  <div class="pure-shaka-overlay"
+       style="background:rgba(0,0,0,{{ section.settings.overlay_opacity | divided_by: 100.0 }});">
+  </div>
+
+  <div class="pure-shaka-content">
+    <h1 class="main-heading">{{ section.settings.heading }}</h1>
+
+    <p>{{ section.settings.description }}</p>
+
+    {% if section.settings.button_text != blank %}
+      <div id="buton-wrapper">
+      <a href="{{ section.settings.button_link }}" class="pure-shaka-btn primary-btn">
+        {{ section.settings.button_text }}
+      </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+
+  #buton-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  }
+.pure-shaka-hero {
+  position: relative;
+  height: 634px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pure-shaka-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pure-shaka-content {
+  position: relative;
+    z-index: 2;
+    max-width: 853px;
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.pure-shaka-content h1 {
+      font-size: 54px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0px;
+    font-family: 'Sofia Pro';
+}
+
+.pure-shaka-content p {
+  font-size: 24px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    opacity: 0.9;
+}
+.pure-shaka-content .primary-btn {
+    padding: 18px 44px;
+    background-color: #f35c2c;
+    color: #fff;
+    font-family: Sofia Pro;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 100%;
+    text-transform: uppercase;
+     border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+  .pure-shaka-content h1 {
+    font-size: 32px;
+  }
+
+  .pure-shaka-content p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 550px) { 
+.pure-shaka-hero {
+    height: fit-content;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.pure-shaka-content h1 {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+    .pure-shaka-content p {
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+.pure-shaka-content .primary-btn {
+    padding: 11px 22px;
+    font-size: 14px;
+}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Pure Shaka",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 55
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "EXPERIENCE EVERY DAY WITH PURE SHAKA"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Experience premium, lab-tested THC & CBD products crafted for balance, relaxation, and everyday wellness — shipped discreetly to your door."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SHOP ALL PRODUCTS"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pure Shaka"
+    }
+  ]
+}
+{% endschema %}

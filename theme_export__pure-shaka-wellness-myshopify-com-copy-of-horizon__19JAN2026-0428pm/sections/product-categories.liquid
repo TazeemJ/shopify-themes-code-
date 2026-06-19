@@ -1,0 +1,1010 @@
+<style>
+        #shopify-section-{{ section.id }} {
+            {% if section.settings.bg_img != blank %}
+                background-image: url("{{ section.settings.bg_img | img_url: 'master' }}");
+                background-repeat: no-repeat;
+                background-position: top;
+                background-size: cover;
+            {% endif %}
+            {% if section.settings.bg_color != blank %}
+                background-color: {{ section.settings.bg_color }};
+            {% endif %}
+            position: relative;
+            z-index: 2;
+        }
+
+        #shopify-section-{{ section.id }} .custom-tabbed-collections-section::before {
+            content: '';
+            display: block;
+            width: 100%;
+            {% if section.settings.top_img != blank %}
+                background-image: url("{{ section.settings.top_img | img_url: 'master' }}");
+                background-size: cover;
+                background-position: top;
+                background-repeat: no-repeat;
+                height: 79px;
+                top: -79px;
+                position: absolute;
+            {% endif %}
+        }
+
+        .tab-slider-wrapper {
+            position: relative;
+            display: flex;
+            align-items: start;
+            margin: 0 auto 30px;
+            gap: 20px;
+            width: 100%;
+            max-width: 930px;
+            align-items:center;
+        }
+
+        .tab-scroll-container {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+
+        .tab-buttons.scroll-x {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-behavior: smooth;
+            padding-bottom: 30px;
+        }
+
+
+      .tab-button {
+      flex: 0 0 182px;
+      white-space: nowrap;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 400;
+      color: #ffffff;
+      text-transform: capitalize;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      /* cursor: pointer; */
+      background: white;
+      border: 1px solid #14ABCB;
+      color: black;
+      text-transform: uppercase;
+      font-family: var(--font-heading-family);
+  }
+
+        .tab-button.active {
+           border: 2px solid #F35C2C;
+      padding: 10px 16px;
+      background: #14ABCB;
+      color: white;
+        }
+
+        .tab-img-btn-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-img {
+               width: 38px;
+      height: 33px;
+      object-fit: cover;
+        }
+
+        .scroll-arrow {
+            background: #ffffff;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-family: var(--font-heading-family);
+            line-height: normal;
+        }
+
+        .scroll-arrow:hover {
+            background: #f0f0f0;
+            border-color: #999;
+        }
+
+        .scroll-arrow:active {
+            transform: scale(0.95);
+        }
+
+       .scroll-arrow.disabled {
+    /* cursor: not-allowed; */
+    /* pointer-events: none; */
+    /* background: transparent; */
+    color: #868686;
+    border: 1px solid #868686;
+}
+        .scrollbar-track {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #FFFFFF;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .scrollbar-thumb {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 80px;
+        background: #202020;
+        border-radius: 10px;
+        transition: background 0.2s ease;
+        cursor: grab;
+        display: block !important;
+    }
+
+        .scrollbar-thumb:hover {
+            background: #000000;
+        }
+
+        .scrollbar-thumb:active {
+            cursor: grabbing;
+            background: #67F688;
+        }
+
+        .tabbed-collections-wrapper h2.section-title {
+            text-align: center;
+            color: #ffffff;
+            font-size: 48px;
+            font-weight: 700;
+            margin: 0;
+            text-transform: capitalize;
+            font-family: var(--font-heading-family);
+        }
+
+        .tabbed-collections-wrapper p.section-subheading {
+            color: #ffffff;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 0;
+            letter-spacing: 2px;
+            font-family: var(--font-heading-family);
+        }
+
+        .shipping-text-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .shipping-text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 400;
+            margin: 10px 0px 8rem;
+            font-family: var(--font-heading-family);
+        }
+
+        .shipping-text img {
+            width: 20px;
+        }
+
+        .products-promo-box-wrapper {
+                display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+        }
+
+        .left-products {
+            width: 50%;
+        }
+
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            row-gap: 25px;
+        }
+
+        .product-card {
+            width: calc(33.333% - 12px);
+            {% comment %} background: linear-gradient(145deg, #67F688 -38%, #000000 100%); {% endcomment %}
+            padding: 16px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .product-image img {
+          width: 100%;
+          aspect-ratio: 1;
+          margin-bottom: 10px;
+            }
+
+        .product-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: black;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 400;
+            margin: 0;
+            font-family: var(--font-heading-family);
+        }
+
+        .product-price {
+            margin: 0 0 18px;
+            color: black;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 18px;
+            font-family: var(--font-heading-family);
+        }
+
+        .product-price .compare-price {
+            font-weight: 400;
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+
+        .add-button {
+          background: #ffffff;
+          padding: 11.5px 11.89px;
+          border-radius: 12px;
+          width: 84%;
+          cursor: pointer;
+          color: #000000;
+          font-size: 16px;
+          margin-top: auto;
+          font-weight: 500;
+          text-transform: uppercase;
+          border: 1.5px solid white;
+          /* box-shadow: 0px 0px 8px 0px #67F688; */
+          font-family: var(--font-heading-family);
+      }
+
+        .load-more {
+            display: block;
+            background: #67F688;
+            font-family: var(--font-heading-family);
+            padding: 13px 0;
+            margin: 50px auto 0;
+            color: #000000;
+            font-size: 24.8px;
+            font-weight: 700;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            text-decoration: none;
+            border: 1.5px solid white;
+            box-shadow: 0px 0px 8px 0px #67F688;
+        }
+
+       .right-promo {
+      background: #C8F0E9;
+      padding: 40px 50px 66.41px;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+      max-height: 625px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 580px;
+      width: 100%;
+  }
+
+        .promo-content {
+            margin-top: 50px;
+        }
+
+        .promo-title {
+            color: #000000;
+            text-align: center;
+            font-weight: 400;
+            font-size: 36px;
+            margin: 0;
+            font-family: var(--font-heading-family);
+        }
+
+        .promo-subheading {
+            color: #000000;
+            text-align: center;
+            font-size: 25px;
+            font-weight: 500;
+            margin: 12px 0 0;
+            font-family: var(--font-heading-family);
+        }
+
+        .flex-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 500;
+            color: #000000;
+            margin-top: 16.5px;
+            text-transform: capitalize;
+            font-family: var(--font-heading-family);
+        }
+
+        .promo-timer-text {
+            margin: 0;
+            color: #000000;
+            font-family: var(--font-heading-family);
+        }
+
+        .promo-timer {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .promo-timer .time-box {
+            border: 2px solid #000000;
+            padding: 0px 6px;
+            border-radius: 4px;
+            color: #000000;
+        }
+
+        .promo-img-wrapper img {
+            width: 100%;
+            height: 100%;
+        }
+        .product-card:nth-child(3n+1) {
+        background-color: #E0FDCC;
+      }
+
+      .product-card:nth-child(3n+2) {
+        background-color: #ADE5FC;
+      }
+
+            .product-card:nth-child(3n) {
+              background-color: #F6DBCA;
+      }
+
+        @media (min-width: 1400px) and (max-width: 1600px) {
+            .promo-title {
+                font-size: 30px;
+            }
+        }
+
+        @media (min-width: 1200px) and (max-width: 1399px) {
+            .promo-title {
+                font-size: 24px;
+            }
+        }
+
+        @media (min-width: 1100px) and (max-width: 1199px) {
+            .promo-title {
+                font-size: 21px;
+            }
+        }
+
+        @media (min-width: 1000px) and (max-width: 1099px) {
+            .promo-title {
+                font-size: 18px;
+            }
+            .flex-count {
+                font-size: 17px;
+            }
+        }
+
+        @media (max-width: 999px) {
+            #shopify-section-{{ section.id }} .custom-tabbed-collections-section::before {
+                {% if section.settings.top_img != blank %}
+                    height: 57px;
+                    top: -56px;
+                {% endif %}
+            }
+            #shopify-section-{{ section.id }} {
+                background-repeat: repeat;
+                background-size: contain;
+            }
+
+            #shopify-section-{{ section.id }} .load-more {
+                width: 100%;
+            }
+
+            .products-promo-box-wrapper {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .left-products,
+            .right-promo {
+                width: 100%;
+            }
+
+            .right-promo {
+                height: 600px;
+                padding: 50px 0px;
+            }
+
+            .product-card {
+                width: calc(50% - 8px);
+            }
+
+            .section-subheading {
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .product-title {
+                font-size: 16px;
+            }
+
+            .product-price {
+                font-size: 16px;
+            }
+
+            .shipping-text-wrapper {
+                gap: 15px;
+            }
+
+            .shipping-text {
+                font-size: 10px;
+                margin: 20px 0px 30px;
+            }
+            .tab-product-wrapper {
+            overflow:hidden;
+            }
+
+            .shipping-text img {
+                width: 20px;
+            }
+
+            .promo-title {
+                font-size: 26px;
+            }
+
+            .load-more {
+                font-size: 18px;
+            }
+
+            .flex-count {
+                margin-top: 15px;
+            }
+        }
+        @media (max-width: 768px) {
+            .shipping-text-wrapper {
+                flex-wrap: wrap;
+                margin: 15px 0;
+            }
+            .shipping-text-wrapper .shipping-text {
+                margin: 0;
+            }
+        }
+
+        {% if section.settings.show_top_button  %}
+          {% comment %} #shopify-section-{{ section.id }}    .scroll-arrow  {
+          display:none;
+          } {% endcomment %}
+          {% endif %}
+           .cutom_class {
+        max-width:1440px !important;
+        margin:auto;
+        }
+
+         @media (max-width: 550px) {
+        .scroll-arrow {
+          width: 30px;
+          height: 30px;
+          min-width: fit-content;
+          font-size: 13px;
+      }
+      .tab-button {
+        flex: 0 0 139px;
+        padding: 12px 18px;
+    }
+    .tab-img {
+     width: 22px;
+      height: 19px;
+  }
+  .tab-buttons.scroll-x {
+    gap: 14px;
+    padding-bottom: 21px;
+}
+.product-title {
+        font-size: 13px;
+        margin-bottom: 10px;
+}
+.product-price {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+   
+.add-button {
+    padding: 7.5px 7.89px;
+    border-radius: 7px;
+   font-size: 12px;
+}
+.products-grid {
+
+    gap: 14px;
+    row-gap: 14px;
+}
+.right-promo {
+         height: fit-content;
+        padding: 9px 20px;
+        gap: 26px;
+}
+.promo-content {
+    margin-top: 36px;
+}
+.promo-title {
+    font-size: 21px;
+}
+.promo-subheading {
+    font-size: 17px;
+    margin: 12px 0 0;
+}
+.promo-img-wrapper img {
+    
+    max-width: 80%;
+    margin: auto;
+    margin-top: 20px;
+}
+.flex-count {
+    flex-direction: column;
+}
+.custom-tabbed-collections-section {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+}
+}
+</style>
+
+<section
+  class="custom-tabbed-collections-section"
+  style="padding-top: {{ section.settings.margin_top }}px; padding-bottom: {{ section.settings.margin_bottom }}px;"
+>
+  <div class="hdt-container page-width tabbed-collections-wrapper">
+    {% if section.settings.sub_heading != blank %}
+      <p class="section-subheading">{{ section.settings.sub_heading }}</p>
+    {% endif %}
+    {% if section.settings.main_heading != blank %}
+      <h2 class="section-title">{{ section.settings.main_heading }}</h2>
+    {% endif %}
+    {% if section.settings.free_shipping_text %}
+      <div class="shipping-text-wrapper">
+        <p class="shipping-text">
+          <img src="{{ section.settings.icon | img_url: 'master' }}" alt="Icon">
+          {{ section.settings.text }}
+        </p>
+        <p class="shipping-text">
+          <img src="{{ section.settings.icon-2 | img_url: 'master' }}" alt="Icon">
+          {{ section.settings['text-2'] }}
+        </p>
+      </div>
+    {% endif %}
+
+    <div class="tab-product-wrapper">
+      <div class="tab-slider-wrapper">
+        <button class="scroll-arrow left" aria-label="Scroll left">←</button>
+
+        <div class="tab-scroll-container">
+          <div class="tab-buttons scroll-x">
+            {% for collection in section.settings.collections %}
+              <button
+                class="tab-button{% if forloop.first %} active{% endif %}"
+                data-collection-handle="{{ collection.handle }}"
+              >
+                <span class="tab-img-btn-wrapper">
+                  {% if collection.featured_image != blank %}
+                    <img
+                      src="{{ collection.featured_image | img_url: '50x50' }}"
+                      class="tab-img"
+                      alt="{{ collection.title }}"
+                    >
+                  {% endif %}
+                  {{ collection.title }}
+                </span>
+              </button>
+            {% endfor %}
+          </div>
+          <div class="scrollbar-track">
+            <div class="scrollbar-thumb"></div>
+          </div>
+        </div>
+
+        <button class="scroll-arrow right" aria-label="Scroll right">→</button>
+      </div>
+
+      <div class="products-promo-box-wrapper">
+        <div class="left-products">
+          <div class="tab-products-container">
+            {% for collection in section.settings.collections %}
+              <div
+                class="tab-products"
+                data-collection="{{ collection.handle }}"
+                {% unless forloop.first %}
+                  style="display:none"
+                {% endunless %}
+              >
+                <div class="products-grid">
+                  {% for product in collection.products limit: 6 %}
+                    <div
+                      class="product-card"
+                      style="{% if product.metafields.custom.product_card_bg_color != blank %}background: {{ product.metafields.custom.product_card_bg_color }};{% endif %}"
+                    >
+                      {% if product.metafields.custom.product_image %}
+                        <a href="{{ product.url }}" class="product-image">
+                          <img
+                            src="{{ product.metafields.custom.product_image | img_url: '400x' }}"
+                            alt="{{ product.title }}"
+                          >
+                        </a>
+                      {% else %}
+                        <a href="{{ product.url }}" class="product-image">
+                          <img src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.title }}">
+                        </a>
+                      {% endif %}
+                      <h3 class="product-title">
+                        {% if product.metafields.custom.tab_flavour_name != blank %}
+                          {{ product.metafields.custom.tab_flavour_name }}
+                        {% else %}
+                          {{ product.title }}
+                        {% endif %}
+                      </h3>
+                      <p class="product-price">
+                        <span class="compare-price">{{ product.compare_at_price | money }}</span>
+                        {{ product.price | money }}
+                      </p>
+                      <a class="product-link" href="{{ product.url }}">
+                        <button type="submit" class="add-button">Shop Now</button>
+                      </a>
+                    </div>
+                  {% endfor %}
+                </div>
+                {% if collection.products.size > 6 %}
+                  <a href="{{ collection.url }}" class="load-more">{{ section.settings['btn-txt'] }}</a>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div
+          class="right-promo"
+          style="{% if section.settings.promo_bg_image != blank %}background-image: url('{{ section.settings.promo_bg_image | img_url: 'master' }}');{% endif %}"
+        >
+          <div class="promo-content">
+            {% if section.settings.promo_title != blank %}
+              <h2 class="promo-title">{{ section.settings.promo_title }}</h2>
+            {% endif %}
+            {% if section.settings.enable_timer %}
+              <div class="flex-count">
+                {% if section.settings.promo_timer_text != blank %}
+                  <p class="promo-timer-text">{{ section.settings.promo_timer_text }}</p>
+                {% endif %}
+                <div class="promo-timer">
+                  <span class="time-box" id="hours">14</span> : <span class="time-box" id="minutes">02</span> :
+                  <span class="time-box" id="seconds">16</span>
+                </div>
+              </div>
+            {% endif %}
+            {% if section.settings.promo_subheading != blank %}
+              <p class="promo-subheading">{{ section.settings.promo_subheading }}</p>
+            {% endif %}
+          </div>
+          <div class="promo-img-wrapper">
+            {% if section.settings.promo_image %}
+              <img
+                src="{{ section.settings.promo_image | img_url: '600x' }}"
+                alt="{{ section.settings.promo_image.alt | escape }}"
+              >
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Tab switching
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContainers = document.querySelectorAll('.tab-products');
+
+    tabButtons.forEach((button) => {
+      button.addEventListener('click', function () {
+        const handle = this.dataset.collectionHandle;
+        tabButtons.forEach((btn) => btn.classList.remove('active'));
+        this.classList.add('active');
+
+        tabContainers.forEach((tab) => {
+          tab.style.display = tab.dataset.collection === handle ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Custom scrollbar
+    const scrollContainer = document.querySelector('.tab-buttons.scroll-x');
+    const scrollbarTrack = document.querySelector('.scrollbar-track');
+    const scrollbarThumb = document.querySelector('.scrollbar-thumb');
+    const leftArrow = document.querySelector('.scroll-arrow.left');
+    const rightArrow = document.querySelector('.scroll-arrow.right');
+
+    function updateThumb() {
+      const scrollLeft = scrollContainer.scrollLeft;
+      const scrollWidth = scrollContainer.scrollWidth;
+      const containerWidth = scrollContainer.clientWidth;
+      const trackWidth = scrollbarTrack.offsetWidth;
+
+      const visibleRatio = containerWidth / scrollWidth;
+      const thumbWidth = Math.max(trackWidth * visibleRatio, 30);
+      const maxLeft = trackWidth - thumbWidth;
+      const maxScroll = scrollWidth - containerWidth;
+      const scrollRatio = maxScroll > 0 ? scrollLeft / maxScroll : 0;
+      const thumbLeft = maxLeft * scrollRatio;
+
+      scrollbarThumb.style.width = `${thumbWidth}px`;
+      scrollbarThumb.style.left = `${thumbLeft}px`;
+
+      // Update arrow states
+      leftArrow.classList.toggle('disabled', scrollLeft <= 0);
+      rightArrow.classList.toggle('disabled', scrollLeft >= maxScroll - 1);
+    }
+
+    scrollContainer.addEventListener('scroll', updateThumb);
+    window.addEventListener('resize', updateThumb);
+    updateThumb();
+
+    // Scrollbar track click
+    scrollbarTrack.addEventListener('click', (e) => {
+      if (e.target === scrollbarThumb) return;
+      const trackRect = scrollbarTrack.getBoundingClientRect();
+      const clickX = e.clientX - trackRect.left;
+      const clickRatio = clickX / trackRect.width;
+      const maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+      const targetScroll = maxScroll * clickRatio;
+      scrollContainer.scrollTo({ left: targetScroll, behavior: 'smooth' });
+    });
+
+    // Arrow navigation
+    rightArrow.addEventListener('click', () => {
+      scrollContainer.scrollBy({ left: 200, behavior: 'smooth' });
+    });
+
+    leftArrow.addEventListener('click', () => {
+      scrollContainer.scrollBy({ left: -200, behavior: 'smooth' });
+    });
+
+    // Drag scrollbar
+    let isDragging = false;
+    let dragStartX = 0;
+    let scrollStartLeft = 0;
+
+    scrollbarThumb.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      dragStartX = e.clientX;
+      scrollStartLeft = scrollContainer.scrollLeft;
+      document.body.style.userSelect = 'none';
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+
+      const trackWidth = scrollbarTrack.offsetWidth;
+      const thumbWidth = scrollbarThumb.offsetWidth;
+      const maxThumbLeft = trackWidth - thumbWidth;
+      const maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+
+      const deltaX = e.clientX - dragStartX;
+      const scrollRatio = maxThumbLeft > 0 ? deltaX / maxThumbLeft : 0;
+      const scrollDelta = scrollRatio * maxScroll;
+
+      scrollContainer.scrollLeft = scrollStartLeft + scrollDelta;
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        document.body.style.userSelect = '';
+      }
+    });
+
+    // Countdown timer
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    if (hoursEl && minutesEl && secondsEl) {
+      let totalSeconds =
+        parseInt(hoursEl.textContent) * 3600 + parseInt(minutesEl.textContent) * 60 + parseInt(secondsEl.textContent);
+
+      function updateTimer() {
+        if (totalSeconds <= 0) {
+          clearInterval(timerInterval);
+          return;
+        }
+
+        totalSeconds--;
+
+        const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        const secs = String(totalSeconds % 60).padStart(2, '0');
+
+        hoursEl.textContent = hrs;
+        minutesEl.textContent = mins;
+        secondsEl.textContent = secs;
+      }
+
+      const timerInterval = setInterval(updateTimer, 1000);
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Tab Slider",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_top_button",
+      "label": "Show Slider Button",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "top_img",
+      "label": "Top Image"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Select Collections",
+      "limit": 10
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_img",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "Shop Your Collection"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Sub Heading",
+      "default": "THE POWER IS YOURS MIX, MATCH, AND SAVE 20%"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Icon"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Free Shipping for orders over $99"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon-2",
+      "label": "Icon 2"
+    },
+    {
+      "type": "text",
+      "id": "text-2",
+      "label": "Text 2",
+      "default": "Free Shipping for orders over $99"
+    },
+    {
+      "type": "text",
+      "id": "btn-txt",
+      "label": "Button Text",
+      "default": "Load More Products"
+    },
+    {
+      "type": "checkbox",
+      "id": "free_shipping_text",
+      "label": "Show Free Shipping Text",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "promo_title",
+      "label": "Promo Title",
+      "default": "20% OFF First Subscription"
+    },
+    {
+      "type": "text",
+      "id": "promo_subheading",
+      "label": "Promo Subheading",
+      "default": "20% OFF Recurring Orders"
+    },
+    {
+      "type": "text",
+      "id": "promo_timer_text",
+      "label": "Promo Timer Text",
+      "default": "Hurry, offer ends in:"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_timer",
+      "label": "Show Timer",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image",
+      "label": "Promo Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_bg_image",
+      "label": "Promo Background Image"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tab Slider",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

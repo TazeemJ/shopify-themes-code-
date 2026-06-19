@@ -1,0 +1,21 @@
+{% assign parts = page_title | split: ' - ' %}
+<nav aria-label="breadcrumb" class="woocommerce-breadcrumb">     
+        <a href="{{ routes.root_url }}">Home</a>&nbsp;/&nbsp;
+    {% if template contains 'collection' %}          
+        <a href="/collections/all">Collections</a>&nbsp;/&nbsp;
+        <span class="active">{{ collection.title }}</span>
+    {% elsif template contains 'product' %}
+        <a href="/collections/all">Collections</a>&nbsp;/&nbsp;
+        <a href="{{ product.collection.url }}">{{ product.collection.title }}</a>&nbsp;/&nbsp;
+        <span class="active">{{ product.title }}</span>
+    {% elsif template contains 'page' %}
+        <span class="active">{{ page.title }}</span>
+    {% elsif template contains 'blog' %}
+        <a href="/blogs">Blog</a>&nbsp;/&nbsp;
+        <span class="active">{{ blog.title }}</span>
+    {% elsif template contains 'article' %}
+        <a href="/blogs/blog">Blog</a>&nbsp;/&nbsp;
+        {% comment %} <a href="{{ article.blog.url }}">{{ article.blog.title }}</a> {% endcomment %}
+        <span class="active">{{ article.title }}</span>
+    {% endif %}
+</nav>

@@ -1,0 +1,179 @@
+<section class="category-section-{{ section.id }}">
+  <div class="container-1440">
+    <h2 class="section-title">{{section.settings.section_title }}</h2>
+
+    <div class="category-grid">
+      {% for block in section.blocks %}
+        {% assign collection = collections[block.settings.collection] %}
+        <a href="{{ collection.url }}" class="category-card">
+          <div class="image-box">
+            {% if block.settings.custom_image != blank %}
+              <img
+                src="{{ block.settings.custom_image | image_url: width: 400 }}"
+                alt="{{ block.settings.custom_name | default: collection.title }}"
+              >
+            {% elsif collection.featured_image != blank %}
+              <img
+                src="{{ collection.featured_image | image_url: width: 400 }}"
+                alt="{{ block.settings.custom_name | default: collection.title }}"
+              >
+            {% endif %}
+          </div>
+          <div class="category-info">
+            <h3>{{ block.settings.custom_name | default: collection.title }} →</h3>
+            <p>{{ collection.all_products_count }} Products</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="button-row">
+      <a href="{{ section.settings.section_btn_url }}" class="shop-all-btn">{{ section.settings.section_btn }}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .category-section-{{ section.id }} {
+       background-color: #F9F6F1;
+      padding: 60px 0 100px;
+      text-align: center;
+  }
+  .category-section-{{ section.id }} .container-1440 {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .category-section-{{ section.id }} .section-title {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+  .category-section-{{ section.id }} .category-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+  }
+  .category-section-{{ section.id }} .category-card {
+    text-decoration: none;
+    color: #333;
+    text-align: left;
+  }
+  .category-section-{{ section.id }} .image-box {
+    background: #fff;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .category-section-{{ section.id }} .image-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+  }
+  .category-section-{{ section.id }} h3 {
+       font-size: 18px;
+      margin: 5px 0;
+      color: #3C3B40;
+  }
+  .category-section-{{ section.id }} p {
+       font-size: 15px;
+      color: #3c3b40ad;
+      margin: 0;
+          font-weight: 400;
+  }
+  .category-section-{{ section.id }} .shop-all-btn {
+        display: inline-block;
+      background: #3d3d42;
+      color: #fff;
+      padding: 15px 40px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 18px;
+      letter-spacing: 2.5px;
+  }
+
+  /* Mobile Slider */
+  @media (max-width: 1024px) {
+    .category-section-{{ section.id }} .category-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 20px;
+    }
+    .category-section-{{ section.id }} .category-card {
+      flex: 0 0 60%;
+      scroll-snap-align: start;
+    }
+  }
+  /* Mobile Slider */
+  @media (max-width: 624px) {
+   .category-section-{{ section.id }} {
+       background-color: #F9F6F1;
+      padding: 30px 0 30px;
+      text-align: center;
+  }
+   .category-section-{{ section.id }} .section-title {
+    font-size: 24px;
+  }
+  .category-section-{{ section.id }} .shop-all-btn {
+    padding: 15px 28px;
+    font-size: 10px;
+  }
+
+  
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Shop By Category",
+  "settings": [
+    {
+          "type": "text",
+          "id": "section_title",
+          "label": "Section Title",
+          "default":"Shop by Category"
+        },
+        {
+          "type": "text",
+          "id": "section_btn",
+          "label": "Section Button",
+          "default":"SSHOP ALL PRODUCTS"
+        },
+         {
+          "type": "url",
+          "id": "section_btn_url",
+          "label": "Section Button Url",
+        },
+        
+        
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "custom_name",
+          "label": "Custom Name (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop By Category"
+    }
+  ]
+}
+{% endschema %}

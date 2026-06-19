@@ -1,0 +1,299 @@
+{% comment %}
+  Acquired Cards — Multi-card section with mobile horizontal scroll
+  - Cards are blocks (add as many as you want)
+  - Desktop: grid (2 per row by default)
+  - Mobile: native horizontal scroll with snap + fade edges
+  - Card: solid black, rounded, image on right, text left, optional logo
+{% endcomment %}
+
+{% liquid
+  assign s = section.settings
+%}
+
+<section
+  id="acquired-cards-{{ section.id }}"
+  class="acq"
+  style="
+    --max-w: {{ s.container_width }}px;
+    --pad-t: {{ s.pad_top }}px;
+    --pad-b: {{ s.pad_bottom }}px;
+    --mar-t: {{ s.mar_top }}px;
+    --mar-b: {{ s.mar_bottom }}px;
+
+    --page-bg: {{ s.bg_color }};
+    --ov: {{ s.overlay_color }};
+    --ov-o: {{ s.overlay_opacity | divided_by: 100.0 }};
+
+    --h-size: {{ s.heading_size }}px;
+    --h-size-sm: {{ s.heading_size_sm }}px;
+    --p-size: {{ s.text_size }}px;
+    --p-size-sm: {{ s.text_size_sm }}px;
+
+    --h-color: {{ s.heading_color }};
+    --t-color: {{ s.text_color }};
+
+    --card-bg: {{ s.card_bg }};
+    --card-radius: {{ s.card_radius }}px;
+    --card-shadow: 0px 9px 7px rgb(255 0 0 / 10%), 0px 1px 3px rgb(255 0 0 / 8%);
+
+    --img-w: {{ s.image_width }}%;
+    --gap: {{ s.card_gap }}px;
+  "
+>
+  {% if s.bg_image != blank %}
+    <div class="acq__bg">
+      {{ s.bg_image | image_url: width: 3000 | image_tag: class: 'acq__bg-img', loading: 'lazy', alt: s.bg_alt }}
+    </div>
+  {% endif %}
+  <div class="acq__overlay"></div>
+
+  <div class="acq__wrap">
+    <div class="acq__list">
+      {% for block in section.blocks %}
+        {% if block.type == 'card' %}
+          {% assign b = block.settings %}
+          <article class="acq-card" {{ block.shopify_attributes }}>
+            <div class="acq-card__inner">
+              <div class="acq-card__left">
+                {% if b.title != blank %}
+                  <h3 class="acq-card__title">{{ b.title }}</h3>
+                {% endif %}
+
+                <ul class="acq-card__bullets">
+                  {% if b.b1 != blank %}
+                    <li>
+                      {% if b.icon1 != blank %}
+                        {{ b.icon1 | image_url: width: 48 | image_tag: class: 'acq-ic', loading: 'lazy', alt: 'icon' }}
+                      {% else %}
+                        <span class="acq-ic acq-ic--svg" aria-hidden="true"></span>
+                      {% endif %}
+                      <span>{{ b.b1 }}</span>
+                    </li>
+                  {% endif %}
+                    <svg width="373" height="1" viewBox="0 0 473 1" fill="none" xmlns="http://www.w3.org/2000/svg"><line y1="0.5" x2="473" y2="0.5" stroke="url(#paint0_linear_50998_1433)"/><defs><linearGradient id="paint0_linear_50998_1433" x1="0" y1="1.5" x2="473" y2="1.5" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0"/><stop offset="0.5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs></svg>
+                  {% if b.b2 != blank %}
+                    <li>
+                      {% if b.icon2 != blank %}
+                        {{ b.icon2 | image_url: width: 48 | image_tag: class: 'acq-ic', loading: 'lazy', alt: 'icon' }}
+                      {% else %}
+                        <span class="acq-ic acq-ic--svg" aria-hidden="true"></span>
+                      {% endif %}
+                      <span>{{ b.b2 }}</span>
+                    </li>
+                  {% endif %}
+                  <svg width="373" height="1" viewBox="0 0 473 1" fill="none" xmlns="http://www.w3.org/2000/svg"><line y1="0.5" x2="473" y2="0.5" stroke="url(#paint0_linear_50998_1433)"/><defs><linearGradient id="paint0_linear_50998_1433" x1="0" y1="1.5" x2="473" y2="1.5" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0"/><stop offset="0.5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs></svg>
+                  {% if b.b3 != blank %}
+                    <li>
+                      {% if b.icon3 != blank %}
+                        {{ b.icon3 | image_url: width: 48 | image_tag: class: 'acq-ic', loading: 'lazy', alt: 'icon' }}
+                      {% else %}
+                        <span class="acq-ic acq-ic--svg" aria-hidden="true"></span>
+                      {% endif %}
+                      <span>{{ b.b3 }}</span>
+                    </li>
+                  {% endif %}
+                </ul>
+
+                {% if b.logo != blank %}
+                  <div class="acq-card__logo">
+                    {{ b.logo | image_url: width: 220 | image_tag: loading: 'lazy', alt: b.title | default: 'logo' }}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="acq-card__right" style="--img-w-local: {{ b.image_width_local | default: 100 }}%;">
+                {% if b.person != blank %}
+                  {{ b.person | image_url: width: 1200 | image_tag: class: 'acq-card__img', loading: 'lazy', alt: b.person_alt }}
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if s.show_nav_mobile %}
+      <div class="acq__text-nav">
+        <button class="acq-nav prev" aria-label="Previous">◀ PREV</button>
+        <span class="dots">• • • •</span>
+        <button class="acq-nav next" aria-label="Next">NEXT ▶</button>
+      </div>
+    {% endif %}
+
+    {% if s.fade_edges %}
+      <div class="fade fade--l" aria-hidden="true"></div>
+      <div class="fade fade--r" aria-hidden="true"></div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+/* Section background */
+#acquired-cards-{{ section.id }}{position:relative;margin-top:var(--mar-t);margin-bottom:var(--mar-b);padding-top:var(--pad-t);padding-bottom:var(--pad-b);background:var(--page-bg);overflow:hidden;}
+#acquired-cards-{{ section.id }} .acq__bg{position:absolute;inset:0;pointer-events:none;}
+#acquired-cards-{{ section.id }} .acq__bg-img{width:100%;height:100%;object-fit:cover;display:block;}
+#acquired-cards-{{ section.id }} .acq__overlay{position:absolute;inset:0;background:var(--ov);opacity:var(--ov-o);}
+#acquired-cards-{{ section.id }} .acq__wrap{position:relative;z-index:1;width:min(100%,var(--max-w));margin-inline:auto;padding-inline:20px;}
+ul.acq-card__bullets li img {    width: 32px;}
+
+/* List: desktop grid / mobile scroll */
+#acquired-cards-{{ section.id }} .acq__list{
+  display:grid;grid-template-columns:repeat(1, minmax(0,1fr));gap:var(--gap);
+}
+/* Left text */
+#acquired-cards-{{ section.id }} .acq-card__title{
+  color:var(--h-color);font-size:var(--h-size);font-weight:400;margin:0 0 40px;    font-family: "Sergio Trendy";
+}
+#acquired-cards-{{ section.id }} .acq-card__bullets{list-style:none;margin:0;padding:0;display:grid;gap:16px; margin-bottom: 20px;}
+#acquired-cards-{{ section.id }} .acq-card__bullets li{display:flex;align-items:center;gap:10px;font-size:var(--p-size);}
+/* Default SVG tick icon */
+#acquired-cards-{{ section.id }} .acq-ic--svg{
+  width:18px;height:18px;display:inline-block;flex:0 0 18px;background: center / 18px 18px no-repeat
+  url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>');
+  opacity:.95;
+}
+#acquired-cards-{{ section.id }} .acq-ic{display:inline-block}
+
+/* Right image */
+#acquired-cards-{{ section.id }} .acq-card__right{text-align:center;}
+#acquired-cards-{{ section.id }} .acq-card__img{width:var(--img-w-local,100%);height:auto;display:inline-block;}
+
+/* Logo */
+#acquired-cards-{{ section.id }} .acq-card__logo{margin-top:25px; margin-bottom: 20px; margin: 0 auto; width: 65%;}
+
+/* Mobile text-nav + fade edges (optional) */
+#acquired-cards-{{ section.id }} .acq__text-nav{display:none;justify-content:center;align-items:center;gap:16px;color:#fff;opacity:.9;margin-top:10px;font-size:12px;}
+#acquired-cards-{{ section.id }} .acq-nav{background:none;border:none;color:inherit;cursor:pointer;}
+#acquired-cards-{{ section.id }} .dots{letter-spacing:4px;opacity:.8;}
+/* Card */
+#acquired-cards-{{ section.id }} .acq-card{
+  background:var(--card-bg);border-radius:var(--card-radius);box-shadow:var(--card-shadow);overflow:hidden;color:var(--t-color);
+}
+
+{% if section.settings.card_bgimg != blank %}
+#acquired-cards-{{ section.id }} .acq-card{
+    background: url({{ section.settings.card_bgimg | image_url }}) !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+}
+{% endif %}
+#acquired-cards-{{ section.id }} .acq-card__inner{
+  display:grid;grid-template-columns: 1fr var(--img-w);align-items:center;gap:18px;padding:20px 20px 0 40px;
+}
+@media (max-width: 980px){
+  #acquired-cards-{{ section.id }} .acq__list{
+    display:flex;gap:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;
+    padding-inline:18px;margin-inline:-18px;
+    mask-image: linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);}
+  #acquired-cards-{{ section.id }} .acq__list::-webkit-scrollbar{display:none}
+  #acquired-cards-{{ section.id }} .acq-card__bullets {gap: 0px !important;margin-bottom: 15px;}
+/* Left text */
+#acquired-cards-{{ section.id }} .acq-card__title{margin:0 0 25px;}
+  #acquired-cards-{{ section.id }} .acq-card{flex:0 0 100%;scroll-snap-align:start;}
+    #acquired-cards-{{ section.id }} .acq__text-nav{display:flex;}
+  #acquired-cards-{{ section.id }} .fade{position:absolute;top:0;bottom:0;width:28px;pointer-events:none;display:block;}
+  #acquired-cards-{{ section.id }} .fade--l{left:0;background:linear-gradient(to right, rgba(0,0,0,.65), rgba(0,0,0,0));}
+  #acquired-cards-{{ section.id }} .fade--r{right:0;background:linear-gradient(to left, rgba(0,0,0,.65), rgba(0,0,0,0));}
+  #acquired-cards-{{ section.id }} .acq-card{ border-radius: 25px !important;}
+}
+
+
+
+@media (max-width: 740px){
+   #acquired-cards-{{ section.id }} .acq-card__title{font-size:var(--h-size-sm);}
+  #acquired-cards-{{ section.id }} .acq-card__inner{grid-template-columns:1fr;gap:14px;padding:55px 26px 0;}
+  #acquired-cards-{{ section.id }} .acq-card__bullets li{font-size:var(--p-size-sm);}
+  #acquired-cards-{{ section.id }} .acq-card__left { width: 100%; overflow: hidden;text-align: center;}
+  #acquired-cards-{{ section.id }} .acq-card__right { width: 100%; overflow: hidden;}
+      #acquired-cards-{{ section.id }}{ padding-top: 0px !important;
+     padding-bottom: 10px !important;}
+}
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const root = document.querySelector('#acquired-cards-{{ section.id }}');
+  if(!root) return;
+  const scroller = root.querySelector('.acq__list');
+  if(!scroller) return;
+
+  const prev = root.querySelector('.acq-nav.prev');
+  const next = root.querySelector('.acq-nav.next');
+  const amt = () => Math.round(scroller.clientWidth * 0.8);
+
+  prev && prev.addEventListener('click', () => scroller.scrollBy({ left: -amt(), behavior: 'smooth' }));
+  next && next.addEventListener('click', () => scroller.scrollBy({ left:  amt(), behavior: 'smooth' }));
+});
+</script>
+
+{% schema %}
+{
+  "name": "Acquired Cards",
+  "settings": [
+    { "type": "range", "id": "container_width", "label": "Max content width", "min": 960, "max": 1600, "step": 10, "default": 1200 },
+
+    { "type": "header", "content": "Background" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#151218" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image (optional)" },
+    { "type": "text", "id": "bg_alt", "label": "Background image alt", "default": "Background" },
+    { "type": "color", "id": "overlay_color", "label": "Overlay color", "default": "#000000" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 100, "step": 1, "default": 20 },
+
+    { "type": "header", "content": "Typography & Colors" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#f0f0f0" },
+    { "type": "range", "id": "heading_size", "label": "Heading size (desktop)", "min": 24, "max": 64, "step": 2, "default": 34 },
+    { "type": "range", "id": "heading_size_sm", "label": "Heading size (mobile)", "min": 18, "max": 40, "step": 1, "default": 24 },
+    { "type": "range", "id": "text_size", "label": "Text size (desktop)", "min": 12, "max": 22, "step": 1, "default": 14 },
+    { "type": "range", "id": "text_size_sm", "label": "Text size (mobile)", "min": 12, "max": 20, "step": 1, "default": 13 },
+
+    { "type": "header", "content": "Card Style" },
+    { "type": "image_picker", "id": "card_bgimg", "label": "Card Background image (optional)" },
+    { "type": "color", "id": "card_bg", "label": "Card background (solid)", "default": "#0b0b0b" },
+    { "type": "range", "id": "card_radius", "label": "Corner radius", "min": 0, "max": 60, "step": 2, "default": 18 },
+    { "type": "range", "id": "image_width", "label": "Right image width (desktop %)", "min": 30, "max": 60, "step": 2, "default": 42 },
+    { "type": "range", "id": "card_gap", "label": "Gap between cards (desktop)", "min": 10, "max": 60, "step": 2, "default": 24 },
+    { "type": "checkbox", "id": "fade_edges", "label": "Fade edges on mobile scroll", "default": true },
+    { "type": "checkbox", "id": "show_nav_mobile", "label": "Show PREV/NEXT on mobile", "default": true },
+
+    { "type": "header", "content": "Section Spacing" },
+    { "type": "range", "id": "pad_top", "label": "Padding top", "min": 0, "max": 200, "step": 2, "default": 40 },
+    { "type": "range", "id": "pad_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 2, "default": 40 },
+    { "type": "range", "id": "mar_top", "label": "Margin top", "min": 0, "max": 200, "step": 2, "default": 0 },
+    { "type": "range", "id": "mar_bottom", "label": "Margin bottom", "min": 0, "max": 200, "step": 2, "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Acquired card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "ACQUIRED BY THE BEST MARKETER IN THE WORLD" },
+
+        { "type": "text", "id": "b1", "label": "Bullet 1", "default": "Acquired by Acquisition.com Privately" },
+        { "type": "image_picker", "id": "icon1", "label": "Icon 1 (optional)" },
+
+        { "type": "text", "id": "b2", "label": "Bullet 2", "default": "Personalized & White Glove Services" },
+        { "type": "image_picker", "id": "icon2", "label": "Icon 2 (optional)" },
+
+        { "type": "text", "id": "b3", "label": "Bullet 3", "default": "Certified Shopify & Klaviyo Partners" },
+        { "type": "image_picker", "id": "icon3", "label": "Icon 3 (optional)" },
+
+        { "type": "image_picker", "id": "logo", "label": "Bottom logo (optional)" },
+
+        { "type": "image_picker", "id": "person", "label": "Right image" },
+        { "type": "text", "id": "person_alt", "label": "Right image alt", "default": "Person" },
+        { "type": "range", "id": "image_width_local", "label": "Right image width (mobile/override %)", "min": 60, "max": 120, "step": 2, "default": 100 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Acquired Cards",
+      "blocks": [
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

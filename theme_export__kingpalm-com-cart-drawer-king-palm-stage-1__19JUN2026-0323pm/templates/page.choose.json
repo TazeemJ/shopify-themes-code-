@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "page-choose": {
+      "type": "page-choose",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page-choose"
+  ]
+}

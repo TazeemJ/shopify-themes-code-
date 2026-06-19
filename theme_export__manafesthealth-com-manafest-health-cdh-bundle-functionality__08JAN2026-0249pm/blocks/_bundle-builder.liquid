@@ -1,0 +1,1827 @@
+{% comment %}
+  Bundle Builder v2 — pixel-similar to reference
+  - Tiers are blocks (up to 6). Each block defines: label (“1 bag”), price text (“$39.95/ea”), threshold (e.g., 1,2,3,4)
+  - Products sourced from a collection
+  - Max total qty enforced
+  - Add Bundle to Cart builds multi-line cart add via /cart/add.js
+{% endcomment %}
+{%- assign variant = product.selected_or_first_available_variant -%}
+{%- assign alloc = variant.selling_plan_allocations | first -%}
+
+{%- assign reg_price = variant.price | money -%}
+{%- assign compare_price = variant.compare_at_price | money -%}
+
+{%- assign sub_price = blank -%}
+{%- assign discount_percent = 0 -%}
+{%- assign has_discount = false -%}
+
+{% if alloc and alloc.price and variant.price > 0 %}
+  {%- assign sub_price = alloc.price | money -%}
+  {%- assign price_diff = variant.price | minus: alloc.price -%}
+  {%- assign discount_percent = price_diff | times: 100.0 | divided_by: variant.price | round -%}
+  {% if alloc.price < variant.price %}
+    {%- assign has_discount = true -%}
+  {% endif %}
+{% endif %}
+
+<section
+  class="bbv2"
+  data-sub-discount="{{ has_discount }}"
+  data-max-total="{{ block.settings.max_total | default: 10 }}"
+  data-open-drawer="{{ block.settings.open_cart_drawer }}"
+>
+  <div class="bbv2__header">
+    <h2 class="pdp-h2-v2">Add Jars and Save:</h2>
+
+    <div class="quantity-meter">
+      {% if block.settings.badge_text != blank %}
+        <div class="quantity-meter-badge">{{ block.settings.badge_text }}</div>
+      {% endif %}
+
+      <div class="quantity-meter-items" id="bbv2-meter">
+        <div class="quantity-meter-line"></div>
+        <div class="quantity-meter-line filled" style="width:0%"></div>
+        {%- assign any_rendered = 0 -%}
+        {%- for i in (1..10) -%}
+          {%- assign k_en = 'tier' | append: i | append: '_enable' -%}
+          {%- assign k_label = 'tier' | append: i | append: '_label' -%}
+          {%- assign k_price = 'tier' | append: i | append: '_price' -%}
+          {%- assign k_thresh = 'tier' | append: i | append: '_threshold' -%}
+
+          {%- assign enabled = block.settings[k_en] -%}
+          {%- assign label = block.settings[k_label] -%}
+          {%- assign price_text = block.settings[k_price] -%}
+          {%- assign threshold = block.settings[k_thresh] | default: i -%}
+
+          {%- if enabled and label != blank -%}
+            <div
+              class="quantity-meter-item"
+              data-threshold="{{ threshold }}"
+              data-price="{{ price_text }}"
+              data-dpricemin="3"
+            >
+              <div class="quantity-meter-item__text">{{ label | escape }}</div>
+              <div class="quantity-meter-item__circle">
+                <div class="quantity-meter-item__circle-inner"></div>
+              </div>
+              <div class="quantity-meter-item__price subdued">{{ price_text }}</div>
+
+
+              {%- assign price_text_new = price_text | remove: '$' | remove: '/ea' -%} 
+              {%- assign discount_amount = price_text_new | times: discount_percent | divided_by: 100 -%}
+              {%- assign final_price = price_text_new | minus: discount_amount -%}
+
+              <div class="quantity-meter-item__price subdued sub_price">${{ final_price | round: 2 }}/ea</div>
+
+            </div>
+            {%- assign any_rendered = any_rendered | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+        <div class="product-flavors">
+    <div class="flavors-container flavors-container-v2" id="bbv2-list">
+      {%- assign coll = collections[block.settings.source_collection] -%}
+
+      {%- for product in coll.products -%}
+        {%- assign first_av = product.selected_or_first_available_variant -%}
+
+        <div
+          class="flavor_card-item"
+          data-product-id="{{ product.id }}"
+          data-variant-id="{{ first_av.id }}"
+          data-title="{{ product.title | escape }}"
+        >
+          <div class="frequency-selector_product" style="display:none;">
+            {%- assign variantt = product.selected_or_first_available_variant -%}
+            <select name="selling_plan" class="frequency-dropdown_product">
+              <option value="">Onetime</option>
+              {% for allocation in variantt.selling_plan_allocations %}
+                {% assign plan = allocation.selling_plan %}
+                <option value="{{ plan.id }}">
+                  {{ plan.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="flavor_item-w">
+            <a class="flavor-img-w" href="{{ product.url }}">
+              {%- if product.featured_image -%}
+                <img
+                  class="flavor-bottle-img"
+                  src="{{ product.featured_image | img_url: '400x' }}"
+                  alt="{{ product.title | escape }}"
+                >
+              {%- endif -%}
+            </a>
+
+            <div class="flavor-content">
+              <a class="flavor2_description" href="{{ product.url }}">
+                <div class="p-16 c-dark _w-700">{{ product.title | remove: '16oz (Copy)' }}</div>
+                <p class="p-10">{{ product.description | strip_html | truncate: 120 }}</p>
+              </a>
+
+              <div class="flavor2_quantity-2">
+                <button class="flavor_add-btn is-active" data-action="show-qty">
+                  <div class="button-text">Add +</div>
+                </button>
+
+                <div class="flavor2_quantity-container" hidden>
+                  <button class="flavor_qty-button" data-action="dec">-</button>
+                  <div class="flavor_qty-display" data-qty>0</div>
+                  <button class="flavor_qty-button" data-action="inc">+</button>
+                </div>
+
+                {%- if product.tags contains 'new-flavor' -%}
+                  <div class="flavor-label is-new">NEW FLAVOR</div>
+                {%- elsif product.tags contains 'best-seller' -%}
+                  <div class="flavor-label">BEST SELLER</div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <div class="cw-free-products">
+        <h3 class="option-heading">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 22 22"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          >
+            <rect y="0.414001" width="21.172" height="21.172" fill="url(#pattern0_37086_942)"></rect><defs><pattern id="pattern0_37086_942" patternContentUnits="objectBoundingBox" width="1" height="1"><use xlink:href="#image0_37086_942" transform="scale(0.00195312)"></use></pattern><image id="image0_37086_942" width="512" height="512" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAALEwAACxMBAJqcGAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAACAASURBVHic7d17nGRnXe/7z1p1r+qeyUwmIfeE3ICEQCAhGUi4FFIgCIiIgKjgBXWL230UD7rVs9XXfh1hi7fjObpRwa1ub2xB7oqbFhpx3MQdlCAQIBcyuZJkyCTT3XVfl/PH09XT05merupaVc+z1vq+X695JeE19Pymaq3n+T233+PFcYwkqNWsA03gMuAM4MyT/LMI3A0cPsmvO1lafmSuMYuIzFqreTpwCXDRSX5dCATAw+u/jmz5523Ap1la7s415ozzlAAkoNW8GPg24GXAC4DqlD/xs8BfAH/F0vLDU/4sERE7Ws0nAK8F3gAcnPKn9YBl4G+Av2Vp+a4pf17uKQHYrVbzWuD1mI7/yTP6U0Lg7zHJwAdZWl6d0Z8jIpKMVnMP8GpMp/9CoDCjP+krwN8C72Vp+XMz+jMyTQnApFrNpwC/AnzHnP/kLvAx4PdYWv7UnP9sEZFTazVfDPwoZiZ02lnQSX0Q+AWWlr8y5z831ZQAjKvVvAD4ZeCNzC6jHdf/Bt4OfISlZX2BImJHq+ljBkM/B1xjOZoQ+O/AL7O0fI/lWFJBCcBOWs0DwM8DbwEqlqPZ6svAf8FMgQW2gxGRnGg1S8D3AD/L7JZAd6sP/Ffg7Swtf9N2MC5TAnAqrea3YzLKPbZD2cFdwK8Bf8TScs92MCKSUa1mDXgz8H8CF1iOZicrwBtZWv6w7UBcpQRgO63mzwP/N+DZDmUCDwK/BbxLGwZFJDGt5l7MLOhPYo4yp0UM/F8sLb/ddiAuUgKwVatZBf4b8N22Q5nCY8DvAL+tKTAR2bVW80xMp/8WYK/laKbxl8APaob0REoANms1zwE+BDzLdigJ6QDvBn6dpeX7bAcjIilhNj2/DfghoGY5mqTcDLyKpeUHbAfiCiUAI63mszCd/zm2Q5mBAfCnwDtZWr7NdjAi4qhW88nAf8Rs8CtajmYWHsAkATfbDsQFSgBgVMnvZmC/7VBmLALeD7yDpeVbbAcjIo5oNa/BnHb6DtK172k3jgLPYmn567YDsU0JQKvZwJTevcp2KHP2cUwi8I+2AxERS1rNF2DO8L/YciTz9kXg2Swtt20HYpMSgFbzfcBrbIdh0SHMedmP2w5EROag1fSAl2M6/mdbjsam97O0/F22g7Ap3wmAOer3K7bDcMQtwDswL0VkOxgRSVirWQBeh1njz9uM53Z+Ic9HBPObALSaLwM+Cvi2Q3HM7cCvAn/K0vLAdjAiMqVWswK8CfgZzHW8clwEvIKl5b+1HYgN+UwAWs1Lgc+R7nOts3Yf8BvAu/O+TiaSSq3mAuZynreSzdNNSTkGXMvS8h22A5m3vCYA7we+03YYKfFN4P8Ffoel5UdtByMiO2g19wP/AfgJsn+yKSm53A+QvwSg1bwK+ALZP+qStFXg94DfZGn5QdvBiMgWppDZT2NG/Q3L0aRNDFzF0vKXbQcyT3lc//4l1PnvxiKmMthhWs130Wo+0XZAIgK0mpfQav4B5lKwt6LOfzc84D/ZDmLe8jUDoNF/kkLgvZhaArnKmkWc0Go+DbOj/7VAwXI0WRABT2Vp+Su2A5mXvM0AaPSfnAKmXOgXaTU/RKt5ve2ARHKh1XwOreZHMYOZ70adf1J8cjYLkJ8ZAI3+5+FTmBmBv7cdiEjmtJovxpTrfb7tUDIsAq5kafmrtgOZhyxe9rCdX0Sd/6y9EHghrebNmKJCH2JpOScZpsgMtJo+pj7/zwHXWI4mD3zgF4Dvsx3IPORjBqDVPAtzrl1TZfN1K/BfgL9kaTmwHYxIarSaJcwS238EnmQ5mrwZAGeztHzUdiCzlpc9AN+DOn8brgD+O3A7reZbaDWrtgMScVqrWaPV/AngDuCPUOdvQxmztyLz8jID8G+o9rULHgJ+C3gXS8srtoMRcUaruRf4ceAngTMsRyNwM0vL19kOYtaynwC0mlcDn7cdhpzgMeB3gd9mafmI7WBErGk1zwR+CngLsMdyNHKiK7J+JDAPSwBvsh2APM5pmI02h2k1f5tW83zbAYnMVat5Ia3m/wccxqzzq/N3T+b7jmzPALSaReB+4EzbocgpDYE/A36VpeWv2Q5GZGZazacAP4vZl5SnU1hp9ABwfpavR8/6DMBLUeefBiXgB4BbaTXfR6v5TNsBiSSq1byWVvOvgS9jRpbq/N13DtCyHcQsZT0ByPwUTsb4wGuAf6HV/DtazefZDkhkKq3mC2g1PwHcDLwa1SJJm0z3IdldAjBXYn4Dc6RD0uufMNUF/8Z2ICJjaTU94OWYqn0HLUcj0+kCZ2X11FKWp6Fejzr/LLgB+Bit5hcwRYXex9JyaDkmkcdrNQvA6zCb+nTsOBtqmMuW3mM7kFnI8gzAPwOZP8eZQ3cA7wT+hKXlge1gRGg1K8D3Az8DXGw3GJmBQywtP9d2ELOQzQSg1XwykOnzm8L9wG8Af8DSctt2MJJDreYC8O+AtwJnW45GZutSlpbvtB1E0rK6CTDTGzcEgHOB3wTuptX8RVrNfbYDkpxoNU+n1fxl4G7g11DnnweZ7FOyNwNgbs+6GzjPdigyV2vA7wG/ydLyN2wHIxnUap4D/DTwo0DDcjQyX4eBi7N2u2kWE4AW8AnbYYg1feCPgXeytPx1y7FIFrSal2LW99+ENhbnWZOl5U/bDiJJWVwCeKPtAMSqCmaEdhut5p/Tamo3tuxOq/k0Ws2/BL4K/DDq/PMuc8sA2ZoBaDUXgQeBuu1QxBkx8DHg7Swt32Q7GEmBVvM5mDP832Y7FHHKGqYmQGY2HWdtBuA1qPOXE3nAK4DP0moury8RiTxeq/kSWs1PY4pPqfOXrRYw1RwzI2szAJ8Gnm87DHHe54B3AB/M2qYemZDZNPxq4OcA3UEhO/kkS8svsh1EUrKTALSaFwFfR7W2ZXxfAX4V+HOWlgPbwcgctZol4HsxN/M9yXI0kh4xcBFLy/fYDiQJWVoCeCPq/GUyT8GcGLiDVvPf02rWLMcjs9Zq1mg1fwK4E/hvqPOXyXjA99kOIilZmgG4A7jEdhiSag8D/w/wu1m9/CO3Ws29wI8DPwmcYTkaSbfbWFrOROKYjQSg1bwR+EfbYcxLHMeEYQSA53l43uifmgBJyDHgd4HfZmn5YdvByBRazTOBnwLeAuyxHE3qxXG8/sv8O4Dv+/h+7tqe57C0/FnbQUwrK7cBZup8ZhRFhGG07T9PlbRtTQiO/7dPoeBTLBYoFAoUi4U5/o1SZy/mGNhP0Wq+B/j1ea35Hbn66hqmtOw567/OxtxIlkZd4AHMtdwPAA+cccstvbn8ya3mhcDbgB8kvZ/fXIRhRBCEhGFIEISbOvkTO/ud2h3fN23Mdv/MmDcBqU8A0j8DYNZtHyTF2X0YRgwGQ4bDIYNBcMoXLUmbk4HRv2fwRU3CEPhz4FdZWv5q0j/8yNVXPxX4duBVwLVJ/3yHxMDNwIeAD51xyy3JX9jVaj4Fcx3vG8jOACcRUTTq6M0/R53+vNqbUqlIuVyiXC5lYQDyGHA2S8vzSWhnJAsJwHcDf2E7jElFUUS326ffHxKG7lxv73neCYlBuVykUEj9y5qUCPgg8A6Wlv9lmh+0PtL/P4A3k9+9K7cB7wZ+Z+qZgVbzWsxRvu9Am4GJoojBICAIgo2OPorcaet936dSKVGtVtKcDLyOpeW/sh3ENLKQAPwd8BLbYYxrMBjS7fYZDIa2Qxmb7/vrmbvJ4LXXADD3TbydpeV/mOT/dOTqq4uYaelfwkzxC9wL/DLwJ2fccstk2XCr2cR0/Lku8BTHMcNhwGAQMBwOCQJ3BhU7KZWKVKsVKpXUtS0fZ2n5ZbaDmEa6EwBzO9c9gPMp5GAwpN3upurF3M7xqbwixWLuZ1k/C7wd+Judigodufrq5wB/BFw+j8BS6Fbg+8+45ZabT/m7Wk0PeDlmn8bBOcTlpDAMGQyC9eXD+S0dzorv+zQaVarViu1QxhUC57G0/KDtQHYr7QnA24B32g7jVIIgpN3upmrEPwnf9yiVShsJge/ndg/BFzHVBf+KpeXHZXlHrr76+4HfRxfK7KQH/NAZt9zy+GW9VrMAvA4z4n/qnOOyLo7jjQ5/MBgSRZHtkGaiWCzQaNQol0u2QxnH21ha/nXbQexW2hOALwFX2g5jO+12l04n1XtEJmb2DZSoVEp5nR24E5OU/glLy/0jV1/tr//3T9sNK3XeAfzCGbfcEtNqVoDvx1zJe7HVqOYsDEP6/eHGKD9PKpUyi4t115cFvsTScmpvHE1vAtBqXoOp6e6cMIxYXW3n7oXdqlAoUK2WqVTKeTxd8ADwW0eOPHoQ+E7bwaSR5/EXBw7s+zzwVsxxyFyIoph+f0CvNyAI8t6G+CwuNiiVnB5MXMPS8r/aDmI3nP5Ud+Dk2f/BYMjKSjv163FJCEOz/NFud9c3+phkwPGMPinndDq9X7MdRJrFMW/odHpvqNertkOZi35/SL9vTgaJEYYRjz22ysJCjVrN2efgTUAqE4B0zgCYizweAA7YDmWzXq/P6mrHdhhO8zyPcrlEtVpOyxrfrvT7Q1ZW1myHkQl79y5k9lkZDoON0X4q2+I5qtWqLCw4WdPpm8A5LC2nLnNL6wzAt+FY59/t9llbU+e/kzg205v9/mD9LHCZarWc5rPAjxOGIaurbdthZMbKSpt9+xYzU48iDKP1Tr+/UdJbdtbt9ojjmMXFuu1QtjqA6ZM+ZDuQSaU1AXBq+r/T6dFud22HkTqmGFKPbrdHsVjYSAbSfpJgba2r0VyC4jhmba3L3r0LtkPZtVHi2+sNcr83aBq9Xh+IWVxs2A5lqzeSwgQgfUsAZvr/McCJNLDfH7CyotFekswSgSkMkjbDYcBjj63aDiOTTjtt0fXNYI8zHAYbhb9S19Y6rF6v0mg4tRzQAU5L2zJAGoda1+NI5x8Eodb8Z8BspFzj6NFjdLv9VDWca2uaCZqVNH22/f6Axx5b5bHHVun3tb6ftE6nR78/sB3GZnVM35QqaUwAXmg7ADBHdVZW1vRiz1AYRqytdTh69Bjtdtf5wif9/jD3x7ZmKQgCp3fIx3FMt9vn6NFjrKzoGPCsra52XKus6kTfNIk0JgBN2wEArK21tYFnTqIoptPpcfToMRdf+g2OjUgyycXPOIoi2u0ujzxyjLW1jtqFOYnj2LWTNk70TZNI1x6AVrOKWf+3Wiw6DCOOHj02tz+vWCxQKhUplUypXc/zMEfpzT/NuXrz71EUEUURYRhv/HsUHf93VzvPSZXLJWq1ijPHw+IYHnnkMc0IzZjneZx++mm4UEoiCEK63R69nntJyW6MrgP3fQ/f99d/nfjvnucRx/H6LwDzzziOiaKYIAgYDs0NhPN6F/bsWXBlv1Afsw8gNeVf07WjBp6D5c4fzHGUWSqXSxsdfrFYmKhwzuhlPVUVXnMXeLBxJ/g8X9akjOqhF4sFarUq1ardEvvDoTZ5zYO59W5oNfFL442eWxWLhfVfxY1/H7edMQOQk//ezR1xEIQMh8H6LYUDZvV6dLs9VxKACqaP+pTtQMaVtgTAiTWWWa1DViol6vXazM/Ej174zY4nA+aykbRMY5qNmG3a7S61WoVarWKl0qDLa9NZ0+/PPwGIY+j3+3S7/dTNopnrvM3NnaVSgUJhskHFbo3amVqtQhTV6HR6dLv9xP+c4TAgimJ834FpIdNHKQGYESeu/kx6pDevjv9UjicFZiQdhhHD4XDj9jHXR7ejddhOp0e1WqZWq871/oEwTFenkGbz/KyjKKbXMx2/65tQRzzPW7+yu0ipVHKiyJbv+yws1KnXqzNKBGLAiQTAiT5qXGlLAPbYDiBJxWKBxcWGEy/oVoWCT6FQ2bib+/hUntu3ko12Yne7fSqVMrVaZS5nx9MyY5IF8/iswzDaWN93PfmF47dwmqXDkhN7JE5mcyKwttZJbObMoa8oVX1U2hIAJyo/jDbCTKNSKbG42EjNxTijPQn1enW9qtmQfn/g9DroqORwqVSkVqtQqcxun0BaRodZMMvP2hTu6aViSadUKlKplKlUSqmrnun7Pnv2LCR2ZbpD7agTfdS40pYAOFEAqFotT/XQVqsVF+tZj83zPKpVU7Y3DcnAaPaiUOhSr9cS3zAYRe4MP/Ii6TXfwWBIu91zvo5Dmjv9k2k0avi+P9U9KuVyyZX1f3CkjxpX2hIAJ7KrSmX3CUC5XEp1579VmpKBMIxYXW3T6fRoNKqJzQho9D9/URTh+9MvnQ2HAe121+llrax1+lvVapWNJZfdsH0CaAsn+qhxpS0BcKLnHF1cM2lRkmKxwJ49zl1ikZityUCvZ248c23XdBiGrKy0KRZ7NBo1Z2oJyPwEQUi73XUyUQUzRV6rVTJxOdY4FhZqhGE48fcx2vvgECf6qHGlLQFwJrvas6fBsWPx2A9ssVhg795Fl9aqZsrzvI1jecNhQK/Xp9936zRBEIQcO7ZGqVSk0ail7qIZmVwYhrTbztWR3+Bagat52rt3gZWVtbH3XzjapjrTR40jPZUAW80C4NQ8XRzHrK62d3xgS6Uie/cuuPagzl0UxRtnqV3cNV8ul2g0Jj+OGQQhjz66MqOo5GT27dsz0fcUhhGdTtfJqn2+76/PnFXmenTVVaur7R2/p1KpyJ49DVdnR4osLbs17bmN9CQAAK3mMRw8ZmFKgvZPuPXL8zwqlRKVSoVyWSPLrQaD0ayAew1ypVKm0ahSKIzXwSgBmL9xE4AoimZWgGZa8zidklZBEG60D5s32VYqJWq1qsuzdSssLe+1HcS4nP0Ut/Fl4Nm2g9jKnOevZ2pz36yVy6ZQSRTVNvYKuDIrMDo+WK2WqddrGpWlUBzHGx2/S4Mcs0+mQq1WHjvBzKNiscDCQp2FhdS1qV+2HcAk0pYAfAkHEwDZPd/3qder1OtV52qsm8RkQK1WoV6vujrdKJuMCkF1Oj2nOv5SqUi1WqFSKeV+KTDjvmQ7gEmkMQGQjCqXS5TLJaIootvt0+sNnDhiN4rFbGqsunTmWNaZUyem43elLsPxUzEVJ6t9ykykqo9KWwKQqukV2R3f92k0ajQaNfp9szwwGNjd/7l5Srler1q7dEger9fr0273nEgWgY0LcCqVsp6R/ElVH5W2BCBV2ZVMzxRAKRMEIZ2O/eNbcRzTbnfpdvs0GslXFZTxDYcBa2sdZ+pMjEpl5/EIn2xIVR+VrlMAAK3mEeCA7TDEjjA0iYArx7lGO7lXVtq2Q8mVcrnkzF6RcrlEve70znSZj2+ytHyG7SAmkcYn9rPAK2wHIXYUCuYGxXq9tn5bW9/qTWCjewZkvlzo/F24xluc8lnbAUwqjdua/8h2AGJfoWCuFd2/fy+1WlVrrTI31WqZ/fv3sGfPgjp/2Sx1fVMaZwA+CjwEPMF2IGKfuV+8Rr1epdt179y3ZEe1ao6Dqi6EnMRDmL4pVdL3JC8tB8Cf2A5D3OL7Ho1GjdNP37t+xahmBGR6ozstTj99L4uLdXX+sp0/We+bUiWtT/N7bAcgbvI8j3q9yv79e1lYqKt4j+yKniOZUCr7pPSdAhhpNT8NPN92GOK+UYEYV0oNi7t836NWU50Hmcg/sLT8AttB7EYa9wCMvAclADKGarVCtVqh3x/QbneVCMjj+L4Z8Ver6vhlYqkc/UN6lwAA3gfcYTsISY9KpawpXTnB5ql+nSaRXbgD0xelUnqXAABazecDy4DeWpmIq5fGyPxUqxUaDV3yJLsWA02Wlv/BdiC7le4EAKDV/H3gR2yHIekURTGdTtfJ++JlNiqVEo1GTdfxyrT+gKXlH7UdxDSykPr+DHC/7SAknXzf2ygoVKmorn+WlUpFTjttkT17FtT5y7Tux/Q9qZb+GQCAVvOVwIdthyHpFwQha2sdlffNkGKxQKNR0yU9kqRvZ2n5I7aDmFY2EgCAVvO9wOtshyHZMBgMabe7ztw0J5MbXSutGxslYf+DpeXX2w4iCWk+BrjVTwDXApfYDkTSr1wuUS6X6PUGdDo6Opgmo539OssvM3Anpq/JhOzMAAC0mucDnwEushyJZEgcQ6/Xo9PpEUUZel8yxvOgVqtSr+s4n8zEYeB5LC3fazuQpGQrAQBoNS8C/gG4wG4gkjVxHNNu68SAi8rlEgsLqtUvM3MP8HyWlg/bDiRJ2UsAAFrNizFJwHm2Q5HsCYKQ1dUOQaCNgraNroXWBj+Zofswnf/XbQeStGwmAACt5qWYJOAc26FINvV6fdrtrpYFLNB0v8zJA5jOP5NVZ7ObAAC0mk8CPoGWA2RGoihmdbXDYDCwHUqu7N27oFG/zNo9wItZWv6a7UBmJdsLZuaLuwp4t+1QJJt836PRqNoOI3dUvldm7N3AVVnu/CHrMwCbtZovxnypmg2QRAVByKOPrtgOI1f27dtDsahqfpK4e4AfZmn5E7YDmYf8pNHmC9VsgIiInMxo1J+Lzh/yNAOwmZkN+H1UL0ASoBmA+dMMgCToMPCjeer4R/IzA7CZ+aIvBb4d+Bigeq8iIvkRAh/F9AGX5rHzh93MANx040XAuZjjdfuB9J/Bucfbx2cKz+awdwN99tsOR9JFMwDzpxkA2ZUK3+Si6H/x/Oh/cX58zHY4CYiBRzDHFR/g4KHDk/yfx0sAbrrxW4BXA68ky8V1YuBODz7nw+0+6GSXjEEJwPwpAZCxVYDLI7gmgovjLAxZT+U+4CPABzh46JM7/eZTJwA33Xgj8E7g2UlFlxohcK9nEoE7PPiGZxIEkS2UAMyfEgDZlgecE8OlMVwWwflxXhe7Pwv8DAcPHdruN5w8AbjpxgrwLuAHZhZa2nSAO9aTgTs8WM12GinjUwIwf0oA5AR71jv8S2O4JIK67YCc8kfAj3Hw0OMuMXl8AnDTjWcCHwBumEtoafXQeiJwhw+HPVBZ+NxSAjB/SgByrgRcFMOlken0z9T07A7+CXg1Bw89vPl/PDEBuOnGvZhpg6fMNbS0GwJ3e8dnCB7S7ECeKAGYPyUAOXTWaJQfwYUxFG0HlDpfAQ5y8NBGY3U8AbjpxgLmSNy3WgktS1bXZwdu9+BO3ywfSGYpAZg/JQA50MBM51+2Pq2/aDugTPg74OUcPBTCiTnUL6DOPxmLMTwjhmcAcQgPbFouuNdT1QERka0KwAWbpvXPzvyOfRu+FdPX/2cYzQDcdONZwB2YnEtmqQ/c5R+fITiqJzztNAMwf5oByIgDm6b1nxhD2XZAudAGLuXgoQdHMwC/hDr/+agAT47gyev//ah3/GTB133o2QxORGSGqpjp/NGO/dO0ec+CBqbP/zEv/uwNNeCb6OCEfRFw3/pSwe0e3K/aA2mgGYD50wxASvjAuZvO5J+b2zP5rukAB4rAi1Dn7wYfswZ2QQgvBLqYTYSjGYJjWi4QEcedtuVMftV2QHISdeBFReAVtiORbdSAp0bw1PX/PrJpM+Fdnjl+KCJiUxmzfj/avHdA05Yp8YoiOvOfHmfE5tezI3OSYHPtgQe1XCAic+BhduiPNu9dEJsd/JI2TylibvWTtClgLra4OIQXA2tsWi7wzX+LiCRhAdPZj87ka8t4FpyjBCArFoCnR/B0TO2Bh9aPGd7hwz0qVSwiEyhiqu2NpvXP0vRiBp1TRFs0ssfDvLBnxfDcyOwVuGvTcsERbSYUkS3O3DStf1Fs6u1LllVVTTkPSsDlMVy+XoLw2KbaA3f65rSBiORLnRPP5O/RKD9vlADk0d4YronhGsxywf2juwt8U4cgsh2giCTOB86Pj6/ln6NSu3mnBCDvPOC82Px6QWRKFd/pE341wLuzgL+iR0QktfZvOpN/cWQqkYqsU+suJ6pAePmA1dOPwg3gHytSuqdC8Z4qxfsreAMNGUScVcF09KNOf7+m9WV7SgDkRHFM59jxsrbR3oD+VQH9q9oQeRQfLFO8p0LpngqFI2XVHhCxycNM5V+2PrV/vkrtyviUAMgJeu0OYbDNmUE/JjinT3BOn95B8Ho+pXvXZwfuqeC3VQ1EZOb2bCm1q0LusktKAGRDOBzSa7fH/v1xNWJwWZfBZeYYQeFoieLhKsV/rFP0C3ielgtEphXHMUEUUnqpB0+KzXE9kQQoARDANDKdlelutAv3D4k+WmHt6Cqe51EqFSmVipTLJd3cJjKBIAgZDIYMhwHD4ZA4hvrnKjSeq8P5khwlAAJAb61NGIRT/Qz/c1X6XzdnCOM4ZjAYMhgMabe7+L5PuWySgVKphO9rdkBkJIpihsPh+jsTEEWPP4vb+Vqf8mcKlJ6nRX5JhhIAIRgO6Xc6U/0Mr+Mx/HiR7YoIRFFErzeg1xsAUCwWKJdL6wmBHkPJn+Ew2EiSgzGT79X39dj3zBreghJomZ5a3pyLt+z637X3NoiC8SsIBUFIEIR0Or2N5QKTEBQpFLRcINkThiGDQbAxtR/Hk6/lh8OI9rsCFt6mpQCZnhKAnOutrRGF0039e1+qMLh79+UDNy8XABQKPqVSaSMh0GZCSaPjz7VZxw/DZEpsdu/sU725QPFZWgqQ6SgByLFgMKDfmfIigMAj/EiJJOsHh2FEGPbp9foAG7MDo02FIq4aTeubzXuzu4Jz9c/77Ht6Dcoz+yMkB9Sa5pTZ9b869c/x39dg2J/t5QGbG1PP8zZmBkqlEoWCRkFiTxhG65v3TMe/m2n93Qh6IZ33DKm/RUsBsntKAHKqu5rA1P/XSwy+Nt+bg+I4pt8f0O+bzYSFQmHT6QItF8hsxXG8afNeQDjlOzSNzhf7VL5apPBkPfOyO0oAcmjYHzDoTjn1H0P0/ipxbK8BBLOxqtsN6XZPXC5Q7QFJyuhM/mhq3xVxDKvv6XPaO6sq/yu7ogQgZ+IopjtlwR8A/yMN+m27nf/JjJYLTO0B74TNhL4/m1ZSsw7zN8vPPIqiTbv1h0SRu5X3hmsB3T8PqH2fmnKZnJ6anOmuQFb7owAAIABJREFUrZ60yMgkvIeKDD6fUEAzFEUnLheMag+YzYQlkupDZpVYyPaS/MxH0/qjqf1xz+S7ov3ZPpUXFPHPtx2JpI0SgBwJBkMG3d7UPyf+y5r1qf/dGNUeADbVHjBLBtPUHvA88H3P6ZFilvi+N3XyFgThxua93Z7Jd0Ucxaz9Xp89v1KxHYqkjBKAvIhjuqsJTP1/skb/0fR1/ludWHtgVKr4+OmCSUsV+75PFKX/c0mD3Yz+xym1m2b9R4b0P1Sk8irte5HxKQHIiV6nM3Wtf+9YgeE/+UB6R0vbMaWKj9ceKBaLJ5wu2InplJQAzMO4CcDm3frBdldcZ8jaUp/yc2t4p2tPioxHCUAORGFIvz1drX8A/qI+9dHBtAgC02mMShWPZgbMcsHjO6ByubRRyVBmq1w++dn3MIw2Nu4NBume1t+NKIxY+69DFv+TqgPJeJQA5EBnZXXqxtD/31X6D+aj89/K1B4Y0u8fL1U8utVwVKq4UimxtmY50JyoVEwCYJZxgo2p/aRK7aZZ7/4B1eUipaY2psrOlABk3KDXIxgMpvoZXs8j+MT2N/3lTRhGdLv9x9UeKBQKVgvD5EGhUKDXGzh3Jt8lqx/ose/6Ol7ddiTiOqWJGRZHMd3VBIal720QDtX5b2dUd0Cd/+yFYUi73VXnfwrhMKLzLi1Hyc6UAGRYd22NeNoz/7eWGdylzl8kTTq39wn+Re+tnJoSgIwKhsPpy/0GEH5YG4pE0mj1z/qgiRI5BSUAGdVN4KY/768XCHsaRYikUdAN6fyhlgJke0oAMqjX7hBOee7Zu7vE8Cv5OkYlkjWdWwaEt+s9lpNTApAx5sx/e7ofEkP0V9XcnaMWyZo4jll9d18HeOSklABkTDeJM/8frxOsaUe7SBYMVwJ6/0PvszyeEoAMGfZ6DKc987/mMfycSomKZEn7UJ94RTN6ciIlABkRxwmd+X9/gyhUQyGSJVEY0Xm3jgTIiZQAZERvdW3qG868u0sMDmuxUCSLOnf0tSFQTqAEIAPC4ZD+tGf+gfiD1Sxe9CciADGs/fF0S4SSLUoAMiCJqX//pirDR7VRSCTLBo8MGXxS77kYSgBSbtDrEQynLPYRQPBJ3QslkgdrHxmoQqAASgBSLY5jemtTnvkH/I82CAda+xfJg7Af0v1TZQCi64BTrd/pEE15A533aIHBvyUUkFjh+x4w76ObMVGkDSNp1b65T+XlBfwzdOQ3z5QApFQURfTbnel/0PtqU98YKPbs3btAuVyy8mcPBkOOHUvg6KnMXRzFdN4zZOHndNlXnmkJIKV6q2vTV/y7rczgfnX+aVWvV611/gDlcol6vWrtz5fpdO8eEHxRszh5pgQghcJhwKDXm/7nfKSSQDRiQ6lUpNGo2Q6DRqNGqaSJxLRq/2nfdghikRKAFOquTn/Vr//pGsGqjgOlke977NnTsB3Ghj17Guv7ECRtBisB/Y9pFjCvlACkzLDXn/7Y38AjOFRIJiCZu8XFBr7vzqvr+z6Li+4kJDKZ9v/sEU8/oSgp5E4rIjuK45juWgJFfz7QIBwq608j2+v+29F+gPQKhxHdP55yUCGppAQgRRI59vdQkcFXtfEnjVxZ99+O9gOkV+cLA6L71S7kjRKAlEjs2N9f16Y+PSDz59q6/3a0HyCd4jim/YeaBcgbJQAp0Vub/tif96UKg4e08S+NXFv33472A6RX74EBwc1aGswT91sUIQwCBt0pd+nEEP2Ne2vHsjNX1/23o/0A6bX23gEoB8gNJQApkMixv0/UCTp6s9PG9XX/7Wg/QDoN2wH9D2iWMC+UADhu2O8TDKZbm/M6HsN/1rps2vi+n4p1/+2Y/QBqYtJm7dN94jXtE8oDvZ0ui2O6qwnUWv/rBlGoFzpt0rLuvx3tB0inKIjo/KFuC8yD9LYuOdDvdqc+9uevFSg9VNF0bMqYdf/0f2flclH7AVKmVCri3+/DimYNsy79LUxGxXFML4Fjf9WbFylXq9SrVeI4ZjgMGAyGDAZDwlB7AlyU1nX/7TQaNYbDgOFQo0oXFQo+5XKJcrlEqVTE89Y7/uUIvl37AbJMCYCj+p3O1Nf0+itFyl+pb/y353kbLzpAGEYMBkOGwyGDQaD6AA7wvHSc95/Unj0Njh5d0TPmANMOFCmVTFtQKGwzEfx5H54XwT59Z1mlBMBBcUJFf6r/vAjR9tN4hYJPrVahVjO3Ah6fHQgIAo3WbFhYqKd63X87vu+zsFBndbVtO5RcKhaLlMvFjVH+WELgUz58p2YBskoJgIN6nc7UI6XCo0XKt9V3/o2blErF9elnswQxSgYGgyHRlLMRsrNyuUS1WrYdxsxUq2X6/QGDKU+1yM58fzStbzr9jWn9SX1hfRbgDM0CZJESAMdEUcSg053651T/eQ9M8c56nkelUqZSMR1SGIYbycBwqOWCpHmex+LiZAlbGi0u1rUUMAOe51EqFTc6/UIhods+Y+CTPrxeswBZpATAMf12e/rR/5ESpTuS3URWKBSo1QrUahXiGIbD4caSQRCocZjWwkItk1P/W5mlgBqrqwnca5FzxWJhY0q/VCqx20H+jm714RsRnK2kLWuUADgkCkP605b8ZX30P0Oex8ZmwkajZmYtNmYHhkSRGopJlEpFqtWK7TDmplqt0OsNdCpgQr7vbWzcK5eL80sYY+CTBfhefV9ZowTAIb12B6Yc/RcfLFM6PN9z177vU62WN9avgyDcOGqoRv7UzNR/9nb972RxscGjj2opYCfHp/VLFIsJTevvxtc8uNeD8/V9ZYkSAEdEYcigm8Da/02zHf2Po1gsUCwWqNe31h4ICKcsbJQ1jUZt+2NYGVYo+DQaNdbWtBSwWaFQOGG3/q43783C3xfgB5TQZ4kSAEf01qY/HlW8r0LxPremkk9We2BUd2AwGOZ6BFgqFTeOYOZRrVah38/3UsDx98Os4zudDH7dM78uzu87mzVKABwQBgGDXgJr/w6M/ndSKPgUCpWNNe9Rhbi8LRfkZdf/ThYX6zz66GquEsHRtP7o2G2q/H0BfiQ/72nWpezpy6YkRv+lw1WKD6bvDPmoERwtF4yWCobDbJcqrteryR3VSrFCwSwVtdvTL3+5qlDw1zfvTXkm3wX3emY/wJPyk7BlmRIAy8LhkGG/P/XPmfXO/3nIS+2BYlEX5GxWr1fp94eZqT45szP5rvhkAS4PIMV5jBhKACzrJjH6v6NG4UgpgWjcsrn2AHDCRUZprj2gqf/HM0sBK7bD2LXRmfyJSu2m1Tc8UxvgyuzO0OVFxp9UtwWDIcFgMN0PibMx+h/H8VLFNaIoXt9MaJYM0lKquNGo2T3O5ahisUCjUUvNUoAptTtayy/h+zkbDn/ShysizQKknBIAi3pra1P/jPJtdQqP5u9r9P0TlwtGtQfMpsLhtOUUZmJ0NFJOziwFDJyc3fE8KJVKG1P7uU/ijnjmnoCr05F4y8nlr+dwxLA/IBhOeSlK5Jkb/2Sj9gDgbO2BPBb8mdSoQJALnD6T74JP+XBVBDnPhdJMCYAlvXYCo/+v1PFX9BVutbX2gClVbLf2QL1e1ahxDKNZkk5n+mOxk9p8Jr9cLuXiboapPOrB5324VrMAaaXew4Jhv0847Zn30KN6s0b/4zClio/XHgiC4ITTBbNmjrolezlTltXrNfr94Vxmbjbv1i8W1RxObHl9GUAfXSrpa7MgiXP/lS818Nc0otyNYrG4cRTP1B4INjYUzqL2wOJifXY3tWWQ55nP7LHHVhP/2YWCv7Fxr1zWtP7UVjy42YdnaxYgjZQAzNmw3yec8ryzF3hU/0Wj/ySY2gMlKpXjpYo3X2Q07XJBrVbN/rGwGTBlkqt0p7wd88Qz+Y6X2k2rzxTMMkD2TiJnnlqmOeu3p7/8pPzVOl5HDdksFAo+tVolkdoD5sIb7frfrUajymAwmHhWJldn8l2whtkLcJ1mAdJGb8ccBcPh9Dv/Y6h8fiGZgGRH09QeWDy/jtfWFPNueZ5H/bwKq3efujZA7s/ku+CffHiW6gKkjRKAOUpi9F+6s4Z/TF+bDSerPTC62XDrckHtwjKl/UWYfrtHrhX3eZQDn8H9x5Ot49P65gY9na5wwFEPvuzDUzULkCZFIAI0nzxjYRAkU/P/XzX6d8Wo9kCttrn2QEBIQOPHS/Be2xFmxBvalH5nkSKjTl+b95x0SAlAykQ+cMR2FHmQxOi/eF+FwsPpu/EvD0ZnyBcWaux9cx1vjzqopMQLMaXvGrKwUEv/bXpZdr8Hd+m7SZEjPvCA7SiyLgpDBr3pC5tUNPp33xNjXZIyA8NLugTnTj+DJjP2j1qOSZEHfOA+21FkXb8z/QUnhUdKlO7RjnKn+cDL3Cg7nEXd5x7TJjPX3e7Bg/qSUuI+H/iU7SiyLI4iBt3pEwCN/lPgmgjOcvAWoowIDwwZXKldlc47pC1lKfEpH/iw7SiyrN/tTl1Mxl8tUL5dd8g7rQq8SKP/WeseXCGuaInFaV/04ZhmAVLgwz4HD90FfM52JFkUx3Ei0/+VWxbMWQ1xVzME5WgzF1cjetclXyJYEhRh6gKIyz7HwUN3jb6lX7QaSkYNuj3iHYrF7MTr+ZRv1TWyTjsjhuuVoc1L/6o24b7ZX+IkU/gXH6Yf+8js/CKMzv8fPPRxYNlmNFnU70x/9K/yxQbeUNNpTntpqDvR58mP6T33mO0o5FQGwD9rFsBRy+t9/gkFgH4MeMxOPNkz6PWIprzO1As8Kv+mzX9OuzyGy7Txb96GF/QYXjj90VqZoZsKMGXlc0ncY5i+HticABw89DXgdYB2MiUgsUt/usqinVXAjP7Fiu5zj4Gv5MtZbcwlQeKKEHjdel8PbC0BfPDQJ4A3o7xtKsP+YOorf3XpTwocjOCAOiBbotMC+k/TsUCn/ZMPekVcMATevN7Hb3h8enbw0B8DLwGOziWsDOp3pm+UdOmP4xrACzT6t6133SpxTRswnTW6JEhsOgq8ZL1vP8HJv5mDh5aBa4D3ofxtIsFwSDCYfgJFl/447kWhOfsvVsXliO7BFdthyKmoMJAtMaYPv2a9T3+c7b+Zg4cOc/DQa4Frgb9GhzrGokt/cuDs2FT9EycMrmgTHtCqpbN0SdC8dTF99rUcPPRaDh46vN1v3HmO+eChfwVew0031oFvBZ4HnAucA+xnBtW5ozC8jDh9VxTHUUQYBPiF6c6EVT+/mFBEMgvRS4YQ7pwAxAVPxYHGEMcR2xXLjP1orPep94JVGu/fn3BkkpT4Mz7x+QPbYdjjEfmFwu0z+Mkx8AjmUr8HgM8Af8fBQ2ONRMdfZDY/8APrv2aq/TdXrIZBkMs58MIjJYp3V2yHIdsYXtqlvXDUvHI7iG9dIGhrpmAaxaM+3hjHaaOzugwv7VK6ozaHqGRS3h0+a7etEJ6ez5maQrHYWfy2W59sO46tUjfKzjpd+uOuuBDTvUEFaFzVveEYcUFbllylts09SgAc4ncKlG/XCMZV/WeuES1q57+rosWQ/jPXbIch2yjfXsPvqGSmS5QAOKT85TpE2izjomghpH+NLqFxXf+aVaIFJWlOijzTxokzlAC4IkaX/jisd3CFuDjh9LKnZG7e4mJMT8cCnVW+taGD5Q5RAuCI0uEq/qqmx1wU7QsYPGn6450yH4MndYh0W6CT/NUCpcMqoOEKJQCOKH9Ro39X9a5bmcFhV5kZD3rP0iyAq9TWuUMJgAP8lSKle5QVuyg8fcjgMtXASpvBZV3C/fk8cua60j1V/BWVOXeBEgAHVL6kjNhVveu18S+VPH13LlOb5wYlALaFHuVbtTPWReEZQ4YXa/SfVsNLuoRnaBbAReVb6xBqXc02JQCWle+o4fX0NbhIu8nTr3edvkMXeT2fsqo2Wqeex7KypsKcFJw1YHhhz3YYMqXhE3uET8hxDXqHqe2zTwmARYVHShS/oVv/XKTRf3Z0tRfAScVvlCk8UrIdRq4pAbBIx2HcFJzbJzivP/0P2u6KO5mr4IIewdmaBXCR2kC7lABY4g09yrdp85+Letdr9J81+k7dVL6tjjfUZkBblABYUv5aHW+gB981wQV9gnM0Wsya4LyEZnUkUd7Ao/w1DYRsUQJgiaa+3NTVSDGzNAvgJrWF9igBsECbX9ykHePZFpw9ILhAJztco83Q9igBsEDHX9ykEWL2dQ/qRICL1CbaoQRgzlQAw03DS7uEB1Q1LuvCMwcMn6hZANeoIJod+sTnTCUwHeSpYlyeaKbHQSqJboUSgDmrfFlTXa4ZXNYh3K/74/MiPDBkeInueHCN2sb5UwIwR8V7qvjHdA2mUzzoXad14bzpXb8Kmohzin+sSFHXos+VEoA5qui4i3MGT+4QnabRf96E+4cMLuvYDkO2UBs5X0oA5sTr+pTuVnbrFA9612r0n1f9Z+m7d03p7ipeV93SvOiTnpPy7XWIbEchmw0v7hLt1eg/r8J9AcOLdCLAKdF6WylzoQRgTspf09E/1/SvXrMdglimZ8A9aivnRwnAHPiPFSk8pEpXLgnOGsz+hjhdBui84Lw+4Rmq/+CSwkNl/Me0WXoelADMgS67cI9GfjLSf4aeBdeozZwPJQBzUL5NU1ouifaEOgcuGwaXdogWQtthyCZqM+dDCcCMFR8s6+y/Y/pPX9MZcDnOX38mxBn+sSLFB7VsOmtKAGaspKksp8SViMEV7fn8YZ6yjLQYXNkmLmvThkvUds6eEoBZijzKt2sqyyWDK9vEJTX0cqK4HDO4ck6JoYylfHsNIiXRs6QEYIZKd1d0w5VL/Jj+09XIy8n1n76mFtEhXs+ndHfFdhiZpsd9hrST1S2Dy7pEDW32kpOLFkIGl6o8sEvUhs6Wk7vTCqXimuf7C7bjmIY38CgdVulflwTX9SmW57exKK77+EPl2NMoNIA5fmfBdX3Kt6nTcUXpcJUSldTvz/ALvpO7TJ1MAOp79twNnGU7jqn8qw+B1q+ccUlM/fI555QXFeGwnoGpXBjDvjlOA+8DnhjDXfrenBB4NO7fB89MfR31u20HcDIanszKF/TROuUGTf3LmPSsuEVt6czok52FFU8jCJecGcOl6Z5ClDm6PIYz9Lw44y7PtKmSOCUAs/BvnurAu+SGSIV/ZHwe5pkRN8SYNlUSpwRgFjRl5Y4F4GlqzGVCT4+gYTsI2aA2dSb0qSbtIQ8eVLbqjOtDR7e6itOKwEHtBXDGg55pWyVRSgCSpkzVHSXgOo3+ZZeui8wzJG5Q25o4faJJioEvKEt1xjMi0JFu2a06cLUSSGd8QXurkqYEIEmHtVvVGR7wbDXeMqXnaAOpM1Y81dVImBKAJN2ij9MZF8VwQMMFmdKB2DxL4ga1sYnSp5mUELhVH6czrtXoXxKiZ8kdt/qmrZVEqMdKymEPeraDEABqwBVqtCUhV0TmmRL7emgZIEFKAJLyFX2Uzrg60tE/SU4RbQZ0idraxOiTTMpXlJU64xo11pIwPVPuUFubGCUASXhAu/+dcV4MT9CmLUnYE2LzbIl9K55pc2VqSgCSoCkpd2jDlsyKni13qM1NhD7FJGhKyg1l4Co10jIjV0XmGRP71OYmQgnAtB5VjWpnqIGWWVKC6Y6HPNP2ylSUAExLmag7NEUrs6ZnzB1qe6emBGBaWotygzZpyTxok6k71PZOTZ/gNDrAPcpCnaBjWjIvetbccI9n2mDZNSUA0/iaD2oL7FOhFpknFZpyQ4Rpg2XX9OlN46sa/TtBpVplnlRq2h1qg6eiBGC3AuAOfXxO0JSszJueOTfc4Zu2WHZFPdhu3eHDwHYQwv4YnqhNWTJnT4zNsyd2DdBAbAr65HZLU09uuCYCfRUybx6aBXCF2uJdUwKwGzHwVX101vnAM9QIiyXPiNSCuuCrvmmTZWJ6fHfjXg/atoMQnhTBou0gJLcWMc+g2NXGtMkyMSUAu6ECFG7QFKzYpmfQDWqTd0Wf2m5ozcm+BeAyzfuJZZfF5lkUu9Qm74oSgEkd8eCbetisu0Lrr+IAH9UEcME3PdM2y0TUhE5KF1C4QbeyiSv0LLpBbfPElABMSrv/7VsALtT0vzjiQi0DOEFt88T0iU2iC9ynLNO6K3X2XxziYZ5Jses+z7TRMjYlAJO4S+dNnfBUNbbiGD2T9sWYNlrGpk9rEndq2GndIpr+F/dcGKsmhQvURk9ECcAkvq6Hy7orNP0vDvLQaQAXqI2eiBKAca3o+J8TtONaXKVn075veqatlrEoARiXppbsWwQuSNH0f4pClQRcoGUAJ6itHpsSgHFpask+7f4Xl+k0gBvUVo9NCcC4lFXap53W4jo9o/aprR6bEoBxHPFgVQ+VVYtxuqb/JZ8uiM2zKvasqizwuJQAjENTSvZdGWv6X9znYZ5VsUtt9liUAIxDU0r2aWpV0kLPqn1qs8eiBGAnqi5ln6b/JU20DGCfqraORT3bTh7woGc7iJx7qqb/JUU8zDMr9vQwbbeckhKAnWgqyT5NqUra6Jm1T233jpQA7OTr+ois2hPD+RpNScqcH5tnV+xR270jfUKnEgB3K4u0Srv/JY10GsC+uz3Thsu2lACcyr16gKzTVKqklZ5duwJMGy7bUgJwKnfq47FqUdP/kmLn6zSAdWrDT0mfzqloE4ldl2v6X1LMAy5TAmCV2vBTUgKwHR0jse9SNZ6SckoA7NIx7lNSArCdwz5oCc8eH7hEX4Ck3CW6wdKqCNOWy0npk9mOaknbdW4MNdtBiEypBpynWQCr1JZvSwnAdrR2ZNdlGv1LRmgpyy615dtSAnAyXXSdpG1aO5WsUDJr1xHPtOnyOEoATuY+TxdJ2FTDLAGIZMG5MVRtB5FjMaZNl8dRAnAyeljsulQbpyRDtKHVPrXpJ6UE4GTuS/HHkoXnXNP/kjVZeKbT3LakuU2fIX0qJ5PWbHF/DD8UwJNTPtrQpinJmrQ/00+OTNuyP6V/j7S26TOmBGCrRzzo2A5iQh5wXQQ/HsCFMbwkSu83e5bKp0oG7Y3hzJQ+1wVMm3JhbNqY61K4RNfBtO1ygrR2E7OTtkxxbwxvCuAVIZTX/7cDsXlJ0yjtIyWR7aT12b4uMm0KmDbmFaFpc/am7O+TtrZ9DpQAbJWm26OeEcG/D+CSk7yIzTCdhXR0ZEqyKo3Pdg3Tlmx1SWzanmek6O+UprZ9TpQAbJWGLHEBeEMIrw63P15UB15wkhfXZWXMNKNIFl0YQ9F2EBM61UCiimmD3hCaNsl1aWjb50wJwGYB8KDjD8mVEfzEEJ4yRuZ9fZSuTTtPjM16o0gWlYCLUvQ+jruU+JT1NulKx2cDHvRMGy8blABs9g0PXB0014DvCuH1oRndj2O0eSct0jhFKjKJS1P0jL8kGj8hr2Papu9yeOkxxLTxskEJwGaurhFdHpsM+2m7aDyuiNIz6sjCWWmRU0nLM35xvLvjxE9bnw243NG/p6ttvCVKADZzbY2oArwqhO8LYHGKn/PS0P1jO/vidC1XiOzGmTHscfw59zBtxm4tYtqsV4WmDXOJa228ZUoANnMpO7xofZftNQlMGZ4Tw9Mdn3pMy8hIZFquP+vPjEw9jmlds35KyaUZSJfaeAcoARhpA4858HD4wAtD+MEATkvwxWlFZhOSq1xvFEWS4nI9gDLwogQ3Qp0Wm7bshaEbvc1jnmnrBXDjK3HDvQ58FHti+IEAmjOotLUnhhsdnQUoABc7GptI0i5xuFLn82ZwpM/DtGk/ELix/OFCW+8IfRIjtteGnrxeyneW02U3hm6W2T03Pl7FUCTraiQzxZ60vTHcMMNE/KL1UsJPsvx3t93WO0QJwIittaEC8LIQvmeC4327VcYsBbjmAgcbQ5FZcvGZf3E0+0JFdeB7A7PJ0FbND+0D2KAEACAG7rfwUJwew48E8Ow5dspXR3C2Y42Pi42hyCy59syfH8NVc2yHnhPBD1u6XfB+z7T5ogQAgCMe9Of8Zz49grcEZof+PHmYyzxcSoLPd3BWQmSWzneoB/KBl1toE86NTRu4m/om0+hj2nxRAgDMd02ojKmf/ZrQ3rr3+TFc60inuy9ORx1xkSSd5tC119dH8x+IjFQw1QNfFc73lJL2AQBKAIx5rQmdHcOPOXKDViuEhu0gcG8qVGReXHj2F4FvcaD++TUR/LsAnjCnz0T7AAAlAMY8ssHrI7Pef8CBlx7MTuRvdeDFd6ERFLHBhWf/pQ5V6zszhh8N4FlzGCBpBgBQAmBuh3p4hg9DDXNd5stD964CvToyN/DZ5NJaqMg82X72L53zxr9xlIBXhvC6U1x1noSHdTMgKAGAb3owq3fg7PVNLuNc3WvLKy0exykzvyk/EdecE9sbFBQxm4Fd9dTILJfOqn2IMG1/zikBeGhGD8HT14+5JFnOdxYOxPBcSwnKebGeQMmvAvY23z0vdP/yrf3rx6SfOqP2aVZtf4qo+U16+t/HrKu9Zs67WqfxfEuNgQtroCI22XgHTreY9E+qjFkOePEM7hKY5dJvSigBeDjBn9UAvj8wRS7SpIjZozBvOv8veWdjH8ArHNyPtJPnRvDGINlqqUm2/SmlBCCpaaBz1o/42d5Ut1uXxbObajsZD/uboERsu2DOSfBVEVyS0vfukvU2NqlKploCyHkCMCSZK4CvXl/v35vSF2vkZdH8jgQdiM0JCZE8W8AUw5qHCmZ5Ms1Oi01b+/QEEqfHPNMH5Fi+E4CHp6wJ7QPfFsJ3pnBK7WQW4/kVBdH6v4gxr3ehFZrCP2lXwuyxeumU+wJicr8PQAnAbjUw91sfzNg69rzKgioBEDHm8S6cE8N1GWurnhOZPVfTVDRVApBju/3yR5dYXJTBTszH1AaY9Xuh9X8RY9bvgsd83mkbnri+L+DcXX6GSgBybDdf/jMjeHMAezLcgZ0bz/aK4hrulEQWse0J8WwvBnt2tPsAuNiLAAAI4klEQVQOMg32xqZNfuYu2iwlADn20AS/t4A5PvMdGVnv38mLQnNeeBbOj7M5GhHZDR9TFGsWTo/Nu5x1RUzb/IoJK5tO0gdkUH4TgD5wbMxeqIZZa8raGtqplDAv1Cw66nkffRJx3Sz2AXiYdzgtBcmScN36voBxTxgd80xfkFP5TQDGnfoZlaPM4nr/Ti6c0VKA1v9FTjSLoljPjsw7nDcXrbfZ41Y3zfEygBKAU7lg/XrKPK9XJ70UMMvpTpG0SnpZLC9T/9s5sN52jzOzogQgh3b60p8amWN+SZaeTKMS8OoElwIOzHjDk0ga1UiuIJCHeWfzNPV/MnVMG77TlcdKAHLoVGUgnxfBa3Oy2W8cF8TJ3W+g639FTi6pd+M5kepsjBSB7wpNm76dHJcEzm8CcLKsrwC8KjQVs/L7TJzct4TJLIWcqYZJ5KTOTOBnHJhjNc+08DBt+qu2OSGgGYCc6QKrW/63KvB9AVyjHeonldSpgCQaOZEsmnYGII+7/idxTWTa+OqW/30V0yfkUD4TgK0Z3+iCibTekjUvSSwFaAlA5OSmfTc09b+zS9bb+tO2fE45nQVQAnDu+m5RTU2P50VTLAWUGP9ojkjenB5PVsRmswM53/U/iTPX2/zN1RGVAOTIaNPHFRH8UGCu5JTxFNn9qYAzVAFQZFsFdpdcj3b9a9Py+BYwbf8V6zOaOd0ImM8E4GEPbojg9Vov25XzY/P5TUqzLCKntptlgBsiFdfajRKmD7ghyu0MQD5zxusjuFKb/abyLSF8zYMjE7w4Wv8XObVJk+QztOt/Kh7wrSF8OZ9j4Xz+rdX5T68IvGbCizc0AyByak+Y4PcWMO9gPodxycppn5DPBECScU5szteOa5LGTSSPJpkla4XmHRTZJSUAMp3nRHDpGI1QFXNvt4hs77QxS2VfmmB1TsktJQAyHQ/4zjFOUmj6X2RnHju/KwuYdy6f+9YkQUoAZHrjNEhKAETGc6plgHETbpExKAGQZOw0JakTACLjOVWyPO6Sm8gYlABIck61KUkJgMh4tntXJt10K7IDJQCSnALmGuWTbWLSEoDIeE6WAJQx79ZuSwWLnIQSAEnW6TG8fMsopbH+S0R2tgDUt/xvLw/NuyWSICUAkrxnRPC0TfsB8jr6z+lfWxKweRbgaZF5p0QSpgRAZuOVIexbb8S0/i8ymVHSvC8275LIDCgBkNmoYNYsfZQAiEzqrNi8O68NzbskMgNKAGR2zlu/qCSvSwAiu3Xm+rtznt4dmR1dIyGz9dwItHwpMplzY13xKzOnBEBmy0NHl0QmpXdG5kBLACIiIjmkBEBERCSHlACIiIjkkBIAERGRHFICICIikkNKAERERHJICYCIiEgOKQEQERHJISUAIiIiOaQEQEREJIeUAIiIiOSQEgAREZEcUgIgIiKSQ0oAREREckgJgIiISA4pARAREckhJQAiIiI5pARAREQkh5QAiIiI5JASABERkRxSAiAiIpJDSgBERERySAmAiIhIDikBEBERySElACIiIjmkBEBERCSHlACIiIjkkBIAERGRHFICICIikkNKAERERHJICYCIiEgOKQEQERHJISUAIiIiOaQEQEREJIeUAIiIiOSQEgAREZEcUgIgIiKSQ0oAREREckgJgIiISA4pARAREckhJQAiIiI5pARAREQkh5QAiIiI5JASABERkRxSAiAiIpJDSgBERERySAmAiIhIDikBEBERySElACIiIjmkBEBERCSHlACIiIjkkBIAERGRHFICICIikkNKAERERHJICYCIiEgOKQEQERHJISUAIiIiOaQEQEREJIeUAIiIiOSQEgAREZEcUgIgIiKSQ0oAREREckgJgIiISA4pARAREckhJQAiIiI5pARAREQkh5QAiIiI5JASABERkRxSAiAyK7HtAEREtqcEQEREJIeUAIiIiOSQEgAREZEcUgIgIiKSQ0oAREREckgJgIiISA4pARAREckhJQAiIiI5pARAREQkh5QAiIiI5JASABERkRxSAiAiIpJDSgBERERySAmAiIhIDikBEBERySElACIiIjmkBEBERCSHlACIiIjkkBIAERGRHFICICIikkNKAERERHJICYCIiEgOKQEQERHJISUAIiIiOaQEQEREJIeUAIiIiOSQEgAREZEcUgIgIiKSQ0oAREREckgJgIiISA4pARAREckhJQAiIiI5pARAREQkh5QAiIiI5JASABERkRxSAiAiIpJDSgBERERySAmAiIhIDikBEBERySElACIiIjmkBEBERCSHlACIiIjkkBIAERGRHFICICIikkNKAERERHJICYCIiEgOKQEQERHJISUAIiIiOaQEQEREJIeUAIiIiOSQEgAREZEcUgIgIiKSQ0oAREREckgJgIiISA65mgBEtgMQERFJiJN9mqsJwDdtByAiIpIQJ/s0VxOA+20HICIikhAn+zQlACIiIrPlZJ/magJwl+0AREREEuJkn+ZqArCEo5smREREJhBh+jTnuJkAHDz0MHCT7TBERESmdNN6n+YcNxMA48O2AxAREZmSs32ZywnAnwId20GIiIjsUgfTlznJ3QTg4KFvAL9lOwwREZFd+q31vsxJ7iYAxjuBI7aDEBERmdARTB/mLLcTgIOHVoC32g5DRERkQm9d78Oc5XYCAHDw0J8Bv247DBERkTH9+nrf5TT3EwDjZ4GP2Q5CRERkBx/D9FnOS0cCcPBQBLwe+JDtUERERLbxIeD1632W89KRAAAcPNQGXg28w3YoIiIiW7wDePV6X5UKRdsBTOTgoRj4eW668RbgN4DzLEckIiL5dh/w0xw89Fe2A5lUemYANjMf9GXA24CjlqMREZH8OYrpgy5LY+cP4MVxbDuG6dx04x7gO9Z/vRio2Q1IZN0fFOFez3YU6XZRDD8U2I5CZKQLfAL4IPBB14/57ST9CcBmN91YB54LnA+cvf5rH6BWWObvg4WreNRbsB1Gqh2IV3hl+GXbYUguxcCjwDfWf90L/CMHD2WmRP3/DzKeD8+x5slNAAAAAElFTkSuQmCC"/></defs>
+          </svg>
+          <span>Free</span> Gifts With Your First Order
+        </h3>
+        {%- assign metaobject = 'metaobjectlist0' -%}
+        <div
+          class="variantidGroup"
+          style="display: none;"
+          data-threshold="0"
+        >
+          {% assign testimonialsteps = block.settings[metaobject] %}
+          {% if testimonialsteps %}
+            {% for step in testimonialsteps %}
+              <div class="cw-product-box">
+                {% if step.lock_image != blank %}
+                  <img
+                    src="{{ step.lock_image | img_url: 'master' }}"
+                    height="auto"
+                    width="auto"
+                    loading="lazy"
+                    class="lock_image"
+                  >
+                {%- endif %}
+                <div class="price {% if step.lock_image != blank %}lock_product{% endif %}">
+                  <span>{{ step.gift_price }}</span>
+                </div>
+                <div class="cw-product-image {% if step.lock_image != blank %}lock_product{% endif %}">
+                  <img
+                    src="{{ step.gift_image | img_url: 'master' }}"
+                    height="auto"
+                    width="auto"
+                    loading="lazy"
+                  >
+                </div>
+                <span class="cw-free-text {% if step.lock_image != blank %}lock_product{% endif %}">
+                  {% comment %} <span class="free_text">Free</span> {% endcomment %}
+                  {%- if step.lock_product_text != blank -%}
+                    {{- step.lock_product_text -}}
+                  {%- else -%}
+                    {{- step.gift_name -}}
+                  {%- endif -%}
+                </span>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        {%- for i in (1..10) -%}
+          {%- assign metaobject = 'metaobjectlist' | append: i -%}
+          <div
+            class="variantidGroup"
+            style="display: none;"
+            data-threshold="{{ i }}"
+          >
+            {% assign testimonialsteps = block.settings[metaobject] %}
+            {% if testimonialsteps %}
+              {% for step in testimonialsteps %}
+                <div class="cw-product-box">
+                  {% if step.lock_image != blank %}
+                    <img
+                      src="{{ step.lock_image | img_url: 'master' }}"
+                      height="auto"
+                      width="auto"
+                      loading="lazy"
+                      class="lock_image"
+                    >
+                  {%- endif %}
+                  <div class="price {% if step.lock_image != blank %}lock_product{% endif %}">
+                    <span>{{ step.gift_price }}</span>
+                  </div>
+                  <div class="cw-product-image {% if step.lock_image != blank %}lock_product{% endif %}">
+                    <img
+                      src="{{ step.gift_image | img_url: 'master' }}"
+                      height="auto"
+                      width="auto"
+                      loading="lazy"
+                    >
+                  </div>
+                  <span class="cw-free-text {% if step.lock_image != blank %}lock_product{% endif %}">
+                    {% comment %} <span class="free_text">Free</span> {% endcomment %}
+                    {%- if step.lock_product_text != blank -%}
+                      {{- step.lock_product_text -}}
+                    {%- else -%}
+                      {{- step.gift_name -}}
+                    {%- endif -%}
+                  </span>
+                </div>
+              {% endfor %}
+            {% endif %}
+          </div>
+        {%- endfor -%}
+      </div>
+
+  <div class="pdp-header-line"></div>
+  {%- assign variant = product.selected_or_first_available_variant -%}
+  {%- assign selling_plan = variant.selling_plan_allocations | first -%}
+  {%- assign reg_price = variant.price | money -%}
+  {%- assign compare_price = variant.compare_at_price | money -%}
+
+  {%- assign sub_price = selling_plan.price | money -%}
+  {%- assign price_diff = variant.price | minus: selling_plan.price -%}
+  {%- assign discount_percent = price_diff | times: 100 | divided_by: variant.price | round -%}
+  {%- assign has_discount = false -%}
+  {% if selling_plan.price < variant.price %}
+    {%- assign has_discount = true -%}
+  {% endif %}
+
+  <div class="purchase-options">
+   
+<!-- Subscribe & Save -->
+    <label class="option-card subscription_sub">
+      <input
+        type="radio"
+        name="purchase_type"
+      >
+      <div class="recommended-tag">Save {{ discount_percent }}% Forever</div>
+      <div class="option-header">
+        <div class="left">
+          <div class="option-title">Subscribe & Save</div>
+          <div class="option-subtitle">Cancel Anytime</div>
+        </div>
+        <div class="right">
+          <div class="price-wrapper">
+            {% if has_discount %}
+              <span class="price-strike">{{ reg_price }}/ea</span>
+              <span class="price">{{ sub_price }}/ea</span>
+            {% else %}
+              <span class="price">{{ reg_price }}/ea</span>
+            {% endif %}
+          </div>
+          <div class="price-note">Best Saving Offer</div>
+        </div>
+      </div>
+    </label>
+    {% if variant.selling_plan_allocations.size > 0 %}
+      <div class="frequency-selector">
+        <label for="selling_plan_selector" class="frequency-label">Delivery Frequency</label>
+        <select name="selling_plan" id="selling_plan_selector" class="frequency-dropdown">
+          {% for allocation in variant.selling_plan_allocations %}
+            {% assign plan = allocation.selling_plan %}
+            {% assign alloc_price = allocation.price %}
+            {% assign pct = 0 %}
+            {% if alloc_price and variant.price > 0 %}
+              {% assign diff = variant.price | minus: alloc_price %}
+              {% assign pct = diff | times: 100.0 | divided_by: variant.price | round %}
+            {% endif %}
+
+            <option
+              value="{{ plan.id }}"
+              data-sub-price="{{ alloc_price }}"
+              data-discount-type="percentage"
+              data-discount="{{ pct | times: 0.01 | replace: ',', '.' }}"
+              data-discount-display="{{ pct }}%"
+            >
+              {{ plan.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
+    <div class="option-details 111">
+      <ul class="benefits">
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+            <g clip-path="url(#clip0_37086_465)">
+            <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_37086_465">
+            <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+            </clipPath>
+            </defs>
+          </svg>
+          <span class="highlight">FREE SHIPPING</span> over $49
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+            <g clip-path="url(#clip0_37086_465)">
+            <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_37086_465">
+            <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+            </clipPath>
+            </defs>
+          </svg>
+          <b>No Contract</b>cancel easily
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+            <g clip-path="url(#clip0_37086_465)">
+            <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_37086_465">
+            <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+            </clipPath>
+            </defs>
+          </svg>
+          <span class="highlight">{{ discount_percent }}% OFF</span> on future orders
+        </li>
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">    
+            <g clip-path="url(#clip0_37086_465)">
+            <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_37086_465">
+            <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+            </clipPath>
+            </defs>
+          </svg>
+          <span class="highlight">OUT OF STOCK PROTECTION</span>
+        </li>
+      </ul>
+    </div>
+    <!-- One Time Purchase -->
+    <label class="option-card selected onetime_one">
+      <input
+        type="radio"
+        name="purchase_type"
+          checked
+      >
+      <div class="first-time-tag">First time buyer?</div>
+      <div class="option-header">
+        <div class="left">
+          <div class="option-title">One Time Purchase</div>
+        </div>
+        <div class="right">
+          <div class="price-wrapper">
+            {% comment %}
+              {% if compare_price != blank and variant.compare_at_price > variant.price %}
+                <span class="price-strike">{{ compare_price }}</span>
+              {% endif %}
+            {% endcomment %}
+            <span class="price">{{ reg_price }}</span>
+          </div>
+        </div>
+      </div>
+    </label>
+    {% comment %}
+      <div class="sls-subscribe-info" style="display:none;">
+        <div class="subscribe-offer-grid">
+          <div class="offer-main">
+            <div class="offer-hand-icon">
+              <img
+                src="https://cdn.shopify.com/s/files/1/1652/5029/files/ef5f2348560932a8e4ab199f38ca6cb2199277fe.png?v=1749219546"
+                class="image_undown"
+              >
+            </div>
+            <div>
+              <div class="offer-title">If You Subscribe</div>
+              <div class="offer-price-row">
+                <span class="offer-price">$60.89/ <span class="offer-month">Month</span></span>
+              </div>
+              <div class="offer-save-row">
+                <span class="offer-save-btn">Save $18.00</span>
+                <span class="offer-cross-price">$91.33</span>
+              </div>
+            </div>
+          </div>
+          <div class="offer-features_div">
+            <div class="offer-features">
+              <ul>
+                <li>
+                  <span class="checkmark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                      <g clip-path="url(#clip0_37086_465)">
+                      <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </g>
+                      <defs>
+                      <clipPath id="clip0_37086_465">
+                      <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+                      </clipPath>
+                      </defs>
+                    </svg>
+                  </span>
+                  <span><span class="feature-pink">FREE SHIPPING</span> on first order</span>
+                </li>
+                <li>
+                  <span class="checkmark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                      <g clip-path="url(#clip0_37086_465)">
+                      <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </g>
+                      <defs>
+                      <clipPath id="clip0_37086_465">
+                      <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+                      </clipPath>
+                      </defs>
+                    </svg>
+                  </span>
+                  <span>20% OFF <span class="feature-pink">FOR LIFE</span></span>
+                </li>
+              </ul>
+            </div>
+            <div class="offer-features">
+              <ul>
+                <li>
+                  <span class="checkmark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                      <g clip-path="url(#clip0_37086_465)">
+                      <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </g>
+                      <defs>
+                      <clipPath id="clip0_37086_465">
+                      <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+                      </clipPath>
+                      </defs>
+                    </svg>
+                  </span>
+                  <span><span class="feature-pink">FREE</span> Gifts &amp; Store Discounts</span>
+                </li>
+                <li>
+                  <span class="checkmark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                      <g clip-path="url(#clip0_37086_465)">
+                      <path d="M7.52344 9.08618L9.02344 10.5862L12.0234 7.58618M17.2734 9.08618C17.2734 13.2283 13.9156 16.5862 9.77344 16.5862C5.6313 16.5862 2.27344 13.2283 2.27344 9.08618C2.27344 4.94405 5.6313 1.58618 9.77344 1.58618C13.9156 1.58618 17.2734 4.94405 17.2734 9.08618Z" stroke="#2EA793" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </g>
+                      <defs>
+                      <clipPath id="clip0_37086_465">
+                      <rect width="19.5235" height="19.5235" fill="white" transform="translate(0.773438 0.0861816)"/>
+                      </clipPath>
+                      </defs>
+                    </svg>
+                  </span>
+                  <span>No contract <span class="feature-pink">CANCEL EASILY</span></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endcomment %}
+      
+  </div>
+
+  <form id="bbv2-form" class="bbv2__cta" method="post" action="/cart/add">
+    <button class="button-sold-out_v2" type="button" id="bbv2-add-bundle" disabled>
+      <div class="checkout-btns">
+        <div class="cta-price-holder" id="bbv2-cta-text">{{ block.settings.cta_disabled_text }}</div>
+      </div>
+    </button>
+  </form>
+
+  <script>
+    (function () {
+      if (window.__bbv2Init) return;
+      window.__bbv2Init = true;
+
+      const root = document.currentScript.closest('section.bbv2');
+      const list = root.querySelector('#bbv2-list');
+      const addBundleBtn = root.querySelector('#bbv2-add-bundle');
+      const ctaText = root.querySelector('#bbv2-cta-text');
+      const meter = root.querySelector('#bbv2-meter');
+      const filledLine = root.querySelector('.quantity-meter-line.filled');
+      const scrollHint = root.querySelector('.scroll-for-more-w');
+      const form = root.querySelector('#bbv2-form');
+
+      const maxTotal = parseInt(root.dataset.maxTotal || '10', 10);
+      const openDrawer = root.dataset.openDrawer === 'true';
+
+      // Build tier data (sorted by threshold)
+      const tiers = Array.from(meter.querySelectorAll('.quantity-meter-item'))
+        .map((el) => ({ el, threshold: parseInt(el.dataset.threshold, 10) }))
+        .sort((a, b) => a.threshold - b.threshold);
+
+      // All gift groups (one per threshold)
+      const giftGroups = Array.from(root.querySelectorAll('.variantidGroup'));
+
+      // Cart state
+      const state = {
+        total: 0,
+        lines: new Map(), // key: variantId -> {variantId, qty, title}
+      };
+
+      // ---------- Helpers ----------
+      function ensureGiftInput() {
+        // be tolerant if #bbv2-form isn't present
+        const container = form || root;
+        let input = container.querySelector('#varient-gift');
+        if (!input) {
+          input = document.createElement('input');
+          input.type = 'hidden';
+          input.id = 'varient-gift';
+          input.name = 'properties[varient_gift]';
+          input.value = '';
+          container.appendChild(input);
+        }
+        return input;
+      }
+
+      // OPTIONAL: keep a human-readable summary of selected plans (debug/analytics)
+      function ensurePlansSummaryInput() {
+        const container = form || root;
+        let input = container.querySelector('#bbv2-selling-plans');
+        if (!input) {
+          input = document.createElement('input');
+          input.type = 'hidden';
+          input.id = 'bbv2-selling-plans';
+          input.name = 'properties[bbv2_selling_plans]';
+          input.value = '';
+          container.appendChild(input);
+        }
+        return input;
+      }
+
+      // Fetch the selected selling plan (if any) for a given card
+      function getSellingPlanForCard(card) {
+        const select = card.querySelector('.frequency-selector_product select[name="selling_plan"]');
+        if (!select) return null;
+        const val = (select.value || '').trim();
+        if (!val) return null; // Onetime
+        const text = select.options[select.selectedIndex]?.text?.trim() || '';
+        return { id: val, name: text };
+      }
+
+      // Highest tier threshold that is <= total; if none, default to 1 (as requested)
+      function getActiveThreshold() {
+        let active = 0;
+        for (const t of tiers) {
+          if (state.total >= t.threshold) active = t.threshold;
+        }
+        // Default visible group on load = 1
+        //if (active === 0) active = 1;
+        return active;
+      }
+
+      // Show only the matching group, toggle .active class
+      function updateGiftVisibility() {
+        const active = getActiveThreshold();
+        let anyShown = false;
+
+        giftGroups.forEach((group) => {
+          const th = parseInt(group.dataset.threshold, 10);
+          const isActive = th === active;
+          group.style.display = isActive ? 'Flex' : 'none';
+          group.classList.toggle('active', isActive);
+          if (isActive) anyShown = true;
+        });
+
+        console.log('[BBv2] Active threshold:', active, anyShown ? '(group shown)' : '(no group for this threshold)');
+      }
+
+      // Build "varient_gift" list from the ACTIVE group's freebies (excluding .lock_product)
+      function updateGiftListInput() {
+        const input = ensureGiftInput();
+        const activeGroups = root.querySelectorAll('.variantidGroup.active');
+
+        const texts = [];
+        activeGroups.forEach((group) => {
+          group.querySelectorAll('.cw-product-box .cw-free-text:not(.lock_product)').forEach((el) => {
+            const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+            if (t) texts.push(t);
+          });
+        });
+
+        // Optional de-dup
+        const unique = Array.from(new Set(texts));
+
+        input.value = unique.join(', ');
+        console.log('[BBv2] properties[varient_gift]:', input.value);
+      }
+
+      // Scroll hint visibility
+      function updateScrollHintVisibility() {
+        if (!scrollHint) return;
+        const canScroll = list.scrollHeight > list.clientHeight + 2;
+        scrollHint.style.display = canScroll ? '' : 'none';
+      }
+      updateScrollHintVisibility();
+
+      let hintHidden = false;
+      list.addEventListener('scroll', () => {
+        if (!scrollHint || hintHidden) return;
+        if (list.scrollTop > 8) {
+          scrollHint.style.display = 'none';
+          hintHidden = true;
+        }
+      });
+      window.addEventListener('load', updateScrollHintVisibility);
+
+      // Meter fill (unchanged)
+      function updateMeter() {
+        let activeIdx = -1;
+        tiers.forEach((t, i) => {
+          const isActive = state.total >= t.threshold;
+          t.el.classList.toggle('active', isActive);
+          if (isActive) activeIdx = i;
+        });
+
+        const pct = tiers.length > 1 && activeIdx >= 0 ? (activeIdx / (tiers.length - 1)) * 93 : 0;
+
+        filledLine.style.width = pct + '%';
+      }
+
+      // Controls + CTA update
+      function updateControls() {
+        const atCap = state.total >= maxTotal;
+
+        list.querySelectorAll('.flavor_card-item').forEach((card) => {
+          const variantId = card.dataset.variantId;
+          const qty = state.lines.get(variantId)?.qty || 0;
+
+          const addBtn = card.querySelector('[data-action="show-qty"]');
+          const qtyBox = card.querySelector('.flavor2_quantity-container');
+          const plusBtn = card.querySelector('[data-action="inc"]');
+
+          if (qty > 0) {
+            addBtn.hidden = true;
+            qtyBox.hidden = false;
+          } else {
+            addBtn.hidden = false;
+            qtyBox.hidden = true;
+          }
+
+          addBtn.disabled = atCap && qty === 0;
+          if (plusBtn) plusBtn.disabled = atCap && qty === 0;
+
+          const qtyDisp = card.querySelector('[data-qty]');
+          if (qtyDisp) qtyDisp.textContent = qty;
+        });
+
+        if (state.total > 0) {
+          addBundleBtn.disabled = false;
+          addBundleBtn.classList.add('enabled');
+          ctaText.textContent = '{{ block.settings.cta_enabled_text | escape }}'.replace('{QTY}', state.total);
+        } else {
+          addBundleBtn.disabled = true;
+          addBundleBtn.classList.remove('enabled');
+          ctaText.textContent = '{{ block.settings.cta_disabled_text | escape }}';
+        }
+
+        updateMeter();
+        updateGiftVisibility(); // ensure correct group visible + .active class
+        updateGiftListInput(); // update hidden line-item property
+      }
+
+      // Change qty for a variant
+      function changeQty(variantId, title, delta) {
+        const current = state.lines.get(variantId) || { variantId, qty: 0, title };
+        let newQty = current.qty + delta;
+
+        const globalRoom = maxTotal - state.total;
+        if (delta > 0 && globalRoom <= 0) return;
+
+        if (newQty < 0) newQty = 0;
+
+        if (newQty === 0) {
+          state.total -= current.qty;
+          state.lines.delete(variantId);
+        } else {
+          if (delta > 0 && state.total + 1 > maxTotal) return;
+          state.total += delta;
+          current.qty = newQty;
+          state.lines.set(variantId, current);
+        }
+        updateControls();
+      }
+
+      // Events: add/dec/inc
+      list.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        const card = e.target.closest('.flavor_card-item');
+        if (!card) return;
+
+        const variantId = card.dataset.variantId;
+        const title = card.dataset.title;
+
+        if (btn.dataset.action === 'show-qty') changeQty(variantId, title, +1);
+        if (btn.dataset.action === 'inc') changeQty(variantId, title, +1);
+        if (btn.dataset.action === 'dec') changeQty(variantId, title, -1);
+      });
+
+      // Initial paint — force default threshold=1 visible & gift list populated
+      updateControls();
+
+      // Add bundle to cart — UPDATED to include per-item selling_plan when selected
+      // --- SAFE RESOLVERS (no ReferenceError even if events.js isn't loaded)
+      const TE = (() => {
+        if (typeof ThemeEvents !== 'undefined') return ThemeEvents;
+        if (typeof window !== 'undefined' && window.ThemeEvents) return window.ThemeEvents;
+        // minimal fallback strings used in this file
+        console.warn('[events] ThemeEvents not found, using fallback strings');
+        return {
+          cartUpdate: 'cart:update',
+          cartReload: 'cart:reload',
+          cartCount: 'cart:count:update',
+          cartError: 'cart:error',
+          cartDrawerRender: 'cart:drawer:render',
+          cartMainRender: 'cart:main:render',
+          quantitySelectorUpdate: 'quantity-selector:update',
+        };
+      })();
+      const CartUpdateEventCtor =
+        typeof CartUpdateEvent !== 'undefined'
+          ? CartUpdateEvent
+          : typeof window !== 'undefined' && window.CartUpdateEvent
+          ? window.CartUpdateEvent
+          : null;
+      const CartCountEventCtor =
+        typeof CartCountEvent !== 'undefined'
+          ? CartCountEvent
+          : typeof window !== 'undefined' && window.CartCountEvent
+          ? window.CartCountEvent
+          : null;
+
+      // --- your existing add-to-cart logic (unchanged except uses TE + *Ctor vars)
+      addBundleBtn.addEventListener('click', async () => {
+        if (state.total < 1) return;
+
+        // determine whether to open drawer from data attribute (default true)
+        const openDrawer = (() => {
+          const host = document.querySelector('.bbv2,[data-open-drawer]');
+          if (!host) return true;
+          const v = host.getAttribute('data-open-drawer');
+          return v === '' || v === 'true';
+        })();
+
+        const giftVal = (ensureGiftInput().value || '').trim();
+
+        const plansSummary = [];
+        const itemsRaw = Array.from(state.lines.values()).map((l) => {
+          const card = list.querySelector(`.flavor_card-item[data-variant-id="${l.variantId}"]`);
+          const plan = card ? getSellingPlanForCard(card) : null;
+
+          const item = {
+            id: Number(l.variantId),
+            quantity: Number(l.qty) || 0,
+          };
+
+          const props = {};
+          if (giftVal) props['varient_gift'] = String(giftVal);
+
+          if (plan && plan.id) {
+            const planId = Number(plan.id);
+            if (Number.isFinite(planId) && planId > 0) {
+              item.selling_plan = planId;
+              props['Purchase'] = 'Subscription';
+              if (plan.name) {
+                props['Delivery Frequency'] = String(plan.name);
+                plansSummary.push(`${l.title}: ${plan.name}`);
+              } else {
+                plansSummary.push(`${l.title}: plan ${planId}`);
+              }
+            } else {
+              props['Purchase'] = 'One-time';
+              plansSummary.push(`${l.title}: Onetime`);
+            }
+          } else {
+            props['Purchase'] = 'One-time';
+            plansSummary.push(`${l.title}: Onetime`);
+          }
+
+          if (Object.keys(props).length) item.properties = props;
+          return item;
+        });
+
+        const items = itemsRaw
+          .filter((i) => Number.isFinite(i.id) && i.id > 0 && Number.isFinite(i.quantity) && i.quantity > 0)
+          .map((i) => {
+            if ('selling_plan' in i && (!Number.isFinite(i.selling_plan) || i.selling_plan <= 0)) {
+              delete i.selling_plan;
+            }
+            return i;
+          });
+
+        if (!items.length) {
+          console.warn('[bundle] No valid items to add:', itemsRaw);
+          return;
+        }
+
+        try {
+          try {
+            const plansInput = ensurePlansSummaryInput();
+            plansInput.value = plansSummary.join(' | ');
+          } catch (e) {
+            console.debug('Plan summary input not set:', e);
+          }
+
+          const payload = { items };
+          console.log('[bundle] add payload →', payload);
+
+          // Try batch add first
+          let addJson;
+          let res = await fetch('/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+          });
+
+          if (!res.ok) {
+            const text = await res.text();
+            console.warn('[bundle] batch add failed', res.status, text);
+
+            // Fallback: add one-by-one
+            addJson = [];
+            for (const item of items) {
+              const r = await fetch('/cart/add.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ items: [item] }),
+              });
+              if (!r.ok) {
+                const t = await r.text();
+                let msg = t || 'Cart add failed';
+                try {
+                  const j = JSON.parse(t);
+                  if (j?.description) msg = j.description;
+                } catch {}
+                console.error('[bundle] single add failed for', item, '→', msg);
+                throw new Error(msg);
+              }
+              addJson.push(await r.json());
+            }
+          } else {
+            addJson = await res.json();
+          }
+
+          console.log('✅ added to cart:', addJson);
+
+          // Fetch full cart and emit ThemeEvents to update + open drawer
+          const cart = await (await fetch('/cart.js', { headers: { Accept: 'application/json' } })).json();
+
+          // Emit cart update
+          if (CartUpdateEventCtor) {
+            document.dispatchEvent(
+              new CartUpdateEventCtor(
+                cart, // resource
+                'bundle-atc', // sourceId
+                cart, // cartData
+                'openDrawer', // actionAfterATC
+                'bundle', // source
+                { itemCount: cart.item_count }
+              )
+            );
+          } else {
+            document.dispatchEvent(
+              new CustomEvent(TE.cartUpdate, {
+                bubbles: true,
+                detail: {
+                  resource: cart,
+                  sourceId: 'bundle-atc',
+                  cartData: cart,
+                  actionAfterATC: 'openDrawer',
+                  source: 'bundle',
+                  data: { itemCount: cart.item_count },
+                },
+              })
+            );
+          }
+
+          // Update cart count
+          if (CartCountEventCtor) {
+            document.dispatchEvent(new CartCountEventCtor(cart.item_count));
+          } else {
+            document.dispatchEvent(new CustomEvent(TE.cartCount, { detail: { item_count: cart.item_count } }));
+          }
+
+          // Open drawer and (optionally) reload drawer contents
+          document.dispatchEvent(new CustomEvent(TE.cartDrawerRender, { detail: { open: true, reason: 'after-atc' } }));
+          document.dispatchEvent(new Event(TE.cartReload));
+
+          if (window.PUB_SUB_EVENTS && window.publish) {
+            window.publish(window.PUB_SUB_EVENTS.cartUpdate, {});
+          }
+          setTimeout(function () {
+            const cartIcon = document.querySelector(
+              'a.hdt-inline-flex.hdt-align-center.hdt-relative.hdt-has-count-box[href="/cart"]'
+            );
+            if (cartIcon) {
+              cartIcon.click(); // Simulate a click on the cart icon
+            } else {
+              console.warn('Cart icon not found.');
+            }
+          }, 500);
+
+          // Reset selections & UI
+          state.total = 0;
+          state.lines.clear();
+          updateControls();
+
+          if (!openDrawer) window.location.href = '/cart';
+        } catch (err) {
+          console.error('[bundle] add error →', err);
+          alert(err?.message || 'Could not add bundle to cart. Please try again.');
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* ---------- helpers ---------- */
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const norm = (s) => (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+      const mainSelect = $('#selling_plan_selector'); // (kept for form submit)
+      const purchaseRadios = $$('input[name="purchase_type"]'); // [0]=Subscribe, [1]=One-time
+      const cards = $$('.option-card');
+      const subscribeCard = cards[0];
+      const oneTimeCard = cards[1];
+      const subscribeDetails = subscribeCard?.querySelector('.option-details');
+      const subscribeInfo = $('.sls-subscribe-info');
+
+      const getProductSelects = () => $$('select.frequency-dropdown_product');
+
+      function setSelected(el, on) {
+        el?.classList.toggle('selected', !!on);
+      }
+      function fireChange(el) {
+        el?.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      /* ---------- Build frequency buttons from the main <select> ---------- */
+      let freqButtonsWrap = null;
+
+      function buildFrequencyButtons() {
+        if (!mainSelect) return;
+
+        // Create wrapper right after the select
+        freqButtonsWrap = document.createElement('div');
+        freqButtonsWrap.className = 'frequency-buttons'; // style as needed
+        freqButtonsWrap.setAttribute('role', 'group');
+        freqButtonsWrap.setAttribute('aria-label', 'Delivery Frequency');
+
+        // Build a button for each option
+        Array.from(mainSelect.options).forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'frequency-button';
+          btn.textContent = opt.textContent.trim();
+          btn.dataset.value = opt.value;
+          btn.dataset.label = opt.textContent.trim();
+          btn.addEventListener('click', () => {
+            // set select to the clicked option value
+            mainSelect.value = opt.value;
+            updateActiveFrequencyButton();
+            onMainFrequencyChanged();
+          });
+          freqButtonsWrap.appendChild(btn);
+        });
+
+        // Insert, then hide the native select
+        mainSelect.insertAdjacentElement('afterend', freqButtonsWrap);
+        mainSelect.style.display = 'none';
+        updateActiveFrequencyButton(true);
+      }
+
+      function updateActiveFrequencyButton(forceFirstIfEmpty = false) {
+        if (!mainSelect || !freqButtonsWrap) return;
+        // If no value is selected and we want to force first, select index 0
+        if (forceFirstIfEmpty && !mainSelect.value && mainSelect.options.length) {
+          mainSelect.selectedIndex = 0;
+        }
+        const want = mainSelect.value;
+        $$('.frequency-button', freqButtonsWrap).forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.value === want);
+        });
+      }
+
+      /* ---------- Sync logic: main -> product selects (by TEXT) ---------- */
+      function syncProductSelectsByText(planText) {
+        const want = norm(planText);
+        getProductSelects().forEach((sel) => {
+          const match = Array.from(sel.options).find((o) => norm(o.textContent) === want);
+          if (match) {
+            sel.value = match.value;
+          } else {
+            // fallback: first non-empty (i.e., first subscription option)
+            const firstSub = Array.from(sel.options).find((o) => o.value !== '');
+            if (firstSub) sel.value = firstSub.value;
+          }
+          fireChange(sel);
+        });
+      }
+
+      function setAllProductsToOnetime() {
+        getProductSelects().forEach((sel) => {
+          // assumes value="" is the "Onetime" option in the product cards
+          sel.value = '';
+          fireChange(sel);
+        });
+      }
+
+      /* ---------- Recharge mirroring (radios + select) ---------- */
+      function getRechargeRadios() {
+        return {
+          one: $('#rc-radio1'), // one-time
+          sub: $('#rc-radio2'), // subscribe
+        };
+      }
+      function getRechargeSelect() {
+        // Recharge dropdown (if present)
+        return $('select[name="rc_selling_plan"]');
+      }
+      function mirrorRechargeSelectByText(planText) {
+        const rcSel = getRechargeSelect();
+        if (!rcSel) return;
+        const want = norm(planText);
+        const match = Array.from(rcSel.options).find((o) => norm(o.textContent) === want);
+        if (match) {
+          rcSel.value = match.value;
+          fireChange(rcSel);
+        }
+      }
+
+      /* ---------- Mode (Subscribe vs One-time) toggle ---------- */
+      function toggleSections(index) {
+        // index: 0 = Subscribe, 1 = One-time
+        if (subscribeDetails) subscribeDetails.style.display = index === 0 ? 'block' : 'none';
+        if (subscribeInfo) subscribeInfo.style.display = index === 0 ? 'none' : 'block';
+      }
+
+      function setMode(index) {
+        // Update radios
+        purchaseRadios.forEach((r, i) => {
+          if (r) r.checked = i === index;
+        });
+
+        // Update card highlight
+        setSelected(subscribeCard, index === 0);
+        setSelected(oneTimeCard, index === 1);
+
+        // Toggle sections
+        toggleSections(index);
+
+        // Mirror Recharge radios if they exist
+        const rc = getRechargeRadios();
+        if (index === 0 && rc.sub) {
+          rc.sub.checked = true;
+          fireChange(rc.sub);
+        }
+        if (index === 1 && rc.one) {
+          rc.one.checked = true;
+          fireChange(rc.one);
+        }
+
+        // Apply frequency syncs
+        if (index === 0 && mainSelect) {
+          // Ensure a valid selection & push to product selects + Recharge select
+          if (!mainSelect.value && mainSelect.options.length) {
+            mainSelect.selectedIndex = 0;
+          }
+          updateActiveFrequencyButton();
+          const label = mainSelect.options[mainSelect.selectedIndex]?.textContent || '';
+          syncProductSelectsByText(label);
+          mirrorRechargeSelectByText(label);
+        } else {
+          // One-time
+          setAllProductsToOnetime();
+        }
+      }
+
+      function onMainFrequencyChanged() {
+        if (purchaseRadios[0]?.checked) {
+          const label = mainSelect.options[mainSelect.selectedIndex]?.textContent || '';
+          syncProductSelectsByText(label);
+          mirrorRechargeSelectByText(label);
+        }
+      }
+
+      /* ---------- Wire up events ---------- */
+      function wireEvents() {
+        // Build buttons UI for the main select (if present)
+        buildFrequencyButtons();
+
+        // Main select change (in case some external script changes it)
+        if (mainSelect) {
+          mainSelect.addEventListener('change', () => {
+            updateActiveFrequencyButton();
+            onMainFrequencyChanged();
+          });
+        }
+
+        // Custom purchase radios
+        purchaseRadios.forEach((r, i) => {
+          r.addEventListener('change', () => {
+            if (r.checked) setMode(i);
+          });
+        });
+
+        // Recharge radios mirror -> custom radios/cards
+        const rc = getRechargeRadios();
+        rc.sub?.addEventListener('change', () => rc.sub.checked && setMode(0));
+        rc.one?.addEventListener('change', () => rc.one.checked && setMode(1));
+
+        // Recharge select mirror -> main select (by TEXT)
+        const rcSel = getRechargeSelect();
+        rcSel?.addEventListener('change', () => {
+          if (!rcSel.value) return;
+          const want = norm(rcSel.options[rcSel.selectedIndex]?.textContent || '');
+          if (mainSelect) {
+            const match = Array.from(mainSelect.options).find((o) => norm(o.textContent) === want);
+            if (match) {
+              mainSelect.value = match.value;
+              updateActiveFrequencyButton();
+              onMainFrequencyChanged();
+            }
+          }
+        });
+
+        // If Recharge injects late, observe and (re)bind minimal listeners
+        const mo = new MutationObserver(() => {
+          const rcNew = getRechargeRadios();
+          rcNew.sub?.addEventListener('change', () => rcNew.sub.checked && setMode(0), { once: true });
+          rcNew.one?.addEventListener('change', () => rcNew.one.checked && setMode(1), { once: true });
+
+          const rcSelNew = getRechargeSelect();
+          rcSelNew?.addEventListener('change', onMainFrequencyChanged, { once: true });
+        });
+        mo.observe(document.body, { childList: true, subtree: true });
+
+        // Initial mode based on whichever radio is pre-checked; default to One-time if ambiguous
+        const initialIndex = purchaseRadios.findIndex((r) => r.checked);
+        setMode(initialIndex === -1 ? 1 : initialIndex);
+      }
+
+      wireEvents();
+    });
+  </script>
+  <script>
+    (function () {
+      // Utility: find the option currently selected in the hidden select
+      function getSelectedOption(select) {
+        if (!select) return null;
+        return select.options[select.selectedIndex] || null;
+      }
+
+      // Build the label text (fallbacks if attribute missing)
+      function buildSaveText(opt) {
+        if (!opt) return 'Save';
+        // Prefer human-ready value like "12%" from data-discount-display
+        var display = opt.dataset.discountDisplay;
+        if (!display || !display.trim()) {
+          // Fallback: compute from data-discount="0.12"
+          var raw = Number(opt.dataset.discount);
+          if (Number.isFinite(raw)) display = Math.round(raw * 100) + '%';
+        }
+        return display ? 'Save ' + display + ' Forever' : 'Save';
+      }
+
+      // Update the .recommended-tag inside the same purchase block
+      function updateRecommendedTag(root) {
+        if (!root) return;
+        var select =
+          root.querySelector('#selling_plan_selector.frequency-dropdown, .frequency-dropdown#selling_plan_selector') ||
+          root.querySelector('.frequency-dropdown');
+        var opt = getSelectedOption(select);
+        var tag = root.querySelector('.subscription_sub .recommended-tag');
+        if (tag) tag.textContent = buildSaveText(opt);
+      }
+
+      // Handle select change
+      function onSelectChange(e) {
+        var root = e.target.closest('.purchase-options') || document;
+        updateRecommendedTag(root);
+      }
+
+      // Optional: keep buttons in sync (if you use .frequency-button UI)
+      function onFrequencyButtonClick(e) {
+        var btn = e.target.closest('.frequency-button');
+        if (!btn) return;
+
+        var wrap = btn.closest('.purchase-options') || document;
+        var select =
+          wrap.querySelector('#selling_plan_selector.frequency-dropdown, .frequency-dropdown#selling_plan_selector') ||
+          wrap.querySelector('.frequency-dropdown');
+        if (select && btn.dataset.value) {
+          // Sync hidden select to button's selling_plan id
+          var val = btn.dataset.value;
+          var found = Array.from(select.options).find((o) => o.value == val);
+          if (found) {
+            select.value = val;
+            // If button has a label like "20%" you can mirror it onto option (optional)
+            if (btn.dataset.discount && !found.dataset.discount) {
+              found.dataset.discount = btn.dataset.discount;
+            }
+            if (btn.dataset.label && !found.dataset.discountDisplay) {
+              // If your button carries a human label like "20%" store it
+              // You may also set data-discount-display directly on buttons if you prefer.
+              var pct = (btn.dataset.label.match(/(\d+%)/) || [])[1];
+              if (pct) found.dataset.discountDisplay = pct;
+            }
+            // Fire native change to notify other scripts
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        }
+
+        // Toggle active class
+        var all = wrap.querySelectorAll('.frequency-button') || [];
+        all.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+
+        // Update tag
+        updateRecommendedTag(wrap);
+      }
+
+      // AUTO-WIRE (supports multiple sections)
+      function wire(root) {
+        var scope = root || document;
+        scope.querySelectorAll('.frequency-dropdown').forEach(function (sel) {
+          sel.removeEventListener('change', onSelectChange);
+          sel.addEventListener('change', onSelectChange);
+          // Initial paint
+          var box = sel.closest('.purchase-options') || document;
+          updateRecommendedTag(box);
+        });
+
+        scope.querySelectorAll('.frequency-buttons').forEach(function (group) {
+          group.removeEventListener('click', onFrequencyButtonClick);
+          group.addEventListener('click', onFrequencyButtonClick);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          wire();
+        });
+      } else {
+        wire();
+      }
+
+      // If content can be injected later (AJAX sections), observe and wire newly added nodes
+      var mo = new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          m.addedNodes &&
+            m.addedNodes.forEach(function (n) {
+              if (n.nodeType === 1) {
+                wire(n);
+              }
+            });
+        });
+      });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
+<script>
+(function () {
+  function clamp01(n) { return Math.max(0, Math.min(0.99, n || 0)); }
+
+  function parsePrice(text) {
+    if (!text) return { value: 0, sym: '$' };
+    const symMatch = text.trim().match(/^[^\d\-]+/);
+    const sym = symMatch ? symMatch[0].trim() : '$';
+    const normalized = String(text)
+      .replace(/[^\d,.\-]/g, '')
+      .replace(/(\d),(\d{3})([,.]|$)/g, '$1$2$3')
+      .replace(',', '.');
+    const num = Number(normalized);
+    return { value: Number.isFinite(num) ? num : 0, sym: sym || '$' };
+  }
+
+  function money(n, sym) {
+    const val = Math.round(Number(n || 0) * 100) / 100;
+    return (sym || '$') + val.toFixed(2);
+  }
+
+  function buildTIERS(root, meterItems) {
+    const tiers = meterItems
+      .map((el) => {
+        const th = Number(el.getAttribute('data-threshold') || '0') || 0;
+        const priceAttr = el.getAttribute('data-price') || el.querySelector('.quantity-meter-item__price')?.textContent || '';
+        const parsed = parsePrice(priceAttr);
+        return { threshold: th, unit: parsed.value, sym: parsed.sym || '$' };
+      })
+      .filter(t => Number.isFinite(t.threshold))
+      .sort((a, b) => a.threshold - b.threshold);
+
+    const FALLBACK_SYM = tiers[0]?.sym || '$';
+
+    function getUnitForQty(qty) {
+      if (!tiers.length) return { unit: 0, sym: FALLBACK_SYM };
+      let chosen = tiers[0];
+      for (const t of tiers) {
+        if (qty >= t.threshold) chosen = t;
+      }
+      return { unit: chosen.unit, sym: chosen.sym || FALLBACK_SYM };
+    }
+    return { tiers, getUnitForQty };
+  }
+
+  function getQtyFromCards(root, list) {
+    const displays = Array.from((list || root).querySelectorAll('.flavor_qty-display[data-qty], .flavor_qty-display'));
+    return displays.reduce((sum, el) => {
+      const n = parseInt((el.textContent || '0').replace(/[^\d]/g, ''), 10);
+      return sum + (Number.isFinite(n) ? n : 0);
+    }, 0);
+  }
+
+  function makeInstance(root) {
+    if (!root || root._bbv2PriceInit) return null;
+    root._bbv2PriceInit = true;
+
+    const $  = (s, r = root) => r.querySelector(s);
+    const $$ = (s, r = root) => Array.from(r.querySelectorAll(s));
+
+    const meterItems = $$('.quantity-meter-item', root);
+    const list = $('#bbv2-list', root);
+    const subRadio = $('.subscription_sub input[name="purchase_type"]', root);
+    const oneRadio = $('.onetime_one input[name="purchase_type"]', root);
+    const ctaTextEl = $('#bbv2-cta-text', root);
+    const sellingPlanSelect = $('#selling_plan_selector', root);
+    const freqButtonsWrap = root.querySelector('.frequency-buttons') || root;
+
+    // Price targets (unit prices, not multiplied)
+    const subBoxPrice       = $('.subscription_sub .price', root);
+    const subBoxPriceStrike = $('.subscription_sub .price-strike', root);
+    const oneBoxPrice       = $('.onetime_one .price', root);
+
+    let priceLine = $('#bbv2-price-summary', root);
+    if (!priceLine && ctaTextEl) {
+      priceLine = document.createElement('div');
+      priceLine.id = 'bbv2-price-summary';
+      priceLine.style.marginTop = '6px';
+      priceLine.style.fontSize = '14px';
+      priceLine.style.fontWeight = '600';
+      priceLine.style.opacity = '0.95';
+      ctaTextEl.insertAdjacentElement('afterend', priceLine);
+    }
+
+    const { getUnitForQty } = buildTIERS(root, meterItems);
+    let overrideDiscount = null;
+
+    function isSubscribe() {
+      if (subRadio && subRadio.checked) return true;
+      if (oneRadio && oneRadio.checked) return false;
+      return false;
+    }
+
+    function getDiscountFromSelect() {
+      if (!sellingPlanSelect) return null;
+      const opt = sellingPlanSelect.options[sellingPlanSelect.selectedIndex];
+      if (!opt) return null;
+      const raw = opt.dataset.discount;
+      if (raw == null || raw === '') return null;
+      const n = Number(raw);
+      return Number.isFinite(n) ? clamp01(n) : null;
+    }
+    function getDiscountFromAttr() {
+      const raw = root.getAttribute('data-sub-discount');
+      if (raw == null || raw === '') return null;
+      const n = Number(raw);
+      return Number.isFinite(n) ? clamp01(n) : null;
+    }
+    function getCurrentDiscount() {
+      if (overrideDiscount != null) return clamp01(overrideDiscount);
+      const fromSelect = getDiscountFromSelect();
+      if (fromSelect != null) return fromSelect;
+      const fromAttr = getDiscountFromAttr();
+      if (fromAttr != null) return fromAttr;
+      try { return clamp01({{ discount_percent_new }}); }
+      catch (e) { return 0; }
+    }
+
+    function render() {
+      const qty = getQtyFromCards(root, list);
+      const { unit, sym } = getUnitForQty(qty);
+      const SUB_DISCOUNT = getCurrentDiscount();
+
+      const baseTotal = unit * qty;
+      const subTotal  = baseTotal * (1 - SUB_DISCOUNT);
+      const oneTotal  = baseTotal;
+
+      // Summary line (multiplied total)
+      if (priceLine) {
+        const activeFinal = isSubscribe() ? subTotal : oneTotal;
+        priceLine.textContent = qty > 0
+          ? `${qty} item${qty > 1 ? 's' : ''} • ${money(unit, sym)} each • Total ${money(activeFinal, sym)}`
+          : `Select items to see total`;
+      }
+
+      // Subscription card (unit price only)
+      if (subBoxPrice) subBoxPrice.textContent = money(unit * (1 - SUB_DISCOUNT), sym) + '/ea';
+      if (subBoxPriceStrike) {
+        subBoxPriceStrike.textContent = money(unit, sym) + '/ea';
+        subBoxPriceStrike.style.display = 'inline';
+      }
+      if (oneBoxPrice) oneBoxPrice.textContent = money(unit, sym) + '/ea';
+    }
+
+    function activateFrequencyButton(btn) {
+      if (!btn) return;
+      $$('.frequency-button', freqButtonsWrap).forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const btnDiscount = btn.dataset.discount;
+      overrideDiscount = (btnDiscount !== undefined && btnDiscount !== '') ? Number(btnDiscount) : null;
+      if (sellingPlanSelect && btn.dataset.value) {
+        const val = btn.dataset.value;
+        const found = Array.from(sellingPlanSelect.options).find(o => o.value == val);
+        if (found) {
+          sellingPlanSelect.value = val;
+          if (btnDiscount !== undefined && btnDiscount !== '' && !found.dataset.discount) {
+            found.dataset.discount = btnDiscount;
+          }
+          sellingPlanSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      render();
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const act = btn.getAttribute('data-action');
+      if (act === 'inc' || act === 'dec' || act === 'show-qty') setTimeout(render, 0);
+    }, true);
+
+    subRadio?.addEventListener('change', render);
+    oneRadio?.addEventListener('change', render);
+
+    if (list) {
+      const mo = new MutationObserver(() => render());
+      mo.observe(list, { subtree: true, characterData: true, childList: true });
+    }
+
+    if (sellingPlanSelect) {
+      sellingPlanSelect.addEventListener('change', () => {
+        overrideDiscount = null;
+        const val = sellingPlanSelect.value;
+        const matchBtn = $(`.frequency-button[data-value="${CSS.escape(val)}"]`, freqButtonsWrap);
+        if (matchBtn) {
+          $$('.frequency-button', freqButtonsWrap).forEach(b => b.classList.remove('is-active'));
+          matchBtn.classList.add('is-active');
+        }
+        render();
+      });
+    }
+
+    freqButtonsWrap?.addEventListener('click', (e) => {
+      const fb = e.target.closest('.frequency-button');
+      if (!fb) return;
+      e.preventDefault();
+      activateFrequencyButton(fb);
+    });
+
+    root.addEventListener('bbv2:recalc', render);
+    root.addEventListener('bbv2:qty', render);
+    document.addEventListener('bbv2:recalc', render);
+    document.addEventListener('bbv2:qty', render);
+
+    const preActive = $('.frequency-button.is-active', freqButtonsWrap);
+    if (preActive) activateFrequencyButton(preActive); else render();
+
+    return { render };
+  }
+
+  window.BBV2PriceUpdater = { init(root) { return makeInstance(root); } };
+
+  function autoInit() {
+    document.querySelectorAll('section.bbv2').forEach((sec) => window.BBV2PriceUpdater.init(sec));
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', autoInit);
+  } else {
+    autoInit();
+  }
+
+  const observer = new MutationObserver((muts) => {
+    for (const m of muts) {
+      m.addedNodes && m.addedNodes.forEach((n) => {
+        if (n.nodeType === 1) {
+          if (n.matches && n.matches('section.bbv2')) window.BBV2PriceUpdater.init(n);
+          n.querySelectorAll && n.querySelectorAll('section.bbv2').forEach((sec) => window.BBV2PriceUpdater.init(sec));
+        }
+      });
+    }
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+
+(function () {
+  const root = document.currentScript.closest('section.bbv2');
+
+  // radio/selector elements
+  const subRadio = root.querySelector('.subscription_sub input[type="radio"], .subscription_sub input[type="checkbox"]');
+  const oneTimeRadio = root.querySelector('.onetime_one input[type="radio"], .onetime_one input[type="checkbox"]');
+
+  // all price elements
+  const normalPrices = root.querySelectorAll('.quantity-meter-item__price.subdued:not(.sub_price)');
+  const subPrices = root.querySelectorAll('.quantity-meter-item__price.subdued.sub_price');
+
+  function togglePrices(type) {
+    if (type === 'sub') {
+      normalPrices.forEach(el => el.style.display = 'none');
+      subPrices.forEach(el => el.style.display = 'block');
+    } else {
+      normalPrices.forEach(el => el.style.display = 'block');
+      subPrices.forEach(el => el.style.display = 'none');
+    }
+  }
+
+  // --- INIT on load ---
+  if (subRadio?.checked) {
+    togglePrices('sub');
+  } else if (oneTimeRadio?.checked) {
+    togglePrices('one');
+  } else {
+    togglePrices('one'); // fallback
+  }
+
+  // --- LISTENERS ---
+  if (subRadio) {
+    subRadio.addEventListener('change', () => {
+      if (subRadio.checked) togglePrices('sub');
+    });
+  }
+  if (oneTimeRadio) {
+    oneTimeRadio.addEventListener('change', () => {
+      if (oneTimeRadio.checked) togglePrices('one');
+    });
+  }
+})();
+
+
+</script>
+
+
+
+<script>
+(function () {
+  // Utility: always fetch fresh Seal refs (widget may inject late)
+  function getSealRefs(scope=document) {
+    const box = scope.querySelector('.sealsubs-target-element') || document;
+    const oneWrap = box.querySelector('[role="radio"][aria-label="One-time purchase"]');
+    const subWrap = box.querySelector('[role="radio"][aria-label*="Subscribe"]');
+    const oneInput = box.querySelector('.sls-option[data-type="one_time"]');
+    const subInput = box.querySelector('.sls-option[data-type="subscription"]');
+    const sel      = box.querySelector('.sls-select[name="subs_interval"]');
+    const hiddenSP = box.querySelector('input[name="selling_plan"][data-sls-selling_plan]');
+    return { oneWrap, subWrap, oneInput, subInput, sel, hiddenSP };
+  }
+
+  function fire(el) {
+    if (!el) return;
+    el.dispatchEvent(new Event('input',  { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    // Some apps only react to real clicks:
+    if (el.click) el.click();
+  }
+
+  // Event delegation covers dynamically injected radios/selects
+  document.addEventListener('change', function (e) {
+    const t = e.target;
+
+    // --- Custom "purchase_type" radios ---
+    if (t.matches('.onetime_one input[name="purchase_type"]')) {
+      if (!t.checked) return;
+      const { oneWrap, oneInput } = getSealRefs(t.closest('form, .product, body'));
+      // Prefer clicking the clickable wrapper; fallback to input
+      if (oneWrap) fire(oneWrap); else fire(oneInput);
+      return;
+    }
+    if (t.matches('.subscription_sub input[name="purchase_type"]')) {
+      if (!t.checked) return;
+      const { subWrap, subInput } = getSealRefs(t.closest('form, .product, body'));
+      if (subWrap) fire(subWrap); else fire(subInput);
+      return;
+    }
+
+    // --- Custom frequency select ---
+    if (t.matches('#selling_plan_selector, .frequency-dropdown')) {
+      const { sel, hiddenSP } = getSealRefs(t.closest('form, .product, body'));
+      // Sync Seal <select>
+      if (sel) {
+        sel.value = t.value;    // value is selling_plan_id
+        fire(sel);
+      }
+      // As a fallback, also sync hidden selling_plan input if present
+      if (hiddenSP) {
+        hiddenSP.value = String(t.value || '');
+        fire(hiddenSP);
+      }
+    }
+  });
+
+  // Also support clicks on your custom frequency buttons (if you use them)
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.frequency-button');
+    if (!btn) return;
+    // Mirror to Seal select using the button's selling_plan id
+    const planId = btn.dataset.value;
+    const { sel, hiddenSP } = getSealRefs(btn.closest('form, .product, body'));
+    if (planId && sel) { sel.value = planId; fire(sel); }
+    if (planId && hiddenSP) { hiddenSP.value = planId; fire(hiddenSP); }
+  });
+
+  // If Seal injects later, this observer keeps things robust without extra wiring
+  const mo = new MutationObserver(() => {/* no-op: we fetch fresh refs on each event */});
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+
+
+</section>
+
+{% schema %}
+{
+  "name": "bundle-builder",
+  "tag": "section",
+  "class": "section bundle-builder",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "source_collection",
+      "label": "Source collection"
+    },
+    { "type": "header", "content": "Meter options (enable up to 10)" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist0",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+    { "type": "checkbox", "id": "tier1_enable", "label": "Enable option 1", "default": true },
+    { "type": "text", "id": "tier1_label", "label": "Label 1", "default": "1 bag" },
+    { "type": "number", "id": "tier1_threshold", "label": "Threshold 1 (qty)", "default": 1 },
+    { "type": "text", "id": "tier1_price", "label": "Price text 1", "default": "$39.95/ea" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist1",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+
+    { "type": "checkbox", "id": "tier2_enable", "label": "Enable option 2", "default": true },
+    { "type": "text", "id": "tier2_label", "label": "Label 2", "default": "2 bags" },
+    { "type": "number", "id": "tier2_threshold", "label": "Threshold 2 (qty)", "default": 2 },
+    { "type": "text", "id": "tier2_price", "label": "Price text 2", "default": "$37.95/ea" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist2",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+
+    { "type": "checkbox", "id": "tier3_enable", "label": "Enable option 3", "default": true },
+    { "type": "text", "id": "tier3_label", "label": "Label 3", "default": "3 bags" },
+    { "type": "number", "id": "tier3_threshold", "label": "Threshold 3 (qty)", "default": 3 },
+    { "type": "text", "id": "tier3_price", "label": "Price text 3", "default": "$35.95/ea" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist3",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+
+    { "type": "checkbox", "id": "tier4_enable", "label": "Enable option 4", "default": true },
+    { "type": "text", "id": "tier4_label", "label": "Label 4", "default": "4+ bags" },
+    { "type": "number", "id": "tier4_threshold", "label": "Threshold 4 (qty)", "default": 4 },
+    { "type": "text", "id": "tier4_price", "label": "Price text 4", "default": "$35.95/ea" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist4",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+
+    { "type": "checkbox", "id": "tier5_enable", "label": "Enable option 5", "default": false },
+    { "type": "text", "id": "tier5_label", "label": "Label 5" },
+    { "type": "number", "id": "tier5_threshold", "label": "Threshold 5 (qty)" },
+    { "type": "text", "id": "tier5_price", "label": "Price text 5" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist5",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+
+    { "type": "checkbox", "id": "tier6_enable", "label": "Enable option 6", "default": false },
+    { "type": "text", "id": "tier6_label", "label": "Label 6" },
+    { "type": "number", "id": "tier6_threshold", "label": "Threshold 6 (qty)" },
+    { "type": "text", "id": "tier6_price", "label": "Price text 6" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist6",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+
+    { "type": "checkbox", "id": "tier7_enable", "label": "Enable option 7", "default": false },
+    { "type": "text", "id": "tier7_label", "label": "Label 7" },
+    { "type": "number", "id": "tier7_threshold", "label": "Threshold 7 (qty)" },
+    { "type": "text", "id": "tier7_price", "label": "Price text 7" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist7",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+
+    { "type": "checkbox", "id": "tier8_enable", "label": "Enable option 8", "default": false },
+    { "type": "text", "id": "tier8_label", "label": "Label 8" },
+    { "type": "number", "id": "tier8_threshold", "label": "Threshold 8 (qty)" },
+    { "type": "text", "id": "tier8_price", "label": "Price text 8" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist8",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+
+    { "type": "checkbox", "id": "tier9_enable", "label": "Enable option 9", "default": false },
+    { "type": "text", "id": "tier9_label", "label": "Label 9" },
+    { "type": "number", "id": "tier9_threshold", "label": "Threshold 9 (qty)" },
+    { "type": "text", "id": "tier9_price", "label": "Price text 9" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist9",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+
+    { "type": "checkbox", "id": "tier10_enable", "label": "Enable option 10", "default": false },
+    { "type": "text", "id": "tier10_label", "label": "Label 10" },
+    { "type": "number", "id": "tier10_threshold", "label": "Threshold 10 (qty)" },
+    { "type": "text", "id": "tier10_price", "label": "Price text 10" },
+    {
+      "type": "metaobject_list",
+      "id": "metaobjectlist10",
+      "label": "meta object ist",
+      "metaobject_type": "gift_product"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Meter badge text",
+      "default": "BEST DEAL"
+    },
+    {
+      "type": "range",
+      "id": "max_total",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "label": "Max total items (cap)",
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "open_cart_drawer",
+      "label": "Open cart drawer after add",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_disabled_text",
+      "label": "CTA text (disabled)",
+      "default": "Select at least 1 bag"
+    },
+    {
+      "type": "text",
+      "id": "cta_enabled_text",
+      "label": "CTA text (enabled)",
+      "default": "Add {QTY} to cart"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle Builder"
+    }
+  ]
+}
+{% endschema %}

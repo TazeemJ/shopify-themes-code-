@@ -1,0 +1,276 @@
+.bot-product-cards-wrapper {
+	position: relative;
+	user-select: none;
+	width: 100%;
+	overflow: hidden;
+	touch-action: pan-x;
+	font-family: Lato,sans-serif;
+	padding: 0 15px;
+}
+
+.bot-product-cards-container {
+	display: flex;
+  
+    position: relative;
+	scroll-behavior: smooth;
+    align-items: stretch; 
+	gap: 15px;
+	width: 100%;
+	transition: transform 0.3s ease;
+	scroll-snap-type: x mandatory;
+    margin-top: 2px;
+    margin-bottom: 10px;
+}
+
+.bot-product-card {
+	min-width: calc(100% - 30px);
+	max-width: calc(100% - 30px);
+	background-color: #ffffff;
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	height: auto;
+    min-height: 500px;
+	flex-shrink: 0;
+	margin: 0 auto;
+	font-family: Lato,sans-serif;
+	text-align: center;
+	color: #1a1e23;
+	font-size: 14px;
+	scroll-snap-align: center;
+    transition: transform 0.3s ease;
+}
+
+.chatbot-product-image-container {
+	width: 100%;
+	background-color: #f8f8f8;
+	position: relative;
+    touch-action: pan-y pan-x;
+    touch-action: auto;
+    overflow: hidden;
+}
+
+.chatbot-product-image {
+	width: 100%;
+	/* height: 105%; */
+	object-fit: contain;
+	padding: 0px;
+	transition: transform 0.3s ease;
+}
+
+.bot-product-card:hover .chatbot-product-image {
+	transform: scale(1.05);
+}
+
+.chatbot-product-info {
+	display: flex;
+	flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1; 
+	padding: 15px;
+	background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+	height: 236px;
+	overflow: hidden;
+    touch-action: auto; /* Allows vertical scrolling inside product details */
+    overflow-y: auto;  /* Enables internal scrolling if content exceeds height */
+    max-height: 100%; 
+}
+
+.product-title {
+	font-size: 17px;
+	font-weight: 600;
+	color: #1a1e23;
+	text-align: center;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.product-price {
+	font-size: 17px;
+	font-weight: 700;
+	color: #1a1e23;
+	text-align: center;
+}
+
+.product-rating {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	color: #1a1e23;
+}
+
+.product-stars {
+	color: #ffc107;
+	margin-right: 5px;
+	font-size: 16px;
+}
+
+.chatbot-product-description {
+    flex-grow: 1;
+	font-size: 14px;
+	color: #1a1e23;
+	text-align: center;
+	line-height: 1.5;
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+    margin-bottom: 20px;
+}
+
+.chatbot-product-button-container {
+    flex-shrink: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	padding: 12px;
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	background: #ffffff;
+	border-top: 1px solid #f0f0f0;
+	box-sizing: border-box;
+}
+
+.bot-add-to-cart-btn {
+	background-color: #333;
+	color: white;
+	border: none;
+	border-radius: 8px;
+	padding: 10px 20px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	width: 80%;
+	transition: all 0.2s ease;
+}
+
+.bot-add-to-cart-btn:hover {
+	background-color: #444;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hide-btn {
+	display: none;
+}
+
+.show-quantity {
+	display: flex !important;
+}
+
+.bot-quantity-control {
+	display: none;
+	justify-content: space-between;
+	align-items: center;
+	width: 80%;
+	height: 36px;
+	margin: 0 auto;
+}
+
+.bot-quantity-btn {
+	background-color: #f0f0f0;
+	border: none;
+	border-radius: 50%;
+	width: 28px;
+	height: 28px;
+	font-size: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.bot-quantity-btn:hover {
+	background-color: #e0e0e0;
+}
+
+.bot-quantity-display {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 10px;
+  border-radius: 50%;
+  z-index: 10;
+  user-select: none;
+}
+
+.left-arrow {
+  left: 10px;
+}
+
+.right-arrow {
+  right: 10px;
+}
+
+.arrow:hover {
+  background-color: rgba(255, 255, 255, 1);
+}
+
+@media (max-width: 768px) {
+  .bot-product-card {
+    height: auto; 
+  }
+  
+  .chatbot-product-image-container {
+      width: 100%;
+      background-color: #f8f8f8;
+      position: relative;
+      touch-action: pan-y pan-x;
+      touch-action: auto;
+      overflow: auto;
+  }
+  
+  .chatbot-product-image {
+  	width: 100%;
+  	/* height: 105%; */
+  	object-fit: contain;
+  	padding: 15px;
+  	transition: transform 0.3s ease;
+  }
+
+  .arrow {
+      display: none;
+  }
+  .chatbot-product-info {
+    padding-bottom: 60px; 
+  }
+  /* Reduce font size for mobile */
+  .product-title {
+    font-size: 16px;
+  }
+  .chatbot-product-description {
+    font-size: 12px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  /* Even smaller font size for very small screens */
+  .product-title {
+    font-size: 16px;
+  }
+  .chatbot-product-description {
+    font-size: 12px;
+  }
+}
+

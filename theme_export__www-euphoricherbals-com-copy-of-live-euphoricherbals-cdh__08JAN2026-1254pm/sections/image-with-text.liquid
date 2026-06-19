@@ -1,0 +1,2331 @@
+<!-- sections/image-with-text.liquid -->
+{%- if section.settings.section_topimg != blank -%}
+  <img class="sec-top-img" src="{{ section.settings.section_topimg | img_url: 'master' }}">
+{%- endif -%}
+{% if section.settings.absolute_img2 != blank %}
+<img class="absol-img2" src="{{ section.settings.absolute_img2 | img_url: 'master' }}">
+{% endif %}
+{% if section.settings.absolute_img3 != blank %}
+<img class="absol-img3" src="{{ section.settings.absolute_img3 | img_url: 'master' }}">
+{% endif %}
+
+
+{% if section.settings.absolute_img != blank %}
+<img class="absol-img" src="{{ section.settings.absolute_img | img_url: 'master' }}">
+{% endif %}
+{{ 'hdt-image-with-text.css' | asset_url | stylesheet_tag }}
+{{ 'hdt-countdown.css' | asset_url | stylesheet_tag }}
+{%- style -%}#shopify-section-{{section.id}}{--section-pt:{{section.settings.padding_top}}px;--section-pb:{{section.settings.padding_bottom}}px;--section-prate:{{section.settings.padding_rate}}}#shopify-section-{{section.id}}.hdt-image-with_text .hdt-image_wrap.hdt-1_img::after{padding-top:{{100 | divided_by:section.settings.image.aspect_ratio}}%}#shopify-section-{{section.id}}.hdt-image-with_text .hdt-image_wrap.hdt-2_img::after{padding-top:95%}#shopify-section-{{section.id}}.hdt-image-with_text .hdt-image_wrap.hdt-22_img::after{padding-top:68%}#shopify-section-{{section.id}}.hdt-image-with_text .hdt-image_wrap.hdt-3_img::after{padding-top:89%}#shopify-section-{{section.id}}.hdt-image-with_text .hdt-image_wrap.hdt-33_img::after{padding-top:89%}{%- endstyle -%}
+<div
+  class="hdt-section-spacing"
+  color-scheme="{{ section.settings.color_scheme }}"
+  {% if section.index != 1 %}
+    hdt-reveal="fade-in"
+  {% endif %}
+>
+  <div class="hdt-container{% if section.settings.full_width %}-full{% endif %} {% if section.settings.full_width == true and section.settings.boxed_fullwidth == true %}hdt-px-15 md:hdt-px-30 lg:hdt-px-40{% endif %}">
+    {% if section.settings.top_heading != blank %}
+      <div class="top-headingg">
+        <h2
+          class="hdt-heading hdt-{{ section.settings.top_heading_fs }} hdt-s-text"
+          hdt-reveal="slide-in"
+          timeline
+        >
+          {{ section.settings.top_heading }}
+        </h2>
+        <div
+          class=" top-subheadingg hdt-{{ section.settings.top_subheading_fs }} hdt-s-text"
+          hdt-reveal="slide-in"
+          timeline
+        >
+          {{ section.settings.top_subheading }}
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="hdt-row-grid hdt-s-gradient hdt-effect-{{ section.settings.image_effect }} hdt-oh hdt-grid-cols-1 md:hdt-grid-cols-1 lg:hdt-grid-cols-2 hdt-rounded hdt-oh hdt-{{ section.settings.style_image }}_img">
+      
+      {%- if section.settings.heading_mbl != blank -%}
+      <div class="top-content-mobile hdt-content_wrap hdt-grid hdt-relative" style="display:none;">
+         {%- if section.settings.heading_mbl != blank -%}
+                  <h2
+                    class="mbl-heading hdt-heading hdt-h3 hdt-s-text"
+                    hdt-reveal="slide-in"
+                    timeline
+                    {{ section.shopify_attributes }}
+                  >
+                    {{ section.settings.heading_mbl }}
+                  </h2>
+          {%- endif -%}
+          {%- if section.settings.text_mbl != blank -%}
+                  <div
+                    class="mbl-cont hdt-rte hdt-s-text2 hdt-font-normal hdt-text-base hdt-text"
+                    hdt-reveal="slide-in"
+                    timeline
+                    {{section.shopify_attributes }}
+                  >
+                    {{ section.settings.text_mbl }}
+                  </div>
+          {%- endif -%}
+      </div>
+      {%- endif -%}
+      
+      <div class="hdt-image_wrap hdt-{{ section.settings.style_image }}_img hdt-relative hdt-oh">
+
+{% if section.settings.profile_image != blank %}
+<div class="expert-intro-card">
+  {% if section.settings.profile_image != blank %}
+    <div class="profile-image-wrapper" style="flex-shrink: 0;">
+      <img src="{{ section.settings.profile_image | img_url: '150x150' }}" alt="Expert Image" style="border-radius: 50%; width: 80px; height: 80px; border: 5px solid #49c5f6;padding: 4px;" />
+    </div>
+  {% endif %}
+  <div class="expert-text">
+    <h3 style="margin: 0 0 4px 0; font-size: 16px;">{{ section.settings.heading }}</h3>
+    <p style="margin: 0; font-size: 12px;color: #000;">{{ section.settings.subheading }}</p>
+  </div>
+</div>
+{% endif %}
+        
+        <div class="hdt-img_group hdt-full-width-link hdt-grid">
+          {%- for i in (1..3) -%}
+            {%- liquid
+              if i == 2 and section.settings.style_image contains '1'
+                break
+              elsif i == 3 and section.settings.style_image contains '2'
+                break
+              endif
+              assign svg_placeholder = 'blog-apparel-' | append: i
+              case i
+                when 1
+                  assign image = section.settings.image
+                  assign widths = '400,600,800,1000,1200,1400,1600,1800'
+                  case section.settings.style_image
+                    when '1'
+                      assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 2 ), calc(100vw - 30px)'
+                    when '2'
+                      assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 2 * 0.73 ), calc((100vw - 30px) * 0.73)'
+                    when '22'
+                      assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 4 - ' | append: settings.spacing_grid_vertical | append: 'px / 2), calc(50vw - ' | append: settings.spacing_grid_vertical | append: 'px)'
+                    when '222'
+                      assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 2 * 0.83 ), calc((100vw - 30px) * 0.83)'
+                    when '3'
+                      assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 2 * 8 / 12), calc((100vw - 30px) * 8 / 12)'
+                    when '33'
+                      assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 2 * 8 / 12), calc((100vw - 30px) * 8 / 12)'
+                  endcase
+                when 2
+                  assign image = section.settings.first_image
+                  assign widths = '400,600,800,1000,1200'
+                  if section.settings.style_image == '2'
+                    assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 2 * 0.56 ), calc((100vw - 30px) * 0.56)'
+                  elsif section.settings.style_image == '222'
+                    assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 2 * 0.5 ), calc((100vw - 30px) * 0.5)'
+                  else
+                    assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 4 - ' | append: settings.spacing_grid_vertical | append: 'px / 2), calc(50vw - ' | append: settings.spacing_grid_vertical | append: 'px)'
+                  endif
+                else
+                  assign image = section.settings.second_image
+                  assign widths = '400,600,800,1000'
+                  if section.settings.style_image == '3'
+                    assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 2 * 5 / 12), calc((100vw - 30px) * 5 / 12)'
+                  else
+                    assign sizes = '(min-width: 1150px) calc(' | append: settings.page_width | append: 'px / 2 * 4 / 12), calc((100vw - 30px) * 4 / 12)'
+                  endif
+              endcase
+            -%}
+
+            <div
+              class="hdt-img_item"
+              {% if section.index != 1 %}
+                hdt-reveal="slide-in" timeline
+              {% endif %}
+            >
+              <div class="hdt-media hdt-h-full hdt-rounded hdt-relative hdt-oh">
+                {% liquid
+                  if image != blank
+                    echo image | image_url: width: image.width | image_tag: loading: 'lazy', width: image.width, height: image.height, class: 'hdt-full-width-link hdt-object-cover hdt-object-center hdt-w-full hdt-h-full', sizes: sizes, widths: widths
+                  else
+                    echo svg_placeholder | placeholder_svg_tag: 'hdt-full-width-link hdt-object-cover hdt-object-center hdt-w-full hdt-h-full'
+                  endif
+                %}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+      <div
+        class="hdt-content_wrap hdt-grid hdt-relative {% if section.settings.image_last_mb == true %}hdt-order-first{% endif %} {% if section.settings.image_last == true %}md:hdt-order-first{% else %} md:hdt-order-last{% endif %}"
+        style="--padding-start: {{ section.settings.content_pl }}px;"
+      >
+        {%- if section.settings.image_bg != blank -%}
+          {%- assign image_bg = section.settings.image_bg -%}
+          {{
+            image_bg
+            | image_url: width: image_bg.width, height: image_bg.height
+            | image_tag:
+              width: image_bg.width,
+              height: image_bg.height,
+              widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800',
+              alt: image_bg.alt,
+              class: 'hdt-full-width-link hdt-w-full hdt-h-full hdt-object-cover hdt-pe-none hdt-content-bg'
+          }}
+        {%- endif -%}
+        <div class="hdt-content cont-divv hdt-place-self-{{ section.settings.content_position_mb }} hdt-text-{{ section.settings.alignment_mb }} md:hdt-place-self-center-start md:hdt-text-start lg:hdt-place-self-{{ section.settings.content_position }} lg:hdt-text-{{ section.settings.alignment }}">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'label' -%}
+                {%- if block.settings.label != blank -%}
+                  <h5
+                    class="hdt-label hdt-font-bold hdt-text-{{ block.settings.label_fs }} hdt-s-text"
+                    hdt-reveal="slide-in"
+                    timeline
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ block.settings.label }}
+                  </h5>
+                {%- endif -%}
+
+              {%- when 'weekly_bar' -%}
+                <div id="{{ block.id }}" class="flex-div weekly-bar">
+                  <img src="{{ block.settings.weekly_img | img_url: 'master' }}" class="weekly-icon">
+                  <span class="weekly-text">{{ block.settings.weekly_text }}</span>
+                </div>
+                <span class="weekly-content">{{ block.settings.weekly_content }}</span>
+                <style>
+                  .weekly-icon {width:20px;height:20px;}
+                  #{{ block.id }}.flex-div.weekly-bar {
+                        background: {{ block.settings.bg_colors }};
+                        max-width: max-content;
+                        padding: 4px 20px;
+                        border-radius: 26px;
+                        margin-top:55px;
+                        margin-bottom: 15px;
+                    }
+                  .weekly-text { font-size: 24px; font-family: Boston;font-weight: 600;color: #472353;}
+                  .weekly-content {font-size: 20px;font-family: Boston;color: #fff;}
+                </style>
+
+              {%- when 'percentage_bar' -%}
+                <div
+                  id="{{ block.id }}"
+                  class="animated-benefit-wrapper"
+                  style="padding-top: {{ block.settings.padding_top }}px; padding-bottom: {{ block.settings.padding_bottom }}px;"
+                >
+                  <div class="animated-benefit container">
+                    <div class="benefit-bar-item">
+                      <div class="benefit-fill" data-percent="{{ block.settings.benefit_percent }}"></div>
+                      <div class="benefit-content">
+                        <div class="flex-div">
+                          <img src="{{ block.settings.benefit_img | img_url: 'master' }}" class="benefit-icon">
+                          <span class="benefit-text">{{ block.settings.benefit_text }}</span>
+                        </div>
+                        <span class="benefit-percent" data-count="{{ block.settings.benefit_percent }}">0%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <style>
+                  #shopify-section-{{ section.id }} .benefit-fill { background: {{ block.settings.bg_color }}; }
+                </style>
+                <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                  const fill = document.querySelector("#{{ block.id }} .benefit-fill");
+                  const percentText = document.querySelector("#{{ block.id }} .benefit-percent");
+                  const targetPercent = parseInt(percentText.getAttribute("data-count"));
+              
+                  // Animate fill bar
+                  setTimeout(() => {
+                    fill.style.width = `${targetPercent}%`;
+                  }, 100);
+              
+                  // Animate number count
+                  let current = 0;
+                  const duration = 1500;
+                  const stepTime = Math.max(Math.floor(duration / targetPercent), 10);
+              
+                  const counter = setInterval(() => {
+                    current++;
+                    percentText.textContent = `${current}%`;
+                    if (current >= targetPercent) clearInterval(counter);
+                  }, stepTime);
+                });
+                </script>
+
+              {%- when 'img_item' -%}
+                {%- if block.settings.image_item != blank -%}
+                  <div class="hdt-img-list-box hdt-flex">
+                    <div class="hdt-img-box">
+                      {{
+                        block.settings.image_item
+                        | image_url: width: image.width, height: image.height
+                        | image_tag: class: 'hdt-rounded-full hdt-object-cover hdt-img-item'
+                      }}
+                    </div>
+                    <div>
+                      <h2
+                        class="hdt-heading hdt-{{ block.settings.heading_fs }} hdt-s-text"
+                        hdt-reveal="slide-in"
+                        timeline
+                        {{ block.shopify_attributes }}
+                      >
+                        {{ block.settings.heading }}
+                      </h2>
+                      <p
+                        class="hdt-subheading hdt-text-{{ block.settings.sub_fs }} hdt-s-text2"
+                        hdt-reveal="slide-in"
+                        timeline
+                        {{ block.shopify_attributes }}
+                      >
+                        {{ block.settings.sub_heading }}
+                      </p>
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- when 'icon_text' -%}
+                {%- if block.settings.image_item != blank -%}
+                  <div id="{{ block.id }}" class="hdt-img-list-box hdt-flex icon-txt">
+                    <div class="hdt-img-box">
+                      {{
+                        block.settings.image_item
+                        | image_url: width: image.width, height: image.height
+                        | image_tag: class: 'hdt-rounded-full hdt-object-cover hdt-img-item ico-img'
+                      }}
+                    </div>
+                    <div class="cont-ico">
+                      {% if block.settings.heading != blank %}
+                        <h2
+                          class="hdt-heading hdt-{{ block.settings.heading_fs }} hdt-s-text"
+                          hdt-reveal="slide-in"
+                          timeline
+                          {{ block.shopify_attributes }}
+                        >
+                          {{ block.settings.heading }}
+                        </h2>
+                      {% endif %}
+                      {% if block.settings.sub_heading != blank %}
+                        <p
+                          class="hdt-subheading hdt-text-{{ block.settings.sub_fs }} hdt-s-text2"
+                          hdt-reveal="slide-in"
+                          timeline
+                          {{ block.shopify_attributes }}
+                        >
+                          {{ block.settings.sub_heading }}
+                        </p>
+                      {% endif %}
+                    </div>
+                  </div>
+                  <style>
+                    #{{ block.id }} .cont-ico ul.img-list-ul {
+                          list-style: disc !important;
+                          display: grid;
+                          grid-template-columns: 1fr 1fr;
+                          column-gap: 50px;
+                          color: #fff;
+                      }
+                    #{{ block.id }} .cont-ico h5.ul-hd {
+                          font-size: 23px;
+                          margin-bottom: 10px;
+                          margin-left: -16px;
+                      }
+                    {% if block.settings.ico_bgcolor != blank %}
+                    #{{ block.id }}.hdt-img-list-box.hdt-flex.icon-txt{background:{{ block.settings.ico_bgcolor }};margin-top:55px; padding: 18px; border-radius: 12px;}
+                    {% endif %}
+                      #{{ block.id }}.hdt-img-list-box .hdt-img-item.ico-img {width: {{block.settings.image_item_width }};height: {{block.settings.image_item_width }}; border-radius: 0 !important;};
+                    .hdt-img-list-box.icon-txt:first-child { margin-top: 15px;}
+                  </style>
+                {%- endif -%}
+              {%- when 'heading' -%}
+                {%- if block.settings.heading != blank -%}
+                  <h2
+                    class="hdt-heading hdt-{{ block.settings.heading_fs }} hdt-s-text"
+                    hdt-reveal="slide-in"
+                    timeline
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ block.settings.heading }}
+                  </h2>
+                {%- endif -%}
+              {%- when 'heading_textarea' -%}
+                {%- if block.settings.heading != blank -%}
+                  <h2
+                    class="hdt-heading heading-textarea hdt-{{ block.settings.heading_fs }} hdt-s-text"
+                    hdt-reveal="slide-in"
+                    timeline
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ block.settings.heading }}
+                  </h2>
+                {%- endif -%}
+              {%- when 'sub_heading' -%}
+                {%- if block.settings.sub_heading != blank -%}
+                  <p
+                    class="hdt-subheading m-sub hdt-text-{{ block.settings.sub_fs }} hdt-s-text2"
+                    hdt-reveal="slide-in"
+                    timeline
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ block.settings.sub_heading }}
+                  </p>
+                {%- endif -%}
+              {%- when 'count_down' -%}
+                <hdt-countdown
+                  class="hdt-countdown hdt-block hdt-countdown-solid hdt-uppercase-{{ block.settings.uppercase }}"
+                  color-scheme="{{ block.settings.color_scheme }}"
+                  config='{"month":"{{ block.settings.month }}", "date":"{{ block.settings.day }}, {{ block.settings.year }} {{ block.settings.hour }}:{{ block.settings.minute }}", "hideTimerOnComplete": {{ block.settings.hide_on_complete }}, "hasZero": {{ block.settings.prepend_number }}, "hasTextPlural": true }'
+                  {{ block.shopify_attributes }}
+                >
+                  {%- if block.settings.title != blank -%}
+                    <p class="hdt-cd-heading hdt-s-text hdt-text-lg">{{ block.settings.title }}</p>
+                  {%- endif -%}
+                  <div class="hdt-countdown__inner" aria-hidden="true">
+                    <div class="hdt-countdown__item hdt-countdown--days" hdt-reveal="slide-in" timeline>
+                      <hdt-countdown-amount
+                        effect="{{ block.settings.effect_cd }}"
+                        class="hdt-countdown__amount"
+                        data-days
+                        >00</hdt-countdown-amount
+                      >
+                      <hdt-countdown-text
+                        singular="{{ 'sections.countdown_timmer.day' | t | escape }}"
+                        class="hdt-countdown__text hdt-grid"
+                      >
+                        {{- 'sections.countdown_timmer.day_plural' | t -}}
+                      </hdt-countdown-text>
+                    </div>
+                    <div class="hdt-countdown__item hdt-countdown--hours" hdt-reveal="slide-in" timeline>
+                      <hdt-countdown-amount
+                        effect="{{ block.settings.effect_cd }}"
+                        class="hdt-countdown__amount"
+                        data-hours
+                        >00</hdt-countdown-amount
+                      >
+                      <hdt-countdown-text
+                        singular="{{ 'sections.countdown_timmer.hr' | t | escape }}"
+                        class="hdt-countdown__text hdt-grid"
+                      >
+                        {{- 'sections.countdown_timmer.hr_plural' | t -}}
+                      </hdt-countdown-text>
+                    </div>
+                    <div class="hdt-countdown__item hdt-countdown--minutes" hdt-reveal="slide-in" timeline>
+                      <hdt-countdown-amount
+                        effect="{{ block.settings.effect_cd }}"
+                        class="hdt-countdown__amount"
+                        data-minutes
+                        >00</hdt-countdown-amount
+                      >
+                      <hdt-countdown-text
+                        singular="{{ 'sections.countdown_timmer.min' | t | escape }}"
+                        class="hdt-countdown__text hdt-grid"
+                      >
+                        {{- 'sections.countdown_timmer.min_plural' | t -}}
+                      </hdt-countdown-text>
+                    </div>
+                    <div class="hdt-countdown__item hdt-countdown--seconds" hdt-reveal="slide-in" timeline>
+                      <hdt-countdown-amount
+                        effect="{{ block.settings.effect_cd }}"
+                        class="hdt-countdown__amount"
+                        data-seconds
+                        >00</hdt-countdown-amount
+                      >
+                      <hdt-countdown-text
+                        singular="{{ 'sections.countdown_timmer.sec' | t | escape }}"
+                        class="hdt-countdown__text hdt-grid"
+                      >
+                        {{- 'sections.countdown_timmer.sec_plural' | t -}}
+                      </hdt-countdown-text>
+                    </div>
+                  </div>
+                  {%- if block.settings.mess_complete != blank %}
+                    <div class="hdt-countdown__message hdt-hidden hdt-s-text">{{ block.settings.mess_complete }}</div>
+                  {% endif -%}
+                </hdt-countdown>
+              {%- when 'button' -%}
+                {%- if block.settings.btn_label != blank -%}
+                  <a id="{{ block.id }}"
+                    hdt-reveal="slide-in"
+                    timeline
+                    {% if block.settings.btn_link == blank %}
+                      role="link" disabled="true"
+                    {% else %}
+                      href="{{ block.settings.btn_link }}"
+                    {% endif %}
+                    target="{% if block.settings.target %}_blank{% else %}_self{% endif %}"
+                    class="hdt-btn cs-btn-set btn-gap hdt-text-{{ block.settings.btn_size }} hdt-oh hdt-inline-flex hdt-align-center hdt-justify-center hdt-relative hdt-btn-{{ block.settings.btn_style }} hdt-font-{{ block.settings.btn_fw }}"
+                    ><span>{{ block.settings.btn_label }}</span>
+                    {%- if block.settings.btn_icon == '1' -%}
+                      <svg
+                        class="hdt-icon hdt-icon-1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 64 64"
+                        fill="currentColor"
+                      >
+                        <path d="M12,56.43,36.48,32,12,7.52,19.53,0,51.61,32,19.53,64Z"/>
+                      </svg>
+                    {%- elsif block.settings.btn_icon == '2' -%}
+                      <svg
+                        class="hdt-icon hdt-icon-2"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 64 64"
+                        fill="currentColor"
+                      >
+                        <path d="M6.89,64,0,57.11,47.26,9.85H4.92V0H64V59.08H54.15V16.74Z"/>
+                      </svg>
+                    {%- elsif block.settings.btn_icon == '3' -%}
+                      <svg class="hdt-icon hdt-icon-3" xmlns="http://www.w3.org/2000/svg" width="36" height="16" viewBox="0 0 33 13" fill="none">
+                        <path d="M1 6.5H31.4918M32 6.5H31.4918M31.4918 6.5C28.9616 8.2635 27.92 9.4769 26.4098 12M31.4918 6.5C31.4918 6.5 29.472 5.14024 28.4426 4C27.4923 2.94724 26.4098 1 26.4098 1" stroke="#000" stroke-linecap="round"/>
+                      </svg>
+                    {%- elsif block.settings.btn_icon == '4' -%}
+                      <svg class="hdt-icon hdt-icon-3" xmlns="http://www.w3.org/2000/svg" width="36" height="16" viewBox="0 0 33 13" fill="none">
+                        <path d="M1 6.5H31.4918M32 6.5H31.4918M31.4918 6.5C28.9616 8.2635 27.92 9.4769 26.4098 12M31.4918 6.5C31.4918 6.5 29.472 5.14024 28.4426 4C27.4923 2.94724 26.4098 1 26.4098 1" stroke="#fff" stroke-linecap="round"/>
+                      </svg>
+                    {%- else -%}
+                    {%- endif -%}
+                  </a>
+                {%- endif -%}
+              <style>
+                {% if block.settings.hide_desktop_btn %}
+                  @media(min-width: 769px){
+                   #shopify-section-{{ section.id }} #{{ block.id }}.hdt-btn.cs-btn-set { display: none !important; }
+                  }
+                {% endif %}
+              
+                {% if block.settings.hide_mobile_btn %}
+                  @media(max-width: 768px){
+                   #shopify-section-{{ section.id }} #{{ block.id }}.hdt-btn.cs-btn-set { display: none !important; }
+                  }
+                {% endif %}
+              </style>
+              {%- when 'text' -%}
+                {%- if block.settings.text != blank -%}
+                  <div
+                    class="hdt-rte hdt-s-text2 hdt-font-normal hdt-text-base hdt-text"
+                    hdt-reveal="slide-in"
+                    timeline
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ block.settings.text }}
+                  </div>
+                {%- endif -%}
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{%- if section.settings.section_btmimg != blank -%}
+  <img class="sec-btm-img" src="{{ section.settings.section_btmimg | img_url: 'master' }}">
+{%- endif -%}
+
+<style>
+#shopify-section-{{ section.id }} {
+  position: relative;
+} 
+#shopify-section-{{ section.id }} .absol-img {
+    width: {{ section.settings.absol_img_size }} !important;
+    position: absolute;
+    top: {{ section.settings.absol_pos_top }};
+    left: {{ section.settings.absol_pos_left }};
+    right: {{ section.settings.absol_pos_right }};
+    bottom: {{ section.settings.absol_pos_bottom }};
+    z-index: 1;
+}
+#shopify-section-{{ section.id }} .absol-img2 {
+    width: {{ section.settings.absol_img2_size }} !important;
+    position: absolute;
+    top: {{ section.settings.absol2_pos_top }};
+    left: {{ section.settings.absol2_pos_left }};
+    right: {{ section.settings.absol2_pos_right }};
+    bottom: {{ section.settings.absol2_pos_bottom }};
+}
+#shopify-section-{{ section.id }} .absol-img3 {
+    width: {{ section.settings.absol_img3_size }} !important;
+    position: absolute;
+    top: {{ section.settings.absol3_pos_top }};
+    left: {{ section.settings.absol3_pos_left }};
+    right: {{ section.settings.absol3_pos_right }};
+    bottom: {{ section.settings.absol3_pos_bottom }};
+}
+  
+@media (max-width: 999px){
+  #shopify-section-{{ section.id }} .absol-img {
+    width: {{ section.settings.mbl_absol_img_size }} !important;
+    position: absolute;
+    top: {{ section.settings.mbl_absol_pos_top }};
+    left: {{ section.settings.mbl_absol_pos_left }};
+    right: {{ section.settings.mbl_absol_pos_right }};
+    bottom: {{ section.settings.mbl_absol_pos_bottom }};
+  }
+  #shopify-section-{{ section.id }} .absol-img2 {
+    width: {{ section.settings.mbl_absol_img2_size }} !important;
+    position: absolute;
+    top: {{ section.settings.mbl_absol2_pos_top }};
+    left: {{ section.settings.mbl_absol2_pos_left }};
+    right: {{ section.settings.mbl_absol2_pos_right }};
+    bottom: {{ section.settings.mbl_absol2_pos_bottom }};
+  }
+  #shopify-section-{{ section.id }} .absol-img3 {
+    width: {{ section.settings.mbl_absol_img3_size }} !important;
+    position: absolute;
+    top: {{ section.settings.mbl_absol3_pos_top }};
+    left: {{ section.settings.mbl_absol3_pos_left }};
+    right: {{ section.settings.mbl_absol3_pos_right }};
+    bottom: {{ section.settings.mbl_absol3_pos_bottom }};
+  }
+  
+}
+
+#shopify-section-{{ section.id }} .expert-intro-card {
+    background: #f6ebe6;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    max-width: 380px;
+    gap: 20px;
+    position: absolute;
+    bottom: 13%;
+    right: 0;
+    z-index: 9;
+}
+
+  
+{% if section.settings.heading_left %}
+#shopify-section-{{ section.id }} .top-headingg .hdt-heading,
+#shopify-section-{{ section.id }} .top-subheadingg {
+  text-align: left !important;
+}
+#shopify-section-{{ section.id }} .top-headingg {
+    display: flex;
+    flex-direction: column-reverse;
+}
+{% endif %}
+
+#shopify-section-{{ section.id }} svg.hdt-icon.hdt-icon-3 {
+    width: 30px;
+    margin-left: 15px;
+}
+#shopify-section-{{ section.id }} .hdt-s-text {
+    color: rgb(var(--color-foreground)) !important;
+}
+  
+#shopify-section-{{ section.id }} .bullets li {
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 34px;
+}
+#shopify-section-{{ section.id }} .bullets li::before {
+  content: "";
+  background: url(https://cdn.shopify.com/s/files/1/1093/4358/files/tick-circle.svg?v=1751365794);
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 26px;
+  height: 26px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+}
+#shopify-section-{{ section.id }} .hdt-subheading.m-sub {
+    margin-bottom: 20px;
+}
+      #shopify-section-{{ section.id }} .sec-top-img,
+      #shopify-section-{{ section.id }} .sec-btm-img {
+        width: 100%;
+        margin-bottom: -2px;
+      }
+
+      {% if section.settings.sec_bgimg != blank %}
+      #shopify-section-{{ section.id }} .hdt-section-spacing {
+          background-image: url({{ section.settings.sec_bgimg | img_url: 'master' }});
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-position: bottom;
+          width: 100%;
+          height: 100%;
+          object-fit: fill;
+      }
+      @media (max-width:768px){
+      #shopify-section-{{ section.id }} .hdt-section-spacing {
+          background-size:cover;
+          background-position: left;
+      }}
+      {% else %}
+       #shopify-section-{{ section.id }} .hdt-section-spacing {
+          background: {{ section.settings.sec_bgcolor }};
+      }
+     {% endif %}
+
+      @media (max-width:768px){
+       #shopify-section-{{ section.id }} .hdt-section-spacing {
+          /* background-size: cover; */
+         margin-bottom: -2px;
+       }
+      }
+@media (min-width:1150px) and (max-width:1280px){
+    #shopify-section-{{ section.id }} .hdt-h3-60 {
+        font-size: 48px !important;
+    }
+}
+@media (min-width:999px){
+    #shopify-section-{{ section.id }} .hdt-h3-60 {
+        font-size: 60px;
+    }
+}
+
+a#button_VAmhnE {
+    margin-right: 20px;
+}
+#shopify-section-{{ section.id }}  hdt-subheading {
+  line-height: 160%;
+}
+#shopify-section-{{ section.id }} .top-headingg .hdt-heading {
+  text-align: center;
+}
+#shopify-section-{{ section.id }} .animated-benefit-wrapper {
+  width: 100%;
+}
+#shopify-section-{{ section.id }} .animated-benefit {
+  max-width: 800px;
+  margin: 0 auto;
+}
+#shopify-section-{{ section.id }} .benefit-bar-item {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #fff;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  font-family: sans-serif;
+}
+#shopify-section-{{ section.id }} .benefit-fill {
+  position: absolute;
+  top: 0;
+  left: -70px;
+  height: 100%;
+  /* background: #fff; */
+  z-index: 1;
+  width: 0;
+  transition: width 2s ease;
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+#shopify-section-{{ section.id }} .benefit-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-right: 20px;
+  align-items: center;
+  color: #42255e;
+}
+#shopify-section-{{ section.id }} .flex-div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#shopify-section-{{ section.id }} .benefit-icon {
+  margin-right: 10px;
+  width: 26px;
+  height: 26px;
+}
+#shopify-section-{{ section.id }} .benefit-percent {
+  font-weight: bold;
+  font-size: 20px;
+  font-family: Boston;
+}
+#shopify-section-{{ section.id }} .benefit-text {
+  font-size: 18px;
+}
+#shopify-section-{{ section.id }} .top-headingg {
+  margin-top: 50px;
+  margin-bottom: 30px;
+}
+#shopify-section-{{ section.id }} .top-subheadingg {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+{% if section.settings.ul_check_icons %}
+#shopify-section-{{ section.id }} .hdt-rte.hdt-s-text2 li {
+  list-style: none;
+  position:relative;
+    padding-left: 40px;
+  font-size: 22px;
+line-height: normal;
+    /* line-height: 22px; */
+}
+#shopify-section-{{ section.id }} .hdt-rte.hdt-s-text2 li:before {
+  content: "";
+  background-image: url({{ block.settings.list_icon | img_url: 'master' }});
+}
+#shopify-section-{{ section.id }} .hdt-rte.hdt-s-text2 li:before {
+  content: "";
+  background-image: url(https://cdn.shopify.com/s/files/1/0682/2104/2983/files/mingcute_check-2-fill.png?v=1746092639);
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  position: absolute;
+  left: 0px;
+}
+{% endif %}
+
+#shopify-section-{{ section.id }} .hdt-rte.hdt-s-text2 ul {
+  padding: 30px 0px;
+}
+#shopify-section-{{ section.id }} .hdt-heading.heading-textarea,
+/* #shopify-section-{{ section.id }} .hdt-heading {
+  letter-spacing: -3.36px;
+} */
+#shopify-section-{{ section.id }} .hdt-heading.hdt-h5 {
+  letter-spacing: -0.36px !important;
+}
+#shopify-section-{{ section.id }} .cont-ico .hdt-heading {
+  letter-spacing: 0px !important;
+}
+#shopify-section-{{ section.id }}.hdt-image-with_text .hdt-btn {
+  --hdt-pd-x: var(--spacing-3-4) !important;
+}
+#shopify-section-{{ section.id }} .hdt-rte :where(:not(meta,span)+*) {
+  margin-block-start: 2rem !important;
+}
+#shopify-section-{{ section.id }} .icon-txt .hdt-img-box {
+  /* width: 50px;
+  height: 50px; */
+ width: auto;
+  height: auto;
+    margin-inline-end: 10px !important;
+      padding: 0 !important;
+}
+#shopify-section-{{ section.id }} .icon-txt {
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+#shopify-section-{{ section.id }} .cont-ico {
+  /* margin-top: 7px; */
+  line-height: normal;
+}
+#shopify-section-{{ section.id }} .hdt-btn.cs-btn-set:last-child {
+    margin-left: 20px !important;
+}
+  
+{% comment %}
+{%- if section.settings.cs_stytle_grid -%}
+@media (min-width: 1000px) {
+#shopify-section-{{ section.id }}.hdt-image-with_text .hdt-1_img .hdt-img_group .hdt-img_item:nth-child(1) {
+  /* grid-column: 2 / 13 !important; */
+  grid-row: 1 / 11 !important;
+}}
+@media (min-width: 1150px) {
+  #shopify-section-{{ section.id }} .hdt-row-grid.lg\:hdt-grid-cols-2 {
+      --cols: 2;
+      grid-template-columns: 1.6fr 2fr !important;
+  }
+}
+{% endif %}{% endcomment %}
+
+{%- if section.settings.bgimg_cover_mbl -%}
+@media (max-width: 768px) {
+#shopify-section-{{ section.id }} .hdt-section-spacing {
+  background-size: cover;
+  padding: 100px 0;
+}
+}{% endif %}
+
+#shopify-section-{{ section.id }} .top-content-mobile {
+    text-align: center;
+    max-width: 90%;
+    margin: 0 auto;
+    padding-top: 0 !important;
+}
+@media (max-width:767px) {
+  /* #shopify-section-{{ section.id }} .hdt-btn {
+      text-transform: uppercase;
+   }*/
+    #shopify-section-{{ section.id }} .hdt-rte.hdt-s-text2 li {
+      font-size: 16px;
+      text-align: left;
+    }
+    
+    #shopify-section-{{ section.id }} .hdt-img-list-box.hdt-flex {
+    align-items: flex-start;
+              flex-direction: row;
+    }
+    #shopify-section-{{ section.id }} .hdt-img-box {
+    width: 50px;
+    height: 50px;
+    margin-inline-end: 10px;
+    }
+    #shopify-section-{{ section.id }} .benefit-text {
+      font-size: 14px;
+      line-height: normal;
+    }
+    #shopify-section-{{ section.id }} .benefit-icon {
+          margin-right: 0;
+    }
+    #shopify-section-{{ section.id }} .benefit-percent {
+      font-size: 18px;
+     margin-left: 15px;
+    }
+    #shopify-section-{{ section.id }} .benefit-fill {
+      position: absolute;
+      left: -60px;
+    }
+    #shopify-section-{{ section.id }} h2.hdt-heading.hdt-h4 {font-size: 24px !important;}
+    #shopify-section-{{ section.id }} .hdt-heading.heading-textarea.hdt-h5 {font-size: 20px !important;}
+    #shopify-section-{{ section.id }}.hdt-image-with_text .hdt-btn {
+       --hdt-pd-x: var(--spacing-2-4) !important;
+    }
+}
+
+
+
+{% if section.settings.top_padding %}
+    #shopify-section-{{ section.id }} .hdt-row-grid.hdt-s-gradient {
+      padding-top: 12%;
+    }
+{% endif %}
+
+{% if section.settings.cs_img_setting %}
+#shopify-section-{{ section.id }} .hdt-image_wrap.hdt-1_img::after {
+    padding-top: 102.391347% !important;
+}
+#shopify-section-{{ section.id }} .hdt-1_img .hdt-img_group .hdt-img_item:nth-child(1) {
+    grid-column: 4 / 12 !important;
+    grid-row: 2 / 12 !important;
+}
+
+@media(max-width: 768px){
+  #shopify-section-{{ section.id }} .hdt-image_wrap.hdt-1_img::after {
+    padding-top: 128.391347% !important;
+  }
+  #shopify-section-{{ section.id }} .hdt-1_img .hdt-img_group .hdt-img_item:nth-child(1) {
+    grid-column: 2 / 13 !important;
+    grid-row: 1 / 12 !important;
+  }
+}
+{% endif %}
+  
+@media (min-width: 768px) {
+  #shopify-section-template--17212493594707__image_with_text_RRfNmX .hdt-content_wrap {
+    padding: var(--spacing-10) var(--spacing-2);
+  }
+}
+ @media (min-width: 1150px) {
+    #shopify-section-template--17212493594707__image_with_text_KPHdrD.hdt-image-with_text .hdt-content_wrap {
+        padding-inline-start: var(--padding-start);
+        --padding-start: 55px !important;
+    }
+  #shopify-section-template--17212493594707__image_with_text_KPHdrD .hdt-rte :where(:not(meta,span)+*) {
+    margin-block-start: 1rem !important;
+  }
+} 
+ @media (min-width: 769px) {
+#shopify-section-template--17212493594707__image_with_text_KPHdrD .hdt-section-spacing {
+    background-size: 100% 100% !important;
+}
+#shopify-section-template--17212493594707__image_with_text_KPHdrD h2.hdt-heading.hdt-h4.hdt-s-text {
+    font-size: 36px;
+    max-width: 86%;
+ }
+  #shopify-section-template--17212493594707__image_with_text_KPHdrD p.hdt-subheading.hdt-text-xl.hdt-s-text2 {
+    margin-bottom: 35px; max-width: 86%;
+  }
+}
+  
+@media (max-width: 576px) {
+  #shopify-section-{{ section.id }} .hdt-img-list-box {
+          gap: 0 !important;
+  }
+}
+@media (max-width: 768px) {
+    #shopify-section-template--24336957767975__image_with_text_mmyDGd .hdt-section-spacing {
+          background-size: cover !important;
+          margin-bottom: -2px;
+    }
+    #shopify-section-template--24336957767975__image_with_text_A86zW8 .hdt-section-spacing {
+          background-size: cover;
+          margin-bottom: -2px;
+    }
+    #shopify-section-template--24336957767975__image_with_text_Jewggj .hdt-section-spacing {
+          background-size: cover;
+          margin-bottom: -2px;
+    }
+    #shopify-section-template--17212493594707__image_with_text_KPHdrD h2.hdt-heading.hdt-h5.hdt-s-text {
+        font-size: 20px !important;
+       font-weight: 700;
+   }
+  #shopify-section-template--17212493594707__image_with_text_KPHdrD .hdt-rte :where(:not(meta,span)+*) {
+    margin-block-start: 1rem !important;
+  }
+  #shopify-section-template--17212493594707__image_with_text_KPHdrD .hdt-section-spacing {
+        padding-bottom: 115px !important;
+    }
+}
+
+@media (max-width: 768px) {
+  #shopify-section-{{ section.id }} .hdt-heading.heading-textarea.hdt-h3-60 {
+    font-size: 24px;
+    letter-spacing: 1px !important;
+    line-height: 34px;
+  }
+  #shopify-section-{{ section.id }} p.hdt-subheading.hdt-text-lg {
+    font-size: 12px;
+  }
+  #shopify-section-{{ section.id }} .cont-ico .hdt-subheading.hdt-text-lg {
+    font-size: 14px;
+  }
+   #shopify-section-{{ section.id }} .hdt-subheading.m-sub.hdt-text-2xl {
+    font-size: 14px;
+  }
+  #shopify-section-{{ section.id }}.hdt-image-with_text .hdt-content_wrap {
+    padding: var(--spacing-2-8) 0 var(--spacing-1-2);
+  }
+  #shopify-section-{{ section.id }} .hdt-section-spacing {
+     padding-bottom: 90px;
+  }
+  #shopify-section-template--17212493594707__image_with_text_KPHdrD .hdt-section-spacing {
+     padding-bottom: 85px;
+  }
+}
+@media (max-width: 768px) {
+  #shopify-section-template--17212493594707__image_with_text_RRfNmX .hdt-section-spacing {
+    background-position: center !important;
+  }
+  .top-content-mobile {display: block !important;}
+   #shopify-section-template--17212493594707__image_with_text_KPHdrD .cont-divv .hdt-heading:first-child {
+    display: none !important;
+  }
+   #shopify-section-template--17212493594707__image_with_text_KPHdrD h2.hdt-heading.hdt-h3.hdt-s-text+p.hdt-subheading.hdt-text-base.hdt-s-text2 {
+    display: none;
+  }
+  #shopify-section-template--17212493594707__image_with_text_KPHdrD p.hdt-subheading.hdt-text-xl.hdt-s-text2 {
+    display: none;
+  }
+  #shopify-section-{{ section.id }} .hdt-subheading.m-sub.hdt-text-xl {
+    font-size: 14px;
+  }
+  #shopify-section-{{ section.id }} .expert-intro-card {
+    padding: 10px;
+    max-width: 300px;
+    gap: 6px;
+    bottom: 12%;
+  }
+  .profile-image-wrapper img {
+    width: 65px !important;
+    height: 65px !important;
+  }
+  .expert-text h3 {
+    font-size: 14px !important;
+  }
+  .expert-text p {
+    font-size: 10px !important;
+  }
+  .herbal-slider-section .subheading {
+    font-size: 14px;
+    max-width: 100%;
+  }
+  #shopify-section-{{ section.id }} .top-headingg {
+     margin-top: 20px;
+  }
+  .mbl-heading.hdt-heading.hdt-h3 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "t:sections.image_text.name",
+  "tag": "section",
+  "class": "hdt-section hdt-image-with_text",
+  "disabled_on": {
+    "groups": [
+      "*"
+    ]
+  },
+  "settings": [
+
+    {
+      "type": "checkbox",
+      "id": "top_padding",
+      "label": "Top Padding",
+      "info": "Extra Padding Above Grid"
+    },
+    {
+      "type": "textarea",
+      "id": "top_heading",
+      "label": "Top Heading",
+    },
+    {
+      "type": "select",
+      "id": "top_heading_fs",
+      "label": "t:sections.image_text.blocks.heading.settings.heading_fs.label",
+      "options": [
+        {
+          "value": "base",
+          "label": "Smallest"
+        },
+        {
+          "value": "h6",
+          "label": "Extra Small"
+        },
+        {
+          "value": "h5",
+          "label": "Small"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_2"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_1"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_3"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "textarea",
+      "id": "top_subheading",
+      "label": "Top Subheading",
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_left",
+      "label": "Heading On left",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image_text.settings.main_img"
+    },
+    {
+      "type": "image_picker",
+      "id": "first_image",
+      "label": "t:sections.image_text.settings.first_img"
+    },
+    {
+      "type": "image_picker",
+      "id": "second_image",
+      "label": "t:sections.image_text.settings.second_img"
+    },
+    {
+      "type": "select",
+      "id": "style_image",
+      "label": "t:sections.image_text.settings.img_style.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.image_text.settings.img_style.options.option_1"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.image_text.settings.img_style.options.option_2"
+        },
+        {
+          "value": "22",
+          "label": "t:sections.image_text.settings.img_style.options.option_3"
+        },
+        {
+          "value": "222",
+          "label": "t:sections.image_text.settings.img_style.options.option_6"
+        },
+        {
+          "value": "3",
+          "label": "t:sections.image_text.settings.img_style.options.option_4"
+        },
+        {
+          "value": "33",
+          "label": "t:sections.image_text.settings.img_style.options.option_5"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "image_effect",
+      "label": "t:sections.image_text.settings.img_eff.label",
+      "options": [
+        {
+          "value": "lunc",
+          "label": "t:sections.image_text.settings.img_eff.options.option_1"
+        },
+        {
+          "value": "zoom-in",
+          "label": "t:sections.image_text.settings.img_eff.options.option_2"
+        }
+      ],
+      "default": "lunc"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.our-store.settings.color"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:sections.banner.settings.full_width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "boxed_fullwidth",
+      "label": "t:sections.banner.settings.boxed.label",
+      "info": "t:sections.banner.settings.boxed.info",
+      "default": false
+    },
+
+    {
+      "type": "image_picker",
+      "id": "section_topimg",
+      "label": "Section Background Top-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_btmimg",
+      "label": "Section Background bottom-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "sec_bgimg",
+      "label": "Section Background image"
+    },
+    {
+      "type": "color",
+      "id": "sec_bgcolor",
+      "label": "Section Background Color"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.image_text.settings.content_settings.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_bg",
+      "label": "t:sections.image_text.settings.content_settings.image_bg.label"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Top Content(Before Image)"
+    },
+    {
+      "type": "text",
+      "id": "heading_mbl",
+      "label": "heading",
+    },
+    {
+      "type": "text",
+      "id": "text_mbl",
+      "label": "Content",
+    },
+    {
+      "type": "header",
+      "content": "Absolute Intro Card"
+    },
+    {
+      "type": "image_picker",
+      "id": "profile_image",
+      "label": "Profile Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Hi! I Am Cindy Collins"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Empower Yourself With Expert-Led Courses Designed"
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img",
+      "label": "Absolute Image"
+    },
+    {
+      "type": "text",
+      "id": "absol_img_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img2",
+      "label": "Absolute Image 2"
+    },
+    {
+      "type": "text",
+      "id": "absol_img2_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img2_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img3",
+      "label": "Absolute Image 3"
+    },
+    {
+      "type": "text",
+      "id": "absol_img3_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol3_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol3_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol3_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol3_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img3_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol3_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol3_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol3_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol3_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+    {
+      "type": "header",
+      "content": "t:sections.image_text.settings.header.desktop"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_last",
+      "label": "t:sections.image_text.settings.img_last",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "t:sections.all.content_position.label",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.all.content_position.options.start"
+        },
+        {
+          "value": "start-center",
+          "label": "t:sections.all.content_position.options.start_center"
+        },
+        {
+          "value": "start-end",
+          "label": "t:sections.all.content_position.options.start_end"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.content_position.options.center"
+        },
+        {
+          "value": "center-start",
+          "label": "t:sections.all.content_position.options.center_start"
+        },
+        {
+          "value": "center-end",
+          "label": "t:sections.all.content_position.options.center_end"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.all.content_position.options.end"
+        },
+        {
+          "value": "end-start",
+          "label": "t:sections.all.content_position.options.end_start"
+        },
+        {
+          "value": "end-center",
+          "label": "t:sections.all.content_position.options.end_center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text_alignment",
+      "id": "alignment",
+      "label": "t:settings_schema.global.settings.text_alignment.label",
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_pl",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "t:sections.image_text.settings.padding_left",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "cs_img_setting",
+      "label": "Custom Image Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "ul_check_icons",
+      "label": "List Check Icons",
+      "default": false
+    },
+    
+    {
+      "type": "header",
+      "content": "t:sections.image_text.settings.header.mobile"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "bgimg_cover_mbl",
+      "label": "Backgroud image cover mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "image_last_mb",
+      "label": "t:sections.image_text.settings.img_last",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "content_position_mb",
+      "label": "t:sections.all.content_position.label",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.all.content_position.options.start"
+        },
+        {
+          "value": "start-center",
+          "label": "t:sections.all.content_position.options.start_center"
+        },
+        {
+          "value": "start-end",
+          "label": "t:sections.all.content_position.options.start_end"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.content_position.options.center"
+        },
+        {
+          "value": "center-start",
+          "label": "t:sections.all.content_position.options.center_start"
+        },
+        {
+          "value": "center-end",
+          "label": "t:sections.all.content_position.options.center_end"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.all.content_position.options.end"
+        },
+        {
+          "value": "end-start",
+          "label": "t:sections.all.content_position.options.end_start"
+        },
+        {
+          "value": "end-center",
+          "label": "t:sections.all.content_position.options.end_center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text_alignment",
+      "id": "alignment_mb",
+      "label": "t:settings_schema.global.settings.text_alignment.label",
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_rate",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:sections.all.padding.padding_rate",
+      "default": 75
+    }
+  ],
+  "blocks": [
+    {
+      "type": "label",
+      "name": "t:sections.image_text.blocks.label.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.image_text.blocks.label.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "label_fs",
+          "label": "t:sections.image_text.blocks.label.settings.lb_fs.label",
+          "options": [
+            {
+              "value": "base",
+              "label": "t:sections.image_text.blocks.label.settings.lb_fs.options.option_1"
+            },
+            {
+              "value": "xl",
+              "label": "t:sections.image_text.blocks.label.settings.lb_fs.options.option_2"
+            }
+          ],
+          "default": "base"
+        }
+      ]
+    },
+    {
+      "type": "weekly_bar",
+      "name": "Weekly bar",
+      "settings": [
+        {
+          "type": "color",
+          "id": "bg_colors",
+          "label": "Background Color",
+          "default": "#fff"
+        },
+        {
+          "type": "image_picker",
+          "id": "weekly_img",
+          "label": "icon"
+        },
+        {
+          "type": "text",
+          "id": "weekly_text",
+          "label": "Text",
+          "default": "Week 1-2"
+        },
+        {
+          "type": "textarea",
+          "id": "weekly_content",
+          "label": "Content",
+          "default": "Promotes deeper, more restorative sleep"
+        },
+      ]
+    },
+    {
+      "type": "percentage_bar",
+      "name": "Percentage bar",
+      "settings": [
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#42255e"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding Top",
+          "min": 0,
+          "max": 100,
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding Bottom",
+          "min": 0,
+          "max": 100,
+          "default": 30
+        },
+        {
+          "type": "image_picker",
+          "id": "benefit_img",
+          "label": "icon"
+        },
+        {
+          "type": "text",
+          "id": "benefit_text",
+          "label": "Benefit Text",
+          "default": "Promotes deeper, more restorative sleep"
+        },
+        {
+          "type": "range",
+          "id": "benefit_percent",
+          "label": "Benefit Percentage",
+          "min": 1,
+          "max": 100,
+          "default": 98
+        }
+      ]
+    },
+    {
+      "type": "icon_text",
+      "name": "Icon Text",
+      "settings": [
+
+        {
+          "type": "color",
+          "id": "ico_bgcolor",
+          "label": "bgColor"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_item",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_item_width",
+          "label": "Image Size"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.image_text.blocks.heading.settings.text.label",
+          "default": "60% Discount"
+        },
+        {
+          "type": "select",
+          "id": "heading_fs",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.label",
+          "options": [
+            {
+              "value": "base",
+              "label": "Smallest"
+            },
+            {
+              "value": "h6",
+              "label": "Extra Small"
+            },
+            {
+              "value": "h5",
+              "label": "Small"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_2"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_1"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_3"
+            }
+          ],
+          "default": "h3"
+        },
+        {
+          "type": "textarea",
+          "id": "sub_heading",
+          "label": "Sub Heading",
+          "default": "Shop our luxury silk button-up blouses made with ultra-soft, washable silk."
+        },
+        {
+          "type": "select",
+          "id": "sub_fs",
+          "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.label",
+          "options": [
+            {
+              "value": "base",
+              "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.options.option_1"
+            },
+            {
+              "value": "lg",
+              "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.options.option_2"
+            },
+            {
+              "value": "xl",
+              "label": "X-Large"
+            },
+            {
+              "value": "2xl",
+              "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.options.option_3"
+            },
+          ],
+          "default": "base"
+        }
+      ]
+    },
+    {
+      "type": "img_item",
+      "name": "Image item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image_item",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.image_text.blocks.heading.settings.text.label",
+          "default": "60% Discount"
+        },
+        {
+          "type": "select",
+          "id": "heading_fs",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.label",
+          "options": [
+            {
+              "value": "h5",
+              "label": "Small"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_2"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_1"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_3"
+            }
+          ],
+          "default": "h3"
+        },
+        {
+          "type": "textarea",
+          "id": "sub_heading",
+          "label": "t:sections.image_text.blocks.sub_heading.settings.text.label",
+          "default": "Shop our luxury silk button-up blouses made with ultra-soft, washable silk."
+        },
+        {
+          "type": "select",
+          "id": "sub_fs",
+          "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.label",
+          "options": [
+            {
+              "value": "base",
+              "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.options.option_1"
+            },
+            {
+              "value": "lg",
+              "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.options.option_2"
+            },
+            {
+              "value": "2xl",
+              "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.options.option_3"
+            }
+          ],
+          "default": "base"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "t:sections.image_text.blocks.heading.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.image_text.blocks.heading.settings.text.label",
+          "default": "60% Discount"
+        },
+        {
+          "type": "select",
+          "id": "heading_fs",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.label",
+          "options": [
+            {
+              "value": "h5",
+              "label": "small"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_2"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_1"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_3"
+            }
+          ],
+          "default": "h3"
+        }
+      ]
+    },
+    {
+      "type": "heading_textarea",
+      "name": "Heading Textarea",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "t:sections.image_text.blocks.heading.settings.text.label",
+          "default": "60% Discount"
+        },
+        {
+          "type": "select",
+          "id": "heading_fs",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.label",
+          "options": [
+            {
+              "value": "h5",
+              "label": "small"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_2"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_1"
+            },
+            {
+              "value": "h3-60",
+              "label": "Larger"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_3"
+            }
+          ],
+          "default": "h3"
+        }
+      ]
+    },
+    {
+      "type": "sub_heading",
+      "name": "t:sections.image_text.blocks.sub_heading.name",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "sub_heading",
+          "label": "t:sections.image_text.blocks.sub_heading.settings.text.label",
+          "default": "Shop our luxury silk button-up blouses made with ultra-soft, washable silk."
+        },
+        {
+          "type": "select",
+          "id": "sub_fs",
+          "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.label",
+          "options": [
+            {
+              "value": "base",
+              "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.options.option_1"
+            },
+            {
+              "value": "lg",
+              "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.options.option_2"
+            },
+            {
+              "value": "xl",
+              "label": "X-Large"
+            },
+            {
+              "value": "2xl",
+              "label": "t:sections.image_text.blocks.sub_heading.settings.sub_fs.options.option_3"
+            },
+            {
+              "value": "6xl",
+              "label": "XXX-Large"
+            }
+          ],
+          "default": "base"
+        }
+      ]
+    },
+    {
+      "type": "count_down",
+      "name": "t:sections.image_text.blocks.count_down.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.our-store.settings.color"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.image_text.blocks.count_down.settings.title.label",
+          "default": "Hungry up ! Deals end in :"
+        },
+        {
+          "type": "number",
+          "id": "year",
+          "default": 2030,
+          "label": "t:sections.countdown-bar.blocks.countdown.settings.year.label",
+          "info": "t:sections.countdown-bar.blocks.countdown.settings.year.info"
+        },
+        {
+          "type": "range",
+          "id": "month",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "default": 4,
+          "label": "t:sections.countdown-bar.blocks.countdown.settings.month.label"
+        },
+        {
+          "type": "range",
+          "id": "day",
+          "min": 1,
+          "max": 31,
+          "step": 1,
+          "default": 19,
+          "label": "t:sections.countdown-bar.blocks.countdown.settings.day.label"
+        },
+        {
+          "type": "range",
+          "id": "hour",
+          "min": 0,
+          "max": 23,
+          "step": 1,
+          "default": 12,
+          "label": "t:sections.countdown-bar.blocks.countdown.settings.hour.label"
+        },
+        {
+          "type": "range",
+          "id": "minute",
+          "min": 0,
+          "max": 59,
+          "step": 1,
+          "default": 0,
+          "label": "t:sections.countdown-bar.blocks.countdown.settings.minute.label"
+        },
+        {
+          "type": "select",
+          "id": "effect_cd",
+          "label": "t:sections.countdown-bar.blocks.countdown.settings.animate_num.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.countdown-bar.blocks.countdown.settings.animate_num.options__1.label"
+            },
+            {
+              "value": "move_top",
+              "label": "t:sections.countdown-bar.blocks.countdown.settings.animate_num.options__2.label"
+            },
+            {
+              "value": "move_bottom",
+              "label": "t:sections.countdown-bar.blocks.countdown.settings.animate_num.options__3.label"
+            },
+            {
+              "value": "scale",
+              "label": "t:sections.countdown-bar.blocks.countdown.settings.animate_num.options__4.label"
+            },
+            {
+              "value": "rotate",
+              "label": "t:sections.countdown-bar.blocks.countdown.settings.animate_num.options__5.label"
+            }
+          ],
+          "default": "move_top"
+        },
+        {
+          "type": "checkbox",
+          "id": "uppercase",
+          "label": "t:sections.countdown_text.settings.uppercase_text.label",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "prepend_number",
+          "label": "t:sections.countdown-bar.blocks.countdown.settings.prepend_number.label",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_on_complete",
+          "default": false,
+          "label": "t:sections.countdown-bar.blocks.countdown.settings.hide_on_complete.label"
+        },
+        {
+          "type": "text",
+          "id": "mess_complete",
+          "label": "t:sections.countdown-bar.blocks.countdown.settings.mess_complete.label"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:settings_schema.extras.settings.timezone_help.content"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.all.button.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "t:sections.all.button.settings.text.label",
+          "default": "Shop now",
+          "info": "t:sections.all.button.settings.text.info"
+        },
+        {
+          "type": "url",
+          "id": "btn_link",
+          "label": "t:sections.all.button.settings.url.label",
+          "info": "If blank, use link of product"
+        },
+        {
+          "type": "checkbox",
+          "id": "target",
+          "label": "t:sections.all.button.settings.target.label",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "btn_size",
+          "label": "t:sections.all.button.settings.font_size.label",
+          "options": [
+            {
+              "value": "xs",
+              "label": "t:sections.all.button.settings.font_size.options.xs"
+            },
+            {
+              "value": "sm",
+              "label": "t:sections.all.button.settings.font_size.options.sm"
+            },
+            {
+              "value": "base",
+              "label": "t:sections.all.button.settings.font_size.options.base"
+            },
+            {
+              "value": "lg",
+              "label": "t:sections.all.button.settings.font_size.options.lg"
+            },
+            {
+              "value": "xl",
+              "label": "t:sections.all.button.settings.font_size.options.xl"
+            }
+          ],
+          "default": "base"
+        },
+        {
+          "type": "select",
+          "id": "btn_style",
+          "label": "t:sections.all.button.settings.style.label",
+          "options": [
+            {
+              "value": "solid",
+              "label": "t:sections.all.button.settings.style.options.option_1"
+            },
+            {
+              "value": "outline",
+              "label": "t:sections.all.button.settings.style.options.option_2"
+            },
+            {
+              "value": "outline-2",
+              "label": "t:sections.all.button.settings.style.options.option_3"
+            },
+            {
+              "value": "link",
+              "label": "t:sections.all.button.settings.style.options.option_4"
+            }
+          ],
+          "default": "solid"
+        },
+        {
+          "type": "select",
+          "id": "btn_fw",
+          "label": "t:sections.all.button.settings.font_weight.label",
+          "options": [
+            {
+              "value": "normal",
+              "label": "t:sections.all.button.settings.font_weight.options.option_1"
+            },
+            {
+              "value": "medium",
+              "label": "t:sections.all.button.settings.font_weight.options.option_2"
+            },
+            {
+              "value": "semibold",
+              "label": "t:sections.all.button.settings.font_weight.options.option_3"
+            },
+            {
+              "value": "bold",
+              "label": "t:sections.all.button.settings.font_weight.options.option_4"
+            }
+          ],
+          "default": "normal"
+        },
+        {
+          "type": "select",
+          "id": "btn_icon",
+          "label": "t:sections.all.button.settings.icon.label",
+          "options": [
+            {
+              "value": "none",
+              "label": "t:sections.all.button.settings.icon.options.option_0"
+            },
+            {
+              "value": "1",
+              "label": "t:sections.all.button.settings.icon.options.option_1"
+            },
+            {
+              "value": "2",
+              "label": "t:sections.all.button.settings.icon.options.option_2"
+            },
+            {
+              "value": "3",
+              "label": "Arrow 2 (black)"
+            },
+            {
+              "value": "4",
+              "label": "Arrow 2 (white)"
+            }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_desktop_btn",
+          "label": "Hide on desktop",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_mobile_btn",
+          "label": "Hide on Mobile",
+          "default": false
+        },
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.image_text.blocks.text.label",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.image_text.blocks.text.label",
+          "default": "<p>The4 Studio</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.image_text.name",
+      "blocks":[
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "60% Discount",
+            "heading_fs": "h3"
+          }
+        },
+        {
+          "type": "count_down",
+          "settings": {
+            "color_scheme": "",
+            "title": "Hungry up ! Deals end in :",
+            "year": 2030,
+            "month": 4,
+            "day": 19,
+            "hour": 12,
+            "minute": 0,
+            "effect_cd": "move_top",
+            "uppercase": false,
+            "prepend_number": false,
+            "hide_on_complete": false,
+            "mess_complete": ""
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "btn_label": "Shop now",
+            "btn_link": "",
+            "target": false,
+            "btn_size": "base",
+            "btn_style": "solid",
+            "btn_fw": "normal",
+            "btn_icon": "1"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

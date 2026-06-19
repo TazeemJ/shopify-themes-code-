@@ -1,0 +1,55 @@
+{% if section.blocks.size > 0 %}
+
+  <div class="about-mission">
+    <div class="container">
+      <article class="article-block">
+        {% for block in section.blocks %}
+          {% if block.type == 'about-mission' %}
+        <div class="article-block-inner">
+          <div class="content">
+            <h2>{{block.settings.about_mission_item_title}}</h2>
+            <p>{{block.settings.about_mission_item_text}}</p>
+          </div>
+          <figure class="img">
+            <img src="{{ block.settings.about_mission_item_img | img_url: 'master' }}" alt="{{  block.settings.about_mission_item_img.alt }}">
+          </figure>
+        </div>
+      {% endif %}      
+    {% endfor %} 
+      </article>
+    </div>
+  </div>
+ 
+{% endif %}
+    {% schema %}
+      {
+        "name": "about mission",
+       
+        "settings": [        
+        ],
+        "blocks": [
+        {
+          "type": "about-mission",
+          "name": "about mission item",
+          "settings": [
+            {
+              "id": "about_mission_item_title",
+              "type": "text",
+              "label": "about mission item title"
+            },
+            {
+              "id": "about_mission_item_text",
+              "type": "textarea",
+              "label": "about mission item text"
+            },
+            {
+              "id": "about_mission_item_img",
+              "type": "image_picker",
+              "label": "about mission item img"
+            }
+          ]
+        }
+      ]
+    }
+    
+    {% endschema %}

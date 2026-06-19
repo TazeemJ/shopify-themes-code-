@@ -1,0 +1,192 @@
+<section class="what-we-offer">
+  <div class="container">
+    
+    <!-- Left Content -->
+    <div class="offer-content">
+      <h2>{{ section.settings.heading }}</h2>
+      <p class="description">{{ section.settings.description }}</p>
+
+      <ul>
+        {% for block in section.blocks %}
+          <li>{{ block.settings.point }}</li>
+        {% endfor %}
+      </ul>
+
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link }}" class="btn">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+
+    <!-- Right Image -->
+    <div class="offer-image">
+      {% if section.settings.image != blank %}
+        <img src="{{ section.settings.image | img_url: '600x' }}" alt="offer image">
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.what-we-offer {
+  padding: 80px 20px;
+}
+
+.what-we-offer .container {
+      max-width: 1240px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+.offer-content {
+  flex: 1;
+}
+
+.offer-content h2 {
+font-size: 44px;
+font-weight: 700;
+margin-bottom: 16px;
+line-height: 120%;
+}
+
+.offer-content .description {
+font-size: 20px;
+color: black;
+margin-bottom: 20px;
+}
+
+.offer-content ul {
+  padding-left: 35px;
+  margin-bottom: 25px;
+}
+
+.offer-content ul li {
+      margin-bottom: 10px;
+    font-size: 19px;
+    color: black;
+    line-height: 150%;
+}
+
+.offer-content .btn {
+  display: inline-block;
+    background: linear-gradient(90deg, #FF7316 0%, #FF4302 100%);
+    color: #fff;
+    padding: 15px 31px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.offer-image {
+  flex: 1;
+}
+
+.offer-image img {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .what-we-offer .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .offer-content ul li {
+      margin-bottom: 10px;
+    font-size: 16px;
+    color: black;
+    line-height: 150%;
+}
+.what-we-offer {
+  padding: 20px 20px;
+}
+  .offer-content ul {
+    text-align: left;
+  }
+  .offer-content h2 {
+font-size: 24px;
+font-weight: 700;
+margin-bottom: 16px;
+line-height: 120%;
+}
+.offer-content .description {
+font-size: 16px;
+color: black;
+margin-bottom: 20px;
+}
+.offer-content .btn {
+  display: inline-block;
+    background: linear-gradient(90deg, #FF7316 0%, #FF4302 100%);
+    color: #fff;
+    padding: 15px 31px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 16px;
+}
+}
+</style>
+
+{% schema %}
+{
+  "name": "What We Offer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "WHAT WE OFFER"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "We provide a wide range of gifts suitable for every occasion:"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "EXPLORE NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Right Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Bullet Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "point",
+          "label": "Point",
+          "default": "Add your point here"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "What We Offer",
+      "blocks": [
+        { "type": "point" },
+        { "type": "point" },
+        { "type": "point" },
+        { "type": "point" }
+      ]
+    }
+  ]
+}
+{% endschema %}

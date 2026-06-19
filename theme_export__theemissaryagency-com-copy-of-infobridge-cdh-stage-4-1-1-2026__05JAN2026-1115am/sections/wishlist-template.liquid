@@ -1,0 +1,25 @@
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<div class=" facets-vertical page-width">
+<div
+  class="product-grid-container scroll-trigger animate--slide-in"
+  id="ProductGridContainer"
+  data-cascade=""
+  style="--animation-order: 1;"
+>
+  <div class="collection">
+    <div class="wishlist__grid flex container">
+      <ul id="product-grid" class="grid product-grid grid--2-col-tablet-downn grid--4-col-desktop" grid-wishlist>
+        <p class="wishlist__loader full-width text-center">Loading...</p>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+{% schema %}
+{
+  "templates": ["page"]
+}
+{% endschema %}

@@ -1,0 +1,439 @@
+{% comment %}
+  Section: FAQ Accordion
+  File: sections/faq-accordion.liquid
+{% endcomment %}
+
+<style>
+  .faq-accordion-section-{{ section.id }} {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 120px 20px;
+    background-color: {{ section.settings.section_bg_color }};
+  }
+
+  .faq-accordion-header-{{ section.id }} {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .faq-accordion-title-{{ section.id }} {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 0px;
+    color: {{ section.settings.title_color }};
+
+  }
+
+  .faq-accordion-title-highlight-{{ section.id }} {
+    color: {{ section.settings.highlight_color }};
+  }
+
+  .faq-accordion-container-{{ section.id }} {
+    max-width: 1200px;
+    padding:0px 15px;
+    margin: 0 auto;
+  }
+
+
+
+  .faq-accordion-question-{{ section.id }} {
+    width: 100%;
+    padding: 18px 23px 18px 0px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 20px;
+    font-weight: 500;
+    color: {{ section.settings.question_color }};
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    transition: color 0.3s ease;
+        border-bottom: .5px solid #000000;
+  }
+
+  .faq-accordion-question-{{ section.id }}:hover {
+    color: {{ section.settings.highlight_color }};
+  }
+
+  .faq-accordion-question-text-{{ section.id }} {
+    flex: 1;
+    padding-right: 20px;
+  }
+
+  .faq-accordion-icon-{{ section.id }} {
+    width: 20px;
+    height: 20px;
+    position: relative;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .faq-accordion-icon-{{ section.id }}::before,
+  .faq-accordion-icon-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    background-color: {{ section.settings.icon_color }};
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+
+  .faq-accordion-icon-{{ section.id }}::before {
+    width: 20px;
+    height: 2px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+
+  .faq-accordion-icon-{{ section.id }}::after {
+    width: 2px;
+    height: 20px;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+
+  .faq-accordion-item-{{ section.id }}.active .faq-accordion-icon-{{ section.id }}::after {
+    transform: translateX(-50%) rotate(90deg);
+    opacity: 0;
+  }
+
+  .faq-accordion-item-{{ section.id }}.active .faq-accordion-question-{{ section.id }} {
+    color: {{ section.settings.highlight_color }};
+  }
+
+  .faq-accordion-answer-wrapper-{{ section.id }} {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .faq-accordion-answer-{{ section.id }} {
+    padding: 16px 20px 25px 3px;
+   font-size: 16px;
+    line-height: 1.7;
+    color: {{ section.settings.answer_color }};
+  }
+
+  .faq-accordion-answer-{{ section.id }} a {
+    color: {{ section.settings.highlight_color }};
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .faq-accordion-section-{{ section.id }} {
+      padding: 60px 15px;
+    }
+
+    .faq-accordion-title-{{ section.id }} {
+      font-size: 28px;
+    }
+
+    .faq-accordion-question-{{ section.id }} {
+      font-size: 15px;
+      padding: 20px 00px 20px 0px;
+    }
+
+    .faq-accordion-answer-{{ section.id }} {
+      padding: 0 15px 20px 15px;
+      font-size: 14px;
+    }
+  }
+    @media (max-width: 568px) { 
+    .faq-accordion-section-{{ section.id }} {
+            padding: 52px 15px;
+    }
+    
+  .faq-accordion-header-{{ section.id }} {
+    text-align: center;
+        margin-bottom: 9px;
+  }
+  
+  .faq-accordion-container-{{ section.id }} {
+    padding:0px 0px;
+  }
+.faq-accordion-question-{{ section.id }} {
+      font-size: 13px;
+      padding: 20px 00px 20px 0px;
+    }
+     .faq-accordion-answer-{{ section.id }} {
+        padding: 12px 0px 20px 0px;
+        font-size: 12px;
+
+    }
+        .faq-accordion-icon-{{ section.id }}::before {
+            width: 15px;
+            height: 2px;
+            top: 47%;
+            left: 0;
+            transform: translateY(-50%);
+  }
+
+  .faq-accordion-icon-{{ section.id }}::after {
+    width: 2px;
+    height: 13px;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+   .faq-accordion-icon-{{ section.id }} {
+    width: 13px;
+    height: 13px;
+    position: relative;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+    }
+</style>
+
+<section class="faq-accordion-section-{{ section.id }}">
+  <div class="faq-accordion-header-{{ section.id }}">
+    <h2 class="faq-accordion-title-{{ section.id }}">
+      {{ section.settings.title_normal }} 
+      <span class="faq-accordion-title-highlight-{{ section.id }}">{{ section.settings.title_highlight }}</span>
+    </h2>
+  </div>
+
+  <div class="faq-accordion-container-{{ section.id }}">
+
+    {%  if product.metafields.custom.product_faqs.value  !=blank %}
+      {%  assign metafieldvalue = product.metafields.custom.product_faqs  %}
+       {% for block in metafieldvalue.value%}
+      <div class="faq-accordion-item-{{ section.id }} {% if forloop.index == 1 %}active{% endif %}" data-faq-item {{ block.shopify_attributes }}>
+        <button 
+          type="button" 
+          class="faq-accordion-question-{{ section.id }}" 
+          aria-expanded="{% if block.settings.default_open %}true{% else %}false{% endif %}"
+          data-faq-trigger
+        >
+          
+          <span class="faq-accordion-question-text-{{ section.id }}">{{ block.faqs_title }}</span>
+          <span class="faq-accordion-icon-{{ section.id }}"></span>
+        </button>
+        <div class="faq-accordion-answer-wrapper-{{ section.id }}" data-faq-content>
+          <div class="faq-accordion-answer-{{ section.id }}">
+          {{ block.faqs_awnser   | metafield_tag }}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    {%  else  %}
+    {% for block in section.blocks %}
+      <div class="faq-accordion-item-{{ section.id }} {% if block.settings.default_open %}active{% endif %}" data-faq-item {{ block.shopify_attributes }}>
+        <button 
+          type="button" 
+          class="faq-accordion-question-{{ section.id }}" 
+          aria-expanded="{% if block.settings.default_open %}true{% else %}false{% endif %}"
+          data-faq-trigger
+        >
+          <span class="faq-accordion-question-text-{{ section.id }}">{{ block.settings.question }}</span>
+          <span class="faq-accordion-icon-{{ section.id }}"></span>
+        </button>
+        <div class="faq-accordion-answer-wrapper-{{ section.id }}" data-faq-content>
+          <div class="faq-accordion-answer-{{ section.id }}">
+            {{ block.settings.answer }}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+
+  {% endif %}
+  </div>
+</section>
+
+<script>
+  (function() {
+    const sectionId = '{{ section.id }}';
+    const items = document.querySelectorAll(`.faq-accordion-item-${sectionId}`);
+    
+    items.forEach(item => {
+      const trigger = item.querySelector('[data-faq-trigger]');
+      const content = item.querySelector('[data-faq-content]');
+      const answer = content.querySelector(`.faq-accordion-answer-${sectionId}`);
+      
+      // Set initial state
+      if (item.classList.contains('active')) {
+        content.style.maxHeight = answer.scrollHeight + 'px';
+      }
+      
+      trigger.addEventListener('click', function() {
+        const isActive = item.classList.contains('active');
+        
+        // Optional: Close other items (uncomment for accordion behavior)
+        // items.forEach(otherItem => {
+        //   if (otherItem !== item) {
+        //     otherItem.classList.remove('active');
+        //     const otherContent = otherItem.querySelector('[data-faq-content]');
+        //     otherContent.style.maxHeight = '0';
+        //     otherItem.querySelector('[data-faq-trigger]').setAttribute('aria-expanded', 'false');
+        //   }
+        // });
+        
+        if (isActive) {
+          item.classList.remove('active');
+          content.style.maxHeight = '0';
+          trigger.setAttribute('aria-expanded', 'false');
+        } else {
+          item.classList.add('active');
+          content.style.maxHeight = answer.scrollHeight + 'px';
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+      
+      // Handle window resize
+      let resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          if (item.classList.contains('active')) {
+            content.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        }, 250);
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "tag": "section",
+  "class": "section-faq-accordion",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Title"
+    },
+    {
+      "type": "text",
+      "id": "title_normal",
+      "label": "Title (Normal)",
+      "default": "DISCOVER MORE"
+    },
+    {
+      "type": "text",
+      "id": "title_highlight",
+      "label": "Title (Highlighted)",
+      "default": "IN OUR FAQ"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section Background",
+      "default": "#fdfdf5"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlight Color",
+      "default": "#7fb241"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer Color",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#1a1a1a"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Your question here?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Your answer goes here. You can include links and formatting.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "default_open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where can I find the COA (certificate of analysis) of a Hi on Nature product?",
+            "answer": "<p>All Hi on Nature products are meticulously tested at a third party testing facility. You can find the COA of every product by visiting our <a href=\"/pages/test-results\" title=\"Test Results\">test results page</a> and searching by the product name or batch number located on the product label.</p>",
+            "default_open": true
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where can I access the nutrition facts of a Hi on Nature product?",
+            "answer": "<p>Nutrition facts are available on each product page and on the product packaging.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What effects can I expect?",
+            "answer": "<p>Effects vary by product and individual. Please consult the product description for specific information.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I store this product?",
+            "answer": "<p>Store in a cool, dry place away from direct sunlight. Keep out of reach of children.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are Hi on Nature products legal?",
+            "answer": "<p>Our products comply with federal regulations. Please check your local laws before purchasing.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What Hi on Nature products are right for me?",
+            "answer": "<p>We recommend starting with our product guide or contacting our customer service team for personalized recommendations.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

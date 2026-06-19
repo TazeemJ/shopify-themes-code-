@@ -1,0 +1,243 @@
+{% comment %}
+  Testimonial/Info Section - Add this to your Shopify theme
+  File: sections/info-section.liquid
+{% endcomment %}
+
+<style>
+
+
+  .info-section {
+    background: #2A004B;
+    padding: 80px 20px 64px;
+    overflow: hidden;
+  }
+
+  .info-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 30px;
+   
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .info-grid {
+      max-width: 1180px;
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    padding: 20px 10px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;  display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    padding: 20px 10px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .info-grid::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .info-grid::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+  }
+
+  .info-grid::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #2d0052 0%, #4a0080 100%);
+    border-radius: 10px;
+  }
+
+  .info-card {
+ min-width: 31%;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .info-icon {
+       width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .info-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .info-content {
+    flex: 1;
+  }
+
+  .info-name {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 8px;
+    font-family: 'Legacy Sans ITC', sans-serif !important;
+    margin: 0px;
+        font-weight: 400;
+        margin-bottom:5px;
+  }
+
+
+  .info-description {
+     font-size: 17px;
+     color: #FFFFFF;
+     line-height: 1.6;
+     font-family: 'Legacy Sans ITC', sans-serif !important;
+     font-weight: 400;
+     margin: 0px;
+     max-width: 242px;
+  }
+  /* Mobile Styles */
+  @media (max-width: 768px) {
+    .info-section {
+      padding: 60px 15px;
+    }
+
+    .info-container {
+      padding: 30px 20px;
+      border-radius: 20px;
+    }
+
+    .info-grid {
+      flex-direction: column;
+      overflow-x: visible;
+      overflow-y: auto;
+      max-height: 600px;
+      gap: 25px;
+    }
+
+    .info-card {
+      min-width: 100%;
+      width: 100%;
+    }
+
+    .info-grid::-webkit-scrollbar {
+      width: 6px;
+      height: auto;
+    }
+
+    .info-icon {
+      width: 50px;
+      height: 50px;
+    }
+
+    .info-name {
+      font-size: 16px;
+    }
+
+    .info-description {
+      font-size: 13px;
+    }
+  }
+
+    @media (max-width: 768px) {
+    .info-section {
+      padding: 30px 15px;
+    }
+  }
+</style>
+
+<section class="info-section {{ section.settings.custom_class }}">
+  <div class="page-width">
+    <div class="info-grid">
+      {% for block in section.blocks %}
+        <div class="info-card">
+          <div class="info-icon">
+            {% if block.settings.icon %}
+              <img src="{{ block.settings.icon | img_url: '120x120', crop: 'center' }}" alt="{{ block.settings.name }}">
+            {% else %}
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2d0052" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4M12 8h.01"/>
+              </svg>
+            {% endif %}
+          </div>
+          <div class="info-content">
+            <h3 class="info-name">{{ block.settings.name }}</h3>
+            <p class="info-description">{{ block.settings.description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Info Section",
+  "settings": [
+      {
+          "type": "text",
+          "id": "custom_class",
+          "label": "Custom Class",
+          "default": "Dont_Settle "
+        },
+  ],
+  "blocks": [
+    {
+      "type": "info_item",
+      "name": "Info Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon/Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Title",
+          "default": "UX/UI Drafter"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Expert in creating beautiful interfaces and user experiences"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Info Section",
+      "blocks": [
+        {
+          "type": "info_item",
+          "settings": {
+            "name": "UX/UI Drafter",
+            "description": "Expert in creating beautiful interfaces and user experiences"
+          }
+        },
+        {
+          "type": "info_item",
+          "settings": {
+            "name": "Jack Trozak",
+            "description": "Marketing Specialist, Branding expert"
+          }
+        },
+        {
+          "type": "info_item",
+          "settings": {
+            "name": "Kim Addison",
+            "description": "UI/UX Designer, Webflow & creative direction"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

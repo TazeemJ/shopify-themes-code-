@@ -1,0 +1,174 @@
+{% assign testimonialsteps = product.metafields.custom.select_reviews.value %}
+<div class="testimonial-cardss swiperr desktoponly">
+    <div class="swiper-wrapper">
+      {% for step in testimonialsteps %}
+        <div class="review-card swiper-slide">
+          <div class="review-header">
+            <img src="{{ step.icon_image | img_url: 'master' }}" alt="{{ step.name }}" class="review-avatar">
+            <div class="review-info">
+              <span class="review-name">
+                {{- step.name }}
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="23" viewBox="0 0 24 23" fill="none">
+                <path d="M8.41009 22.63L6.4145 19.269L2.63339 18.4288L3.00099 14.5426L0.427734 11.6017L3.00099 8.66087L2.63339 4.77473L6.4145 3.93448L8.41009 0.573486L11.9811 2.09644L15.5522 0.573486L17.5478 3.93448L21.3289 4.77473L20.9613 8.66087L23.5346 11.6017L20.9613 14.5426L21.3289 18.4288L17.5478 19.269L15.5522 22.63L11.9811 21.107L8.41009 22.63ZM10.8783 15.3303L16.8126 9.39609L15.3421 7.87314L10.8783 12.337L8.62015 10.1313L7.14972 11.6017L10.8783 15.3303Z" fill="black"/>
+                </svg>
+              </span>
+              <div class="review-stars">
+                <svg xmlns="http://www.w3.org/2000/svg" width="132" height="28" viewBox="0 0 132 28" fill="none">
+<path d="M6.56374 23.8265L8.3416 16.1406L2.37891 10.9711L10.2562 10.2873L13.3196 3.03906L16.383 10.2873L24.2604 10.9711L18.2977 16.1406L20.0755 23.8265L13.3196 19.751L6.56374 23.8265Z" fill="black"/>
+<path d="M32.8215 23.8265L34.5994 16.1406L28.6367 10.9711L36.514 10.2873L39.5774 3.03906L42.6409 10.2873L50.5182 10.9711L44.5555 16.1406L46.3333 23.8265L39.5774 19.751L32.8215 23.8265Z" fill="black"/>
+<path d="M59.0794 23.8265L60.8572 16.1406L54.8945 10.9711L62.7719 10.2873L65.8353 3.03906L68.8987 10.2873L76.776 10.9711L70.8133 16.1406L72.5912 23.8265L65.8353 19.751L59.0794 23.8265Z" fill="black"/>
+<path d="M85.3372 23.8265L87.115 16.1406L81.1523 10.9711L89.0297 10.2873L92.0931 3.03906L95.1565 10.2873L103.034 10.9711L97.0711 16.1406L98.849 23.8265L92.0931 19.751L85.3372 23.8265Z" fill="black"/>
+<path d="M111.594 23.8265L113.372 16.1406L107.41 10.9711L115.287 10.2873L118.35 3.03906L121.414 10.2873L129.291 10.9711L123.328 16.1406L125.106 23.8265L118.35 19.751L111.594 23.8265Z" fill="black"/>
+</svg>
+              </div>
+            </div>
+          </div>
+          <div class="review-body">
+            <p>{{ step.text }}</p>
+            <img src="{{ product.featured_image | img_url: 'master' }}" class="product-rev-image">
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <!-- Add Pagination and Navigation
+    <div class="swiper-pagination"></div> -->
+  </div>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<style>
+  .review-header {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  width: 100%;
+  gap: 10px;
+}
+.price.price--large.price--on-sale.price--show-badge {
+    display: flex;
+    align-items: center;
+}
+.review-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.review-info {
+ display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.review-name {
+margin-right: 5px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: #000;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 160%;
+}
+
+.verified-icon {
+  color: #1DA1F2; / Blue check mark color /
+}
+
+.review-stars {
+  margin-top: 5px;
+}
+
+.star {
+  font-size: 18px;
+}
+.review-body img {
+    width: 130px !important;
+  height: 110px;
+      background: #fff;
+    border-radius: 6px;
+}
+  .review-body p {
+    color: #000;
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 160%;
+    width: 501.891px;
+}
+.review-body {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 0 10px;
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content:space-between;
+}
+.review-card {
+    background-image: url(https://cdn.shopify.com/s/files/1/0268/5258/9751/files/Rectangle_240.png?v=1754327106);
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 30px;
+    display: inline-flex !important;
+    flex-direction: column;
+    padding: 70px 25px 20px 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+.testimonial-cardss {
+    width: 100%;
+    display: inline-block;
+    overflow: hidden;
+}
+.testimonial-cardss {
+    display: inline-block;
+    width: 100%;
+    overflow: hidden;
+    margin: 0 auto;
+}
+ .testimonial-cardss  .swiper-slide {
+    height: max-content !important;
+    flex-shrink: 1 !important;
+}
+
+  .swiper-wrapper {
+   height: max-content !important;
+}
+  
+.testimonial-cardss.swiper {
+    display: inline-block;
+    width: 100%;
+    overflow: hidden !important;
+    margin: 0 auto;
+}
+@media(max-width:749px){
+/* .review-body {
+    align-items: center;
+    flex-direction: column;
+} */
+    .review-body p {
+    width: 100%;
+      font-size: 12px;
+}
+  .review-body img {
+    width: 100px;
+}
+  .testimonial-cardss {
+    display: none;
+}
+  }
+</style>
+{% schema %}
+  {
+    "name": "Testimonial cards",
+    "settings": [],
+    "presets": [
+      {
+        "name": "Testimonial cards",
+      }
+    ]
+  }
+{% endschema %}

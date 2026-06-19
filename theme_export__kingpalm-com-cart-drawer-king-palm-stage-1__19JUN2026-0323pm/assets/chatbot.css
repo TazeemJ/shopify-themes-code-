@@ -1,0 +1,554 @@
+:root {
+  --bot-primary-black: #0c0c0c;
+  --bot-primary: #ff5733;
+  --bot-secondary: #667529;
+  --bot-secondary-hover: #3d4326;
+}
+
+.sticky-chatbot-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--bot-secondary);
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events : none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+
+.sticky-chatbot-button .chat-icon {
+  width: 60px;
+  height: 60px;
+  transition: transform 0.3s ease;
+}
+
+/* Hover effect */
+.sticky-chatbot-button:hover {
+  transform: scale(1.1);
+}
+
+.chatbot-container {
+  width: 385px;
+  height: 550px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  overflow: hidden;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  z-index: 10000;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.4s ease-out, opacity 0.3s ease-out;
+  box-sizing: border-box;
+  font-family: Lato,sans-serif;
+  overscroll-behavior: contain;
+}
+
+/* Chatbot Open State */
+.chatbot-container.active {
+  transform: scale(1);
+  opacity: 1;
+  font-family: Lato,sans-serif;
+}
+
+/* Header */
+.chatbot-header {
+  background: var(--bot-secondary);
+  color: var(--bot-primary-black);
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  height: 80px; /* Increase height as needed */
+}
+
+/* Centering only the logo */
+.chatbot-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 80px;
+}
+
+/* Ensuring the close button stays at the end */
+.chat-close-btn {
+  width: 50px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.refresh-icon {
+	cursor: pointer;
+	font-size: 18px;
+    color: #0c0c0c;
+}
+
+.refresh-icon:hover {
+	opacity: 0.8;
+}
+
+
+/* Chat Content */
+.chat-content {
+    padding: 14px;
+    flex: 1;
+    overflow-y: auto; 
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-content:hover {
+    overflow-y: auto;
+}
+
+.chat-bot-profile {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.bot-logo {
+	background-color: var(--bot-secondary);
+	border-radius: 50%;
+	width: 80px;
+	height: 80px;
+	margin: 0 auto 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+
+
+.bot-name {
+	font-size: 18px;
+	font-weight: 1000;
+    margin-bottom: 10px;
+    color: var(--bot-primary-black);
+}
+
+.bot-subtitle {
+	font-size: 13px;
+	color: #666;
+}
+
+.chat-messages {
+    flex: 1;
+    padding-bottom: 10px;
+}
+
+.user-message {
+	background-color: #667529;
+	/* Background color for user messages */
+	color: white;
+    font-size: 14px;
+	/* Text color for user messages */
+	padding: 10px;
+	margin: 10px 0 12px auto;
+	border-radius: 10px;
+	max-width: 80%;
+	margin-left: auto;
+	/* Align user messages to the right */
+}
+
+.message-block {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	margin-bottom: 0px;
+}
+
+.bot-content {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	width: 100%;
+    gap: 5px;
+}
+
+.bot-icon-container {
+  flex-shrink: 0;
+  margin-left: 0px;
+  width: 40px; 
+  height: 40px;
+  background-color: var(--bot-secondary); 
+  border-radius: 50%; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bot-icon-container img {
+  width: 100%; 
+  height: 100%;
+  object-fit: contain;
+}
+
+
+.bot-messages {
+  max-width: 100%;
+  overflow-wrap: break-word; 
+  word-wrap: break-word;
+  white-space: pre-wrap; 
+}
+
+.bot-message-wrapper {
+  display: flex; 
+  align-items: flex-start; 
+  max-width: 80%;
+  align-self: flex-start;
+  margin-bottom: 0px; 
+  padding-bottom: 0px; 
+}
+
+.bot-message p {
+  margin: 0;
+}
+
+.bot-message {
+  background-color: #e1c78f;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  min-width: 20px;
+  line-height: 1.4;
+  margin-bottom: 5px;
+  color: var(--bot-primary-black);
+  display: inline-block;
+}
+
+/* Button Container */
+.button-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; 
+    gap: 5px; 
+    margin-top: 10px;
+    max-width: 100%; 
+    overflow: hidden; 
+}
+
+.chat-button {
+	background-color: var(--bot-secondary);
+	color: #ffffff;
+	border: none;
+    width: 15.5rem;
+	padding: 10px 10px;
+	border-radius: 5px;
+	cursor: pointer;
+	margin: 0px 5px;
+	font-size: 12px;
+	white-space: nowrap;
+	text-align: center;
+	flex: none;
+	min-width: auto;
+	box-sizing: border-box;
+}
+
+.chat-button:hover {
+	background-color: var(--bot-secondary-hover);
+}
+
+
+/* Chat Input */
+.chat-input {
+	display: flex;
+	align-items: center;
+	padding: 10px;
+	background-color: #ffffff;
+	position: relative;
+	/* Add this to make positioning work */
+}
+
+.chat-input input {
+	flex: 1;
+	padding: 12px 50px 12px 16px;
+	border: 1.5px solid transparent;
+	border-radius: 25px;
+	outline: none;
+	background-color: #ffffff;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+	font-size: 13px;
+	transition: border-color 0.3s ease, border-width 0.3s ease;
+}
+
+@supports (-webkit-touch-callout: none) {
+    .chat-input input {
+        font-size: 16px;
+    }
+}
+
+
+.chat-input input:focus {
+	border-color: #007bff;
+	border-width: 1.5px;
+	transition: border-color 0.3s ease, border-width 0.3s ease;
+}
+
+.send-btn {
+	background-color: #e1c78f;
+	color: #000;
+	border: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	position: absolute;
+	/* Position inside the input field */
+	right: 15px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.send-btn:hover {
+	background-color: #ebd595;
+}
+
+.send-btn i {
+    position: absolute;
+    left: 11px;
+    font-size: 14px;
+	line-height: 1; 
+	display: flex; 
+	align-items: center;
+	justify-content: center;
+}
+
+/* Hide scrollbar */
+.chat-content::-webkit-scrollbar {
+	display: none;
+	/* Hide scrollbar for Chrome, Safari, and Opera */
+}
+
+.chat-content {
+	-ms-overflow-style: none;
+	/* Hide scrollbar for IE and Edge */
+	scrollbar-width: none;
+	/* Hide scrollbar for Firefox */
+}
+
+@supports (-webkit-touch-callout: none) {
+  .chatbot-container {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+
+/* Mobile-first responsive adjustments */
+@media (max-width: 768px) {
+  .chatbot-container {
+    width: 90%;
+    height: 580px;
+    right: 5%;
+    left: auto;
+    bottom: 10px;
+    transform-origin: bottom;
+  }
+
+}
+
+/* Device-specific height optimizations */
+/* ----- Small Phones (iPhone SE, etc) ----- */
+@media (max-width: 375px) and (max-height: 670px) {
+  .chatbot-container {
+    height: 580px; /* Compact but usable */
+  }
+}
+
+/* ----- Medium Phones (iPhone 14 Pro, Pixel 7, etc) ----- */
+@media (min-height: 700px) and (max-height: 799px) {
+  .chatbot-container {
+    height: 650px; /* Slightly taller */
+  }
+}
+
+/* ----- Large Phones (iPhone XR/12/14 Pro Max, S20+) ----- */
+@media (min-height: 800px) {
+  .chatbot-container {
+    height: 720px; /* Maximum height */
+  }
+}
+
+/* ----- Extra Tall Screens (Foldables, Tablets) ----- */
+@media (min-height: 900px) {
+  .chatbot-container {
+    height: 780px;
+  }
+}
+
+
+
+
+.chat-confirmation-popup {
+  position: fixed;
+  bottom: -140px; /* Initially hidden below */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: bottom 0.3s ease-in-out;
+  z-index: 1000;
+}
+
+.popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.confirm-btn,
+.cancel-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.confirm-btn {
+  background-color: #e1c78f;
+  color: white;
+}
+
+.cancel-btn {
+  background-color: #e0e0e0;
+  color: black;
+}
+
+.chat-confirmation-popup.active {
+  bottom: 20px; /* Moves up when active */
+}
+
+.dot-loader {
+  display: flex;
+  gap: 10px; /* Adjust spacing between dots */
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: #0c0c0c;
+  border-radius: 50%;
+  animation: fadeDots 1.5s infinite ease-in-out;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes fadeDots {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+.close-icon {
+  color: var(--bot-primary-black) !important;
+}
+
+.chat-close-btn {
+  margin-left: auto;
+  color: var(--bot-primary-black) !important; /* Ensures the button text/icon is black */
+}
+
+.map-container {
+    width: 100%; 
+    max-width: 400px; 
+    min-height: 300px; 
+    border-radius: 10px; 
+    position: relative; 
+    margin: 10px auto; 
+    pointer-events: auto;
+}
+
+/* Ensure Google Maps fully utilizes the container */
+.map-container div {
+    width: 100%;
+    height: 100%;
+}
+
+.stop-scroll {
+  position: fixed;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+/* Notification Badge */
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #ff4444;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+  transition: opacity 0.3s ease;
+}
+
+/* Hide badge when not needed */
+.notification-badge.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+
+/* .refresh-btn:disabled {
+  background-color: #e1c78f !important;
+  opacity: 1; 
+  cursor: not-allowed; 
+}
+
+.refresh-icon:disabled {
+  background-color: #e1c78f !important;
+  opacity: 1; 
+  cursor: not-allowed; 
+}
+ */

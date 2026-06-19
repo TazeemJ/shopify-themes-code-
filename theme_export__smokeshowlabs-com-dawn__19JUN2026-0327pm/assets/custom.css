@@ -1,0 +1,201 @@
+.custom_product .product__title h1 {
+  font-weight: 900;
+  font-size: 48px;
+}
+body.gradient {
+     background:#f6ebf4;
+    }
+.rich-text__heading , .banner__heading  {
+  font-weight:900 !important;
+}
+.rich-text__text p{
+    color: #111111;
+    font-size: 18px;
+}
+.page-width  .main-page-title {
+   color: #111111;
+       font-weight: 900;
+}
+.footer__payment {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+}
+.footer__payment .footer_bottom_menu ul {
+      display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap:wrap;
+}
+
+.custom_product .price-item {
+  font-weight: 400;
+  font-size: 48px;
+  text-decoration:underline;
+}
+.custom_product  .product-form__input {
+    max-width: 100%;
+    margin-bottom:30px;
+}
+.custom_product   .select .svg-wrapper {
+    height: 22px;
+    width: 16px;
+    top: calc(50% - 1rem);
+}
+.selected-variant-value {
+      font-size: 16px;
+}
+.custom_product .product-form__input select {
+    font-size: 16px;
+    padding-top: 19px;
+    padding-bottom: 18px;
+    box-shadow: -.8px -.8px 1.6px 1px #cbcbcb inset;
+    box-shadow: 5.6px 5.6px 11.2px #cdd3ca;
+    box-shadow: 0 0 1.6px 1px #ebede0 inset;
+    box-shadow: -3.2px -3.2px 11.2px #fffefd99;
+    box-shadow: -.8px -.8px 1.6px 1px #cbcbcb inset,5.6px 5.6px 11.2px #cdd3ca,0 0 1.6px 1px #ebede0 inset,-3.2px -3.2px 11.2px #fffefd99;
+    box-shadow: inset -.8px -.8px 1.6px 1px #cbcbcb,5.6px 5.6px 11.2px #cdd3ca,inset 0 0 1.6px 1px #ebede0,-3.2px -3.2px 11.2px #fffefd99;
+    color: #000000;
+    border: none;
+    border-radius: 11px;
+    min-height:fit-content;
+}
+.custom_product .product-form__input 
+ .select:after {
+  content:unset;
+}
+.line-break {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 16px 30px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .custom_product .product__title h1 {
+    font-size: 36px;
+  }
+
+  .custom_product .price-item {
+    font-size: 36px;
+  }
+
+  .line-break {
+    padding: 14px 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .custom_product .product__title h1 {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .custom_product .price-item {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .line-break {
+    padding: 12px 15px;
+    gap: 8px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .custom_product .product__title h1 {
+    font-size: 22px;
+  }
+
+  .custom_product .price-item {
+    font-size: 22px;
+  }
+
+  .line-break {
+    padding: 10px;
+  }
+}
+/* Default (unselected) badge */
+.variant-badge {
+  display: inline-block;
+  color: #18453B;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  position: absolute;
+  top: -11.5px;
+  border: 1px solid;
+}
+
+/* Active (selected) badge */
+input[type="radio"]:checked + label .variant-badge {
+  display: inline-block;
+  background-color: #184530;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  position: absolute;
+  top: -11.5px;
+  border: 1px solid;
+}
+/* Purani form__label hide karo */
+.product-form__input .form__label {
+  display: none;
+}
+.accordion__content p {
+margin-bottom:10px;
+}
+
+/* Naya variant label wrapper */
+.variant-label-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;  /* 12px se kam karo */
+  margin-bottom: 12px;
+}
+
+/* SELECT WEIGHT: text - bold uppercase */
+.variant-label-wrapper .variant-option-name {
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+/* 3.5 Grams text - normal weight */
+.selected-variant-value {
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: rgb(var(--color-foreground));
+}
+
+p.product__text.inline-richtext.caption-with-letter-spacing {
+    font-size: 14px;
+    text-align: center;
+    color: #18453B;
+    line-height: 14px;
+    margin-bottom: 32px;
+}
+@media (max-width: 768px) {
+    .faq-accordion-title-template--20946654560393__custom_faqs_WE7P9p {
+        font-size: 28px;
+        padding-left: 10px;
+    }
+}

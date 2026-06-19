@@ -1,0 +1,459 @@
+{% comment %}
+  Section: FAQ Accordion
+  File: sections/faq-accordion.liquid
+  Layout: Two-column — bold title left, blue accordion items right
+{% endcomment %}
+
+<style>
+  .faq-section-{{ section.id }} {
+    background-color: {{ section.settings.section_bg_color }};
+    padding: {{ section.settings.section_padding_top }}px 0 {{ section.settings.section_padding_bottom }}px;
+  }
+
+  .faq-inner-{{ section.id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+  }
+
+  /* ── LEFT COLUMN ── */
+  .faq-left-{{ section.id }} {
+    flex: 0 0 380px;
+    max-width: 380px;
+  }
+
+  .faq-main-title-{{ section.id }} {
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    color: {{ section.settings.title_color }};
+    margin: 0 0 16px 0;
+    text-transform: uppercase;
+  }
+
+  .faq-subtitle-{{ section.id }} {
+    font-size: 14px;
+    color: {{ section.settings.subtitle_color }};
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .faq-left-{{ section.id }} p {
+    font-size: 20px;
+    color: {{ section.settings.subtitle_color }};
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .faq-subtitle-{{ section.id }} a {
+    color: {{ section.settings.subtitle_color }};
+    text-decoration: underline;
+  }
+
+  .faq-left-{{ section.id }} p a {
+    color: {{ section.settings.subtitle_color }};
+    text-decoration: underline;
+  }
+
+  /* ── RIGHT COLUMN ── */
+  .faq-right-{{ section.id }} {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 630px;
+    margin-left: auto;
+
+  }
+
+  /* ── ACCORDION ITEM ── */
+  .faq-item-{{ section.id }} {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .faq-trigger-{{ section.id }} {
+    width: 100%;
+    background-color: {{ section.settings.question_bg_color }};
+    border: none;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    gap: 12px;
+    border-radius: 8px;
+    transition: background-color 0.25s ease;
+  }
+
+  .faq-item-{{ section.id }}.active .faq-trigger-{{ section.id }},
+  .faq-trigger-{{ section.id }}:hover {
+    background-color: {{ section.settings.question_bg_hover_color }};
+    border-radius: 8px 8px 0 0;
+  }
+
+  .faq-item-{{ section.id }}.active .faq-trigger-{{ section.id }} {
+    border-radius: 8px 8px 0 0;
+  }
+
+  .faq-question-text-{{ section.id }} {
+    font-size: 20px;
+    font-weight: 500;
+    color: {{ section.settings.question_color }};
+    text-align: left;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  .faq-icon-{{ section.id }} {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    {% comment %} border: 2px solid {{ section.settings.question_color }}; {% endcomment %}
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    position: relative;
+  }
+
+  .faq-icon-{{ section.id }}::before,
+  .faq-icon-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    background-color: {{ section.settings.question_color }};
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .faq-icon-{{ section.id }}::before {
+       width: 15px;
+    height: 3px;
+  }
+
+  .faq-icon-{{ section.id }}::after {
+    width: 3px;
+    height: 15px;
+  }
+
+  .faq-item-{{ section.id }}.active .faq-icon-{{ section.id }}::after {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+
+  /* ── ANSWER ── */
+  .faq-answer-wrapper-{{ section.id }} {
+    max-height: 0;
+    overflow: hidden;
+    background-color: {{ section.settings.question_bg_color }};
+    border-radius: 0 0 8px 8px;
+    transition: max-height 0.35s ease;
+  }
+
+  .faq-answer-{{ section.id }} {
+    padding: 14px 20px 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: {{ section.settings.answer_color }};
+    {% comment %} border-top: 1px solid rgba(255,255,255,0.25); {% endcomment %}
+  }
+
+  .faq-answer-{{ section.id }} p { margin: 0 0 8px; }
+  .faq-answer-{{ section.id }} p:last-child { margin-bottom: 0; }
+  .faq-answer-{{ section.id }} a { color: {{ section.settings.answer_color }}; text-decoration: underline; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .faq-inner-{{ section.id }} {
+      flex-direction: column;
+      gap: 32px;
+      padding: 0 24px;
+    }
+    .faq-left-{{ section.id }} {
+      flex: none;
+      max-width: 100%;
+    }
+    .faq-main-title-{{ section.id }} {
+      font-size: 32px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .faq-inner-{{ section.id }} {
+      padding: 0 16px;
+    }
+    .faq-main-title-{{ section.id }} {
+      font-size: 26px;
+    }
+    .faq-question-text-{{ section.id }} {
+      font-size: 13px;
+    }
+    .faq-answer-{{ section.id }} {
+      font-size: 13px;
+    }
+  }
+</style>
+
+<section class="faq-section-{{ section.id }}">
+  <div class="faq-inner-{{ section.id }}">
+
+    <!-- LEFT: Title -->
+    <div class="faq-left-{{ section.id }}">
+      <h2 class="faq-main-title-{{ section.id }}">{{ section.settings.title }}</h2>
+      {% if section.settings.subtitle != blank %}
+        <p class="faq-subtitle-{{ section.id }}">{{ section.settings.subtitle }}</p>
+      {% endif %}
+    </div>
+
+    <!-- RIGHT: Accordion -->
+    <div class="faq-right-{{ section.id }}">
+      {% if product.metafields.custom.product_faqs.value != blank %}
+        {% assign metafieldvalue = product.metafields.custom.product_faqs %}
+        {% for block in metafieldvalue.value %}
+          <div class="faq-item-{{ section.id }} {% if forloop.index == 1 %}active{% endif %}" data-faq-item {{ block.shopify_attributes }}>
+            <button type="button" class="faq-trigger-{{ section.id }}" aria-expanded="{% if forloop.index == 1 %}true{% else %}false{% endif %}" data-faq-trigger>
+              <span class="faq-question-text-{{ section.id }}">{{ block.faqs_title }}</span>
+              <span class="faq-icon-{{ section.id }}" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer-wrapper-{{ section.id }}" data-faq-content>
+              <div class="faq-answer-{{ section.id }}">{{ block.faqs_awnser | metafield_tag }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        {% for block in section.blocks %}
+          <div class="faq-item-{{ section.id }} {% if block.settings.default_open %}active{% endif %}" data-faq-item {{ block.shopify_attributes }}>
+            <button type="button" class="faq-trigger-{{ section.id }}" aria-expanded="{% if block.settings.default_open %}true{% else %}false{% endif %}" data-faq-trigger>
+              <span class="faq-question-text-{{ section.id }}">{{ block.settings.question }}</span>
+              <span class="faq-icon-{{ section.id }}" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer-wrapper-{{ section.id }}" data-faq-content>
+              <div class="faq-answer-{{ section.id }}">{{ block.settings.answer }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    var sectionId = '{{ section.id }}';
+    var items = document.querySelectorAll('.faq-item-' + sectionId);
+
+    items.forEach(function (item) {
+      var trigger = item.querySelector('[data-faq-trigger]');
+      var content = item.querySelector('[data-faq-content]');
+      var answer  = content.querySelector('.faq-answer-' + sectionId);
+
+      if (item.classList.contains('active')) {
+        content.style.maxHeight = answer.scrollHeight + 'px';
+      }
+
+      trigger.addEventListener('click', function () {
+        var isActive = item.classList.contains('active');
+
+        // Close all
+        items.forEach(function (other) {
+          other.classList.remove('active');
+          var otherContent = other.querySelector('[data-faq-content]');
+          otherContent.style.maxHeight = '0';
+          other.querySelector('[data-faq-trigger]').setAttribute('aria-expanded', 'false');
+        });
+
+        // Open clicked if it was closed
+        if (!isActive) {
+          item.classList.add('active');
+          content.style.maxHeight = answer.scrollHeight + 'px';
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          if (item.classList.contains('active')) {
+            content.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        }, 200);
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "tag": "section",
+  "class": "section-faq-accordion",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title",
+      "default": "FREQUENTLY\nASKED\nQUESTIONS"
+    },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "Subtitle / Sub-text",
+      "default": "<p>Still have questions? <a href='/pages/contact'>Send us a message.</a></p>"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section Background",
+      "default": "#EDE8F0"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle / Link Color",
+      "default": "#444444"
+    },
+    {
+      "type": "color",
+      "id": "question_bg_color",
+      "label": "Question Background",
+      "default": "#29B0E6"
+    },
+    {
+      "type": "color",
+      "id": "question_bg_hover_color",
+      "label": "Question Background (Hover / Active)",
+      "default": "#1A9ED4"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question Text & Icon Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer Text Color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Your question here?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Your answer goes here. You can include links and formatting.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "default_open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are Smoke Show Labs products federally legal?",
+            "answer": "<p>Yes. All Smoke Show Labs products comply with federal regulations under the 2018 Farm Bill and contain less than 0.3% Delta-9 THC on a dry weight basis.</p>",
+            "default_open": true
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What types of products does Smoke Show Labs offer?",
+            "answer": "<p>We offer a wide range of hemp-derived products including gummies, tinctures, vapes, and topicals.</p>",
+            "default_open": false
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What's included in production and co-packing services?",
+            "answer": "<p>Our co-packing services include formulation, manufacturing, packaging design, labeling, and fulfillment. Contact us for a custom quote.</p>",
+            "default_open": false
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What payment methods are accepted?",
+            "answer": "<p>We accept all major credit cards, PayPal, and bank transfers for wholesale orders.</p>",
+            "default_open": false
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I return or get a refund on products?",
+            "answer": "<p>We accept returns within 30 days of purchase for unopened products. Please contact our support team to initiate a return.</p>",
+            "default_open": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

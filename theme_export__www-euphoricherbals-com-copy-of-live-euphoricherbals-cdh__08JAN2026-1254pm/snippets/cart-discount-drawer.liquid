@@ -1,0 +1,299 @@
+<style>
+    .discount-bar-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0px;
+      width: 100%;
+      position: relative;
+    }
+
+    .discount-bar {
+      position: relative;
+      flex-grow: 1;
+      height: 10px;
+      background: #e0e0e0;
+      /* border-radius: 10px; */
+      overflow: hidden;
+      /* margin: 0 10px; */
+    }
+
+    .fill-bar {
+      height: 100%;
+      background-color: #6a0dad; /* purple */
+      width: 0%;
+      /* border-radius: 10px; */
+      transition: width 0.4s ease;
+    }
+
+    .discount-value {
+      position: absolute;
+      top: -25px;
+      font-size: 12px;
+      text-align: center;
+      width: 100%;
+      font-weight: bold;
+      color: #555;
+      display: none;
+    }
+
+    .discount-value::before {
+      content: "";
+      display: block;
+      margin: 0 auto 6px;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #ccc;
+      border-radius: 50%;
+      background-color: #fff;
+    }
+
+    .activediscount::before {
+      background-color: #6a0dad;
+      border-color: #6a0dad;
+    }
+
+    .discount-message {
+      font-size: 14px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    #nextDiscountMessage.next-discount-message {
+      margin: 15px auto 0;
+      font-size: 16px;
+      background: #6a0dad;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 30px;
+      text-align: center;
+      width: fit-content;
+    }
+    .discount-milestones {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .milestone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: #888;
+  }
+  .milestone-icon {
+    font-size: 16px;
+    margin-bottom: 4px;
+    color: #ccc;
+  }
+
+  .milestone.reached .milestone-icon {
+    color: #6a0dad;
+    font-weight: bold;
+  }
+  .milestone.reached .milestone-icon svg circle {
+    fill: #6a0dad;
+  }
+  .milestone.reached .milestone-label {
+    color: #6a0dad;
+    font-weight: bold;
+  }
+</style>
+
+<div class="hdt-mini-cart__threshold Cart-title-top relative flex items-center justify-between px-section pb-2.5 pt-5">
+  <div class="discount-milestones">
+    <div class="milestone">
+      <div class="milestone-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="#dddddd"/>
+          <path d="M8 12.5L10.5 15L16 9.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="milestone-label">{{ settings.discount_text -}}</div>
+    </div>
+    <div class="milestone">
+      <div class="milestone-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="#dddddd"/>
+          <path d="M8 12.5L10.5 15L16 9.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="milestone-label">{{- settings.discount_text1 -}}</div>
+    </div>
+    <div class="milestone">
+      <div class="milestone-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="#dddddd"/>
+          <path d="M8 12.5L10.5 15L16 9.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="milestone-label">{{- settings.discount_text2 }}</div>
+    </div>
+  </div>
+  <div class="discount-bar-wrap">
+    <div class="discount-bar">
+      <div class="fill-bar"></div>
+      <div class="discount-value">{{ settings.discount_text }}</div>
+    </div>
+    <div class="discount-bar">
+      <div class="fill-bar"></div>
+      <div class="discount-value">{{ settings.discount_text1 }}</div>
+    </div>
+    <div class="discount-bar">
+      <div class="fill-bar"></div>
+      <div class="discount-value">{{ settings.discount_text2 }}</div>
+    </div>
+  </div>
+</div>
+<hdt-cart-count id="cartCount" class="hdt-count-box" style="display:none;">{{ cart.item_count }}</hdt-cart-count>
+<div class="discount-message" id="message1"></div>
+<!-- Message for the first discount level -->
+<div class="discount-message" id="message2"></div>
+<!-- Message for the second discount level -->
+<div class="discount-message" id="message3"></div>
+<!-- Message for the third discount level -->
+<div id="nextDiscountMessage" class="next-discount-message"></div>
+
+<script>
+// Check if fillThresholds is already defined to avoid re-declaration
+if (typeof fillThresholds === 'undefined') {
+    // Define the quantity needed to fill each bar
+    var fillThresholds = [{{ settings.discount_num }}, {{ settings.discount_num1 }}, {{ settings.discount_num2 }}]; // Adjust thresholds as needed
+}
+
+// Define unique messages for each discount level
+if (typeof discountMessagesContent === 'undefined') {
+    // Define unique messages for each discount level
+    var discountMessagesContent = [
+        "Congratulations you received 10% discount",
+        "Congratulations you received 20% discount + Free Shipping",
+        "Congratulations Maximum Discount received + Free Shipping"
+    ];
+}
+
+// Function to update fill bars, discount values, and next discount message based on quantity
+function updateFillBars(quantity) {
+    const fillBars = document.querySelectorAll('.fill-bar');
+    const discountValues = document.querySelectorAll('.discount-value');
+    const discountMessages = [
+        document.getElementById('message1'),
+        document.getElementById('message2'),
+        document.getElementById('message3')
+    ];
+    const nextDiscountMessage = document.getElementById('nextDiscountMessage');
+
+    // If quantity is zero, reset all bars and messages
+    if (quantity === 0) {
+        fillBars.forEach(bar => bar.style.width = '0');
+        discountValues.forEach(discount => discount.classList.remove('activediscount'));
+        discountMessages.forEach(msg => msg.textContent = ''); // Clear messages
+        nextDiscountMessage.textContent = `Add ${fillThresholds[0]} more item(s) to get ${discountValues[0].textContent}`;
+        return;
+    }
+
+         const milestones = document.querySelectorAll('.milestone');
+
+    fillBars.forEach((bar, index) => {
+        const rangeStart = fillThresholds.slice(0, index).reduce((a, b) => a + b, 0);
+        const range = fillThresholds[index];
+
+        if (quantity >= rangeStart + range) {
+            bar.style.width = '100%';
+            discountValues[index].classList.add('activediscount');
+            milestones[index].classList.add('reached');
+            discountMessages.forEach((msg, msgIndex) => {
+                msg.textContent = msgIndex === index ? discountMessagesContent[index] : '';
+            });
+        } else if (quantity > rangeStart) {
+            bar.style.width = `${((quantity - rangeStart) / range) * 100}%`;
+            discountValues[index].classList.remove('activediscount');
+            milestones[index].classList.remove('reached');
+            discountMessages[index].textContent = "";
+        } else {
+            bar.style.width = '0';
+            discountValues[index].classList.remove('activediscount');
+            milestones[index].classList.remove('reached');
+            discountMessages[index].textContent = "";
+        }
+    });
+
+
+    // Calculate and show next discount message
+    let accumulatedQuantity = 0;
+    let nextThreshold = null;
+    let nextDiscountText = "";
+
+    for (let i = 0; i < fillThresholds.length; i++) {
+        accumulatedQuantity += fillThresholds[i];
+        if (quantity < accumulatedQuantity) {
+            nextThreshold = accumulatedQuantity;
+            nextDiscountText = discountValues[i].textContent;
+            break;
+        }
+    }
+
+    if (nextThreshold) {
+        const itemsNeeded = nextThreshold - quantity;
+        nextDiscountMessage.textContent = `Add ${itemsNeeded} more item(s) to get ${nextDiscountText}`;
+    } else {
+        nextDiscountMessage.textContent = "Maximum discount achieved!";
+    }
+}
+
+// Observe changes in the cart count span element
+function observeCartCount() {
+    const cartCountSpan = document.getElementById('cartCount');
+
+    if (cartCountSpan) {
+        const initialQuantity = parseInt(cartCountSpan.textContent) || 0;
+        updateFillBars(initialQuantity); // Initial call based on span content
+
+        const observer = new MutationObserver(() => {
+            const updatedQuantity = parseInt(cartCountSpan.textContent) || 0;
+            updateFillBars(updatedQuantity); // Update fill bars based on updated quantity
+        });
+
+        observer.observe(cartCountSpan, { childList: true, characterData: true, subtree: true });
+    }
+}
+
+// Use setTimeout to periodically check and initialize the observer
+function initObserverWithDelay() {
+    if (document.getElementById('cartCount')) {
+        observeCartCount();
+    } else {
+        setTimeout(initObserverWithDelay, 100); // Check every 100ms until element is available
+    }
+}
+
+// Start the delayed observer initialization
+initObserverWithDelay();
+// Select all .hdt-quantity__button elements within .hdt-mini-cart__wrap and add click listeners
+// document.addEventListener('click', (event) => {
+//     if (event.target.closest('.hdt-mini-cart__wrap .hdt-quantity__button')) {
+//         setTimeout(() => {
+//             initObserverWithDelay();
+//         }, 2000); // 500ms delay
+//     }
+// });
+$(document).ready(function() {
+    $(document).on("click", ".hdt-mini-cart__wrap .hdt-quantity__button", function() {
+        // Start polling to check for cart count changes
+        let retries = 5; // Define a maximum number of retries to avoid infinite polling
+        const pollCartCount = setInterval(function() {
+            const cartCountSpan = document.getElementById('cartCount');
+            const updatedQuantity = parseInt(cartCountSpan.textContent) || 0;
+
+            if (updatedQuantity !== 0 || retries <= 0) {
+                clearInterval(pollCartCount); // Stop polling when we get a valid cart count or reach retry limit
+                updateFillBars(updatedQuantity); // Manually update fill bars with the latest quantity
+            }
+            
+            retries--; // Decrease retries count
+        }, 500); // Check every 500ms until updated cart count is detected or retries run out
+    });
+});
+</script>

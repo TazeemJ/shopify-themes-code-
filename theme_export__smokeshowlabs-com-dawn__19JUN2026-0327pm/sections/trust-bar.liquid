@@ -1,0 +1,333 @@
+{% comment %}
+  Trust Bar Section — 3 icons with title + description
+  Matches: dark teal background, icon left, bold title, body text
+{% endcomment %}
+<div class="trust-bar " id="trust-bar-{{ section.id }}">
+  <div class="page-width">  
+  <div class="trust-bar__inner container_bg" >
+    {% for block in section.blocks %}
+      {% if block.type == 'trust_item' %}
+        <div class="trust-bar__item" {{ block.shopify_attributes }}>
+          <div class="trust-bar__icon">
+            {% if block.settings.icon_svg != blank %}
+              {{ block.settings.icon_svg }}
+            {% elsif block.settings.icon_image != blank %}
+              <img
+                src="{{ block.settings.icon_image | img_url: '80x80' }}"
+                alt="{{ block.settings.title }}"
+                width="40"
+                height="40"
+                loading="lazy"
+              >
+            {% endif %}
+          </div>
+          <div class="trust-bar__text">
+            <p class="trust-bar__title">{{ block.settings.title }}</p>
+            <p class="trust-bar__desc">{{ block.settings.description }}</p>
+          </div>
+        </div>
+
+        {% unless forloop.last %}
+          <div class="trust-bar__divider" aria-hidden="true"></div>
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+</div>
+<style>
+  #trust-bar-{{ section.id }} {
+    --tb-bg:          {{ section.settings.background_color }};
+    --tb-container-bg: {{ section.settings.background_color_container }};
+    --tb-title:       {{ section.settings.title_color }};
+    --tb-desc:        {{ section.settings.desc_color }};
+    --tb-icon:        {{ section.settings.icon_color }};
+    --tb-divider:     rgba(255,255,255,0.15);
+    {% comment %} --tb-max-width:   1440px; {% endcomment %}
+    --tb-pad-v:       32px;
+    --tb-pad-h:       64px;
+  }
+  .container_bg {
+    background: var(--tb-container-bg);
+    {% comment %} border-radius: 8px; {% endcomment %}
+    overflow: hidden;
+  }
+  .trust-bar {
+    width: 100%;
+    background: var(--tb-bg);
+    box-sizing: border-box;
+  }
+
+  .trust-bar__inner {
+    {% comment %} max-width: var(--tb-max-width); {% endcomment %}
+    margin: 0 auto;
+    padding: 38px 20px;
+    display: flex;
+    {% comment %} align-items: center; {% endcomment %}
+    justify-content: center;
+    gap: 0;
+    box-sizing: border-box;
+  }
+
+  /* ── Each trust item ── */
+  .trust-bar__item {
+    display: flex;
+    align-items: start;
+    gap: 25px;
+    flex: 1;
+    padding: 0 20px 0px 0px;
+    box-sizing: border-box;
+  }
+
+  /* ── Icon ── */
+  .trust-bar__icon {
+    flex-shrink: 0;
+    width: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    color: var(--tb-icon);
+  }
+
+  .trust-bar__icon svg,
+  .trust-bar__icon img {
+    width: 69px;
+    height: 69px;
+
+    fill: currentColor;
+    color: var(--tb-icon);
+  }
+
+  /* ── Text block ── */
+  .trust-bar__text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width:260px;
+  }
+
+  .trust-bar__text .trust-bar__title {
+    font-size: clamp(14px, 1.5vw, 14px);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tb-title);
+    margin: 0;
+    letter-spacing:0px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .trust-bar__desc {
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: 400;
+    color: var(--tb-desc);
+    margin: 0;
+    line-height: 1.4;
+    max-width: 260px;
+  }
+
+  .trust-bar__text p {
+       font-size: clamp(12px, 16px, 22px);
+    font-weight: 400;
+    color: var(--tb-desc);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  /* ── Vertical divider ── */
+  .trust-bar__divider {
+    width: 1px;
+    height: 60px;
+    background: var(--tb-divider);
+    flex-shrink: 0;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    #trust-bar-{{ section.id }} {
+      --tb-pad-h: 40px;
+    }
+    .trust-bar__item {
+      padding: 0 16px;
+      gap: 12px;
+    }
+    .trust-bar__icon svg,
+    .trust-bar__icon img {
+      width: 40px;
+      height: 40px;
+    }
+    .trust-bar__icon {
+      width: 40px;
+    }
+    .trust-bar__text .trust-bar__title {
+      font-size: clamp(13px, 1.4vw, 17px);
+    }
+    .trust-bar__desc,
+    .trust-bar__text p {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .trust-bar__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+      padding: 36px 24px;
+    }
+    .trust-bar__divider {
+      width: 100%;
+      height: 1px;
+    }
+    .trust-bar__item {
+      padding: 0;
+      gap: 14px;
+    }
+    .trust-bar__desc,
+    .trust-bar__text p {
+      max-width: 100%;
+      font-size: 14px;
+    }
+    .trust-bar__text .trust-bar__title {
+      font-size: 16px;
+    }
+    .trust-bar__icon svg,
+    .trust-bar__icon img {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .trust-bar__inner {
+      padding: 28px 16px;
+      gap: 22px;
+    }
+    .trust-bar__text .trust-bar__title {
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+    .trust-bar__desc,
+    .trust-bar__text p {
+      font-size: 13px;
+    }
+    .trust-bar__icon svg,
+    .trust-bar__icon img {
+      width: 36px;
+      height: 36px;
+    }
+    .trust-bar__icon {
+      width: 36px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Trust Bar",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#1a4a45"
+    },
+     {
+      "type": "color",
+      "id": "background_color_container",
+      "label": "Background color",
+      "default": "#1a4a45"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "desc_color",
+      "label": "Description color",
+      "default": "#b0c9c5"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Font",
+      "default": "helvetica_n4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust_item",
+      "name": "Trust Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "100% AMERICAN GROWN"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Premium hemp from trusted U.S. farms for consistent quality.</p>"
+        },
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "Icon SVG (paste raw SVG code)",
+          "info": "Paste an inline SVG. Leave blank to use an image instead."
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon image (fallback if no SVG)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Bar",
+      "blocks": [
+        {
+          "type": "trust_item",
+          "settings": {
+            "title": "100% AMERICAN GROWN",
+            "description": "<p>Premium hemp from trusted U.S. farms for consistent quality.</p>",
+            "icon_svg": "<svg viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M20 4C14 4 8 10 8 18c0 5 3 9 7 11 0-4 2-8 5-10-3 2-4 6-4 10h8c0-4-1-8-4-10 3 2 5 6 5 10 4-2 7-6 7-11 0-8-6-14-12-14z' fill='currentColor'/></svg>"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "title": "LAB TESTED",
+            "description": "<p>Third-party tested for purity, safety, and potency.</p>",
+            "icon_svg": "<svg viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M15 6v14L8 32a2 2 0 001.8 2.8h20.4A2 2 0 0032 32L25 20V6M13 6h14M17 14h6' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+          }
+        },
+        {
+          "type": "trust_item",
+          "settings": {
+            "title": "ZERO HARMFUL ADDITIVES",
+            "description": "<p>No artificial ingredients—just clean, natural hemp.</p>",
+            "icon_svg": "<svg viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='20' cy='20' r='13' stroke='currentColor' stroke-width='2'/><path d='M10 30L30 10' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>"
+          }
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

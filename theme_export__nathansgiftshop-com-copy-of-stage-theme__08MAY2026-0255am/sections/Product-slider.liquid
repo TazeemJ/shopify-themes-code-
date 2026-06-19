@@ -1,0 +1,349 @@
+{% comment %}
+  Product Vibe Slider – Conflict Free
+{% endcomment %}
+
+<style>
+  /* ===============================
+     PRODUCT VIBE SLIDER
+  ================================ */
+
+  .pvibe-section {
+    padding: 60px 0;
+    overflow: hidden;
+  }
+
+  .pvibe-container {
+       max-width: 100%;
+      margin: auto;
+
+  }
+
+  .pvibe-header {
+    text-align: center;
+      margin-bottom: 39px;
+  }
+
+ .pvibe-heading {
+    font-size: 45px;
+    font-weight: 700;
+    color: #000000;
+    text-transform: math-auto !important;
+    margin-bottom: 8px;
+    /* font-family: 'Editorial New' !important; */
+    margin-top: 15px;
+    letter-spacing: 0px;
+}
+  .pvibe-subheading {
+   font-size: 20px;
+      color: #3C3B40;
+       font-weight: 400;
+           margin-top: 0px;
+  }
+
+  /* SLIDER */
+  .pvibe-slider {
+    display: flex;
+    {% comment %} gap: 17px; {% endcomment %}
+    overflow-x: hidden;
+    padding: 20px 0;
+    scrollbar-width: none;
+        justify-content: center;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pvibe-slider::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  .pvibe-card {
+      background: #fff;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      /* box-shadow: 0 4px 15px rgba(0,0,0,0.1); */
+      transition: transform .3s ease;
+      position: relative;
+  }
+  .pvibe-card:hover {
+    transform: translateY(-4px);
+  }
+
+ 
+  .pvibe-image {
+    aspect-ratio: unset;  /* remove aspect-ratio */
+    height: 280px;        /* fixed height for all cards */
+    margin-bottom: 18px;
+    object-fit: cover;
+    width: 100%;
+}
+  /* RATING */
+  .pvibe-rating {
+    font-size: 21px;
+      color: #FFB800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      gap: 10px;
+  }
+
+  .pvibe-rating span {
+      color: #3C3B40;
+      font-size: 16px;
+  }
+
+  /* TITLE */
+  .pvibe-product-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #000000;
+    margin: 6px 0;
+    letter-spacing: 0px;
+    line-height:1.2;    margin-top: 14px;
+}
+
+ .pvibe-price {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 4px;
+    color: #000000;
+    letter-spacing: 0px;
+}
+
+  /* BUTTON */
+  .pvibe-btn {
+         margin-top: auto;
+      width: 100%;
+      padding: 14px;
+      background: #789B4A;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-size: 20px;
+      font-family: inherit;
+
+  }
+
+  .pvibe-btn:hover {
+    background: #789B4A;
+  }
+.pvibe-section .promo-button {
+    background-color: #3C3B40;
+    color: #ffffff;
+    padding: 15px 45px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+    margin-top: 25px;
+    display: block;
+    margin: auto;
+    margin-top: 25px;
+     width: fit-content;
+
+}
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .pvibe-container {
+        padding: 0px 0px;
+    }
+    .pvibe-heading {
+         font-size: 22px;
+        line-height: 1.2;
+    }
+  .pvibe-header {
+      margin-bottom: 13px;
+  }
+    .pvibe-card {
+    }
+    .pvibe-subheading {
+      font-size: 13px;
+      max-width: 84%;
+      margin: auto;
+  }
+  .pvibe-image {
+    height: 160px;
+
+  }
+
+  @media (max-width: 550px) {
+    .pvibe-price {
+        font-size: 13px;
+        letter-spacing: 0px;
+    }
+  .pvibe-slider {
+      gap: 15px;
+      display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding:0px !important;
+  }
+  .pvibe-product-title {
+      font-size: 13px;
+      line-height: 1.3;
+  }
+  .pvibe-btn {
+
+      font-size: 14px;
+      padding: 11px 14px;
+  }
+  body .shopify-section .pvibe-section {
+      padding: 30px 0 ;
+  }
+  .pvibe-card {
+    padding: 0px !important;
+}
+  }
+</style>
+
+<div class="pvibe-section">
+  <div class="pvibe-container">
+    <div class="pvibe-header">
+      <h2 class="pvibe-heading">{{ section.settings.heading }}</h2>
+      <p class="pvibe-subheading">{{ section.settings.subheading }}</p>
+    </div>
+<div class="page-width">
+    <div class="pvibe-slider" id="pvibeSlider{{ section.id }}">
+      {% if section.settings.collection != blank %}
+        {% assign collection = collections[section.settings.collection] %}
+        {% for product in collection.products limit: section.settings.products_limit %}
+          <div class="pvibe-card">
+            <a href="{{ product.url }}">
+              {% if product.featured_image %}
+                <img
+                  class="pvibe-image"
+                  src="{{ product.featured_image | img_url: '400x' }}"
+                  alt="{{ product.title }}"
+                  loading="lazy"
+                >
+              {% endif %}
+            </a>
+
+            {% comment %} <div class="pvibe-rating">★★★★★ <span class="rating-number" data-min="100" data-max="3000">0</span></div> {% endcomment %}
+            {% comment %} <div class="pvibe-rating">★★★★★</div> {% endcomment %}
+
+            <div class="pvibe-product-title">
+              {{ product.title  }}
+            </div>
+
+            <div class="pvibe-price">
+              {{ product.price | money }}
+            </div>
+
+            {% comment %}
+              <button
+                class="pvibe-btn"
+                onclick="pvibeAddToCart{{ section.id }}({{ product.variants.first.id }})">
+                {{section.settings.custom_add_to_cart}}
+              </button>
+            {% endcomment %}
+          </div>
+        {% endfor %}
+      {% else %}
+        {% for i in (1..4) %}
+          <div class="pvibe-card">
+            <div class="pvibe-image"></div>
+            {% comment %} <div class="pvibe-rating">★★★★★ <span class="rating-number" data-min="100" data-max="3000">0</span></div> {% endcomment %}
+            <div class="pvibe-rating">★★★★★</div>
+            <div class="pvibe-product-title">Sample Product {{ i }}</div>
+            <div class="pvibe-price">$20.00</div>
+            {% comment %} <button class="pvibe-btn">Add to Cart</button> {% endcomment %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+     </div>
+  </div>
+  {%  if  section.settings.button_link != blank %}
+    <a href="{{ section.settings.button_link }}" class="promo-button">
+        {{ section.settings.button_label }}
+      </a>
+    {% endif %}
+</div>
+
+{% comment %} <script>
+  // JS: assign random rating number for all cards on page load
+  document.querySelectorAll('.rating-number').forEach((el) => {
+    const min = parseInt(el.dataset.min) || 100;
+    const max = parseInt(el.dataset.max) || 3000;
+    el.innerText = `(${Math.floor(Math.random() * (max - min + 1)) + min})`;
+  });
+</script> {% endcomment %}
+
+<script>
+  {% comment %} function pvibeAddToCart{{ section.id }}(variantId) {
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: variantId, quantity: 1 })
+    })
+    .then(res => res.json())
+    .then(() => {
+      alert('Product added to cart');
+      if (typeof updateCartCount === 'function') {
+        updateCartCount();
+      }
+    })
+    .catch(err => console.error(err));
+  } {% endcomment %}
+  document.querySelectorAll('.pvibe-slider').forEach(slider => {
+    slider.addEventListener('click', function () {
+      const link = slider.querySelector('a');
+      if (link) {
+        link.click();
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Vibe Slider",
+  "settings": [
+    { "type": "text", "id": "button_label", "label": "Button Label", "default": "SHOP ALL PRODUCTS" },
+    { "type": "url", "id": "button_link", "label": "Button Link" },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "WHAT'S YOUR VIBE?"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Inspired by sun, surf and simplicity."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select collection"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Number of products",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "custom_add_to_cart",
+      "label": "Custom Button",
+      "default": "Add to cart"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Vibe Slider"
+    }
+  ]
+}
+{% endschema %}

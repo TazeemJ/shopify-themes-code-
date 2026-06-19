@@ -1,0 +1,553 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+
+  .section-{{ section.id }}-padding .button {
+    margin: 0 auto;
+    justify-content: center;
+    color: #000;
+    background-color: #fff;
+    border-radius: 15px;
+    font-size: 25px;
+    font-family: "Sergio Trendy";
+    font-weight: 400;
+    box-shadow: 0 0 9.884px 0 rgba(255, 255, 255, 0.80) inset, -19.767px -19.767px 59.302px 0 rgba(255, 231, 106, 0.30), 0 19.767px 59.302px 0 rgba(23, 193, 180, 0.20), 0 9.884px 59.302px 0 rgba(128, 128, 128, 0.81);
+  }
+  .section-{{ section.id }}-padding span {
+    max-width: 1055px;
+  }
+  /* --------------------- */
+  .section-{{ section.id }}-padding .field__input {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    border-radius: 12px;
+    padding: 0 20px;
+  }
+  .section-{{ section.id }}-padding .iti__selected-dial-code {
+    font-size: 14px;
+    color: #fff;
+  }
+  .section-{{ section.id }}-padding label.field__label {
+    color: #D9D7D7;
+    font-size: 18px;
+    position:static;
+    padding: 0 0 15px 0px;
+  }
+  .section-{{ section.id }}-padding .contact__button {
+    width: 15%;
+    margin: 0 auto;
+  }
+
+  .section-{{ section.id }}-padding .wrapper-country-number {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .section-{{ section.id }}-padding label.checkbox-label {
+    color: #D9D7D7;
+  }
+  .section-{{ section.id }}-padding .iti.iti--allow-dropdown.iti--separate-dial-code.iti--show-flags {
+      width: 10%;
+  }
+  .section-{{ section.id }}-padding .iti__selected-flag {
+    width: 100px;
+    border: 1px solid #fff;
+    border-radius: 12px;
+    padding:37px 10px;
+  }
+  .section-{{ section.id }}-padding .country_code {
+    width: 10%;
+    height: 0;
+    font-size: 0;
+  }
+  /* --------------- */
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="contact container-large section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {{ section.settings.heading }}
+      </h2>
+    {%- else -%}
+      <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+    {%- endif -%}
+    {%- liquid
+      assign contact_form_class = 'isolate'
+      if settings.animations_reveal_on_scroll
+        assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
+      endif
+    -%}
+    {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+      {%- if form.posted_successfully? -%}
+        <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+          {{- 'icon-success.svg' | inline_asset_content -}}
+          {{ 'templates.contact.form.post_success' | t }}
+        </h2>
+      {%- elsif form.errors -%}
+        <div class="form__message">
+          <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+            {{- 'icon-error.svg' | inline_asset_content -}}
+            {{ 'templates.contact.form.error_heading' | t }}
+          </h2>
+        </div>
+        <ul class="form-status-list caption-large" role="list">
+          <li>
+            <a href="#ContactForm-email" class="link">
+              {{ form.errors.translated_fields.email | capitalize }}
+              {{ form.errors.messages.email }}
+            </a>
+          </li>
+        </ul>
+      {%- endif -%}
+      {% comment %} <div class="contact__fields"> {% endcomment %}
+        <label class="field__label" for="ContactForm-name">What’s your name, so we know who to thank for the awesome transformation? *</label>
+        <div class="field">
+          <input
+            class="field__input"
+            autocomplete="name"
+            type="text"
+            id="ContactForm-name"
+            name="contact[{{ 'templates.contact.form.name' | t }}]"
+            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            required
+            placeholder="What’s your name, so we know who to thank for the awesome transformation? *"
+          >
+        </div>
+      {% comment %} </div> {% endcomment %}
+      <label class="field__label" for="ContactForm-phone">If we need to chat, what’s the best number to reach you at? *</label>
+      <div class="wrapper-country-number">
+        <div class="country_code"></div>
+        <div class="field contact">
+          <input
+            type="phone"
+            id="ContactForm-phone"
+            class="field__input"
+            name="contact[{{ 'templates.contact.form.phone' | t }}]"
+            placeholder="If we need to chat, what’s the best number to reach you at? *"
+            required
+          >
+        </div>
+      </div>
+      {% comment %} <div class="field field-checkbox">
+        <label class="checkbox-label" for="ContactForm-policy">
+          <input
+            type="checkbox"
+            id="ContactForm-policy"
+            name="contact[policy_agreement]"
+            required
+          >
+          <span>I agree to receive SMS updates, offers, and service messages from The Emissary Agency. Message frequency may vary. Reply STOP to unsubscribe or HELP for help. Msg & data rates may apply.</span>
+        </label>
+      </div> {% endcomment %}
+      <label class="field__label" for="ContactForm-email">
+        Where should we send your personalized design upgrade? (Your best email)
+      <span aria-hidden="true">*</span></label>
+      <div class="field field--with-error">
+          <input
+            autocomplete="email"
+            type="email"
+            id="ContactForm-email"
+            class="field__input"
+            name="contact[email]"
+            spellcheck="false"
+            autocapitalize="off"
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            aria-required="true"
+            {% if form.errors contains 'email' %}
+              aria-invalid="true"
+              aria-describedby="ContactForm-email-error"
+            {% endif %}
+            placeholder="Where should we send your personalized design upgrade? (Your best email) *"
+          >
+          {%- if form.errors contains 'email' -%}
+            <small class="contact__field-error" id="ContactForm-email-error">
+              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+              <span class="form__message">
+                <span class="svg-wrapper">
+                  {{- 'icon-error.svg' | inline_asset_content -}}
+                </span>
+                {{- form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email -}}
+              </span>
+            </small>
+          {%- endif -%}
+      </div>
+      <label class="field__label" for="ContactForm-name">Drop the link to your Shopify store? - let’s start the magic! *</label>
+      <div class="field">
+        <input
+          class="field__input"
+          autocomplete="name"
+          type="text"
+          id="ContactForm-name"
+          required
+          name="contact[{{ 'templates.contact.form.name' | t }}]"
+          value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+          placeholder="Drop the link to your Shopify store? - let’s start the magic! *"
+        >
+      </div>
+      {% assign revenue_ranges = "< $50K, $50K–$250K, $250K–$1M, $1M–$5M, $5M+" | split: ", " %}
+      <label class="range-label"> What's your store’s annual revenue? (This helps us tailor the perfect strategy to maximize your conversion marketing results!)</label>
+      <select name="contact[Revenue Range]" required class="range-options">
+        <option value="" disabled selected>Select your range</option>
+        {% for range in revenue_ranges %}
+          <option value="{{ range }}">{{ range }}</option>
+        {% endfor %}
+      </select>
+      <div class="radio-options">
+        <label class="label">
+          How would you best describe your products? <span class="required">*</span>
+        </label>
+
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="Unique, custom products I created myself" required>
+            <span>Unique, custom products I created myself</span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="Branded products (private label or exclusive)" required>
+            <span>Branded products (private label or exclusive)</span>
+          </label>
+        </div>
+      </div>
+      <div class="radio-options">
+        <label class="label">
+          Are you currently running paid advertising campaigns (e.g., Facebook, Google)? <span class="required">*</span>
+        </label>
+
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="Yes, consistently" required>
+            <span>Yes, consistently</span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="Occasionally" required>
+            <span>Occasionally</span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="Not currently, but planning to" required>
+            <span>Not currently, but planning to</span>
+          </label>
+        </div>
+      </div>
+      <div class="radio-options">
+        <label class="label">
+          What is your current average conversion rate? <span class="required">*</span>
+        </label>
+
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="Below 1%" required>
+            <span>Below 1%</span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="1% - 2%" required>
+            <span>1% - 2%</span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="2% - 4%" required>
+            <span>2% - 4%</span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="Above 4%" required>
+            <span>Above 4%</span>
+          </label>
+
+          <label class="radio-option">
+            <input type="radio" name="contact[Product Type]" value="Not Sure" required>
+            <span>Not Sure</span>
+          </label>
+        </div>
+      </div>
+      <div class="checkbox-options">
+        <label class="label">
+          Where did you find us? <span class="required">*</span>
+        </label>
+
+        <div class="checkbox-group">
+          <label class="checkbox-option">
+            <input type="checkbox" name="contact[Found Us][]" value="Facebook / Instagram">
+            <span>Found you on Facebook / Instagram</span>
+          </label>
+
+          <label class="checkbox-option">
+            <input type="checkbox" name="contact[Found Us][]" value="YouTube">
+            <span>Found you on YouTube</span>
+          </label>
+
+          <label class="checkbox-option">
+            <input type="checkbox" name="contact[Found Us][]" value="Email">
+            <span>Found you through Email</span>
+          </label>
+
+          <label class="checkbox-option">
+            <input type="checkbox" name="contact[Found Us][]" value="Website">
+            <span>Found your Website</span>
+          </label>
+        </div>
+      </div>
+      <label class="form__label field__label" for="ContactForm-body">
+        {{- 'templates.contact.form.comment' | t -}}
+      </label>
+      <div class="field">
+        <textarea
+          rows="10"
+          id="ContactForm-body"
+          class="text-area field__input"
+          name="contact[{{ 'templates.contact.form.comment' | t }}]"
+          placeholder="{{ 'templates.contact.form.comment' | t }}"
+        >
+          {{- form.body -}}
+        </textarea>
+      </div>
+      <div class="field field-checkbox">
+        <label class="checkbox-label" for="ContactForm-policy">
+          <input
+            type="checkbox"
+            id="ContactForm-policy"
+            name="contact[policy_agreement]"
+            required
+          >
+          <span>By submitting this form, you agree to receive SMS updates, offers, and service messages from The Emissary Agency. Message frequency may vary. Reply STOP to unsubscribe or HELP for help. Msg & data rates may apply.</span>
+        </label>
+      </div>
+      <div class="contact__button">
+        <button type="submit" class="button">
+          {{ 'templates.contact.form.send' | t }}
+        </button>
+      </div>
+    {%- endform -%}
+  </div>
+</div>
+
+<style>
+select.range-options {
+  width: 100%;
+  background: transparent;
+  padding: 20px 10px;
+  border-radius: 12px;
+  color: #D9D7D7;
+  border: 1px solid #D9D7D7;
+}
+.radio-options label.label {
+  color: #D9D7D7;
+  font-size: 18px;
+  padding-bottom: 15px;
+}
+.radio-group label.radio-option {
+  color: #D9D7D7;
+}
+select.range-options:focus-visible {
+  box-shadow: none; 
+}
+.radio-options, .checkbox-options {
+    padding: 30px 0px 0px;
+}
+.checkbox-options label.label {
+  color: #fff;
+  font-size: 18px;
+  padding-bottom: 15px;
+}
+label.checkbox-option {
+  font-size: 16px;
+  color: #D9D7D7;
+}
+.range-options option {
+    color: #000;
+}
+.contact .field {
+    flex-direction: column;
+    border: none;
+    outline: none;
+}
+.contact .field:before {
+  display:none;
+}
+label.range-label {
+    font-size: 18px;
+    color: #D9D7D7;
+    padding-bottom: 15px;
+}
+.contact .field:after {
+  display:none;
+}
+.form__message span.svg-wrapper {
+    align-items: flex-start;
+}
+span.form__message {
+    color: #D9D7D7;
+    font-size: 14px;
+}
+h2.form-status.caption-large.text-body {
+    color: #D9D7D7;
+}
+.form-status-list a.link {
+    color: #D9D7D7;
+    font-size: 15px;
+}
+.checkbox-options {
+    padding-bottom: 25px;
+}
+@media (max-width:768px) {
+  .section-{{ section.id }}-padding .contact__button {
+    width: 50%;
+  }
+  .section-{{ section.id }}-padding .wrapper-country-number {
+    gap: 50px;
+  }
+  .section-{{ section.id }}-padding .iti__selected-flag {
+    width: 70px;
+    padding:30px 10px;
+  }
+}
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.1.1/css/intlTelInput.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.1.1/js/intlTelInput.min.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const phoneInput = document.querySelector("#ContactForm-phone");
+    const countryCodeDiv = document.querySelector(".country_code");
+
+    // Create a temporary hidden input to attach intl-tel-input
+    const hiddenInput = document.createElement("input");
+    hiddenInput.type = "tel";
+    hiddenInput.style.display = "none";
+    countryCodeDiv.appendChild(hiddenInput);
+
+    // Initialize intl-tel-input on the hidden element
+    const iti = window.intlTelInput(hiddenInput, {
+      initialCountry: "auto",
+      separateDialCode: true,
+      nationalMode: false,
+      geoIpLookup: function(callback) {
+        fetch('https://ipapi.co/json/')
+          .then(response => response.json())
+          .then(data => callback(data.country_code))
+          .catch(() => callback("US"));
+      },
+      utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/18.1.1/js/utils.js"
+    });
+
+    // Move the rendered flag dropdown into your .country_code container
+    const flagContainer = hiddenInput.parentNode.querySelector(".iti");
+    countryCodeDiv.appendChild(flagContainer);
+    hiddenInput.remove(); // remove the hidden placeholder input
+
+    // Listen for changes in selected country
+    const updateDialCode = () => {
+      const dialCode = iti.getSelectedCountryData().dialCode;
+      phoneInput.setAttribute("data-dial-code", `+${dialCode}`);
+    };
+    hiddenInput.addEventListener("countrychange", updateDialCode);
+    setTimeout(updateDialCode, 1000); // initialize default value
+
+    // On submit, combine code + phone
+    const form = document.querySelector("#ContactForm");
+    form.addEventListener("submit", function() {
+      const fullNumber = `+${iti.getSelectedCountryData().dialCode}${phoneInput.value}`;
+      phoneInput.value = fullNumber;
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "t:sections.contact-form.settings.title.default",
+      "label": "t:sections.contact-form.settings.title.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "hxl",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "hxxl",
+          "label": "t:sections.all.heading_size.options__5.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.presets.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,61 @@
+<div class="section-apps">
+  <div class="container-medium">
+    <div class="padding-section-large">
+      <div class="margin-bottom margin-xlarge">
+        <div class="max-width-medium">
+          <h2 text-split="" words-slide-up="" class="heading-style-c10">{{ section.settings.heading }}</h2>
+        </div>
+      </div>
+      <div class="w-dyn-list">
+        <div item-wrapper="" role="list" class="grid-6 w-dyn-items">
+          {% for block in section.blocks %}
+            <div role="listitem" class="w-dyn-item">
+              <div class="logo-item">
+                <img src="{{ block.settings.icon | img_url: 'master' }}" loading="lazy" alt="" class="logo-img">
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+        #shopify-section-{{ section.id }} {
+      background: #000;
+  }
+</style>
+{% schema %}
+{
+  "name": "Custom apps Section 10",
+  "settings": [
+    {
+      "type": "text",
+       "id": "heading",
+       "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Logo"
+        },
+
+      ]
+    }
+  ],
+   "presets": [
+  {
+    "name": "Custom apps Section 10",
+    "blocks": [
+
+    ]
+  }
+],
+}
+{% endschema %}

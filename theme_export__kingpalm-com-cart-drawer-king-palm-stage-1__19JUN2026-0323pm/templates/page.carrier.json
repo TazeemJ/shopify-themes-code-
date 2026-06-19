@@ -1,0 +1,13 @@
+{
+    "wrapper": "div.page-carrier",
+    "sections": {
+        "page-carrier": {
+            "type": "page-carrier",
+            "custom_css": [],
+            "settings": {}
+        }
+    },
+    "order": [
+        "page-carrier"
+    ]
+}

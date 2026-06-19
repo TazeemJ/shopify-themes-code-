@@ -1,0 +1,2460 @@
+<style>
+  .bundle-initial-card {
+    border: 2.82px solid #18666D;
+    border-radius: 11.3px;
+    padding: 37px 21.4px 11px 33.5px;
+    background: white;
+    margin-bottom: 14px;
+    box-shadow: 0px 0.94px 2.82px 0px #198B9A1A, 0px 4.71px 4.71px 0px #198B9A17, 0px 10.36px 5.65px 0px #198B9A0D, 0px 17.89px 7.53px 0px #198B9A03, 0px 27.3px 7.53px 0px #198B9A00;
+  }
+
+  .bundle-initial-card-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bundle-product-info h3 {
+    font-size: 16.94px;
+    color: #000000;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .bundle-price {
+    font-size: 36px;
+    color: #238881;
+    font-weight: 700;
+  }
+
+  .bundle-compare-price {
+    font-size: 16.94px;
+    color: #00000059;
+    text-decoration: line-through;
+    margin: 0 0 7px 0;
+    font-weight: 500;
+  }
+
+  .bundle-badge {
+    display: inline-block;
+    background: linear-gradient(270deg, #2EA793 34.44%, #022749 156.11%);
+    color: white;
+    padding: 4.5px 10.5px;
+    border-radius: 4.75px;
+    font-size: 11.87px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .bundle-product-image {
+    text-align: center;
+  }
+
+  .bundle-product-image img {
+    width: 100%;
+    max-width: 299.6px;
+    height: auto;
+    max-height: 122.04px;
+  }
+
+  .bundle-offer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12.68px;
+    font-weight: 600;
+    color: #000000;
+    margin: 24px 0 0 0;
+    letter-spacing: 0.3px;
+  }
+
+  .bundle-offer-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .bundle-offer-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bundle_benefits {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bundle-benefits-initial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 469.51px;
+  }
+
+  .bundle-benefit-initial {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #000000;
+    letter-spacing: 0.2px;
+  }
+
+  .bundle-benefit-initial-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .bundle-benefit-initial-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bundle-cta-btn {
+    position: relative;
+    width: 100%;
+    background: linear-gradient(270deg, #2EA793 34.44%, #022749 156.11%);
+    color: white;
+    border: none;
+    padding: 26.27px 24px;
+    border-radius: 11.3px;
+    font-size: 16.94px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5.48px;
+    margin-bottom: 17.52px;
+  }
+
+  .bundle-cta-btn.slide {
+    width: 100%;
+    max-width: 391px;
+  }
+
+  .bundle-cta-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(270deg, #022749 34.44%, #2EA793 156.11%);
+    transition: right 0.4s ease;
+    z-index: -1;
+    border-radius: inherit;
+  }
+
+  .bundle-cta-btn:hover::after {
+    right: 0;
+  }
+
+  .bundle-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .bundle-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .bundle-slide-modal {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: 9999;
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+  }
+
+  .bundle-slide-modal.active {
+    left: 0;
+  }
+
+  .bundle-modal-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .bundle-modal-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+  }
+
+  .bundle-modal-bottom {
+    background: #E3F7F5;
+    padding: 20.23px 97px;
+    border: 5.03px solid #5FC3B2;
+    border-top-right-radius: 15.1px;
+    border-top-left-radius: 15.1px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .bundle-modal-left {
+    background: #279287;
+    border: 1px solid #81DEC7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+  }
+
+  .bundle-modal-left img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .bundle-modal-right {
+    padding: 65px 50px;
+    background: white;
+    position: relative;
+    overflow-y: auto;
+    max-height: none;
+  }
+
+  .bundle-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 0 auto 14px;
+    width: 100%;
+    max-width: 573px;
+  }
+
+  .bundle-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000000;
+  }
+
+  .bundle-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+  }
+
+  .bundle-progress-bar {
+    width: 138.14px;
+    height: 4px;
+    background: #DEDEDE;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .bundle-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2EA793 0%, #104B6B 100%);
+    transition: width 0.3s ease;
+  }
+
+  .bundle-step-text {
+    font-size: 15px;
+    color: #18666E;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    margin-left: 25px;
+  }
+
+  .bundle-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    margin: 0 auto 34px;
+    width: 100%;
+    max-width: 573px;
+  }
+
+  .bundle-option-item {
+    border: 1.19px solid #CACACA;
+    border-radius: 14.24px;
+    padding: 27.28px 25.26px 23.72px 33.18px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .bundle-option-item.selected {
+    border: none;
+    box-shadow: 0 0 0 3px #18666D inset, 0 0 10px rgba(24,102,109,0.3);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .bundle-option-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .title-price {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .bundle-option-checkbox {
+    display: flex;
+    align-items: center;
+  }
+
+  .bundle-checkbox {
+    width: 24.11px;
+    height: 21px;
+    border: 2px solid #0E4869;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    background: white;
+    transition: all 0.3s ease;
+    margin-right: 7.75px;
+  }
+
+  .bundle-option-item.selected .bundle-checkbox {
+    background: #18666E;
+    border-color: #18666E;
+    border-radius: 2px;
+  }
+
+  .bundle-option-item.selected .bundle-checkbox::after {
+    content: '✓';
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+    text-align: center;
+    line-height: 18px;
+  }
+
+  .bundle-option-title {
+    font-size: 21.36px;
+    font-weight: 700;
+    color: #000000;
+    line-height: normal;
+  }
+
+  .bundle-option-pricing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bundle-option-price {
+    font-size: 16.61px;
+    font-weight: 700;
+    color: #000000;
+    line-height: normal;
+  }
+
+  .bundle-option-compare {
+    font-size: 16.61px;
+    font-weight: 400;
+    color: #9E9E9E;
+    text-decoration: line-through;
+    line-height: normal;
+  }
+
+  .bundle-discount-badge {
+    background: #BA0D31;
+    color: white;
+    width: auto;
+    min-width: 80px;
+    max-width: 150px;
+    height: auto;
+    min-height: 22.23px;
+    border-radius: 5.29px;
+    font-size: 10.59px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: normal;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  .bundle-shipping-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 307.84px;
+    display: block;
+    background: linear-gradient(270deg, #2EA793 34.44%, #022749 156.11%);
+    color: white;
+    padding: 4.55px 12px;
+    border-radius: 4.75px;
+    font-size: 11.87px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+
+  .bundle-gifts-section {
+    margin: 34px auto 0;
+    width: 100%;
+    max-width: 573px;
+  }
+
+  .bundle-gifts-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12.68px;
+    font-weight: 600;
+    color: #000000;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .bundle-gifts-title-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .bundle-gifts-title-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bundle-gifts-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+  }
+
+  .bundle-gift-item {
+    position: relative;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: default;
+  }
+
+  .bundle-gift-item.unlocked {
+    opacity: 1;
+    cursor: pointer;
+  }
+
+  .bundle-gift-image {
+    width: 100%;
+    max-width: 96.91px;
+    aspect-ratio: 1;
+    border-radius: 7.49px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: none;
+  }
+
+  .bundle-gift-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .locked-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(0px);
+    border-radius: 7.49px;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 97.91px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    top: -15px;
+  }
+
+  .locked-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    pointer-events: auto;
+    position: absolute;
+    top: 35px;
+    width: 100%;
+    max-width: 50px;
+  }
+
+  .locked-content svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .locked-content p {
+    margin: 0;
+    color: #000;
+    font-size: 8px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .bundle-gift-item.unlocked .locked-overlay {
+    display: none;
+  }
+
+  .bundle-gift-title {
+    font-size: 11.1px;
+    color: #000;
+    font-weight: 700;
+  }
+
+  .bundle-gift-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #BA0D31;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 5px;
+    padding: 3px 8px;
+    z-index: 5;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    white-space: nowrap;
+  }
+
+  .bundle-benefits-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16.4px;
+    flex: 1 1 50%;
+  }
+
+  .bundle-benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: #333;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+
+  .bundle-benefit-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .bundle-benefit-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bundle-benefit-initial p {
+    font-size: 10.85px;
+  }
+
+  .bundle-benefit-item p {
+    font-size: 13.65px;
+  }
+
+  .bundle-checkout-section {
+    flex: 1 1 50%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bundle-total-price {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17.77px;
+  }
+
+  .bundle-price-amount {
+    font-size: 24px;
+    font-weight: 600;
+    color: #000000;
+  }
+
+  .bundle-price-compare {
+    font-size: 24px;
+    font-weight: 400;
+    color: #9E9E9E;
+    text-decoration: line-through;
+  }
+
+  .bundle-subscription-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14.75px;
+  }
+
+  .bundle-toggle-label {
+    font-size: 13.65px;
+    font-weight: 600;
+    color: #000000;
+  }
+
+  .bundle-toggle-switch {
+    width: 55px;
+    height: 30px;
+    background: #D9D9D9;
+    border-radius: 240px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    border: none;
+    padding: 0;
+  }
+
+  .bundle-toggle-switch.active {
+    background: #1F7A79;
+  }
+
+  .bundle-toggle-switch.active .bundle-toggle-knob {
+    background: #2EA793;
+  }
+
+  .bundle-toggle-knob {
+    width: 26px;
+    height: 26px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left 0.3s ease;
+  }
+
+  .bundle-toggle-switch.active .bundle-toggle-knob {
+    left: 26px;
+  }
+
+  .bundle-products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 573px;
+    margin: 0 auto;
+  }
+
+  .bundle-product-card {
+    display: grid;
+    grid-template-columns: 70px 1fr 100px;
+    gap: 16px;
+    background: white;
+    padding: 4px 18px 6px 19.86px;
+    border-radius: 11px;
+    border: 1px solid #DDDDDD;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .bundle-product-img {
+    width: 69px;
+    height: 90px;
+    overflow: hidden;
+  }
+
+  .bundle-product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bundle-product-details {
+    width: 100%;
+    max-width: 242px;
+  }
+
+  .bundle-product-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1D3A56;
+  }
+
+  .bundle-product-tag {
+    font-size: 11.29px;
+    background: #E7FFFB;
+    color: #35A18F;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    position: absolute;
+    top: 0;
+    right: 20px;
+    padding: 3px 9px 3px 9px;
+  }
+
+  .bundle-product-action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top
+  }
+
+  .bundle-add-btn {
+    position: relative;
+    background: linear-gradient(270deg, #2EA793 34.44%, #022749 156.11%);
+    color: white;
+    border: none;
+    padding: 7.09px 32.82px;
+    border-radius: 22px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+    overflow: hidden;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+  }
+
+  .bundle-add-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(270deg, #022749 34.44%, #2EA793 156.11%);
+    transition: right 0.4s ease;
+    z-index: -1;
+    border-radius: inherit;
+  }
+
+  .bundle-add-btn:hover::after {
+    right: 0;
+  }
+
+  .bundle-add-btn:hover {
+    color: #fff;
+  }
+
+  .bundle-quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .bundle-qty-btn {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: #1D7576;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 18.07px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    transition: background 0.3s ease;
+  }
+
+  .bundle-qty-btn:disabled,
+  .bundle-add-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background: #D9D9D9;
+  }
+
+  .bundle-qty-btn:disabled::after,
+  .bundle-add-btn:disabled::after {
+    content: none;
+  }
+
+  .bundle-qty-value {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 21.36px;
+    color: #000000;
+  }
+
+  @media (max-width: 1024px) {
+    .bundle-modal-top {
+      grid-template-columns: 1fr;
+    }
+
+    .bundle-modal-left {
+      min-height: 300px;
+      padding: 40px 20px;
+    }
+
+    .bundle-modal-right {
+      padding: 40px 30px;
+    }
+
+    .bundle-modal-bottom {
+      padding: 30px 30px;
+    }
+
+    .bundle-benefits-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .bundle-initial-card {
+      padding: 10px;
+    }
+
+    .bundle-offer {
+      margin-top: 14px;
+    }
+
+    .bundle-initial-card-inner {
+      flex-direction: column-reverse;
+      row-gap: 10px;
+    }
+
+    .bundle-progress {
+      flex-direction: column-reverse;
+      align-items: end;
+    }
+    
+
+    .bundle-product-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .bundle-product-img {
+      width: 60px;
+      height: 60px;
+    }
+
+    .bundle-modal-right {
+      padding: 30px 20px;
+    }
+
+    .bundle-modal-bottom {
+      padding: 20px;
+      flex-direction: column;
+    }
+
+    .bundle-option-header {
+      align-items: flex-start;
+    }
+    .title-price {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .bundle-modal-header .bundle-back-btn {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      left: unset;
+    }
+    .bundle-benefits-list {
+      width: 100%;
+    }
+    .bundle-checkout-section {
+      width: 100%;
+      align-items: flex-start;
+    }
+    .bundle-checkout-section .bundle-total-price {
+      margin: 0 0 10px;
+    }
+    .bundle-benefits-list.hidden--desktop {
+      margin: 10px 0 0px;
+    }
+  }
+  .bundle-back-btn {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+  }
+  .shopify-section.hdt-section.hdt-section--feature-product {
+    position: relative;
+    z-index: 30;
+  }
+  .bundle-cta-btn.disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background: #D9D9D9;
+  }
+  .bundle-cta-btn.disabled::after {
+    content: none;
+  }
+</style>
+
+<div class="bundle-product-block">
+  <div class="bundle-initial-card">
+    <div class="bundle-initial-card-inner">
+      <div class="bundle-product-info">
+        <h3>{{ block.settings.card_title }}</h3>
+        <p class="bundle-price">{{ block.settings.card_price }}</p>
+        <p class="bundle-compare-price">{{ block.settings.card_compare_price }}</p>
+        <span class="bundle-badge">{{ block.settings.card_badge }}</span>
+      </div>
+      {% if block.settings.card_image %}
+        <div class="bundle-product-image">
+          <img src="{{ block.settings.card_image | img_url: '400x' }}" alt="Product">
+        </div>
+      {% endif %}
+    </div>
+    <div class="bundle-offer">
+      {% if block.settings.offer_icon %}
+        <span class="bundle-offer-icon">
+          <img src="{{ block.settings.offer_icon | img_url: '40x' }}" alt="Gift Icon">
+        </span>
+      {% endif %}
+      <span>{{ block.settings.offer_text }}</span>
+    </div>
+  </div>
+  
+  <button class="bundle-cta-btn" onclick="bundleApp.openModal()">{{ block.settings.cta_text }}</button>
+
+  <div class="bundle_benefits">
+    <div class="bundle-benefits-initial">
+      {% if block.settings.benefit1_icon %}
+      <div class="bundle-benefit-initial">
+        <span class="bundle-benefit-initial-icon">
+          <img src="{{ block.settings.benefit1_icon | img_url: '40x' }}" alt="Benefit">
+        </span>
+        <span>{{ block.settings.benefit1_text }}</span>
+      </div>
+      {% endif %}
+      {% if block.settings.benefit2_icon %}
+      <div class="bundle-benefit-initial">
+        <span class="bundle-benefit-initial-icon">
+          <img src="{{ block.settings.benefit2_icon | img_url: '40x' }}" alt="Benefit">
+        </span>
+        <span>{{ block.settings.benefit2_text }}</span>
+      </div>
+      {% endif %}
+      {% if block.settings.benefit3_icon %}
+      <div class="bundle-benefit-initial">
+        <span class="bundle-benefit-initial-icon">
+          <img src="{{ block.settings.benefit3_icon | img_url: '40x' }}" alt="Benefit">
+        </span>
+        <span>{{ block.settings.benefit3_text }}</span>
+      </div>
+      {% endif %}
+      {% if block.settings.benefit4_icon %}
+      <div class="bundle-benefit-initial">
+        <span class="bundle-benefit-initial-icon">
+          <img src="{{ block.settings.benefit4_icon | img_url: '40x' }}" alt="Benefit">
+        </span>
+        <span>{{ block.settings.benefit4_text }}</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="bundle-modal-overlay" id="bundleOverlay" onclick="bundleApp.closeModal()"></div>
+  <div class="bundle-slide-modal" id="bundleModal">
+    <div class="bundle-modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  window.bundleApp = (function() {
+    let currentStep = 2;
+    let selectedBundle = 1;
+    let subscriptionEnabled = true;
+    let selectedProducts = [];
+    let isUpdatingCart = false;
+    let debounceTimer = null;
+    let lastKnownCartCount = 0;
+    let lastBundleState = '';
+
+    const bundleOptions = [
+      {% if block.settings.opt1_enable %}
+      { 
+        jars: {{ block.settings.opt1_jars | default: 1 }}, 
+        price: '{{ block.settings.opt1_price }}',
+        subscriptionPrice: '{{ block.settings.s_opt1_price }}',
+        comparePrice: '{{ block.settings.opt1_compare }}', 
+        shipping: {{ block.settings.opt1_shipping }},
+        subscriptionDiscount: 20
+      },
+      {% endif %}
+      {% if block.settings.opt2_enable %}
+      { 
+        jars: {{ block.settings.opt2_jars | default: 2 }}, 
+        price: '{{ block.settings.opt2_price }}',
+        subscriptionPrice: '{{ block.settings.s_opt2_price }}',
+        comparePrice: '{{ block.settings.opt2_compare }}', 
+        shipping: {{ block.settings.opt2_shipping }},
+        subscriptionDiscount: 20
+      },
+      {% endif %}
+      {% if block.settings.opt3_enable %}
+      { 
+        jars: {{ block.settings.opt3_jars | default: 3 }}, 
+        price: '{{ block.settings.opt3_price }}',
+        subscriptionPrice: '{{ block.settings.s_opt3_price }}',
+        comparePrice: '{{ block.settings.opt3_compare }}', 
+        shipping: {{ block.settings.opt3_shipping }},
+        subscriptionDiscount: 20
+      }
+      {% endif %}
+    ];
+
+    const gifts = [
+      {% if block.settings.gift1_product %}
+      { 
+        image: '{% if block.settings.gift1_image %}{{ block.settings.gift1_image | img_url: "200x" }}{% else %}{{ block.settings.gift1_product.featured_image | img_url: "200x" }}{% endif %}', 
+        title: '{% if block.settings.gift1_title != blank %}{{ block.settings.gift1_title }}{% else %}{{ block.settings.gift1_product.title }}{% endif %}', 
+        value: '{{ block.settings.gift1_value }}', 
+        unlockAt: {{ block.settings.gift1_unlock | default: 1 }},
+        variantId: '{{ block.settings.gift1_product.selected_or_first_available_variant.id }}'
+      },
+      {% endif %}
+      {% if block.settings.gift2_product %}
+      { 
+        image: '{% if block.settings.gift2_image %}{{ block.settings.gift2_image | img_url: "200x" }}{% else %}{{ block.settings.gift2_product.featured_image | img_url: "200x" }}{% endif %}', 
+        title: '{% if block.settings.gift2_title != blank %}{{ block.settings.gift2_title }}{% else %}{{ block.settings.gift2_product.title }}{% endif %}', 
+        value: '{{ block.settings.gift2_value }}', 
+        unlockAt: {{ block.settings.gift2_unlock | default: 2 }},
+        variantId: '{{ block.settings.gift2_product.selected_or_first_available_variant.id }}'
+      },
+      {% endif %}
+      {% if block.settings.gift3_product %}
+      { 
+        image: '{% if block.settings.gift3_image %}{{ block.settings.gift3_image | img_url: "200x" }}{% else %}{{ block.settings.gift3_product.featured_image | img_url: "200x" }}{% endif %}', 
+        title: '{% if block.settings.gift3_title != blank %}{{ block.settings.gift3_title }}{% else %}{{ block.settings.gift3_product.title }}{% endif %}', 
+        value: '{{ block.settings.gift3_value }}', 
+        unlockAt: {{ block.settings.gift3_unlock | default: 3 }},
+        variantId: '{{ block.settings.gift3_product.selected_or_first_available_variant.id }}'
+      }
+      {% endif %}
+    ];
+
+    const benefits = [
+      {% if block.settings.benefit1_icon %}
+      { icon: '{{ block.settings.benefit1_icon | img_url: "40x" }}', text: '{{ block.settings.benefit1_text }}' },
+      {% endif %}
+      {% if block.settings.benefit2_icon %}
+      { icon: '{{ block.settings.benefit2_icon | img_url: "40x" }}', text: '{{ block.settings.benefit2_text }}' },
+      {% endif %}
+      {% if block.settings.benefit3_icon %}
+      { icon: '{{ block.settings.benefit3_icon | img_url: "40x" }}', text: '{{ block.settings.benefit3_text }}' },
+      {% endif %}
+      {% if block.settings.benefit4_icon %}
+      { icon: '{{ block.settings.benefit4_icon | img_url: "40x" }}', text: '{{ block.settings.benefit4_text }}' }
+      {% endif %}
+    ];
+
+    const products = [
+      {% if block.settings.product1 %}
+        { 
+          image: '{{ block.settings.product1.featured_image | img_url: "200x" }}', 
+          title: '{{ block.settings.product1.title }}', 
+          badge: '{{ block.settings.product1_badge }}', 
+          variantId: '{{ block.settings.product1.selected_or_first_available_variant.id }}',
+          sellingPlanId: '{% if block.settings.product1.selected_or_first_available_variant.selling_plan_allocations.first %}{{ block.settings.product1.selected_or_first_available_variant.selling_plan_allocations.first.selling_plan.id }}{% endif %}'
+        },
+      {% endif %}
+      {% if block.settings.product2 %}
+        { 
+          image: '{{ block.settings.product2.featured_image | img_url: "200x" }}', 
+          title: '{{ block.settings.product2.title }}', 
+          badge: '{{ block.settings.product2_badge }}', 
+          variantId: '{{ block.settings.product2.selected_or_first_available_variant.id }}',
+          sellingPlanId: '{% if block.settings.product2.selected_or_first_available_variant.selling_plan_allocations.first %}{{ block.settings.product2.selected_or_first_available_variant.selling_plan_allocations.first.selling_plan.id }}{% endif %}'
+        },
+      {% endif %}
+      {% if block.settings.product3 %}
+        { 
+          image: '{{ block.settings.product3.featured_image | img_url: "200x" }}', 
+          title: '{{ block.settings.product3.title }}', 
+          badge: '{{ block.settings.product3_badge }}', 
+          variantId: '{{ block.settings.product3.selected_or_first_available_variant.id }}',
+          sellingPlanId: '{% if block.settings.product3.selected_or_first_available_variant.selling_plan_allocations.first %}{{ block.settings.product3.selected_or_first_available_variant.selling_plan_allocations.first.selling_plan.id }}{% endif %}'
+        },
+      {% endif %}
+      {% if block.settings.product4 %}
+        { 
+          image: '{{ block.settings.product4.featured_image | img_url: "200x" }}', 
+          title: '{{ block.settings.product4.title }}', 
+          badge: '{{ block.settings.product4_badge }}', 
+          variantId: '{{ block.settings.product4.selected_or_first_available_variant.id }}',
+          sellingPlanId: '{% if block.settings.product4.selected_or_first_available_variant.selling_plan_allocations.first %}{{ block.settings.product4.selected_or_first_available_variant.selling_plan_allocations.first.selling_plan.id }}{% endif %}'
+        }
+      {% endif %}
+    ];
+
+    const bundleProductIds = products.map(p => p.variantId).filter(Boolean);
+    const giftVariantIds = gifts.map(g => g.variantId).filter(Boolean);
+
+    function openModal() {
+      document.getElementById('bundleOverlay').classList.add('active');
+      document.getElementById('bundleModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      renderStep2();
+    }
+
+    function closeModal() {
+      document.getElementById('bundleOverlay').classList.remove('active');
+      document.getElementById('bundleModal').classList.remove('active');
+      document.body.style.overflow = '';
+      currentStep = 2;
+      selectedBundle = 1;
+      subscriptionEnabled = true;
+      selectedProducts = [];
+    }
+
+    function parsePrice(priceStr) {
+      if (!priceStr || priceStr === '') return 0;
+      const parsed = parseFloat(priceStr.replace(/[^\d.]/g, ''));
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function formatPrice(amount) {
+      if (isNaN(amount) || amount === 0 || amount === '') return '';
+      return '$' + amount.toFixed(2);
+    }
+
+    function calculateDiscountText(option) {
+      const subDiscount = option.subscriptionDiscount || 20;
+      const originalPrice = parsePrice(option.price);
+      const subscriptionPrice = parsePrice(option.subscriptionPrice);
+      const comparePrice = parsePrice(option.comparePrice);
+      
+      if (subscriptionEnabled) {
+        let baseDiscount = 0;
+        if (comparePrice > originalPrice) {
+          baseDiscount = Math.round(((comparePrice - originalPrice) / comparePrice) * 100);
+        }
+        const totalDiscount = baseDiscount + subDiscount;
+        return { 
+          text: `Save ${totalDiscount}%`, 
+          show: true, 
+          exactPercent: totalDiscount, 
+          subDiscount: subDiscount,
+          baseDiscount: baseDiscount
+        };
+      }
+      
+      if (comparePrice > originalPrice) {
+        const priceDifference = ((comparePrice - originalPrice) / comparePrice) * 100;
+        const roundedDiscount = Math.round(priceDifference);
+        return { 
+          text: `Save ${roundedDiscount}%`, 
+          show: true, 
+          exactPercent: roundedDiscount, 
+          subDiscount: 0,
+          baseDiscount: roundedDiscount
+        };
+      }
+      
+      return { text: '', show: false, exactPercent: 0, subDiscount: 0, baseDiscount: 0 };
+    }
+
+    function updatePrice() {
+      if (selectedBundle === null || !bundleOptions[selectedBundle]) return;
+      const option = bundleOptions[selectedBundle];
+      const discount = calculateDiscountText(option);
+      
+      let originalPrice = parsePrice(option.price);
+      let subscriptionPrice = parsePrice(option.subscriptionPrice);
+      let comparePrice = parsePrice(option.comparePrice);
+      
+      let priceDisplay = originalPrice;
+      let comparePriceDisplay = 0;
+      
+      if (subscriptionEnabled) {
+        priceDisplay = subscriptionPrice;
+        comparePriceDisplay = comparePrice > 0 ? comparePrice : 0;
+      } else {
+        priceDisplay = originalPrice;
+        comparePriceDisplay = comparePrice > originalPrice ? comparePrice : 0;
+      }
+
+      const priceEl = document.getElementById('currentPrice');
+      const compareEl = document.getElementById('currentCompare');
+      const selectedBadge = document.querySelector('.bundle-option-item.selected .bundle-discount-badge');
+
+      if (priceEl) priceEl.textContent = formatPrice(priceDisplay);
+      if (compareEl) {
+        compareEl.textContent = comparePriceDisplay > 0 ? formatPrice(comparePriceDisplay) : '';
+      }
+      if (selectedBadge && discount.show) selectedBadge.textContent = discount.text;
+    }
+
+    function renderStep2() {
+      const modalImage = '{{ block.settings.modal_image | img_url: "600x" }}';
+      let optionsHtml = '';
+
+      bundleOptions.forEach((option, idx) => {
+        const discount = calculateDiscountText(option);
+        
+        let originalPrice = parsePrice(option.price);
+        let subscriptionPrice = parsePrice(option.subscriptionPrice);
+        let comparePrice = parsePrice(option.comparePrice);
+        
+        let priceDisplay = originalPrice;
+        let comparePriceDisplay = 0;
+        
+        if (subscriptionEnabled) {
+          priceDisplay = subscriptionPrice;
+          comparePriceDisplay = comparePrice > 0 ? comparePrice : 0;
+        } else {
+          priceDisplay = originalPrice;
+          comparePriceDisplay = comparePrice > originalPrice ? comparePrice : 0;
+        }
+
+        optionsHtml += `
+          <div class="bundle-option-item ${selectedBundle === idx ? 'selected' : ''}" onclick="bundleApp.selectBundle(${idx})">
+            ${option.shipping ? '<span class="bundle-shipping-badge">FREE SHIPPING + GIFT</span>' : ''}
+            <div class="bundle-option-header">
+              <div class="title-price">
+                <div class="bundle-option-checkbox">
+                  <div class="bundle-checkbox"></div>
+                  <span class="bundle-option-title">${option.jars} ${option.jars === 1 ? 'Jar' : 'Jars'}</span>
+                </div>
+                <div class="bundle-option-pricing">
+                  <span class="bundle-option-price">${formatPrice(priceDisplay)}</span>
+                  ${comparePriceDisplay > 0 ? `<span class="bundle-option-compare">${formatPrice(comparePriceDisplay)}</span>` : ''}
+                </div>
+              </div>
+              ${discount.show ? `<span class="bundle-discount-badge">${discount.text}</span>` : ''}
+            </div>
+          </div>`;
+      });
+
+      let giftsHtml = '';
+      gifts.forEach(gift => {
+        const isUnlocked = selectedBundle !== null && bundleOptions[selectedBundle].jars >= gift.unlockAt;
+        giftsHtml += `
+          <div class="bundle-gift-item ${isUnlocked ? 'unlocked' : 'locked'}">
+            <div class="bundle-gift-image">
+              <img src="${gift.image}" alt="${gift.title}">
+              <span class="bundle-gift-badge">${gift.value}</span>
+            </div>
+            <div class="bundle-gift-title">${gift.title}</div>
+            ${!isUnlocked ? `
+              <div class="locked-overlay">
+                <div class="locked-content">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="29" height="38" viewBox="0 0 29 38" fill="none">
+                    <path d="M24.9375 14.25H23.75V9.5C23.75 4.26075 19.4893 0 14.25 0C9.01075 0 4.75 4.26075 4.75 9.5V14.25H3.5625C1.59917 14.25 0 15.8476 0 17.8125V34.4375C0 36.4024 1.59917 38 3.5625 38H24.9375C26.9008 38 28.5 36.4024 28.5 34.4375V17.8125C28.5 15.8476 26.9008 14.25 24.9375 14.25ZM7.91667 9.5C7.91667 6.00717 10.7572 3.16667 14.25 3.16667C17.7428 3.16667 20.5833 6.00717 20.5833 9.5V14.25H7.91667V9.5ZM15.8333 26.4765V30.0833C15.8333 30.9573 15.1256 31.6667 14.25 31.6667C13.3744 31.6667 12.6667 30.9573 12.6667 30.0833V26.4765C11.7246 25.9271 11.0833 24.9169 11.0833 23.75C11.0833 22.0036 12.5036 20.5833 14.25 20.5833C15.9964 20.5833 17.4167 22.0036 17.4167 23.75C17.4167 24.9169 16.7754 25.9271 15.8333 26.4765Z" fill="black"/>
+                  </svg>
+                  <p>Add 1 more to unlock</p>
+                </div>
+              </div>
+            ` : ''}
+          </div>`;
+      });
+
+      let benefitsHtml = '';
+      benefits.forEach(benefit => {
+        if (benefit.icon) {
+          benefitsHtml += `
+            <div class="bundle-benefit-item">
+              <span class="bundle-benefit-icon"><img src="${benefit.icon}" alt="Benefit"></span>
+              <span>${benefit.text}</span>
+            </div>`;
+        }
+      });
+
+      const content = `
+        <div class="bundle-modal-top">
+          <div class="bundle-modal-left"><img src="${modalImage}" alt="Bundle"></div>
+          <div class="bundle-modal-right">
+            <div class="bundle-modal-header">
+              <button class="bundle-back-btn" onclick="bundleApp.closeModal()">
+                <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 9C21.5523 9 22 8.55228 22 8C22 7.44772 21.5523 7 21 7V9Z M0.292893 7.29289C-0.0976311 7.68342 -0.0976311 8.31658 0.292893 8.70711L6.65685 15.0711C7.04738 15.4616 7.68054 15.4616 8.07107 15.0711C8.46159 14.6805 8.46159 14.0474 8.07107 13.6569L2.41421 8L8.07107 2.34315C8.46159 1.95262 8.46159 1.31946 8.07107 0.928932C7.68054 0.538408 7.04738 0.538408 6.65685 0.928932L0.292893 7.29289Z M21 7H1V9H21V7Z" fill="#4B4B4B"></path>
+                </svg>
+              </button>
+              <h2 class="bundle-modal-title">{{ block.settings.bundle_title }}</h2>
+              <div class="bundle-progress"><div class="bundle-progress-bar"><div class="bundle-progress-fill" style="width:50%"></div></div><span class="bundle-step-text">1 OF 2</span></div>
+            </div>
+            <div class="bundle-options-list">${optionsHtml}</div>
+            <div class="bundle-gifts-section">
+              <div class="bundle-gifts-title">
+                {% if block.settings.offer_icon %}
+                <span class="bundle-gifts-title-icon"><img src="{{ block.settings.offer_icon | img_url: "40x" }}" alt="Gift"></span>
+                {% endif %}
+                <span>{{ block.settings.offer_text }}</span>
+              </div>
+              <div class="bundle-gifts-grid">${giftsHtml}</div>
+            </div>
+          </div>
+        </div>
+        <div class="bundle-modal-bottom">
+          <div class="bundle-benefits-list hidden--mobile">${benefitsHtml}</div>
+          <div class="bundle-checkout-section">
+            <div class="bundle-total-price">
+              <span class="bundle-price-amount" id="currentPrice">$0.00</span>
+              <span class="bundle-price-compare" id="currentCompare">$0.00</span>
+            </div>
+            
+            <button class="bundle-cta-btn slide" onclick="bundleApp.proceedToStep3()">
+              <span>Choose Jars</span>
+            </button>
+            <div class="bundle-subscription-toggle">
+              <span class="bundle-toggle-label">${subscriptionEnabled ? 'Switch to one time' : 'Switch to subscription'}</span>
+              <button class="bundle-toggle-switch ${subscriptionEnabled ? 'active' : ''}" onclick="bundleApp.toggleSubscription()"><div class="bundle-toggle-knob"></div></button>
+            </div>
+            <div class="bundle-benefits-list hidden--desktop">${benefitsHtml}</div>
+          </div>
+        </div>`;
+
+      document.getElementById('modalContent').innerHTML = content;
+      updatePrice();
+    }
+
+    function updateTotalPriceStep3() {
+      const option = bundleOptions[selectedBundle];
+      const totalQty = selectedProducts.reduce((a, b) => a + (b || 0), 0);
+      
+      let originalPrice = parsePrice(option.price);
+      let subscriptionPrice = parsePrice(option.subscriptionPrice);
+      let comparePrice = parsePrice(option.comparePrice);
+      let pricePerJar = originalPrice / option.jars;
+      let comparePricePerJar = 0;
+      
+      if (subscriptionEnabled) {
+        pricePerJar = subscriptionPrice / option.jars;
+        comparePricePerJar = comparePrice > 0 ? comparePrice / option.jars : 0;
+      } else {
+        if (comparePrice > originalPrice) {
+          comparePricePerJar = comparePrice / option.jars;
+        }
+      }
+      
+      let price = totalQty * pricePerJar;
+      let compareTotal = totalQty * comparePricePerJar;
+
+      document.getElementById('currentPrice').textContent = formatPrice(price);
+      document.getElementById('currentCompare').textContent = compareTotal > 0 ? formatPrice(compareTotal) : '';
+      
+      const checkoutBtn = document.querySelector('.bundle-cta-btn.slide');
+      if (checkoutBtn) {
+        checkoutBtn.disabled = totalQty === 0;
+        checkoutBtn.classList.toggle('disabled', totalQty === 0);
+      }
+    }
+
+    function renderStep3() {
+      const modalImage = '{{ block.settings.modal_image | img_url: "600x" }}';
+      let productsHtml = '';
+      const option = bundleOptions[selectedBundle];
+      const totalQty = selectedProducts.reduce((a, b) => a + (b || 0), 0);
+
+      products.forEach((product, idx) => {
+        const qty = selectedProducts[idx] || 0;
+        const isMaxReached = totalQty >= option.jars && qty === 0;
+        const disablePlus = totalQty >= option.jars;
+
+        productsHtml += `
+          <div class="bundle-product-card">
+            <div class="bundle-product-img">
+              <img src="${product.image}" alt="${product.title}">
+            </div>
+            <div class="bundle-product-details">
+              <div class="bundle-product-name">${product.title}</div>
+              <span class="bundle-product-tag">${product.badge}</span>
+            </div>
+            <div class="bundle-product-action">
+              ${qty === 0
+                ? `<button class="bundle-add-btn" ${isMaxReached ? 'disabled' : ''} onclick="bundleApp.addProduct(${idx})">ADD +</button>`
+                : `
+                  <div class="bundle-quantity-selector">
+                    <button class="bundle-qty-btn" onclick="bundleApp.changeQty(${idx}, -1)">-</button>
+                    <span class="bundle-qty-value">${qty}</span>
+                    <button class="bundle-qty-btn" ${disablePlus ? 'disabled' : ''} onclick="bundleApp.changeQty(${idx}, 1)">+</button>
+                  </div>`
+              }
+            </div>
+          </div>`;
+      });
+
+      let benefitsHtml = '';
+      benefits.forEach(benefit => {
+        if (benefit.icon) {
+          benefitsHtml += `<div class="bundle-benefit-item"><span class="bundle-benefit-icon"><img src="${benefit.icon}" alt="Benefit"></span><span>${benefit.text}</span></div>`;
+        }
+      });
+
+      const content = `
+        <div class="bundle-modal-top">
+          <div class="bundle-modal-left"><img src="${modalImage}" alt="Bundle"></div>
+          <div class="bundle-modal-right">
+            <div class="bundle-modal-header">
+              <button class="bundle-back-btn" onclick="bundleApp.goBackToStep2()">
+                <svg width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 9C21.5523 9 22 8.55228 22 8C22 7.44772 21.5523 7 21 7V9Z M0.292893 7.29289C-0.0976311 7.68342 -0.0976311 8.31658 0.292893 8.70711L6.65685 15.0711C7.04738 15.4616 7.68054 15.4616 8.07107 15.0711C8.46159 14.6805 8.46159 14.0474 8.07107 13.6569L2.41421 8L8.07107 2.34315C8.46159 1.95262 8.46159 1.31946 8.07107 0.928932C7.68054 0.538408 7.04738 0.538408 6.65685 0.928932L0.292893 7.29289Z M21 7H1V9H21V7Z" fill="#4B4B4B"></path>
+                </svg>
+              </button>
+              <h2 class="bundle-modal-title">{{ block.settings.bundle_title }}</h2>
+              <div class="bundle-progress"><div class="bundle-progress-bar"><div class="bundle-progress-fill" style="width:100%"></div></div><span class="bundle-step-text">2 OF 2</span></div>
+            </div>
+            <div class="bundle-products-list">${productsHtml}</div>
+          </div>
+        </div>
+        <div class="bundle-modal-bottom">
+          <div class="bundle-benefits-list hidden--mobile">${benefitsHtml}</div>
+          <div class="bundle-checkout-section">
+            <div class="bundle-total-price"><span class="bundle-price-amount" id="currentPrice">$0.00</span><span class="bundle-price-compare" id="currentCompare">$0.00</span></div>
+            <button class="bundle-cta-btn slide disabled" disabled onclick="bundleApp.addToCart()"><span>CHECKOUT</span></button>
+            <div class="bundle-subscription-toggle">
+              <span class="bundle-toggle-label">${subscriptionEnabled ? 'Switch to one time' : 'Switch to subscription'}</span>
+              <button class="bundle-toggle-switch ${subscriptionEnabled ? 'active' : ''}" onclick="bundleApp.toggleSubscription()"><div class="bundle-toggle-knob"></div></button>
+            </div>
+            <div class="bundle-benefits-list hidden--desktop">${benefitsHtml}</div>
+          </div>
+        </div>`;
+
+      document.getElementById('modalContent').innerHTML = content;
+      updateTotalPriceStep3();
+    }
+
+    function selectBundle(idx) {
+      selectedBundle = idx;
+      selectedProducts = [];
+      renderStep2();
+    }
+
+    function toggleSubscription() {
+      subscriptionEnabled = !subscriptionEnabled;
+      currentStep === 2 ? renderStep2() : renderStep3();
+    }
+
+    function proceedToStep3() {
+      if (selectedBundle === null) {
+        alert('Please select a bundle option');
+        return;
+      }
+      currentStep = 3;
+      selectedProducts = [];
+      renderStep3();
+    }
+
+    function goBackToStep2() {
+      currentStep = 2;
+      selectedProducts = [];
+      renderStep2();
+    }
+
+    function addProduct(idx) {
+      const option = bundleOptions[selectedBundle];
+      const totalQty = selectedProducts.reduce((a, b) => a + (b || 0), 0);
+      if (totalQty >= option.jars) return;
+      selectedProducts[idx] = (selectedProducts[idx] || 0) + 1;
+      renderStep3();
+    }
+
+    function changeQty(idx, delta) {
+      const option = bundleOptions[selectedBundle];
+      const totalQty = selectedProducts.reduce((a, b) => a + (b || 0), 0);
+      const newQty = (selectedProducts[idx] || 0) + delta;
+      if (newQty < 0 || (delta > 0 && totalQty >= option.jars)) return;
+      selectedProducts[idx] = newQty;
+      renderStep3();
+    }
+
+    function updateCartCountDisplay(count) {
+      lastKnownCartCount = count;
+      
+      const hdtCartCount = document.querySelector('hdt-cart-count');
+      if (hdtCartCount) {
+        hdtCartCount.textContent = count;
+        hdtCartCount.style.display = count === 0 ? 'none' : '';
+      }
+      
+      const selectors = [
+        'hdt-cart-count',
+        '[data-cart-count]',
+        '.cart-count',
+        '.cart-link__bubble',
+        '.cart-count-bubble',
+        '.upcart-item-count',
+        '[data-cart-count-bubble]',
+        '.hdt-count-box'
+      ];
+
+      selectors.forEach(selector => {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => {
+          el.textContent = count;
+          if (el.hasAttribute('data-count')) el.setAttribute('data-count', count);
+          if (el.hasAttribute('data-cart-count')) el.setAttribute('data-cart-count', count);
+          el.style.display = count === 0 ? 'none' : '';
+        });
+      });
+    }
+
+    function getTotalBundleQuantity(cart) {
+      const bundleItems = cart.items.filter(item => {
+        const isBundleProduct = bundleProductIds.includes(String(item.variant_id));
+        const hasPackProperty = item.properties && item.properties['Bundle Pack'];
+        return isBundleProduct && hasPackProperty;
+      });
+
+      return bundleItems.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function findMatchingBundleOption(totalQty) {
+      for (let i = bundleOptions.length - 1; i >= 0; i--) {
+        if (totalQty >= bundleOptions[i].jars) {
+          return bundleOptions[i];
+        }
+      }
+      return bundleOptions[0];
+    }
+
+    function calculateBundleProperties(bundleItem, totalQty) {
+      const matchingOption = findMatchingBundleOption(totalQty);
+      const packSize = `${matchingOption.jars} ${matchingOption.jars === 1 ? 'Jar' : 'Jars'}`;
+      
+      let originalPrice = parsePrice(matchingOption.price);
+      let subscriptionPrice = parsePrice(matchingOption.subscriptionPrice);
+      let comparePrice = parsePrice(matchingOption.comparePrice);
+      
+      const isSubscription = bundleItem.selling_plan_allocation !== null && 
+                            bundleItem.selling_plan_allocation !== undefined;
+      
+      let pricePerJar;
+      if (isSubscription) {
+        pricePerJar = subscriptionPrice / matchingOption.jars;
+      } else {
+        pricePerJar = originalPrice / matchingOption.jars;
+      }
+      
+      const properties = {
+        'Bundle Pack': packSize,
+        'Purchase': isSubscription ? 'Subscription' : 'One-time',
+        'Price per Jar': formatPrice(pricePerJar)
+      };
+      
+      if (isSubscription) {
+        const subDiscount = matchingOption.subscriptionDiscount || 20;
+        let baseDiscount = 0;
+        if (comparePrice > originalPrice) {
+          baseDiscount = Math.round(((comparePrice - originalPrice) / comparePrice) * 100);
+        }
+        const totalDiscount = baseDiscount + subDiscount;
+        
+        properties['Subscription'] = 'Yes';
+        properties['Base Discount'] = baseDiscount > 0 ? `${baseDiscount}%` : '0%';
+        properties['Subscription Discount'] = `${subDiscount}%`;
+        properties['Total Discount'] = `${totalDiscount}% OFF`;
+      } else {
+        properties['Subscription'] = 'No';
+      }
+      
+      return properties;
+    }
+
+    async function syncGiftsInCart(forceImmediate = false) {
+      if (isUpdatingCart && !forceImmediate) {
+        return;
+      }
+
+      if (debounceTimer) {
+        clearTimeout(debounceTimer);
+      }
+
+      const debounceTime = forceImmediate ? 0 : 100;
+
+      debounceTimer = setTimeout(async () => {
+        isUpdatingCart = true;
+
+        try {
+          const response = await fetch('/cart.js?t=' + Date.now());
+          const cart = await response.json();
+          
+          updateCartCountDisplay(cart.item_count);
+
+          const bundleItems = cart.items.filter(item => 
+            bundleProductIds.includes(String(item.variant_id)) &&
+            item.properties && 
+            item.properties['Bundle Pack']
+          );
+
+          if (bundleItems.length === 0) {
+            const currentGifts = cart.items.filter(item => 
+              giftVariantIds.includes(String(item.variant_id))
+            );
+            
+            for (const gift of currentGifts) {
+              await fetch('/cart/change.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: gift.key, quantity: 0 })
+              });
+            }
+            
+            await refreshCart();
+            isUpdatingCart = false;
+            return;
+          }
+
+          const totalBundleQty = getTotalBundleQuantity(cart);
+          const matchingOption = findMatchingBundleOption(totalBundleQty);
+          const correctPackSize = `${matchingOption.jars} ${matchingOption.jars === 1 ? 'Jar' : 'Jars'}`;
+          
+          let subscriptionDiscount = '';
+          if (bundleItems[0].properties) {
+            const subDiscountProp = bundleItems[0].properties['Subscription Discount'];
+            subscriptionDiscount = subDiscountProp || '';
+          }
+
+          for (const bundleItem of bundleItems) {
+            const currentPackSize = bundleItem.properties['Bundle Pack'] || '';
+            const currentPricePerJar = bundleItem.properties['Price per Jar'] || '';
+            
+            const correctProperties = calculateBundleProperties(bundleItem, totalBundleQty);
+            
+            const needsUpdate = currentPackSize !== correctProperties['Bundle Pack'] ||
+                              currentPricePerJar !== correctProperties['Price per Jar'];
+            
+            if (needsUpdate) {
+              await fetch('/cart/change.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                  id: bundleItem.key, 
+                  quantity: bundleItem.quantity,
+                  properties: correctProperties
+                })
+              });
+              
+              await new Promise(resolve => setTimeout(resolve, 100));
+            }
+          }
+
+          const requiredGifts = gifts
+            .filter(gift => totalBundleQty >= gift.unlockAt)
+            .map(gift => ({
+              variantId: gift.variantId,
+              packSize: correctPackSize,
+              subscriptionDiscount: subscriptionDiscount,
+              title: gift.title,
+              unlockAt: gift.unlockAt
+            }));
+
+          const currentGifts = cart.items.filter(item => 
+            giftVariantIds.includes(String(item.variant_id))
+          );
+
+          for (const currentGift of currentGifts) {
+            const shouldExist = requiredGifts.find(rg => 
+              rg.variantId === String(currentGift.variant_id)
+            );
+            
+            if (!shouldExist) {
+              await fetch('/cart/change.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: currentGift.key, quantity: 0 })
+              });
+              await new Promise(resolve => setTimeout(resolve, 50));
+            }
+          }
+
+          for (const requiredGift of requiredGifts) {
+            const existingGift = currentGifts.find(cg => 
+              String(cg.variant_id) === requiredGift.variantId
+            );
+            
+            if (existingGift) {
+              const currentPackSize = existingGift.properties ? existingGift.properties['Bundle Pack'] : '';
+              const currentSubDiscount = existingGift.properties ? existingGift.properties['Subscription Discount'] : '';
+              
+              const needsUpdate = currentPackSize !== requiredGift.packSize || 
+                                currentSubDiscount !== requiredGift.subscriptionDiscount;
+              
+              if (needsUpdate) {
+                const updatedProperties = {
+                  'Gift': 'FREE',
+                  'Bundle Pack': requiredGift.packSize,
+                  'Gift Type': requiredGift.title
+                };
+                
+                if (requiredGift.subscriptionDiscount) {
+                  updatedProperties['Subscription Discount'] = requiredGift.subscriptionDiscount;
+                }
+                
+                await fetch('/cart/change.js', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ id: existingGift.key, quantity: 0 })
+                });
+                
+                await new Promise(resolve => setTimeout(resolve, 50));
+                
+                await fetch('/cart/add.js', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    items: [{
+                      id: existingGift.variant_id,
+                      quantity: 1,
+                      properties: updatedProperties
+                    }]
+                  })
+                });
+                
+                await new Promise(resolve => setTimeout(resolve, 50));
+              }
+            }
+          }
+
+          for (const requiredGift of requiredGifts) {
+            const exists = currentGifts.find(cg => 
+              String(cg.variant_id) === requiredGift.variantId
+            );
+            
+            if (!exists) {
+              const giftItem = {
+                id: requiredGift.variantId,
+                quantity: 1,
+                properties: {
+                  'Gift': 'FREE',
+                  'Bundle Pack': requiredGift.packSize,
+                  'Gift Type': requiredGift.title
+                }
+              };
+
+              if (requiredGift.subscriptionDiscount) {
+                giftItem.properties['Subscription Discount'] = requiredGift.subscriptionDiscount;
+              }
+
+              await fetch('/cart/add.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: [giftItem] })
+              });
+              
+              await new Promise(resolve => setTimeout(resolve, 50));
+            }
+          }
+
+          await refreshCart();
+
+        } catch (error) {
+          console.error('Error syncing gifts:', error);
+        } finally {
+          isUpdatingCart = false;
+        }
+      }, debounceTime);
+    }
+
+    async function refreshCart() {
+      await new Promise(resolve => setTimeout(resolve, 150));
+      
+      const updatedResponse = await fetch('/cart.js?t=' + Date.now());
+      const updatedCart = await updatedResponse.json();
+      updateCartCountDisplay(updatedCart.item_count);
+      
+      await fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          attributes: { 
+            '_bundle_sync': Date.now().toString(),
+            '_force_refresh': 'true'
+          } 
+        })
+      });
+      
+      const events = [
+        'cart:updated',
+        'cart:refresh', 
+        'cart:change',
+        'upcart:refresh',
+        'upcart:updated',
+        'cart.requestUpdate'
+      ];
+      
+      events.forEach(eventName => {
+        window.dispatchEvent(new CustomEvent(eventName, { 
+          bubbles: true, 
+          detail: { cart: updatedCart },
+          composed: true
+        }));
+        document.dispatchEvent(new CustomEvent(eventName, { 
+          bubbles: true, 
+          detail: { cart: updatedCart }
+        }));
+      });
+      
+      if (window.UpCart) {
+        try { await window.UpCart.refresh(); } catch(e) {}
+        try { await window.UpCart.update(); } catch(e) {}
+      }
+      
+      if (window.upCart) {
+        try { await window.upCart.refresh(); } catch(e) {}
+        try { await window.upCart.update(); } catch(e) {}
+      }
+      
+      return updatedCart;
+    }
+
+    function addToCart() {
+      if (selectedBundle === null) return;
+      
+      const totalQty = selectedProducts.reduce((a, b) => a + (b || 0), 0);
+      if (totalQty === 0) return;
+      
+      const items = [];
+      const option = bundleOptions[selectedBundle];
+      const subDiscount = option.subscriptionDiscount || 20;
+      
+      let originalPrice = parsePrice(option.price);
+      let subscriptionPrice = parsePrice(option.subscriptionPrice);
+      let comparePrice = parsePrice(option.comparePrice);
+      const basePricePerJar = originalPrice / option.jars;
+      
+      let finalPricePerJar = basePricePerJar;
+      if (subscriptionEnabled) {
+        finalPricePerJar = subscriptionPrice / option.jars;
+      }
+      
+      products.forEach((product, idx) => {
+        const qty = selectedProducts[idx] || 0;
+        if (qty > 0) {
+          const item = {
+            id: product.variantId,
+            quantity: qty,
+            properties: {
+              'Bundle Pack': `${option.jars} ${option.jars === 1 ? 'Jar' : 'Jars'}`,
+              'Purchase': subscriptionEnabled ? 'Subscription' : 'One-time',
+              'Price per Jar': formatPrice(finalPricePerJar)
+            }
+          };
+          
+          if (subscriptionEnabled) {
+            let baseDiscount = 0;
+            if (comparePrice > originalPrice) {
+              baseDiscount = Math.round(((comparePrice - originalPrice) / comparePrice) * 100);
+            }
+            const totalDiscount = baseDiscount + subDiscount;
+            
+            item.properties['Subscription'] = 'Yes';
+            item.properties['Base Discount'] = baseDiscount > 0 ? `${baseDiscount}%` : '0%';
+            item.properties['Subscription Discount'] = `${subDiscount}%`;
+            item.properties['Total Discount'] = `${totalDiscount}% OFF`;
+            
+            if (product.sellingPlanId) {
+              item.selling_plan = parseInt(product.sellingPlanId);
+            }
+          } else {
+            item.properties['Subscription'] = 'No';
+          }
+          
+          items.push(item);
+        }
+      });
+      
+      gifts.forEach(gift => {
+        const isUnlocked = option.jars >= gift.unlockAt;
+        if (isUnlocked && gift.variantId) {
+          const giftItem = {
+            id: gift.variantId,
+            quantity: 1,
+            properties: {
+              'Gift': 'FREE',
+              'Bundle Pack': `${option.jars} ${option.jars === 1 ? 'Jar' : 'Jars'}`,
+              'Gift Type': gift.title
+            }
+          };
+          
+          if (subscriptionEnabled) {
+            let baseDiscount = 0;
+            if (comparePrice > originalPrice) {
+              baseDiscount = Math.round(((comparePrice - originalPrice) / comparePrice) * 100);
+            }
+            const totalDiscount = baseDiscount + subDiscount;
+            giftItem.properties['Subscription Discount'] = `${totalDiscount}%`;
+          }
+          
+          items.push(giftItem);
+        }
+      });
+      
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items })
+      })
+      .then(res => res.json())
+      .then(async () => {
+        closeModal();
+        
+        const cartResponse = await fetch('/cart.js?t=' + Date.now());
+        const cart = await cartResponse.json();
+        updateCartCountDisplay(cart.item_count);
+        
+        setTimeout(() => {
+          fetch('/cart/update.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+              attributes: { 
+                '_bundle_added': Date.now().toString()
+              } 
+            })
+          });
+        }, 100);
+      })
+      .catch(err => { 
+        console.error(err); 
+        alert('Failed to add to cart.'); 
+      });
+    }
+
+    function initCartMonitoring() {
+      function isUpCartOpen() {
+        const upCartElement = document.getElementById('upCart');
+        if (!upCartElement) return false;
+        
+        const isVisible = upCartElement.offsetWidth > 0 && upCartElement.offsetHeight > 0;
+        const hasOpenClass = upCartElement.classList.contains('open') || 
+                            upCartElement.classList.contains('active') ||
+                            upCartElement.classList.contains('is-open');
+        const hasOpenAttribute = upCartElement.getAttribute('data-open') === 'true' ||
+                                upCartElement.getAttribute('aria-hidden') === 'false';
+        
+        return isVisible || hasOpenClass || hasOpenAttribute;
+      }
+      
+      setInterval(async () => {
+        try {
+          const response = await fetch('/cart.js?t=' + Date.now());
+          const cart = await response.json();
+          
+          if (cart.item_count !== lastKnownCartCount) {
+            updateCartCountDisplay(cart.item_count);
+          }
+          
+          const bundleItems = cart.items.filter(item => 
+            bundleProductIds.includes(String(item.variant_id))
+          );
+          
+          const currentState = JSON.stringify(
+            bundleItems.map(i => ({
+              id: i.variant_id,
+              qty: i.quantity
+            }))
+          );
+          
+          if (currentState !== lastBundleState && lastBundleState !== '') {
+            const drawerOpen = isUpCartOpen();
+            
+            if (drawerOpen) {
+              if (debounceTimer) {
+                clearTimeout(debounceTimer);
+                debounceTimer = null;
+              }
+              
+              syncGiftsInCart(true);
+            } else {
+              syncGiftsInCart(false);
+            }
+          }
+          
+          lastBundleState = currentState;
+        } catch (error) {
+          console.error('Cart monitoring error:', error);
+        }
+      }, 200);
+      
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'attributes' && isUpCartOpen()) {
+            setTimeout(() => syncGiftsInCart(true), 50);
+          }
+        });
+      });
+      
+      setTimeout(() => {
+        const upCartElement = document.getElementById('upCart');
+        if (upCartElement) {
+          observer.observe(upCartElement, {
+            attributes: true,
+            attributeFilter: ['class', 'data-open', 'aria-hidden', 'style']
+          });
+        }
+      }, 1000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(initCartMonitoring, 500);
+      });
+    } else {
+      setTimeout(initCartMonitoring, 500);
+    }
+
+    return { 
+      openModal, 
+      closeModal, 
+      selectBundle, 
+      toggleSubscription, 
+      proceedToStep3, 
+      goBackToStep2, 
+      addProduct, 
+      changeQty, 
+      addToCart,
+      syncGiftsInCart,
+      updateCartCountDisplay
+    };
+  })();
+</script>
+
+{% schema %}
+  {
+    "name": "Bundle Slide",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Step 1 - Initial Display Card"
+      },
+      {
+        "type": "text",
+        "id": "card_title",
+        "label": "Card Title",
+        "default": "Starting At"
+      },
+      {
+        "type": "text",
+        "id": "card_price",
+        "label": "Price",
+        "default": "$27.99"
+      },
+      {
+        "type": "text",
+        "id": "card_compare_price",
+        "label": "Compare Price",
+        "default": "$34.99"
+      },
+      {
+        "type": "text",
+        "id": "card_badge",
+        "label": "Discount Badge",
+        "default": "SAVE UP TO 40%"
+      },
+      {
+        "type": "image_picker",
+        "id": "card_image",
+        "label": "Product Image"
+      },
+      {
+        "type": "text",
+        "id": "cta_text",
+        "label": "Button Text",
+        "default": "TRY IT NOW"
+      },
+      {
+        "type": "header",
+        "content": "Offer Banner"
+      },
+      {
+        "type": "image_picker",
+        "id": "offer_icon",
+        "label": "Offer Icon"
+      },
+      {
+        "type": "text",
+        "id": "offer_text",
+        "label": "Offer Text",
+        "default": "FREE GIFT WITH YOUR FIRST ORDER"
+      },
+      {
+        "type": "header",
+        "content": "Modal Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "modal_image",
+        "label": "Modal Image"
+      },
+      {
+        "type": "text",
+        "id": "bundle_title",
+        "label": "Bundle Title",
+        "default": "Select Your Bundle:"
+      },
+      {
+        "type": "header",
+        "content": "Bundle Option 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "opt1_enable",
+        "label": "Enable Option 1",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "opt1_jars",
+        "label": "Number of Jars",
+        "default": "1"
+      },
+      {
+        "type": "text",
+        "id": "opt1_price",
+        "label": "One Time Price",
+        "default": "$27.99",
+        "info": "Regular price for one-time purchase"
+      },
+      {
+        "type": "text",
+        "id": "s_opt1_price",
+        "label": "Subscription Price",
+        "default": "$22.39",
+        "info": "Discounted price for subscription (shown when subscription is enabled)"
+      },
+      {
+        "type": "text",
+        "id": "opt1_compare",
+        "label": "Compare At Price",
+        "default": "$34.99",
+        "info": "Original/compare price (used to calculate discount)"
+      },
+      {
+        "type": "checkbox",
+        "id": "opt1_shipping",
+        "label": "Free Shipping Badge",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Bundle Option 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "opt2_enable",
+        "label": "Enable Option 2",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "opt2_jars",
+        "label": "Number of Jars",
+        "default": "2"
+      },
+      {
+        "type": "text",
+        "id": "opt2_price",
+        "label": "One Time Price",
+        "default": "$51.18",
+        "info": "Regular price for one-time purchase"
+      },
+      {
+        "type": "text",
+        "id": "s_opt2_price",
+        "label": "Subscription Price",
+        "default": "$44.79",
+        "info": "Discounted price for subscription (shown when subscription is enabled)"
+      },
+      {
+        "type": "text",
+        "id": "opt2_compare",
+        "label": "Compare At Price",
+        "default": "$69.98",
+        "info": "Original/compare price (used to calculate discount)"
+      },
+      {
+        "type": "checkbox",
+        "id": "opt2_shipping",
+        "label": "Free Shipping Badge",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Bundle Option 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "opt3_enable",
+        "label": "Enable Option 3",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "opt3_jars",
+        "label": "Number of Jars",
+        "default": "3"
+      },
+      {
+        "type": "text",
+        "id": "opt3_price",
+        "label": "One Time Price",
+        "default": "$69.98",
+        "info": "Regular price for one-time purchase"
+      },
+      {
+        "type": "text",
+        "id": "s_opt3_price",
+        "label": "Subscription Price",
+        "default": "$62.98",
+        "info": "Discounted price for subscription (shown when subscription is enabled)"
+      },
+      {
+        "type": "text",
+        "id": "opt3_compare",
+        "label": "Compare At Price",
+        "default": "$104.97",
+        "info": "Original/compare price (used to calculate discount)"
+      },
+      {
+        "type": "checkbox",
+        "id": "opt3_shipping",
+        "label": "Free Shipping Badge",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Gift Item 1"
+      },
+      {
+        "type": "product",
+        "id": "gift1_product",
+        "label": "Gift Product 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "gift1_image",
+        "label": "Gift Image (Optional)"
+      },
+      {
+        "type": "text",
+        "id": "gift1_title",
+        "label": "Gift Title (Optional)",
+        "default": "Recipe E-Book"
+      },
+      {
+        "type": "text",
+        "id": "gift1_value",
+        "label": "Value Badge",
+        "default": "Free $9.95"
+      },
+      {
+        "type": "text",
+        "id": "gift1_unlock",
+        "label": "Unlock at Jars",
+        "default": "1"
+      },
+      {
+        "type": "header",
+        "content": "Gift Item 2"
+      },
+      {
+        "type": "product",
+        "id": "gift2_product",
+        "label": "Gift Product 2"
+      },
+      {
+        "type": "image_picker",
+        "id": "gift2_image",
+        "label": "Gift Image (Optional)"
+      },
+      {
+        "type": "text",
+        "id": "gift2_title",
+        "label": "Gift Title (Optional)",
+        "default": "Free Shipping"
+      },
+      {
+        "type": "text",
+        "id": "gift2_value",
+        "label": "Value Badge",
+        "default": "Free $9.95"
+      },
+      {
+        "type": "text",
+        "id": "gift2_unlock",
+        "label": "Unlock at Jars",
+        "default": "2"
+      },
+      {
+        "type": "header",
+        "content": "Gift Item 3"
+      },
+      {
+        "type": "product",
+        "id": "gift3_product",
+        "label": "Gift Product 3"
+      },
+      {
+        "type": "image_picker",
+        "id": "gift3_image",
+        "label": "Gift Image (Optional)"
+      },
+      {
+        "type": "text",
+        "id": "gift3_title",
+        "label": "Gift Title (Optional)",
+        "default": "Mystery Gift"
+      },
+      {
+        "type": "text",
+        "id": "gift3_value",
+        "label": "Value Badge",
+        "default": "Free $14.95"
+      },
+      {
+        "type": "text",
+        "id": "gift3_unlock",
+        "label": "Unlock at Jars",
+        "default": "3"
+      },
+      {
+        "type": "header",
+        "content": "Benefits"
+      },
+      {
+        "type": "image_picker",
+        "id": "benefit1_icon",
+        "label": "Icon 1"
+      },
+      {
+        "type": "richtext",
+        "id": "benefit1_text",
+        "label": "Text 1",
+        "default": "<p>FREE GIFT on first order</p>"
+      },
+      {
+        "type": "image_picker",
+        "id": "benefit2_icon",
+        "label": "Icon 2"
+      },
+      {
+        "type": "richtext",
+        "id": "benefit2_text",
+        "label": "Text 2",
+        "default": "<p>NO CONTRACT cancel easily</p>"
+      },
+      {
+        "type": "image_picker",
+        "id": "benefit3_icon",
+        "label": "Icon 3"
+      },
+      {
+        "type": "richtext",
+        "id": "benefit3_text",
+        "label": "Text 3",
+        "default": "<p>20% OFF future orders</p>"
+      },
+      {
+        "type": "image_picker",
+        "id": "benefit4_icon",
+        "label": "Icon 4"
+      },
+      {
+        "type": "richtext",
+        "id": "benefit4_text",
+        "label": "Text 4",
+        "default": "<p>RENEWS EVERY 30 DAYS</p>"
+      },
+      {
+        "type": "header",
+        "content": "Products"
+      },
+      {
+        "type": "product",
+        "id": "product1",
+        "label": "Product 1"
+      },
+      {
+        "type": "text",
+        "id": "product1_badge",
+        "label": "Badge",
+        "default": "MINERALS & WELLNESS"
+      },
+      {
+        "type": "product",
+        "id": "product2",
+        "label": "Product 2"
+      },
+      {
+        "type": "text",
+        "id": "product2_badge",
+        "label": "Badge",
+        "default": "DECREASED INFLAMMATION"
+      },
+      {
+        "type": "product",
+        "id": "product3",
+        "label": "Product 3"
+      },
+      {
+        "type": "text",
+        "id": "product3_badge",
+        "label": "Badge",
+        "default": "HAIR & SKIN BOOST"
+      },
+      {
+        "type": "product",
+        "id": "product4",
+        "label": "Product 4"
+      },
+      {
+        "type": "text",
+        "id": "product4_badge",
+        "label": "Badge",
+        "default": "ENERGY BOOST"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Bundle Slide"
+      }
+    ]
+  }
+{% endschema %}

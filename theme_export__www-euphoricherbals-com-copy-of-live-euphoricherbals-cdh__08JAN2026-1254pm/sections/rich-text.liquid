@@ -1,0 +1,95 @@
+<section class="rich-text-logo-section section-{{ section.id }}" style="{% if section.settings.bg_image %}background-image: url({{ section.settings.bg_image | image_url: width: 1500 }});{% endif %} background-size: cover; background-position: center;">
+  <div class="rich-text-logo__wrapper">
+    {% if section.settings.logo %}
+      <div class="rich-text-logo__image">
+        <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="Logo" loading="lazy">
+      </div>
+    {% endif %}
+
+    {% if section.settings.heading %}
+      <h2 class="rich-text-logo__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.text %}
+      <div class="rich-text-logo__text">
+        <p>{{ section.settings.text }}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .rich-text-logo-section {
+    text-align: center;
+    padding: 80px 20px;
+    color: #fff;
+    position: relative;
+  }
+
+  .rich-text-logo-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Dark overlay */
+    z-index: 1;
+  }
+
+  .rich-text-logo__wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .rich-text-logo__image img {
+    margin: 0 auto 20px;
+    max-width: 100px;
+  }
+
+  .rich-text-logo__heading {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .rich-text-logo__text p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "rich-text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A love it, or send it back 30 day money back guarantee."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Experience the transformative power of the BioMat..."
+    }
+  ],
+  "presets": [
+    {
+      "name": "rich-text"
+    }
+  ]
+}
+{% endschema %}

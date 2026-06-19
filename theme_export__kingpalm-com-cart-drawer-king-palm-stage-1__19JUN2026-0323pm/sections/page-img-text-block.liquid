@@ -1,0 +1,102 @@
+
+<div class="holder-block">
+  {% for block in section.blocks %}
+    {% if block.type == 'block-img' %}      
+    <div class="block-item {{block.settings.img_aligment}}">
+      <div class="col">
+        <h2>{{block.settings.item_title}}</h2>        
+        {{block.settings.item_text}}
+      </div>
+      <div class="col">
+        <figure><img src="{{ block.settings.item_img | img_url: 'master' }}" alt="{{  block.settings.item_img.alt }}"></figure>
+      </div>
+    </div>
+  {% endif %}      
+{% endfor %}
+</div>
+{% if section.settings.img_1 %}
+  <div class="wrap-img">
+    <figure><img src="{{ section.settings.img_1 | img_url: 'master' }}" alt="{{ section.settings.img_1.alt }}"></figure>
+    <figure><img src="{{ section.settings.img_2 | img_url: 'master' }}" alt="{{ section.settings.img_2.alt }}"></figure>
+    <figure><img src="{{ section.settings.img_3 | img_url: 'master' }}" alt="{{ section.settings.img_3.alt }}"></figure>
+  </div>
+{% endif %}
+{% if section.settings.text %}
+  <div class="wrap-text">
+    {{section.settings.text}}
+  </div>
+{% endif %}
+{% schema %}
+  {
+    "name": "holder block img",
+   
+    "settings": [
+      {
+        "id": "img_1",
+        "type": "image_picker",
+        "label": "img 1"
+      },
+      {
+        "id": "img_2",
+        "type": "image_picker",
+        "label": "img 2"
+      },
+      {
+        "id": "img_3",
+        "type": "image_picker",
+        "label": "img 3"
+      },
+      {
+        "id": "text",
+        "type": "richtext",
+        "label": "text"
+      }
+    ],
+    "blocks": [
+    {
+      "type": "block-img",
+      "name": "block img item",
+      "settings": [
+        {
+          "id": "item_title",
+          "type": "text",
+          "label": "item title"
+        },
+        {
+          "id": "item_text",
+          "type": "richtext",
+          "label": "item text"
+        },
+        {
+          "id": "item_img",
+          "type": "image_picker",
+          "label": "item img"
+        },
+        {
+          "type": "radio",
+          "id": "img_aligment",
+          "label": "img alignment",
+          "options": [
+            {
+              "value": "left-img",
+              "label": "right img"
+            },
+            {
+              "value": "right-img",
+              "label": "left img"
+            }
+          ],
+          "default": "left-img"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "holder block img"
+   
+    }
+  ]
+}
+
+{% endschema %}

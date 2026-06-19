@@ -1,0 +1,111 @@
+{% if section.settings.enable_bar %}
+<div class="announcement-bar-{{ section.id }}">
+  <div class="announcement-track">
+    {% assign messages = section.blocks %}
+    {% for i in (1..2) %}
+      {% for block in messages %}
+        <div class="announcement-item">
+          {{ block.settings.text }}
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<style>
+.announcement-bar-{{ section.id }} {
+  width: 100%;
+  overflow: hidden;
+  background: {{ section.settings.bg_color }};
+  padding: 10px 0;
+}
+
+.announcement-bar-{{ section.id }} .announcement-track {
+  display: flex;
+  width: max-content;
+  animation: scroll-{{ section.id }} {{ section.settings.speed }}s linear infinite;
+}
+
+.announcement-bar-{{ section.id }} .announcement-item {
+  white-space: nowrap;
+  color: {{ section.settings.text_color }};
+  font-size: {{ section.settings.font_size }}px;
+  font-weight: 500;
+  padding: 0 40px;
+}
+
+@keyframes scroll-{{ section.id }} {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Sliding Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_bar",
+      "label": "Enable announcement bar",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#12b3c7"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll speed (seconds)",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "default": 14
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Announcement Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Premium CBD & THC Wellness Delivered"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Sliding Announcement Bar",
+      "category": "Announcement"
+    }
+  ]
+}
+{% endschema %}

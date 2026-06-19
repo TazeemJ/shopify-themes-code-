@@ -1,0 +1,13 @@
+.hdt-article-content h1{
+    font-size: 23.0pt;
+}
+.hdt-article-content h2,
+.hdt-article-content h3,
+.hdt-article-content h4,
+.hdt-article-content h5,
+.hdt-article-content h6{
+    font-size: 17.0pt;
+}
+.hdt-article-content p {
+    color:#000;
+}

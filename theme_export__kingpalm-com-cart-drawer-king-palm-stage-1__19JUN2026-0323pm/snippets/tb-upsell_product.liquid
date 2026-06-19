@@ -1,0 +1,165 @@
+<div class="tb-upsell-wrapper">
+  {% for item in cart_items_data %}
+    <div
+      class="upsell-card"
+      data-p_id_new="{{ item.product_id }}"
+      data-tag_new="
+        {% for tag in item.product.tags %}
+        {{ tag }},
+        {% endfor %}
+      "
+    ></div>
+  {% endfor %}
+</div>
+
+<div class="ymal-section">
+  <div class="ymal-header">
+    <h2>{{ settings.ymal_global_title }}</h2>
+    <div class="swiper-nav">
+      <div class="swiper-button-prev" role="button" aria-label="Previous">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11.6528" cy="11.6528" r="10.9912" stroke="black" stroke-opacity="0.6" stroke-width="1.32311"/>
+          <path d="M16.2871 12.3422C16.6525 12.3422 16.9487 12.046 16.9487 11.6807C16.9487 11.3153 16.6525 11.0191 16.2871 11.0191L16.2871 11.6807L16.2871 12.3422ZM7.40342 11.2129C7.14506 11.4712 7.14506 11.8901 7.40342 12.1485L11.6135 16.3586C11.8719 16.6169 12.2907 16.6169 12.5491 16.3586C12.8074 16.1002 12.8074 15.6813 12.5491 15.423L8.80678 11.6807L12.5491 7.93835C12.8074 7.68 12.8074 7.26113 12.5491 7.00277C12.2907 6.74442 11.8719 6.74442 11.6135 7.00277L7.40342 11.2129ZM16.2871 11.6807L16.2871 11.0191L7.8712 11.0191L7.8712 11.6807L7.8712 12.3422L16.2871 12.3422L16.2871 11.6807Z" fill="black" fill-opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="swiper-button-next" role="button" aria-label="Next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11.6528" cy="11.6528" r="10.9912" transform="matrix(-1 0 0 1 23.3057 0)" stroke="black" stroke-opacity="0.6" stroke-width="1.32311"/>
+          <path d="M7.76978 12.3212C7.40441 12.3212 7.10822 12.025 7.10822 11.6597C7.10822 11.2943 7.40441 10.9981 7.76978 10.9981L7.76978 11.6597L7.76978 12.3212ZM16.6535 11.1919C16.9118 11.4502 16.9118 11.8691 16.6535 12.1275L12.4434 16.3376C12.185 16.5959 11.7661 16.5959 11.5078 16.3376C11.2494 16.0792 11.2494 15.6603 11.5078 15.402L15.2501 11.6597L11.5078 7.91736C11.2494 7.659 11.2494 7.24013 11.5078 6.98178C11.7661 6.72343 12.185 6.72343 12.4434 6.98178L16.6535 11.1919ZM7.76978 11.6597L7.76978 10.9981L16.1857 10.9981L16.1857 11.6597L16.1857 12.3212L7.76978 12.3212L7.76978 11.6597Z" fill="black" fill-opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="swiper ymal-swiper">
+    <div class="swiper-wrapper" id="product-flavor_new"></div>
+  </div>
+</div>
+
+
+<style>
+  .ymal-section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 0px;
+  }
+
+  .ymal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0px;
+  }
+
+ .ymal-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+    color: #1a1a1a;
+}
+  .swiper-nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  .swiper-button-prev,
+  .swiper-button-next {
+    position: static !important;
+    width: 28px;
+    height: 28px;
+    margin: 0 !important;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: #fff;
+  }
+
+  .swiper-button-prev::after { content: unset; }
+  .swiper-button-next::after { content: unset; }
+
+  .swiper-button-disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .ymal-card {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    overflow: hidden;
+    gap:12px;
+  }
+
+  .ymal-card__image {
+    flex-shrink: 0;
+    width: 72px;
+    display: flex;
+    align-items: center;
+    background: #f9f9f9;
+    padding: 10px 8px 10px 10px;
+    border: 1px solid #00000033;
+  }
+
+  .ymal-card__image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ymal-card__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 0px;
+  }
+
+  .ymal-card__info h3 {
+      letter-spacing: 0px;
+        font-size: 18.08px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 4px;
+    color: black;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-transform: capitalize;
+    font-family: var(--font-heading-family);
+  }
+
+  .ymal-card__info p {
+  font-size: 14.78px;
+    color: #6b6b6b;
+    margin: 0;
+  }
+
+  .ymal-card__action {
+   flex-shrink: 0;
+    width: 95px;
+    border: none;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    padding: 10px;
+  }
+  
+
+  .ymal-card__action:hover {
+    background: #000;
+  }
+
+  .ymal-card__action:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+</style>

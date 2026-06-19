@@ -1,0 +1,705 @@
+<div class="container">    
+    <div class="row">
+        <h1 class="freebies-title">{{ page.title }}</h1>
+        <div class="freebies-banner">
+            <picture>
+                <source srcset="{{ 'freebies-hero-bg-1-sm.webp' | asset_url }}" type="image/webp" media="(max-width: 764px)" />
+                <source srcset="{{ 'freebies-hero-bg-1.webp' | asset_url }}" type="image/webp" media="(min-width: 764px)" />        
+                <img src="{{ 'freebies-hero-bg-1.webp' | asset_url }}" alt="freebies hero" />
+            </picture>
+        </div> 
+    </div>
+</div>
+
+<div id="freebies-container" class="loader">
+    <div class="freebies-header">   
+                
+    </div>
+
+    <div class="freebies-listing">
+        <div class="freebies-listing-1000 holder-freebies-listing">
+            <div class="holder-freebies-listing-1000 freebies-listing-box">
+            </div>
+        </div>
+        <div class="freebies-listing-500 holder-freebies-listing">
+            <div class="holder-freebies-listing-500 freebies-listing-box"></div>
+        </div>
+        <div class="freebies-listing-300 holder-freebies-listing">
+            <div class="holder-freebies-listing-300 freebies-listing-box"></div>
+        </div>
+        <div class="freebies-listing-200 holder-freebies-listing">
+            <div class="holder-freebies-listing-200 freebies-listing-box"></div>
+        </div>
+        <div class="freebies-listing-100 holder-freebies-listing">
+            <div class="holder-freebies-listing-100 freebies-listing-box"></div>
+        </div>
+        <div class="freebies-listing-75 holder-freebies-listing">
+            <div class="holder-freebies-listing-75 freebies-listing-box"></div>
+        </div>
+        <div class="freebies-listing-50 holder-freebies-listing">
+            <div class="holder-freebies-listing-50 freebies-listing-box"></div>
+        </div>
+        <div class="freebies-listing-25 holder-freebies-listing">
+            <div class="holder-freebies-listing-25 freebies-listing-box"></div>
+        </div>
+    </div> 
+    
+</div>
+
+<div class="freebies-popup-wrap">
+    <div class="freebies-popup">
+        <span class="freebies-close-popup">X</span>
+        <h4>Tie Dye Hoodie</h4>
+        <div class="freebies-colors">
+            <div class="freebies-colors-title">Olive</div>
+            <ul class="freebies-colors-list">
+                <li class="active" data-freebies-color="Olive"></li>
+                <li data-freebies-color="Black"></li>
+                <li data-freebies-color="Cotton Candy"></li>
+            </ul>
+        </div>
+        <div class="freebies-sizes">
+            <div class="freebies-sizes-title">Size : <span>S</span></div>
+            <ul class="freebies-sizes-list">
+                <li class="active" data-freebies-size="S">S</li>
+                <li data-freebies-size="M">M</li>
+                <li data-freebies-size="L">L</li>
+                <li data-freebies-size="XL">XL</li> 
+                <li data-freebies-size="XXL">XXL</li>
+            </ul>
+        </div> 
+        <a href="#" class="btn freebies-content-item__btn freebies-add-to-cart " data-product_id="" data-variation_id="" data-freebies_level=""> {add_to_cart_text}</a>
+    </div>
+</div>
+
+
+<script type="text/template" id="tmpl-freebies-item-simple">
+  <div class="freebies-content-item freebies-content__item">
+      <div class="freebies-content-item__content">
+          <div class="freebies-content-item__image">
+              <picture class="freebies-content-item__img">
+                <img src="{image_url}" width="182" height="182" alt="{product_name}">
+              </picture>
+          </div>
+          <div class="freebies-content-item__info">
+              <div class="freebies-content-item__name">{product_name}</div>
+              <div class="freebies-content-item__add-to-cart-wrapper">
+                  <a href="#"
+                    class="freebies-content-item__btn freebies-add-to-cart {disabled}"
+                    data-product_id="{product_id}" data-variation_id="{variation_id}" data-freebies_level="{freebies_level}">
+                      {add_to_cart_text}
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+</script>
+<script type="text/template" id="tmpl-freebies-item-simple2">
+    <div class="freebies-content-item freebies-content__item">
+        <div class="freebies-content-item__content">
+            <div class="freebies-content-item__image">
+                <picture class="freebies-content-item__img">
+                    <img src="{image_url}" width="182" height="182" alt="{product_name}">
+                </picture>
+            </div>
+            <div class="freebies-content-item__info">
+                <div class="freebies-content-item__name">{product_name}</div>                
+                
+                <ul class="freebies-colors-list freebies-btn-popup"  data-combinations='{all_combinations}'>
+                    {list_items_color}
+               </ul>
+               <ul class="freebies-sizes-list">
+                  {list_items_size}
+               </ul>
+                <div class="freebies-content-item__add-to-cart-wrapper">
+                    <a href="#"
+                        class="freebies-content-item__btn freebies-btn-popup {all_instock}"
+                        data-freebies_level="{freebies_level}"
+                        data-combinations='{all_combinations}'>
+                        Quick Add
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script>
+  $(document).ready(function () {
+    $('body').on('click', '.freebies-btn-popup', function(e) {    
+        e.preventDefault();
+        $('.freebies-popup-wrap').addClass('open');
+        let nameProduct = $(this).parents('.freebies-content-item__info').find('.freebies-content-item__name').text();
+        $('.freebies-popup-wrap .freebies-popup h4').text(nameProduct);
+
+        let freebiesLevel = $(this).data('freebies_level');
+
+        let color = $(this).parents('.freebies-content-item__info').find('.freebies-colors-list').clone();
+        let size = $(this).parents('.freebies-content-item__info').find('.freebies-sizes-list').clone();
+        color.removeClass('freebies-btn-popup');
+       
+        $('.freebies-popup .freebies-colors-list').remove();
+        $('.freebies-popup .freebies-colors').append(color);
+        if('Mini Torch Lighters' === nameProduct) {
+            $('.freebies-popup .freebies-colors').find('[data-freebies-color-value="Black"]').removeClass('active').attr('data-out-of-stock', 'true').css('pointer-events', 'none');
+        }
+
+        $('.freebies-popup .freebies-sizes-list').remove();
+        $('.freebies-popup .freebies-sizes').append(size);
+     
+
+        let combinations = $(this).attr('data-combinations'); 
+        let combinationsObject = JSON.parse(combinations);
+
+        
+        let matchedCombination = combinationsObject.find(combination => {
+            if('Mini Torch Lighters' === nameProduct && combination.color === 'Black') {
+                combination.isOutOfStock = true;
+            }
+            return combination.isOutOfStock === false
+        });
+
+        let titleColor = '';
+        let titleSize = '';
+        if (matchedCombination) { 
+            let productId = matchedCombination.productId;
+            let variantId = matchedCombination.variantId;   
+            let color = matchedCombination.color; 
+            let size = matchedCombination.size;  
+            $(`.freebies-colors-list li[data-freebies-color-value="${color}"]`).addClass('active');
+            $(`.freebies-sizes-list li[data-freebies-size-value="${size}"]`).addClass('active');
+            $('.freebies-popup-wrap .btn').text('Add To Cart').removeClass('disabled');           
+            $('.freebies-popup .btn').data('variation_id', variantId);
+            $('.freebies-popup .btn').data('product_id', productId);
+            $('.freebies-popup .btn').data('freebies_level', freebiesLevel);
+
+            titleColor = color;    
+            titleSize = size;
+        
+        }else {
+            titleColor = $('.freebies-popup .freebies-colors-list li:first-child').attr('data-freebies-color-value');
+            titleSize = $('.freebies-popup .freebies-sizes-list li:first-child').attr('data-freebies-size-value');
+        
+            $('.freebies-popup-wrap .btn').text('Out Of Stock').addClass('disabled'); 
+        }
+
+
+
+        $('.freebies-colors-title').html(titleColor);
+        $('.freebies-sizes-title span').html(titleSize);
+
+        if (titleColor === 'none') {
+            $('.freebies-popup .freebies-colors').hide();
+        }else {
+            $('.freebies-popup .freebies-colors').show();
+        }
+
+        if (titleSize === 'none') {
+            $('.freebies-popup .freebies-sizes').hide();
+        }else {
+            $('.freebies-popup .freebies-sizes').show();
+        }
+
+        if (titleSize === 'none' || titleColor === 'none' ) {
+            $('.freebies-popup').addClass('disabled-static');
+        }else {
+            $('.freebies-popup').removeClass('disabled-static');
+        }
+    });
+         
+          
+           
+    $('body').on('click', '.freebies-close-popup', function() {    
+        $('.freebies-popup-wrap').removeClass('open');
+    });
+
+    $('body').on('click', '.freebies-sizes-list li', function() {    
+        $('.freebies-sizes-list li').removeClass('active');
+        $(this).addClass('active');
+        const size = $(this).attr('data-freebies-size-value');
+        $('.freebies-sizes-title span').html(size);
+
+        const color = $('.freebies-popup .freebies-colors-list li.active').attr('data-freebies-color-value');
+        
+        let combinations = $('.freebies-popup .freebies-colors-list').attr('data-combinations'); 
+        let combinationsObject = JSON.parse(combinations);
+
+        let matchedCombination = combinationsObject.find(combination => 
+            combination.color === color && combination.size === size
+        );
+
+
+        if (matchedCombination) {
+            let productId = matchedCombination.productId;
+            let variantId = matchedCombination.variantId;
+            let isOutOfStock = matchedCombination.isOutOfStock;
+
+            if (isOutOfStock) {
+                $('.freebies-popup-wrap .btn').text('Out Of Stock').addClass('disabled'); 
+                $(this).addClass('disabled');
+                $('.freebies-colors-list li.active').addClass('disabled'); 
+            }else {
+                $('.freebies-popup-wrap .btn').text('Add To Cart').removeClass('disabled');   
+                $('.freebies-sizes-list li').removeClass('disabled');  
+                $('.freebies-colors-list li.active').removeClass('disabled');      
+                $('.freebies-popup .btn').data('variation_id', variantId);
+                $('.freebies-popup .btn').data('product_id', productId);
+            }
+            
+        }
+        
+        
+    });
+
+    $('body').on('click', '.freebies-colors-list li', function() {    
+        $('.freebies-colors-list li').removeClass('active');
+        $(this).addClass('active');
+        const color = $(this).attr('data-freebies-color-value');
+        $('.freebies-colors-title').html(color);
+
+
+        const size = $('.freebies-popup .freebies-sizes-list li.active').attr('data-freebies-size-value');
+        let combinations = $(this).parent('.freebies-colors-list').attr('data-combinations'); 
+        let combinationsObject = JSON.parse(combinations);
+
+        let matchedCombination = combinationsObject.find(combination => 
+            combination.color === color && combination.size === size
+        );
+
+
+        if (matchedCombination) {
+            let productId = matchedCombination.productId;
+            let variantId = matchedCombination.variantId;
+            let isOutOfStock = matchedCombination.isOutOfStock;
+
+            if (isOutOfStock) {
+                $('.freebies-popup-wrap .btn').text('Out Of Stock').addClass('disabled'); 
+                $(this).addClass('disabled');
+                $('.freebies-sizes-list li.active').addClass('disabled');
+            }else {
+                $('.freebies-popup-wrap .btn').text('Add To Cart').removeClass('disabled');   
+                $('.freebies-colors-list li').removeClass('disabled');    
+                $('.freebies-sizes-list li.active').removeClass('disabled');        
+                $('.freebies-popup .btn').data('variation_id', variantId);
+                $('.freebies-popup .btn').data('product_id', productId);
+            }
+            
+        }
+
+      
+    });
+    if ($(window).width() <= 767) {
+        $('body').on('click', '.freebies-listing-header', function() {
+            $(this).toggleClass('active');
+            const $box = $(this).next('.freebies-listing-box');
+            
+            if ($box.is(':visible')) {
+                $box.slideUp();
+            } else {
+                $box.css('display', 'flex').hide().slideDown();
+            }
+        });
+    }
+
+    let cartTotal = 0;
+
+    $(document.body).on('click', '.freebies-add-to-cart', (event) => {
+        event.preventDefault();
+        $(event.currentTarget).addClass('loading');
+
+        let pId = $(event.target).data('product_id');
+        let vId = $(event.target).data('variation_id');
+        let freebiesLevel = $(event.target).data('freebies_level');
+
+        fetch(window.Shopify.routes.root + 'cart.js')
+            .then(response => {
+                return response.json();
+            })
+            .then(cartData => {
+                let freeItems = [];
+                cartData.items.forEach((itemData) => {
+                    if (itemData.properties._free && itemData.properties._free === 'yes') {
+                        freeItems.push(itemData.id)
+                    }
+                })
+
+                if (freeItems) {
+                    let updateData = {};
+                    freeItems.forEach((itemData) => {
+                        updateData[itemData] = 0
+                    })
+                    fetch(window.Shopify.routes.root + 'cart/update.js', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ "updates": updateData })
+                    })
+                        .then(response => {
+                            return response.json();
+                        })
+                        .then(response => {
+                            $.ajax({
+                                url: "/cart/add",
+                                type: "POST",
+                                dataType: "json",
+                                data: {
+                                    quantity: 1,
+                                    sections: "cart-drawer,cart-icon-bubble",
+                                    id: vId,
+                                    properties: {
+                                        '_free': 'yes',
+                                        '_freebies_level' : freebiesLevel,
+                                    },
+                                },
+                                success: function (data) {
+                                    publish(PUB_SUB_EVENTS.cartUpdate, {
+                                        source: "product-form",
+                                        productVariantId: vId,
+                                        cartData: data,
+                                    });
+                                    const cart =
+                                        document.querySelector("cart-notification") ||
+                                        document.querySelector("cart-drawer");
+                                    cart.renderContents(data);
+                                    $('.freebies-popup-wrap').removeClass('open');
+                                    $('.freebies-add-to-cart').removeClass('loading');
+                                },
+                                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                    console.error("Error: " + errorThrown);
+                                    $('.freebies-add-to-cart').removeClass('loading');
+                                },
+                            });
+                        })
+                        .catch((error) => {
+                            console.error('Error:', error);
+                        });
+                } else {
+                    $.ajax({
+                        url: "/cart/add",
+                        type: "POST",
+                        dataType: "json",
+                        data: {
+                            quantity: 1,
+                            sections: "cart-drawer,cart-icon-bubble",
+                            id: vId,
+                            properties: {
+                                '_free': 'yes',
+                                '_freebies_level' : freebiesLevel,
+                            },
+                        },
+                        success: function (data) {
+                            publish(PUB_SUB_EVENTS.cartUpdate, {
+                                source: "product-form",
+                                productVariantId: vId,
+                                cartData: data,
+                            });
+                            const cart =
+                                document.querySelector("cart-notification") ||
+                                document.querySelector("cart-drawer");
+                            cart.renderContents(data);
+                            $('.freebies-popup-wrap').removeClass('open');
+                            $('.freebies-add-to-cart').removeClass('loading');
+                        },
+                        error: function (XMLHttpRequest, textStatus, errorThrown) {
+                            console.error("Error: " + errorThrown);
+                            $('.freebies-add-to-cart').removeClass('loading');
+                        },
+                    });
+                }
+
+                
+                
+
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+            });
+
+
+    });
+
+    function fetchFreebies() {
+        const url = "https://1165e2-72.myshopify.com/api/2024-01/graphql.json";
+        const accessToken = "edd54c5e494c1d37994e896d3c42b3b7";
+        const headers = {
+            "Content-Type": "application/json",
+            "X-Shopify-Storefront-Access-Token": accessToken,
+        };
+        const subQueryTemplate = `{
+                   products(first: 250, query: "tag:|TAG_VALUE|") {
+                     edges {
+                         cursor
+                         node {
+                           title,
+                           id,
+                           handle,
+                           tags,
+                           images(first: 1) {
+                               edges {
+                               node {
+                                   src
+                               }
+                               }
+                           },
+                           variants(first: 100) {
+                               edges {
+                                   node {
+                                     id,
+                                     availableForSale,
+                                     price {
+                                         amount
+                                         currencyCode
+                                     },
+                                        selectedOptions { 
+                                            name,
+                                            value
+                                        }
+                                   }
+                               }
+                           } 
+                         }
+                     }
+                   }
+               }`;
+
+        const freebies = [
+            {
+                'value': "25",
+            },
+            {
+                'value': "50",
+            },
+            {
+                'value': "75",
+            },
+            {
+                'value': "100",
+            },
+            {
+                'value': "200",
+            },
+            {
+                'value': "300",
+            },
+            {
+                'value': "500",
+            },
+            {
+                'value': "1000",
+            },
+        ];
+        freebies.forEach((item) => {
+            const queryDataTemplate = {
+                query: subQueryTemplate.replace('|TAG_VALUE|', `free_${item.value}`),
+            };
+
+            fetch(url, {
+                method: "POST",
+                headers: headers,
+                body: JSON.stringify(queryDataTemplate),
+            })
+                .then((response) => response.json())
+                .then((queryData) => {
+                    renderListingItem(item.value, queryData.data.products.edges);                   
+                })
+                .catch((error) => {
+                    console.log(error);
+                });
+        })
+
+
+    }
+
+    function renderListingItem(value, products) {
+        const selector = `.freebies-listing-${value}`
+        const selector2 = `.holder-freebies-listing-${value}`
+        $(selector).prepend(`<div class="freebies-listing-header"><span>$${value}</span>  <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#a)">
+                        <path d="M8.5 1.594a6.906 6.906 0 1 1 0 13.812 6.906 6.906 0 0 1 0-13.812ZM8.5 17a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Zm4.018-8.002L9.064 5.545a.794.794 0 0 0-1.125 0L4.482 8.998a.797.797 0 0 0 1.126 1.126l2.889-2.889 2.888 2.889a.797.797 0 0 0 1.125-1.126h.008Z" fill="#000"></path>
+                    </g>
+                    <defs>
+                        <clipPath id="a">
+                            <path fill="#fff" d="M0 0h17v17H0z"></path>
+                        </clipPath>
+                    </defs>
+                </svg>      </div`)
+
+        if( cartTotal < value ) {
+            $(selector).addClass('disabled');
+        }
+
+        products.forEach((pData) => {
+            let colorTag = pData.node.variants.edges[0].node.selectedOptions.find(opt => opt.name.toLowerCase() === 'color')?.value || 'none';
+            let sizeTag = pData.node.variants.edges[0].node.selectedOptions.find(opt => opt.name.toLowerCase() === 'size')?.value || 'none';
+
+            let pId = pData.node.id.replace('gid://shopify/Product/', '');
+            let vId = pData.node.variants.edges[0].node.id.replace('gid://shopify/ProductVariant/', '');
+            let html = $('#tmpl-freebies-item-simple').html();
+            let html2 = $('#tmpl-freebies-item-simple2').html();
+            let html3 = '';
+            
+        
+            let listItemsHTMLcolor = '';
+            let listItemsHTMLsize = '';
+
+            
+            html = html.replaceAll('{image_url}', pData.node.images.edges[0]?.node.src || '');
+            html = html.replaceAll('{product_name}', pData.node.title);
+            html = html.replaceAll('{disabled}', (pData.node.variants.edges[0].node.availableForSale ? '' : 'disabled'));
+            html = html.replaceAll('{product_id}', pId);
+            html = html.replaceAll('{variation_id}', vId);
+            html = html.replaceAll('{add_to_cart_text}', (pData.node.variants.edges[0].node.availableForSale ? 'Add To Cart' : 'Sold Out'));
+            html = html.replaceAll('{freebies_level}', value);
+
+            html2 = html2.replaceAll('{image_url}', pData.node.images.edges[0]?.node.src || '');
+            html2 = html2.replaceAll('{product_name}', pData.node.title);
+            html2 = html2.replaceAll('{disabled}', (pData.node.variants.edges[0].node.availableForSale ? '' : 'disabled'));
+            html2 = html2.replaceAll('{product_id}', pId);
+            html2 = html2.replaceAll('{variation_id}', vId);
+            html2 = html2.replaceAll('{add_to_cart_text}', (pData.node.variants.edges[0].node.availableForSale ? 'Add To Cart' : 'Sold Out'));
+            html2 = html2.replaceAll('{freebies_level}', value);
+   
+            let allCombinations = [];
+            const uniqueColors = new Map();
+            const uniqueSizes = new Map();
+    
+            pData.node.variants.edges.forEach(variant => {
+                const sizeName = variant.node.selectedOptions.find(opt => opt.name.toLowerCase() === 'size')?.name || 'none';
+                const sizeValue = variant.node.selectedOptions.find(opt => opt.name.toLowerCase() === 'size')?.value || 'none';
+                const colorName = variant.node.selectedOptions.find(opt => opt.name.toLowerCase() === 'color')?.name || 'none';
+                const colorValue = variant.node.selectedOptions.find(opt => opt.name.toLowerCase() === 'color')?.value || 'none';
+
+                const isOutOfStock = !variant?.node.availableForSale;
+                const variantId = variant.node.id.replace('gid://shopify/ProductVariant/', '');
+
+                
+                const combination = {
+                    color: colorValue,  
+                    size: sizeValue,   
+                    isOutOfStock,
+                    productId: pId,
+                    variantId
+                };
+                allCombinations.push(combination);
+
+            
+                if (!uniqueColors.has(colorValue)) {
+                    uniqueColors.set(colorValue, { colorName, isOutOfStock, variantId });
+                }
+                if (!uniqueSizes.has(sizeValue)) {
+                    uniqueSizes.set(sizeValue, { sizeName, isOutOfStock, variantId });
+                }
+            });
+
+    
+            const combinationsJSON = JSON.stringify(allCombinations);
+            const instock = allCombinations.every(combination => combination.isOutOfStock) ? 'false' : 'true';
+            
+            uniqueColors.forEach(({ colorName, isOutOfStock, variantId }, colorValue) => {
+                listItemsHTMLcolor += `
+                    <li class="${colorValue.toLowerCase().replace(/[\s/]+/g, '-')}"
+                        data-out-of-stock="${isOutOfStock}" 
+                        data-freebies-color-product-id="${pId}" 
+                        data-freebies-color-variation-id="${variantId}" 
+                        data-freebies-color-value="${colorValue}" 
+                        data-freebies-color-name="${colorName}">
+                    </li>`;
+            });
+
+    
+            uniqueSizes.forEach(({ sizeName, isOutOfStock, variantId }, sizeValue) => {
+                listItemsHTMLsize += `
+                    <li 
+                        data-out-of-stock="${isOutOfStock}" 
+                        data-freebies-size-product-id="${pId}" 
+                        data-freebies-size-variation-id="${variantId}" 
+                        data-freebies-size-value="${sizeValue}" 
+                        data-freebies-size-name="${sizeName}">
+                        ${sizeValue}
+                    </li>`;
+            });
+
+    
+            if (uniqueColors.size > 3) {
+                listItemsHTMLcolor += `<li class="number">+${uniqueColors.size - 3}</li>`;
+            }
+    
+   
+            html2 = html2.replaceAll('{list_items_color}', listItemsHTMLcolor);
+            html2 = html2.replaceAll('{list_items_size}', listItemsHTMLsize);
+            html2 = html2.replaceAll('{all_combinations}', combinationsJSON);
+            html2 = html2.replaceAll('{all_instock}', instock);
+            if (colorTag === 'none' && sizeTag === 'none') {
+                html3 = html;
+            } else {
+                html3 = html2;
+            }
+
+            $(selector2).append(html3);
+        });
+   
+        $(selector).addClass('rendered');
+    }
+
+
+
+    function init() {
+        fetch(window.Shopify.routes.root + 'cart.js')
+            .then(response => {
+                return response.json();
+            })
+            .then(cartData => {
+                cartTotal = cartData.total_price / 100;
+                fetchFreebies();
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+            });
+    }
+
+    let controlFinishRenderingTimerId = null;
+    function controlFinishRendering() {
+        controlFinishRenderingTimerId = setInterval(function() {
+            if( $('.holder-freebies-listing').length === $('.holder-freebies-listing.rendered').length ) {
+                $('#freebies-container').removeClass('loader');
+
+                const activeListing = jQuery('.holder-freebies-listing').not('.disabled').first();           
+                if( activeListing.length > 0 ) {
+                    activeListing.find('.freebies-listing-header').addClass('active');
+                    activeListing.find('.freebies-listing-box').addClass('active');
+
+                    $("html, body")
+                    .stop()
+                    .animate(
+                        {
+                            scrollTop: activeListing.offset().top - jQuery(".header").outerHeight(),
+                        },
+                        500
+                    );
+                }
+                clearInterval(controlFinishRenderingTimerId);
+            }
+        }, 200);        
+    }
+
+    init();
+    controlFinishRendering();
+   
+});
+
+
+  
+</script>
+
+{% schema %}
+{
+  "name": "Freebies Container",
+  "settings": [],
+  "presets": [
+    {
+      "name" : "Freebies Container"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+  {{ 'block-product.min.css' | asset_url | stylesheet_tag}}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+ {% if section.settings.img %}
+  <section class="block-product">   
+    <a href="/products/palm-starter-pack">
+      <figure class="mob-img">
+        <img src="{{ section.settings.img_mob | img_url: 'master' }}" alt="{{section.settings.img_mob.alt }}">
+      </figure>  
+      <figure>
+        <img src="{{ section.settings.img | img_url: 'master' }}" alt="{{section.settings.img.alt }}">
+      </figure>
+    </a>
+    {% if section.settings.product != blank %}
+      {% assign selected_product = all_products[section.settings.product] %}
+
+      {% if selected_product %}
+        <div class="desc">
+          <div class="container">
+            <div class="row">
+              <div class="desc-info">
+                <h2><a href="{{ selected_product.url }}">{{ selected_product.title }}</a></h2>
+                {% if section.settings.text %}
+                  <p><a href="{{ selected_product.url }}">{{ section.settings.text }}</a></p>
+                {% endif %}
+                  {% comment %} <div class="price">
+                    {% if selected_product.compare_at_price_max > selected_product.price %}
+                      <span class="old-price">{{ selected_product.compare_at_price_max | money }}</span>
+                      <span class="sale-price">{{ selected_product.price | money }}</span>
+                    {% else %}
+                      <span class="regular-price">{{ selected_product.price | money }}</span>
+                    {% endif %}
+                  </div> {% endcomment %}
+              </div>
+              <div class="desc-btn">              
+                {% comment %} {%- render 'buy-buttons',
+                  product: selected_product,
+                  show_dynamic_checkout: false,
+                  show_price: true
+                -%} {% endcomment %}
+                 <a href="{{ selected_product.url }}" class="button ">
+                    <span>Add to cart -                  
+                        <span class="sale-price">{{ selected_product.price | money }}</span>
+                        <span class="old-price">{{ selected_product.compare_at_price_max | money }}</span>
+                    </span>
+                 </a>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+    {% endif %}
+  </section>
+ {% endif %}
+
+
+
+{% schema %}
+  {
+    "name": "block-product",
+   
+    "settings": [        
+        {
+          "id": "img",
+          "type": "image_picker",
+          "label": "img"
+        },
+         {
+          "id": "img_mob",
+          "type": "image_picker",
+          "label": "mob img"
+        },      
+          {
+            "id": "text",
+            "type": "text",
+            "label": "text"
+          },
+          {
+            "type": "product",
+            "id": "product",
+            "label": "Product"
+          }
+    ],
+    "presets": [
+    {
+      "name": "Block product"
+    }
+  ]
+}
+
+{% endschema %}

@@ -1,0 +1,1527 @@
+{% comment %}
+  Cart Drawer Section - Updated
+  - Free gift requires manual selection (not auto-add)
+  - Shows discount codes applied
+  - Quantity enforced to 1 for free gifts
+  - Shows total savings amount
+  - Upgrade to Subscription functionality
+  - Clear All button
+{% endcomment %}
+
+{{ 'cart-drawer.css' | asset_url | stylesheet_tag }}
+
+<div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+
+<div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="cart-drawer__inner">
+    <!-- Header -->
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Cart</h2>
+      <button class="cart-drawer__close" id="cartDrawerClose" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Progress Bar Section -->
+    <div class="cart-drawer__rewards">
+      <div class="rewards-progress">
+        <div class="rewards-labels">
+          <span class="reward-label" data-tier="1">{{ section.settings.tier1_label }}</span>
+          <span class="reward-label" data-tier="2">{{ section.settings.tier2_label }}</span>
+          <span class="reward-label" data-tier="3">{{ section.settings.tier3_label }}</span>
+        </div>
+        <div class="rewards-track">
+          <div class="rewards-track__bg"></div>
+          <div class="rewards-track__fill" id="rewardsTrackFill"></div>
+          <div class="rewards-checkpoints">
+            <div class="checkpoint" data-tier="1">{% if section.settings.tier1_label != blank %}<div class="checkpoint__dot"></div>{% endif %}</div>
+            <div class="checkpoint" data-tier="2">{% if section.settings.tier2_label != blank %}<div class="checkpoint__dot"></div>{% endif %}</div>
+            <div class="checkpoint" data-tier="3">{% if section.settings.tier3_label != blank %}<div class="checkpoint__dot"></div>{% endif %}</div>
+          </div>
+        </div>
+        <div class="rewards-message" id="rewardsMessage">
+          <span class="rewards-message__text"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Content -->
+    <div class="cart-drawer__content" id="cartDrawerContent">
+      <!-- Free Gifts Selector Section -->
+      <div class="cart-drawer__free-gifts" id="freeGiftsSection" style="display: none;">
+        <!-- Tier 3 Free Gift Selector -->
+        <div class="free-gift-item free-gift-selector" data-tier="3" id="freeGiftTier3" style="display: none;">
+          <div class="free-gift-item__image">
+            {% if section.settings.tier3_gift_image %}
+              <img src="{{ section.settings.tier3_gift_image | img_url: '100x100' }}" alt="Free Gift">
+            {% elsif section.settings.tier3_gift_product.featured_image %}
+              <img src="{{ section.settings.tier3_gift_product.featured_image | img_url: '100x100' }}" alt="Free Gift">
+            {% else %}
+              <div class="no-image">🎁</div>
+            {% endif %}
+          </div>
+          <div class="free-gift-item__details">
+            <div class="free-gift-item__header">
+              <span class="free-gift-item__title">{{ section.settings.tier3_gift_title | default: 'Free Gift' }} 🎁</span>
+            </div>
+            <div class="free-gift-item__selector">
+              <select class="free-gift-select" id="freeGiftSelect3" data-tier="3" data-product-id="{{ section.settings.tier3_gift_product.id }}">
+                <option value="">Select your gift</option>
+                {% for variant in section.settings.tier3_gift_product.variants %}
+                  <option value="{{ variant.id }}">{{ variant.title }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <button class="free-gift-item__remove" data-tier="3" aria-label="Remove">×</button>
+        </div>
+
+        <!-- Tier 1 Free Tea Sample Selector -->
+        <div class="free-gift-item free-gift-selector" data-tier="1" id="freeGiftTier1" style="display: none;">
+          <div class="free-gift-item__image">
+            {% if section.settings.tier1_gift_image %}
+              <img src="{{ section.settings.tier1_gift_image | img_url: '100x100' }}" alt="Tea Sample">
+            {% elsif section.settings.tier1_gift_product.featured_image %}
+              <img src="{{ section.settings.tier1_gift_product.featured_image | img_url: '100x100' }}" alt="Tea Sample">
+            {% else %}
+              <div class="no-image">🌿</div>
+            {% endif %}
+          </div>
+          <div class="free-gift-item__details">
+            <div class="free-gift-item__header">
+              <span class="free-gift-item__title">{{ section.settings.tier1_gift_title | default: 'Tea Sample' }} 🌿</span>
+            </div>
+            <div class="free-gift-item__selector">
+              <select class="free-gift-select" id="freeGiftSelect1" data-tier="1" data-product-id="{{ section.settings.tier1_gift_product.id }}">
+                <option value="">Select variant</option>
+                {% for variant in section.settings.tier1_gift_product.variants %}
+                  <option value="{{ variant.id }}">{{ variant.title }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <button class="free-gift-item__remove" data-tier="1" aria-label="Remove">×</button>
+        </div>
+      </div>
+
+      <!-- Discount Code Section -->
+      <div class="cart-drawer__discounts" id="cartDiscounts" style="display: none;">
+        <div class="discount-applied">
+          <span class="discount-icon">🏷️</span>
+          <span class="discount-code" id="discountCode"></span>
+          <span class="discount-amount" id="discountAmount"></span>
+        </div>
+      </div>
+
+      <!-- Clear All Button -->
+      <div class="cart-drawer__clear-all" id="clearAllSection" style="display: none;">
+        <button class="clear-all-btn" id="clearAllBtn">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M2.25 4.5H15.75M6 4.5V3C6 2.6 6.16 2.22 6.44 1.94C6.72 1.66 7.1 1.5 7.5 1.5H10.5C10.9 1.5 11.28 1.66 11.56 1.94C11.84 2.22 12 2.6 12 3V4.5M14.25 4.5V15C14.25 15.4 14.09 15.78 13.81 16.06C13.53 16.34 13.15 16.5 12.75 16.5H5.25C4.85 16.5 4.47 16.34 4.19 16.06C3.91 15.78 3.75 15.4 3.75 15V4.5H14.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Clear All
+        </button>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="cart-drawer__items" id="cartDrawerItems"></div>
+
+      <!-- Empty Cart -->
+      <div class="cart-drawer__empty" id="cartDrawerEmpty" style="display: none;">
+        <div class="empty-cart__icon">🛒</div>
+        <p class="empty-cart__text">Your cart is empty</p>
+        <a href="/collections/all" class="empty-cart__btn">Continue Shopping</a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="cart-drawer__footer" id="cartDrawerFooter">
+      <!-- Discount Code Display -->
+      <div class="cart-drawer__discount-codes" id="discountCodesFooter" style="display: none;">
+        <!-- Will be populated by JS -->
+      </div>
+       <!-- Total Savings -->
+      <div class="cart-drawer__total-savings" id="totalSavings" style="display: none;">
+        <span class="savings-label">Savings</span>
+        <span class="savings-amount" id="savingsAmount">-$0.00</span>
+      </div>
+      <div class="cart-drawer__subtotal">
+        <span class="subtotal-label">Subtotal</span>
+        <span class="subtotal-amount" id="cartSubtotal">$0.00 USD</span>
+      </div>
+      
+     
+      
+      <button class="cart-drawer__checkout" id="cartCheckoutBtn">CHECK OUT</button>
+      <p class="cart-drawer__note">Shipping & taxes calculated at checkout</p>
+    </div>
+  </div>
+</div>
+
+<!-- Subscription Modal -->
+<div class="subscription-modal-overlay" id="subscriptionModalOverlay" style="display: none;"></div>
+<div class="subscription-modal" id="subscriptionModal" style="display: none;">
+  <div class="subscription-modal__inner">
+    <button class="subscription-modal__close" id="subscriptionModalClose">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <h3 class="subscription-modal__title">Choose Delivery Frequency</h3>
+    <p class="subscription-modal__subtitle">Save {{ section.settings.subscription_discount }}% on every order</p>
+    <div class="subscription-modal__options" id="subscriptionOptions">
+      <!-- Options will be loaded dynamically -->
+    </div>
+    <div class="subscription-modal__actions">
+      <button class="subscription-modal__cancel" id="subscriptionCancel">Cancel</button>
+      <button class="subscription-modal__confirm" id="subscriptionConfirm" disabled>Confirm Subscription</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Discount Codes in Footer */
+  .cart-drawer__discount-codes {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+  
+  .discount-code-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #f0fdf4;
+    border: 1px dashed #22c55e;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  
+  .discount-code-item:last-child {
+    margin-bottom: 0;
+  }
+  
+  .discount-code-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .discount-code-icon {
+    font-size: 16px;
+  }
+  
+  .discount-code-name {
+    font-weight: 600;
+    color: #166534;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+  
+  .discount-code-value {
+    font-weight: 700;
+    color: #dc2626;
+    font-size: 14px;
+  }
+  
+  /* Total Savings */
+  .cart-drawer__total-savings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cart-item__property {
+    display: none;
+  }
+  .savings-label {
+    font-weight: 600;
+    color: #000;
+    font-size: 14px;
+  }
+  
+  .savings-amount {
+    font-weight: 700;
+    color: #dc2626;
+    font-size: 16px;
+  }
+  
+  /* Update subtotal styling */
+  .cart-drawer__subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .subtotal-label {
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+  }
+  
+  .subtotal-amount {
+    font-weight: 700;
+    color: #333;
+    font-size: 16px;
+  }
+
+  /* Clear All Button */
+  .cart-drawer__clear-all {
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 8px;
+  }
+
+  .clear-all-btn {
+display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    background: transparent;
+    border: 1px solid #2e3e51;
+    color: #2e3e51;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-right: 17px;
+  }
+
+  .clear-all-btn:hover {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  .clear-all-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .clear-all-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Subscription Modal */
+  .subscription-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10001;
+  }
+
+  .subscription-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    z-index: 10002;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .subscription-modal__inner {
+    position: relative;
+  }
+
+  .subscription-modal__close {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: #666;
+  }
+
+  .subscription-modal__close:hover {
+    color: #000;
+  }
+
+  .subscription-modal__title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #333;
+  }
+
+  .subscription-modal__subtitle {
+    font-size: 14px;
+    color: #2e3e51;
+    margin: 0 0 20px;
+    font-weight: 600;
+  }
+
+  .subscription-modal__options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+  }
+
+  .subscription-option {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    border: 2px solid #e5e5e5;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .subscription-option:hover {
+    border-color: #2e3e51;
+    background: #f0fdf4;
+  }
+
+  .subscription-option.is-selected {
+    border-color: #2e3e51;
+    background: #f0fdf4;
+  }
+
+  .subscription-option input {
+    margin-right: 12px;
+    width: 18px;
+    height: 18px;
+    accent-color: #2e3e51;
+  }
+
+  .subscription-option__label {
+    flex: 1;
+  }
+
+  .subscription-option__name {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+  }
+
+  .subscription-option__price {
+    font-size: 13px;
+    color: #666;
+    margin-top: 2px;
+  }
+
+  .subscription-option__discount {
+    background: #2e3e51;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .subscription-modal__actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .subscription-modal__cancel {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #666;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .subscription-modal__cancel:hover {
+    background: #f5f5f5;
+  }
+
+  .subscription-modal__confirm {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: #2e3e51;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .subscription-modal__confirm:hover:not(:disabled) {
+    background: #2e3e51;
+  }
+
+  .subscription-modal__confirm:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+
+  .subscription-modal__loading {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+  }
+
+  .subscription-modal__error {
+    text-align: center;
+    padding: 20px;
+    color: #dc2626;
+  }
+
+  /* Upgrade button styling */
+  .cart-item__upgrade-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 16px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .cart-item__upgrade-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+  }
+
+  .cart-item__upgrade-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .cart-item__upgrade-btn .save-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+</style>
+
+<script>
+(function() {
+  'use strict';
+
+  // Configuration
+  const CONFIG = {
+    tier1Threshold: {{ section.settings.tier1_threshold | default: 50 }},
+    tier2Threshold: {{ section.settings.tier2_threshold | default: 75 }},
+    tier3Threshold: {{ section.settings.tier3_threshold | default: 100 }},
+    tier1GiftProductId: {{ section.settings.tier1_gift_product.id | default: 'null' }},
+    tier3GiftProductId: {{ section.settings.tier3_gift_product.id | default: 'null' }},
+    tier1GiftVariantId: {{ section.settings.tier1_gift_product.first_available_variant.id | default: 'null' }},
+    tier3GiftVariantId: {{ section.settings.tier3_gift_product.first_available_variant.id | default: 'null' }},
+    tier1Label: "{{ section.settings.tier1_label | default: 'Free Tea Sample' | escape }}",
+    tier2Label: "{{ section.settings.tier2_label | default: 'Free Shipping' | escape }}",
+    tier3Label: "{{ section.settings.tier3_label | default: 'Free Gift' | escape }}",
+    subscriptionDiscount: {{ section.settings.subscription_discount | default: 20 }}
+  };
+
+  // State
+  let isProcessing = false;
+  let currentUpgradeData = null;
+  let sellingPlansCache = {};
+
+  // DOM Elements
+  const $ = id => document.getElementById(id);
+  const cartDrawer = $('cartDrawer');
+  const cartDrawerOverlay = $('cartDrawerOverlay');
+  const cartDrawerClose = $('cartDrawerClose');
+  const cartDrawerContent = $('cartDrawerContent');
+  const cartDrawerItems = $('cartDrawerItems');
+  const cartDrawerEmpty = $('cartDrawerEmpty');
+  const cartDrawerFooter = $('cartDrawerFooter');
+  const cartSubtotal = $('cartSubtotal');
+  const rewardsTrackFill = $('rewardsTrackFill');
+  const rewardsMessage = $('rewardsMessage');
+  const freeGiftsSection = $('freeGiftsSection');
+  const freeGiftTier1 = $('freeGiftTier1');
+  const freeGiftTier3 = $('freeGiftTier3');
+  const cartDiscounts = $('cartDiscounts');
+  const discountCode = $('discountCode');
+  const discountAmount = $('discountAmount');
+  const discountCodesFooter = $('discountCodesFooter');
+  const totalSavings = $('totalSavings');
+  const savingsAmount = $('savingsAmount');
+  const clearAllSection = $('clearAllSection');
+  const clearAllBtn = $('clearAllBtn');
+  const subscriptionModal = $('subscriptionModal');
+  const subscriptionModalOverlay = $('subscriptionModalOverlay');
+  const subscriptionOptions = $('subscriptionOptions');
+  const subscriptionConfirm = $('subscriptionConfirm');
+  const subscriptionCancel = $('subscriptionCancel');
+  const subscriptionModalClose = $('subscriptionModalClose');
+
+  // Format money
+  function formatMoney(cents) {
+    if (!cents && cents !== 0) return '$0.00';
+    return '$' + (cents / 100).toFixed(2);
+  }
+
+  // Open drawer
+  function openCartDrawer() {
+    if (!cartDrawer) return;
+    cartDrawer.classList.add('is-open');
+    if (cartDrawerOverlay) cartDrawerOverlay.classList.add('is-visible');
+    document.body.classList.add('cart-drawer-open');
+    cartDrawer.setAttribute('aria-hidden', 'false');
+    if (cartDrawerContent) cartDrawerContent.classList.add('is-loading');
+    fetchAndRenderCart();
+  }
+
+  // Close drawer
+  function closeCartDrawer() {
+    if (!cartDrawer) return;
+    cartDrawer.classList.remove('is-open');
+    if (cartDrawerOverlay) cartDrawerOverlay.classList.remove('is-visible');
+    document.body.classList.remove('cart-drawer-open');
+    cartDrawer.setAttribute('aria-hidden', 'true');
+  }
+
+  // Calculate progress
+  function calculateProgress(cartTotal) {
+    const total = cartTotal / 100;
+    let progress = 0, tier = 0, message = '', msgClass = '';
+
+    if (total >= CONFIG.tier3Threshold) {
+      progress = 100; 
+      tier = 3;
+      message = '🎉 All rewards Unlocked!';
+      msgClass = 'all-unlocked';
+    } else if (total >= CONFIG.tier2Threshold) {
+      tier = 2;
+      const remaining = CONFIG.tier3Threshold - total;
+      progress = 66.66 + ((total - CONFIG.tier2Threshold) / (CONFIG.tier3Threshold - CONFIG.tier2Threshold)) * 33.34;
+      message = `Add $${remaining.toFixed(2)} more for ${CONFIG.tier3Label}!`;
+    } else if (total >= CONFIG.tier1Threshold) {
+      tier = 1;
+      const remaining = CONFIG.tier2Threshold - total;
+      progress = 33.33 + ((total - CONFIG.tier1Threshold) / (CONFIG.tier2Threshold - CONFIG.tier1Threshold)) * 33.33;
+      message = `🎁 ${CONFIG.tier1Label} Unlocked! Add $${remaining.toFixed(2)} for ${CONFIG.tier2Label}!`;
+    } else if (total > 0) {
+      const remaining = CONFIG.tier1Threshold - total;
+      progress = (total / CONFIG.tier1Threshold) * 33.33;
+      message = `Add $${remaining.toFixed(2)} more for ${CONFIG.tier1Label}!`;
+    } else {
+      progress = 0;
+      message = `Add $${CONFIG.tier1Threshold.toFixed(2)} to unlock ${CONFIG.tier1Label}!`;
+    }
+
+    return { progress, tier, message, msgClass };
+  }
+
+  // Update progress bar
+  function updateProgressBar(cartTotal) {
+    const { progress, tier, message, msgClass } = calculateProgress(cartTotal);
+    
+    if (rewardsTrackFill) rewardsTrackFill.style.width = progress + '%';
+    
+    document.querySelectorAll('.checkpoint').forEach(cp => {
+      cp.classList.toggle('is-complete', parseInt(cp.dataset.tier) <= tier);
+    });
+
+    document.querySelectorAll('.reward-label').forEach(label => {
+      label.classList.toggle('is-active', parseInt(label.dataset.tier) <= tier);
+    });
+
+    if (rewardsMessage) {
+      const txt = rewardsMessage.querySelector('.rewards-message__text');
+      if (txt) txt.textContent = message;
+      rewardsMessage.className = 'rewards-message' + (msgClass ? ' ' + msgClass : '');
+    }
+
+    return tier;
+  }
+
+  // Check if product is in cart
+  function getProductInCart(cart, productId) {
+    if (!cart || !cart.items || !productId) return null;
+    return cart.items.find(item => item.product_id === productId);
+  }
+
+  // Enforce free gift quantity = 1
+  async function enforceFreeGiftRules(cart) {
+    if (!cart || !cart.items) return false;
+    
+    let needsRefresh = false;
+    const freeGiftProductIds = [CONFIG.tier1GiftProductId, CONFIG.tier3GiftProductId].filter(Boolean);
+    
+    const productCounts = {};
+    cart.items.forEach(item => {
+      if (freeGiftProductIds.includes(item.product_id)) {
+        if (!productCounts[item.product_id]) {
+          productCounts[item.product_id] = [];
+        }
+        productCounts[item.product_id].push(item);
+      }
+    });
+
+    for (const productId in productCounts) {
+      const items = productCounts[productId];
+      
+      if (items.length > 1) {
+        for (let i = 1; i < items.length; i++) {
+          await fetch('/cart/change.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: items[i].key, quantity: 0 })
+          });
+          needsRefresh = true;
+        }
+      }
+      
+      if (items[0] && items[0].quantity > 1) {
+        await fetch('/cart/change.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: items[0].key, quantity: 1 })
+        });
+        needsRefresh = true;
+      }
+    }
+
+    return needsRefresh;
+  }
+
+  // Add free gift (only when user selects)
+  async function addFreeGiftVariant(tier, variantId) {
+    if (isProcessing || !variantId) return;
+    
+    const productId = tier === 1 ? CONFIG.tier1GiftProductId : CONFIG.tier3GiftProductId;
+    if (!productId) return;
+
+    isProcessing = true;
+    try {
+      const cart = await fetch('/cart.js').then(r => r.json());
+      const existing = getProductInCart(cart, productId);
+      
+      if (existing) {
+        await fetch('/cart/change.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: existing.key, quantity: 0 })
+        });
+      }
+
+      await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: variantId,
+          quantity: 1,
+          properties: { _free_gift: 'true', _tier: String(tier) }
+        })
+      });
+      
+      await fetchAndRenderCart();
+    } catch (e) {
+      console.error('Error adding free gift:', e);
+    }
+    isProcessing = false;
+  }
+
+  // Remove free gift
+  async function removeFreeGift(tier) {
+    if (isProcessing) return;
+    
+    const productId = tier === 1 ? CONFIG.tier1GiftProductId : CONFIG.tier3GiftProductId;
+    if (!productId) return;
+
+    isProcessing = true;
+    try {
+      const cart = await fetch('/cart.js').then(r => r.json());
+      const item = getProductInCart(cart, productId);
+      if (item) {
+        await fetch('/cart/change.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: item.key, quantity: 0 })
+        });
+        await fetchAndRenderCart();
+      }
+    } catch (e) {
+      console.error('Error removing free gift:', e);
+    }
+    isProcessing = false;
+  }
+
+  // Handle tier display (NO auto-add - user must select)
+  function handleTierDisplay(cart, currentTier) {
+    const tier1InCart = getProductInCart(cart, CONFIG.tier1GiftProductId);
+    const tier3InCart = getProductInCart(cart, CONFIG.tier3GiftProductId);
+
+    const showTier1Selector = currentTier >= 1 && CONFIG.tier1GiftProductId && !tier1InCart;
+    const showTier3Selector = currentTier >= 3 && CONFIG.tier3GiftProductId && !tier3InCart;
+
+    if (freeGiftsSection) {
+      freeGiftsSection.style.display = (showTier1Selector || showTier3Selector) ? 'block' : 'none';
+    }
+
+    if (freeGiftTier1) {
+      if (showTier1Selector) {
+        freeGiftTier1.style.display = 'flex';
+        const select = $('freeGiftSelect1');
+        if (select && !select.value) select.selectedIndex = 0;
+      } else {
+        freeGiftTier1.style.display = 'none';
+      }
+    }
+
+    if (freeGiftTier3) {
+      if (showTier3Selector) {
+        freeGiftTier3.style.display = 'flex';
+        const select = $('freeGiftSelect3');
+        if (select && !select.value) select.selectedIndex = 0;
+      } else {
+        freeGiftTier3.style.display = 'none';
+      }
+    }
+
+    if (currentTier < 1 && tier1InCart) {
+      removeFreeGift(1);
+    }
+    if (currentTier < 3 && tier3InCart) {
+      removeFreeGift(3);
+    }
+  }
+
+  // Calculate total savings
+  function calculateTotalSavings(cart) {
+    let totalSavingsAmount = 0;
+
+    if (cart.cart_level_discount_applications && cart.cart_level_discount_applications.length > 0) {
+      cart.cart_level_discount_applications.forEach(discount => {
+        totalSavingsAmount += discount.total_allocated_amount;
+      });
+    }
+
+    cart.items.forEach(item => {
+      if (item.line_level_discount_allocations && item.line_level_discount_allocations.length > 0) {
+        item.line_level_discount_allocations.forEach(discount => {
+          totalSavingsAmount += discount.amount;
+        });
+      }
+
+      if (item.original_line_price > item.final_line_price) {
+        const lineDiscountTotal = (item.line_level_discount_allocations || []).reduce((sum, d) => sum + d.amount, 0);
+        const priceDifference = item.original_line_price - item.final_line_price;
+        if (priceDifference > lineDiscountTotal) {
+          totalSavingsAmount += (priceDifference - lineDiscountTotal);
+        }
+      }
+    });
+
+    return totalSavingsAmount;
+  }
+
+  // Check if item is a bundle product
+  function isBundleProduct(item) {
+    if (!item.properties) return false;
+    const value = item.properties['_bundle_product'];
+    return value === 'true' || value === true;
+  }
+
+  // Clear all cart items
+  async function clearAllItems() {
+    if (isProcessing) return;
+    
+    if (!confirm('Are you sure you want to remove all items from your cart?')) {
+      return;
+    }
+
+    isProcessing = true;
+    if (clearAllBtn) {
+      clearAllBtn.disabled = true;
+      clearAllBtn.textContent = 'Clearing...';
+    }
+
+    try {
+      await fetch('/cart/clear.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      
+      await fetchAndRenderCart();
+      updateCartCount();
+    } catch (e) {
+      console.error('Error clearing cart:', e);
+    }
+
+    isProcessing = false;
+    if (clearAllBtn) {
+      clearAllBtn.disabled = false;
+      clearAllBtn.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+          <path d="M2.25 4.5H15.75M6 4.5V3C6 2.6 6.16 2.22 6.44 1.94C6.72 1.66 7.1 1.5 7.5 1.5H10.5C10.9 1.5 11.28 1.66 11.56 1.94C11.84 2.22 12 2.6 12 3V4.5M14.25 4.5V15C14.25 15.4 14.09 15.78 13.81 16.06C13.53 16.34 13.15 16.5 12.75 16.5H5.25C4.85 16.5 4.47 16.34 4.19 16.06C3.91 15.78 3.75 15.4 3.75 15V4.5H14.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Clear All
+      `;
+    }
+  }
+
+  // Fetch selling plans for a product
+  async function fetchSellingPlans(variantId, productId) {
+    const cacheKey = `${productId}_${variantId}`;
+    if (sellingPlansCache[cacheKey]) {
+      return sellingPlansCache[cacheKey];
+    }
+
+    try {
+      // First, get the cart to find the product handle
+      const cart = await fetch('/cart.js').then(r => r.json());
+      const cartItem = cart.items.find(item => item.variant_id === variantId || item.product_id === productId);
+      
+      let productHandle = null;
+      
+      if (cartItem && cartItem.handle) {
+        productHandle = cartItem.handle;
+      } else if (cartItem && cartItem.url) {
+        // Extract handle from URL like "/products/product-handle?variant=123"
+        const match = cartItem.url.match(/\/products\/([^?/]+)/);
+        if (match) {
+          productHandle = match[1];
+        }
+      }
+
+      if (!productHandle) {
+        // Try fetching all products and finding by ID (fallback)
+        // Or use the Storefront API approach via product page
+        const searchResponse = await fetch(`/search/suggest.json?q=id:${productId}&resources[type]=product&resources[limit]=1`);
+        if (searchResponse.ok) {
+          const searchData = await searchResponse.json();
+          if (searchData.resources?.results?.products?.[0]?.handle) {
+            productHandle = searchData.resources.results.products[0].handle;
+          }
+        }
+      }
+
+      if (!productHandle) {
+        console.error('Could not find product handle');
+        return [];
+      }
+
+      const productResponse = await fetch(`/products/${productHandle}.js`);
+      if (!productResponse.ok) throw new Error('Failed to fetch product');
+      
+      const product = await productResponse.json();
+      return fetchSellingPlansFromProduct(product, variantId, cacheKey);
+    } catch (e) {
+      console.error('Error fetching selling plans:', e);
+      return [];
+    }
+  }
+
+  function fetchSellingPlansFromProduct(product, variantId, cacheKey) {
+    const sellingPlanGroups = product.selling_plan_groups || [];
+    const plans = [];
+
+    sellingPlanGroups.forEach(group => {
+      // Get all selling plans from this group
+      (group.selling_plans || []).forEach(plan => {
+        // Check if the plan applies to this variant
+        const appliesToVariant = !group.variant_ids || 
+          group.variant_ids.length === 0 || 
+          group.variant_ids.includes(variantId);
+        
+        if (appliesToVariant) {
+          plans.push({
+            id: plan.id,
+            name: plan.name,
+            description: plan.description || '',
+            price_adjustments: plan.price_adjustments || [],
+            group_name: group.name
+          });
+        }
+      });
+    });
+
+    sellingPlansCache[cacheKey] = plans;
+    return plans;
+  }
+
+  // Open subscription modal
+  async function openSubscriptionModal(variantId, itemKey, quantity, productId) {
+    currentUpgradeData = { variantId, itemKey, quantity, productId };
+    
+    if (subscriptionModal) subscriptionModal.style.display = 'block';
+    if (subscriptionModalOverlay) subscriptionModalOverlay.style.display = 'block';
+    
+    if (subscriptionOptions) {
+      subscriptionOptions.innerHTML = '<div class="subscription-modal__loading">Loading subscription options...</div>';
+    }
+    if (subscriptionConfirm) subscriptionConfirm.disabled = true;
+
+    try {
+      const plans = await fetchSellingPlans(variantId, productId);
+      
+      if (plans.length === 0) {
+        if (subscriptionOptions) {
+          subscriptionOptions.innerHTML = '<div class="subscription-modal__error">No subscription options available for this product.</div>';
+        }
+        return;
+      }
+
+      if (subscriptionOptions) {
+        subscriptionOptions.innerHTML = plans.map((plan, index) => {
+          let discountText = '';
+          if (plan.price_adjustments && plan.price_adjustments.length > 0) {
+            const adj = plan.price_adjustments[0];
+            if (adj.value_type === 'percentage') {
+              discountText = `Save ${adj.value}%`;
+            } else if (adj.value_type === 'fixed_amount') {
+              discountText = `Save ${formatMoney(adj.value * 100)}`;
+            }
+          }
+          
+          return `
+            <label class="subscription-option" data-plan-id="${plan.id}">
+              <input type="radio" name="selling_plan" value="${plan.id}" ${index === 0 ? 'checked' : ''}>
+              <div class="subscription-option__label">
+                <div class="subscription-option__name">${plan.name}</div>
+                ${plan.description ? `<div class="subscription-option__price">${plan.description}</div>` : ''}
+              </div>
+              ${discountText ? `<span class="subscription-option__discount">${discountText}</span>` : ''}
+            </label>
+          `;
+        }).join('');
+
+        // Add click handlers
+        subscriptionOptions.querySelectorAll('.subscription-option').forEach(option => {
+          option.addEventListener('click', function() {
+            subscriptionOptions.querySelectorAll('.subscription-option').forEach(o => o.classList.remove('is-selected'));
+            this.classList.add('is-selected');
+            this.querySelector('input').checked = true;
+            if (subscriptionConfirm) subscriptionConfirm.disabled = false;
+          });
+        });
+
+        // Select first option by default
+        const firstOption = subscriptionOptions.querySelector('.subscription-option');
+        if (firstOption) {
+          firstOption.classList.add('is-selected');
+          if (subscriptionConfirm) subscriptionConfirm.disabled = false;
+        }
+      }
+    } catch (e) {
+      console.error('Error loading subscription options:', e);
+      if (subscriptionOptions) {
+        subscriptionOptions.innerHTML = '<div class="subscription-modal__error">Failed to load subscription options. Please try again.</div>';
+      }
+    }
+  }
+
+  // Close subscription modal
+  function closeSubscriptionModal() {
+    if (subscriptionModal) subscriptionModal.style.display = 'none';
+    if (subscriptionModalOverlay) subscriptionModalOverlay.style.display = 'none';
+    currentUpgradeData = null;
+  }
+
+  // Confirm subscription upgrade
+  async function confirmSubscriptionUpgrade() {
+    if (!currentUpgradeData || isProcessing) return;
+
+    const selectedPlan = subscriptionOptions?.querySelector('input[name="selling_plan"]:checked');
+    if (!selectedPlan) return;
+
+    const sellingPlanId = selectedPlan.value;
+    const { variantId, itemKey, quantity } = currentUpgradeData;
+
+    isProcessing = true;
+    if (subscriptionConfirm) {
+      subscriptionConfirm.disabled = true;
+      subscriptionConfirm.textContent = 'Upgrading...';
+    }
+
+    try {
+      // Remove the original item
+      await fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: itemKey, quantity: 0 })
+      });
+
+      // Add with subscription
+      await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: variantId,
+          quantity: quantity,
+          selling_plan: sellingPlanId
+        })
+      });
+
+      closeSubscriptionModal();
+      await fetchAndRenderCart();
+      updateCartCount();
+    } catch (e) {
+      console.error('Error upgrading to subscription:', e);
+      alert('Failed to upgrade to subscription. Please try again.');
+    }
+
+    isProcessing = false;
+    if (subscriptionConfirm) {
+      subscriptionConfirm.disabled = false;
+      subscriptionConfirm.textContent = 'Confirm Subscription';
+    }
+  }
+
+  // Render cart item with discount info and line item properties
+  function renderCartItem(item, isFreeGiftProduct) {
+    const isSubscription = !!item.selling_plan_allocation;
+    const hasLineDiscount = item.line_level_discount_allocations && item.line_level_discount_allocations.length > 0;
+    const originalPrice = item.original_line_price;
+    const finalPrice = item.final_line_price;
+    const hasDiscount = originalPrice !== finalPrice;
+    
+    // Check if item is a bundle product
+    const isBundle = isBundleProduct(item);
+
+    let discountBadgesHTML = '';
+    if (item.line_level_discount_allocations && item.line_level_discount_allocations.length > 0) {
+      discountBadgesHTML = item.line_level_discount_allocations.map(discount => `
+        <div class="cart-item__discount-badge">
+          <span class="discount-tag">🏷️ ${discount.discount_application.title}</span>
+          <span class="discount-savings">-${formatMoney(discount.amount)}</span>
+        </div>
+      `).join('');
+    }
+
+    // Line item properties (filter out hidden ones starting with _)
+    let propertiesHTML = '';
+    if (item.properties && Object.keys(item.properties).length > 0) {
+      const visibleProperties = Object.entries(item.properties)
+        .filter(([key, value]) => !key.startsWith('_') && value !== '' && value !== null);
+      
+      if (visibleProperties.length > 0) {
+        propertiesHTML = `
+          <div class="cart-item__properties">
+            ${visibleProperties.map(([key, value]) => `
+              <div class="cart-item__property">
+                <span class="property-label">${key}:</span>
+                <span class="property-value">${value}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div class="cart-item ${isFreeGiftProduct ? 'is-free-gift' : ''} ${hasLineDiscount ? 'has-discount' : ''} ${isBundle ? 'is-bundle-product' : ''}" data-key="${item.key}" data-product-id="${item.product_id}">
+        <div class="cart-item__image">
+          <img src="${item.image || 'https://cdn.shopify.com/s/files/1/0533/2089/files/placeholder-images-image_large.png'}" alt="${item.product_title}">
+        </div>
+        <div class="cart-item__details">
+          <div class="cart-item__header">
+            <div class="cart-item__title-wrap">
+              <h3 class="cart-item__title">${isFreeGiftProduct ? 'Free Gift' : item.product_title} ${isFreeGiftProduct ? '🌿' : ''}</h3>
+              ${item.variant_title && item.variant_title !== 'Default Title' ? `<span class="cart-item__variant">${item.variant_title}</span>` : ''}
+            </div>
+            <div class="cart-item__price">
+              ${isFreeGiftProduct ? '<span class="price--free">$0.00</span>' : `
+                ${hasDiscount ? `<span class="price--was">${formatMoney(originalPrice)}</span>` : ''}
+                <span class="price--now ${hasDiscount ? 'price--sale' : ''}">${formatMoney(finalPrice)}</span>
+              `}
+            </div>
+          </div>
+          
+          ${propertiesHTML}
+          
+          ${isSubscription ? `<div class="cart-item__delivery">${item.selling_plan_allocation.selling_plan.name}</div>` : ''}
+          
+          ${discountBadgesHTML ? `<div class="cart-item__discounts">${discountBadgesHTML}</div>` : ''}
+          
+          <div class="cart-item__actions">
+            <div class="cart-item__quantity">
+              <button class="qty-btn qty-minus" data-key="${item.key}" ${isFreeGiftProduct ? 'disabled' : ''}>−</button>
+              <span class="qty-value">${item.quantity}</span>
+              <button class="qty-btn qty-plus" data-key="${item.key}" ${isFreeGiftProduct ? 'disabled' : ''}>+</button>
+            </div>
+          </div>
+          
+          ${!isFreeGiftProduct && !isSubscription && !isBundle ? `
+            <button class="cart-item__upgrade-btn" data-variant-id="${item.variant_id}" data-product-id="${item.product_id}" data-key="${item.key}" data-qty="${item.quantity}">
+              Upgrade to Subscription <span class="save-badge">Save ${CONFIG.subscriptionDiscount}%</span>
+            </button>
+          ` : ''}
+        </div>
+        <button class="cart-item__remove" data-key="${item.key}" data-product-id="${item.product_id}">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2.25 4.5H15.75M6 4.5V3C6 2.6 6.16 2.22 6.44 1.94C6.72 1.66 7.1 1.5 7.5 1.5H10.5C10.9 1.5 11.28 1.66 11.56 1.94C11.84 2.22 12 2.6 12 3V4.5M14.25 4.5V15C14.25 15.4 14.09 15.78 13.81 16.06C13.53 16.34 13.15 16.5 12.75 16.5H5.25C4.85 16.5 4.47 16.34 4.19 16.06C3.91 15.78 3.75 15.4 3.75 15V4.5H14.25Z" stroke="#E07A5F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    `;
+  }
+
+  // Update quantity
+  async function updateQuantity(key, qty) {
+    if (isProcessing) return;
+    isProcessing = true;
+    
+    try {
+      await fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: key, quantity: qty })
+      });
+      await fetchAndRenderCart();
+      updateCartCount();
+    } catch (e) {
+      console.error('Error updating quantity:', e);
+    }
+    isProcessing = false;
+  }
+
+  // Fetch and render cart
+  async function fetchAndRenderCart() {
+    try {
+      let cart = await fetch('/cart.js').then(r => r.json());
+      
+      const needsRefresh = await enforceFreeGiftRules(cart);
+      if (needsRefresh) {
+        cart = await fetch('/cart.js').then(r => r.json());
+      }
+
+      renderCart(cart);
+    } catch (e) {
+      console.error('Error fetching cart:', e);
+    }
+    
+    if (cartDrawerContent) cartDrawerContent.classList.remove('is-loading');
+  }
+
+  // Render cart
+  function renderCart(cart) {
+    if (!cart) return;
+
+    const freeGiftProductIds = [CONFIG.tier1GiftProductId, CONFIG.tier3GiftProductId].filter(Boolean);
+
+    if (cart.item_count === 0) {
+      if (cartDrawerItems) cartDrawerItems.innerHTML = '';
+      if (cartDrawerEmpty) cartDrawerEmpty.style.display = 'flex';
+      if (cartDrawerFooter) cartDrawerFooter.style.display = 'none';
+      if (freeGiftsSection) freeGiftsSection.style.display = 'none';
+      if (cartDiscounts) cartDiscounts.style.display = 'none';
+      if (discountCodesFooter) discountCodesFooter.style.display = 'none';
+      if (totalSavings) totalSavings.style.display = 'none';
+      if (clearAllSection) clearAllSection.style.display = 'none';
+      updateProgressBar(0);
+      return;
+    }
+
+    if (cartDrawerEmpty) cartDrawerEmpty.style.display = 'none';
+    if (cartDrawerFooter) cartDrawerFooter.style.display = 'block';
+    if (clearAllSection) clearAllSection.style.display = 'flex';
+
+    const regularItems = cart.items.filter(item => !freeGiftProductIds.includes(item.product_id));
+    const subtotalWithoutGifts = regularItems.reduce((sum, item) => sum + item.final_line_price, 0);
+    
+    const currentTier = updateProgressBar(subtotalWithoutGifts);
+
+    handleTierDisplay(cart, currentTier);
+
+    if (cart.cart_level_discount_applications && cart.cart_level_discount_applications.length > 0) {
+      if (cartDiscounts) {
+        cartDiscounts.style.display = 'block';
+        const discountsHTML = cart.cart_level_discount_applications.map(discount => `
+          <div class="discount-applied">
+            <span class="discount-icon">🏷️</span>
+            <span class="discount-code">${discount.title}</span>
+            <span class="discount-amount">-${formatMoney(discount.total_allocated_amount)}</span>
+          </div>
+        `).join('');
+        cartDiscounts.innerHTML = discountsHTML;
+      }
+      
+      if (discountCodesFooter) {
+        discountCodesFooter.style.display = 'block';
+        const footerDiscountsHTML = cart.cart_level_discount_applications.map(discount => `
+          <div class="discount-code-item">
+            <div class="discount-code-info">
+              <span class="discount-code-icon">🏷️</span>
+              <span class="discount-code-name">${discount.title}</span>
+            </div>
+            <span class="discount-code-value">-${formatMoney(discount.total_allocated_amount)}</span>
+          </div>
+        `).join('');
+        discountCodesFooter.innerHTML = footerDiscountsHTML;
+      }
+    } else {
+      if (cartDiscounts) cartDiscounts.style.display = 'none';
+      if (discountCodesFooter) discountCodesFooter.style.display = 'none';
+    }
+
+    const totalSavingsAmount = calculateTotalSavings(cart);
+    if (totalSavings && savingsAmount) {
+      if (totalSavingsAmount > 0) {
+        totalSavings.style.display = 'flex';
+        savingsAmount.textContent = '-' + formatMoney(totalSavingsAmount);
+      } else {
+        totalSavings.style.display = 'none';
+      }
+    }
+
+    if (cartDrawerItems) {
+      cartDrawerItems.innerHTML = cart.items.map(item => {
+        const isFreeGift = freeGiftProductIds.includes(item.product_id);
+        return renderCartItem(item, isFreeGift);
+      }).join('');
+    }
+
+    if (cartSubtotal) {
+      cartSubtotal.textContent = formatMoney(cart.total_price) + ' USD';
+    }
+
+    attachListeners();
+  }
+
+  // Attach event listeners
+  function attachListeners() {
+    document.querySelectorAll('.cart-item .qty-minus').forEach(btn => {
+      btn.onclick = function() {
+        if (this.disabled) return;
+        const key = this.dataset.key;
+        const qtyEl = this.parentElement.querySelector('.qty-value');
+        const currentQty = parseInt(qtyEl.textContent);
+        updateQuantity(key, Math.max(0, currentQty - 1));
+      };
+    });
+
+    document.querySelectorAll('.cart-item .qty-plus').forEach(btn => {
+      btn.onclick = function() {
+        if (this.disabled) return;
+        const key = this.dataset.key;
+        const qtyEl = this.parentElement.querySelector('.qty-value');
+        const currentQty = parseInt(qtyEl.textContent);
+        updateQuantity(key, currentQty + 1);
+      };
+    });
+
+    document.querySelectorAll('.cart-item__remove').forEach(btn => {
+      btn.onclick = function() {
+        updateQuantity(this.dataset.key, 0);
+      };
+    });
+
+    // Upgrade to subscription buttons
+    document.querySelectorAll('.cart-item__upgrade-btn').forEach(btn => {
+      btn.onclick = function() {
+        const variantId = parseInt(this.dataset.variantId);
+        const productId = parseInt(this.dataset.productId);
+        const itemKey = this.dataset.key;
+        const quantity = parseInt(this.dataset.qty);
+        openSubscriptionModal(variantId, itemKey, quantity, productId);
+      };
+    });
+  }
+
+  // Update cart count
+  function updateCartCount() {
+    fetch('/cart.js')
+      .then(r => r.json())
+      .then(cart => {
+        document.querySelectorAll('.cart-count, .hdt-cart-count, hdt-cart-count, [data-cart-count]').forEach(el => {
+          el.textContent = cart.item_count;
+        });
+      }).catch(() => {});
+  }
+
+  // Initialize
+  function init() {
+    if (cartDrawerClose) cartDrawerClose.onclick = closeCartDrawer;
+    if (cartDrawerOverlay) cartDrawerOverlay.onclick = closeCartDrawer;
+    
+    if ($('cartCheckoutBtn')) {
+      $('cartCheckoutBtn').onclick = () => window.location.href = '/checkout';
+    }
+
+    // Clear all button
+    if (clearAllBtn) {
+      clearAllBtn.onclick = clearAllItems;
+    }
+
+    // Subscription modal events
+    if (subscriptionModalClose) subscriptionModalClose.onclick = closeSubscriptionModal;
+    if (subscriptionModalOverlay) subscriptionModalOverlay.onclick = closeSubscriptionModal;
+    if (subscriptionCancel) subscriptionCancel.onclick = closeSubscriptionModal;
+    if (subscriptionConfirm) subscriptionConfirm.onclick = confirmSubscriptionUpgrade;
+
+    document.querySelectorAll('.free-gift-select').forEach(select => {
+      select.onchange = function() {
+        const tier = parseInt(this.dataset.tier);
+        const variantId = parseInt(this.value);
+        
+        if (variantId) {
+          addFreeGiftVariant(tier, variantId);
+        }
+      };
+    });
+
+    document.querySelectorAll('.free-gift-item__remove').forEach(btn => {
+      btn.onclick = () => removeFreeGift(parseInt(btn.dataset.tier));
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (subscriptionModal && subscriptionModal.style.display === 'block') {
+          closeSubscriptionModal();
+        } else if (cartDrawer && cartDrawer.classList.contains('is-open')) {
+          closeCartDrawer();
+        }
+      }
+    });
+
+    document.addEventListener('click', e => {
+      const selectors = '.hdt-site-nav_cart a, .hdt-site-nav_cart, a[aria-controls="CartDrawer"], a[href="/cart"], a[href*="/cart?"], .cart-icon, .hdt-cart-icon, [data-cart-toggle]';
+      if (e.target.closest(selectors)) {
+        e.preventDefault();
+        e.stopPropagation();
+        openCartDrawer();
+      }
+    });
+  }
+
+  // Expose globally
+  window.CartDrawer = {
+    open: openCartDrawer,
+    close: closeCartDrawer,
+    refresh: fetchAndRenderCart
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Progress Bar Thresholds"
+    },
+    {
+      "type": "number",
+      "id": "tier1_threshold",
+      "label": "Tier 1 Threshold ($)",
+      "default": 50
+    },
+    {
+      "type": "number",
+      "id": "tier2_threshold",
+      "label": "Tier 2 Threshold ($)",
+      "default": 75
+    },
+    {
+      "type": "number",
+      "id": "tier3_threshold",
+      "label": "Tier 3 Threshold ($)",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Tier Labels"
+    },
+    {
+      "type": "text",
+      "id": "tier1_label",
+      "label": "Tier 1 Label",
+      "default": "Free Tea Sample"
+    },
+    {
+      "type": "text",
+      "id": "tier2_label",
+      "label": "Tier 2 Label",
+      "default": "Free Shipping"
+    },
+    {
+      "type": "text",
+      "id": "tier3_label",
+      "label": "Tier 3 Label",
+      "default": "Free Gift"
+    },
+    {
+      "type": "header",
+      "content": "Tier 1 - Free Tea Sample"
+    },
+    {
+      "type": "product",
+      "id": "tier1_gift_product",
+      "label": "Free Tea Sample Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "tier1_gift_image",
+      "label": "Tea Sample Image"
+    },
+    {
+      "type": "text",
+      "id": "tier1_gift_title",
+      "label": "Tea Sample Title",
+      "default": "Tea Sample"
+    },
+    {
+      "type": "header",
+      "content": "Tier 3 - Free Gift"
+    },
+    {
+      "type": "product",
+      "id": "tier3_gift_product",
+      "label": "Free Gift Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "tier3_gift_image",
+      "label": "Free Gift Image"
+    },
+    {
+      "type": "text",
+      "id": "tier3_gift_title",
+      "label": "Free Gift Title",
+      "default": "Free Gift"
+    },
+    {
+      "type": "header",
+      "content": "Subscription Settings"
+    },
+    {
+      "type": "number",
+      "id": "subscription_discount",
+      "label": "Subscription Discount %",
+      "default": 20
+    }
+  ],
+  "presets": [{ "name": "Cart Drawer" }]
+}
+{% endschema %}

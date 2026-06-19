@@ -1,0 +1,494 @@
+<div init-gsap="" class="section-clients">
+  <div class="container-large rel">
+    <div class="clients-flex">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {% when 'Marquee' %}
+            <div
+              tr-marquee-scrollscrub="true"
+              tr-marquee-element="component"
+              tr-marquee-vertical="true"
+              class="marquee-comp is--logo"
+            >
+              <div class="marquee-wrapper">
+                <div tr-marquee-element="panel" class="marquee-panel">
+                  {% if block.settings.logo_1 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_1 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                    {% endif %}
+                  {% if block.settings.logo_2 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_2 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.logo_3 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_3 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                    {% endif %}
+                  {% if block.settings.logo_4 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_4 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                    {% endif %}
+                  {% if block.settings.logo_5 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_5 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.logo_6 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_6 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                </div>
+                {% endif %}
+                  {% if block.settings.logo_7 != blank %}
+                <div tr-marquee-element="panel" class="marquee-panel">
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_7 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.logo_8 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_8 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.logo_9 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_9 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.logo_10 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_10 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.logo_11 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_11 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.logo_12 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.logo_12 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+          {% when 'Marquee_reverse' %}
+            <div
+              tr-marquee-scrollscrub="true"
+              tr-marquee-element="component"
+              tr-marquee-vertical="true"
+              tr-marquee-reverse="true"
+              class="marquee-comp is--logo"
+            >
+              <div class="marquee-wrapper is-alt">
+                <div tr-marquee-element="panel" class="marquee-panel">
+                  {% if block.settings.r_logo_1 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_1 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                    {% endif %}
+                  {% if block.settings.r_logo_2 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_2 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.r_logo_3 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_3 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.r_logo_4 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_4 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.r_logo_5 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_5 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.r_logo_6 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_6 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                </div>
+                {% endif %}
+                  {% if block.settings.r_logo_7 != blank %}
+                <div tr-marquee-element="panel" class="marquee-panel">
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_7 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.r_logo_8 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_8 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.r_logo_9 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_9 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.r_logo_10 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_10 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.r_logo_11 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_11 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                  {% if block.settings.r_logo_12 != blank %}
+                  <div class="marquee-logo">
+                    <div class="marquee-logo-inner">
+                      <img
+                        src="{{ block.settings.r_logo_12 | img_url: 'master' }}"
+                        loading="lazy"
+                        alt=""
+                        class="client-logo"
+                      >
+                    </div>
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<style>
+  @media screen and (max-width: 991px) {
+  #shopify-section-{{ section.id }} .section-clients {
+    height: 40vh;
+  }
+    #shopify-section-{{ section.id }} .clients-flex {
+      display: flex !important;
+      grid-column-gap: 1rem;
+    grid-row-gap: 0rem;
+    }
+    #shopify-section-{{ section.id }} .marquee-comp.is--logo {
+      flex: none;
+      width: 20%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Custom clients Section 7",
+  "settings": [
+  ],
+  "blocks": [
+    {
+      "type": "Marquee",
+      "name": "Marquee",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_1",
+          "label": "Logo 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_2",
+          "label": "Logo 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_3",
+          "label": "Logo 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_4",
+          "label": "Logo 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_5",
+          "label": "Logo 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_6",
+          "label": "Logo 6"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_7",
+          "label": "Logo 7"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_8",
+          "label": "Logo 8"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_9",
+          "label": "Logo 9"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_10",
+          "label": "Logo 10"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_11",
+          "label": "Logo 11"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo_12",
+          "label": "Logo 12"
+        },
+      ]
+    },
+    {
+      "type": "Marquee_reverse",
+      "name": "Marquee Reverse",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "r_logo_1",
+          "label": "Logo 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_2",
+          "label": "Logo 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_3",
+          "label": "Logo 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_4",
+          "label": "Logo 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_5",
+          "label": "Logo 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_6",
+          "label": "Logo 6"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_7",
+          "label": "Logo 7"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_8",
+          "label": "Logo 8"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_9",
+          "label": "Logo 9"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_10",
+          "label": "Logo 10"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_11",
+          "label": "Logo 11"
+        },
+        {
+          "type": "image_picker",
+          "id": "r_logo_12",
+          "label": "Logo 12"
+        },
+      ]
+    }
+  ],
+   "presets": [
+  {
+    "name": "Custom clients Section 7",
+    "blocks": [
+
+    ]
+  }
+],
+}
+{% endschema %}

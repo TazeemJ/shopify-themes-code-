@@ -1,0 +1,837 @@
+<style>
+    #shopify-section-{{ section.id }} .sec-top-img,
+    #shopify-section-{{ section.id }} .sec-btm-img {
+      width: 100%;
+      margin-top: -2px;
+      position:relative;
+      z-index:1;
+    }
+    /* .template-boimat-distributor-new #shopify-section-{{ section.id }} .sec-top-img{
+      margin-top: -93px;
+    }   */
+
+    {% if section.settings.sec_bgcolor != blank %}
+    #shopify-section-{{ section.id }} .how-to-start-section {
+       background: {{ section.settings.sec_bgcolor }};
+    }
+    {% else %}
+    #shopify-section-{{ section.id }} .how-to-start-section {
+       background: {{ section.settings.sec_bgimg | img_url: 'master' }};
+    }
+    {% endif %}
+
+    {% if section.settings.cont_bgcolor != blank %}
+    .how-to-start-steps {
+        background:{{ section.settings.cont_bgcolor }};
+        padding: 30px;
+        border-radius: 12px;
+    }
+    {% endif %}
+
+    #shopify-section-{{ section.id }} .how-to-start-section {
+      /* background-color: #2a0845; */
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+      margin-top: -1px;
+    }
+    #shopify-section-{{ section.id }} .how-to-start-section h2 {
+      /* font-size: 36px; */
+      font-style: italic;
+      margin-bottom: 40px;
+      font-family: var(--font-heading-family);
+        color: #FEF6DB;
+    }
+    /* .how-to-start-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      max-width: 800px;
+      margin: 0 auto;
+    } */
+    #shopify-section-{{ section.id }} .how-to-start-steps {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 30px;
+    }
+    #shopify-section-{{ section.id }} .how-to-step {
+      /* background-color:rgba(255, 255, 255, 0.07); */
+      border-radius: 14px;
+      padding: 25px 30px 20px 55px;
+      text-align: left;
+      position: relative;
+      margin-bottom: 40px;
+    }
+    /* #shopify-section-{{ section.id }} .how-to-step::before {
+      content: '';
+      position: absolute;
+      left: 29px;
+      top: 56px;
+      bottom: -65px;
+      width: 1px;
+      border-left: 2px dotted #ccc;
+      z-index: 0;
+    } */
+    #shopify-section-{{ section.id }} .how-to-step:not(.how-to-step:first-child)::before {
+      content: '';
+      position: absolute;
+      left: 29px;
+        top: -126px;
+        bottom: 100px;
+      width: 1px;
+      border-left: 2px dotted #ccc;
+      z-index: 0;
+    }
+    #shopify-section-{{ section.id }} .how-to-step:last-child::before {
+      height: 20px;
+      bottom: auto;
+    }
+    /* #shopify-section-{{ section.id }} .how-to-step:last-child::before {
+        border: none !important;
+    } */
+    #shopify-section-{{ section.id }} .how-to-step:nth-child(1):before {
+        border: none !important;
+    }
+    #shopify-section-{{ section.id }} .step-dot {
+      position: absolute;
+      left: 21px;
+      top: 32px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 30%, #ffffff 70%);
+      border: 3px solid #fff;
+      box-shadow:0 0 8px 2px rgb(255 255 255 / 90%);
+      z-index: 2;
+    }
+    #shopify-section-{{ section.id }} .how-to-start-section .cta-button {
+      margin-top: 40px;
+      background: white;
+      color: #2a0845;
+      padding: 12px 28px;
+      font-weight: bold;
+      border-radius: 25px;
+      display: inline-block;
+      text-decoration: none;
+    }
+    #shopify-section-{{ section.id }} .left-step-img {
+        width: 200px;
+        height: auto;
+    }
+    #shopify-section-{{ section.id }} .flex-imgdiv {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+          position: relative;
+    }
+    #shopify-section-{{ section.id }} p.cont-txt {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+    #shopify-section-{{ section.id }} .btn.box-btn {
+      display: inline-block;
+        background: #472353;
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+        margin-top: 20px;
+        width: 100%;
+        text-align: center;
+    }
+    #shopify-section-{{ section.id }} .txtbox {
+        background: #fff;
+        color: #472353;
+        font-size: 16px;
+        font-weight: 500;
+        font-family: 'Boston';
+        border-radius: 40px;
+        padding: 35px 20px;
+        text-align: center;
+          width: 50%;
+    }
+    #shopify-section-{{ section.id }} .two-textbox {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin: 20px 0;
+    }
+        .collection-product-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .collection-product-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .collection-product-grid-wrapper {
+        padding: 30px 0;
+      }
+
+    @media (max-width: 768px) {
+      #shopify-section-{{ section.id }} .how-to-start-section h2 {
+        font-size: 36px;
+      }
+      #shopify-section-{{ section.id }} .how-to-start-steps {
+        padding: 0 !important;
+      }
+     #shopify-section-{{ section.id }} .step-dot {
+       left: 10px;
+     }
+     #shopify-section-{{ section.id }} .how-to-step::before {
+       left: 18px;
+      }
+      #shopify-section-{{ section.id }} .how-to-step {
+        padding: 25px 15px 20px 40px;
+      }
+      #shopify-section-{{ section.id }} .steps-product-grid .hdt-card-product.hdt-pr-style11 .hdt-product-btns .hdt-card-product__btn-ultra {
+        padding: 0 10px !important;
+        /* font-size: 11px !important; */
+       }
+      #shopify-section-{{ section.id }} .txtbox {
+            width: 100%;
+      }
+      #shopify-section-{{ section.id }} .two-textbox {
+            flex-direction: column;
+      }
+      #shopify-section-template--24338207834407__custom_block_steps_awk7rK .how-to-step::before {
+        top: -1111px !important;
+     }
+     #shopify-section-{{ section.id }} .how-to-step:not(.how-to-step:first-child)::before {
+      content: '';
+      left: 18px;
+      top: -143px;
+      bottom: 105px;
+     }
+      #shopify-section-{{ section.id }} .how-to-step:not(.how-to-step:first-child)::before {
+      content: '';
+      left: 18px;
+      top: -143px;
+      bottom: 105px;
+    }
+
+  }
+</style>
+
+{% assign sizes = sizes | default: '100vw' %}
+
+{%- if section.settings.section_topimg != blank -%}
+  <img class="sec-top-img" src="{{ section.settings.section_topimg | img_url: 'master' }}">
+{%- endif -%}
+<section class="how-to-start-section">
+  {% if section.settings.subheading != blank %}
+    <h4 class="step-subheading hdt-{{ section.settings.subheading_fs }}">{{ section.settings.subheading }}</h4>
+  {% endif %}
+  <h2 class="step-heading hdt-{{ section.settings.heading_fs }}">{{ section.settings.heading }}</h2>
+  <div class="how-to-start-steps">
+    {% for block in section.blocks %}
+      {% if block.settings.steps_img != blank %}<div class="flex-imgdiv">{% endif %}
+      {% if block.settings.steps_img != blank %}
+        <img src="{{ block.settings.steps_img | img_url: 'master' }}" class="left-step-img">
+        <style></style>
+      {% endif %}
+      <div id="{{ block.id }}" class="how-to-step" style="background-color: {{ block.settings.bk_bgcolor }};">
+        <div class="step-dot"></div>
+        <h3 class="step-title hdt-{{ block.settings.title_fs }}">{{ block.settings.title }}</h3>
+        {% if block.settings.title2 != blank %}
+          <h3 class="step-title2 hdt-{{ block.settings.title_fs2 }}">{{ block.settings.title2 }}</h3>
+        {% endif %}
+        <p class="cont-txt">{{ block.settings.description }}</p>
+
+        {% if block.settings.description_point != blank %}
+          <div class="cont-txt b-points">{{ block.settings.description_point }}</div>
+          {% if block.settings.points_icon != blank %}
+            <style>
+              #{{ block.id }} .cont-txt.b-points ul li:before {
+                  content: "";
+                  background: url({{block.settings.points_icon | img_url: 'master' }});
+                  background-repeat: no-repeat;
+                  background-size: cover;
+                  width: 25px;
+                  height: 20px;
+              }
+            </style>
+          {% endif %}
+        {% endif %}
+
+        {% if block.settings.box_txt != blank %}
+          <div class="two-textbox">
+            <div class="txtbox">
+              <span class="box-txt">{{ block.settings.box_txt }}</span>
+              <a class="btn box-btn" href="{{ block.settings.btn1_link }}">{{ block.settings.btn1_txt }}</a>
+            </div>
+            <div class="txtbox">
+              <span class="box-txt">{{ block.settings.box_txt2 }}</span>
+              <a class="btn box-btn" href="{{ block.settings.btn2_link }}">{{ block.settings.btn2_txt }}</a>
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.selected_collection != blank %}
+          {% assign grid_collection = collections[block.settings.selected_collection] %}
+          <div class="collection-product-grid-wrapper steps-product-grid">
+            <div class="collection-product-grid">
+              {% for product in grid_collection.products limit: block.settings.limit %}
+                {% render 'card-product11',
+                  card_product: product,
+                  block_id: block.id,
+                  section_id: section.id,
+                  sizes: sizes,
+                  product_url: product_url,
+                  class: 'hdt-pr-style1 hdt-pr-style11',
+                  image_ratio: block.settings.image_ratio
+                %}
+                <style>
+                  .steps-product-grid .hdt-card-product .hdt-card-product__title {
+                      font-size: 14px;
+                      font-weight: 500;
+                      color: #472353;
+                      font-family: 'Literaturnaya';
+                      text-align: center;
+                          width: 100%;
+                         /* height: 35px; */
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                      display: -webkit-box;
+                      -webkit-line-clamp: 1;
+                      -webkit-box-orient: vertical;
+                  }
+                  .steps-product-grid .hdt-card-product__media-wrapp.hdt-ratio {
+                      width: 100%;
+                      height: 100%;
+                      aspect-ratio: 1 / 1;
+                  }
+                  {% if block.settings.cs_btn_design %}
+                      #shopify-section-{{ section.id }} .hdt-pr-style11 .hdt-product-btns.hdt-pr-btns-group1 {
+                          width: 45% !important;
+                      }
+                      #shopify-section-{{ section.id }} .cs-flex-div {
+                          display: flex;
+                          align-items: center;
+                          justify-content: space-between;
+                          width: 100%;
+                      }
+                      #shopify-section-{{ section.id }} .hdt-card-product.hdt-pr-style11 .hdt-price-wrapp .hdt-price .hdt-money, #shopify-section-{{ section.id }} .hdt-card-product.hdt-pr-style11 .hdt-price-wrapp hdt-compare-at-price {
+                          font-size: var(--text-2xl) !important;
+                          font-weight: var(--font-bold) !important;
+                      }
+                      #shopify-section-{{ section.id }} .hdt-card-product.hdt-pr-style11 .hdt-product-btns .hdt-card-product__btn-ultra {
+                          background: #472453 !important;
+                          color: #fff !important;
+                          border: none !important;
+                      }
+                      #shopify-section-{{ section.id }} .hdt-card-product.hdt-pr-style11 .hdt-product-btns .hdt-card-product__btn-ultra span {
+                          text-transform: uppercase !important;
+                      }
+                      #shopify-section-{{ section.id }} .hdt-pr-style11 .hdt-card-product__wrapper {
+                          background: #fff;
+                          border-width: 2px !important;
+                          border-color: #472453 !important;
+                          border-radius: 20px !important;
+                      }
+                    #shopify-section-{{ section.id }} .hdt-card-product.hdt-pr-style11 .hdt-card-product__info {
+                        border-radius: 20px;
+                    }
+                  {% endif %}
+
+                  {% if block.settings.hide_pricee %}
+                      #shopify-section-{{ section.id }} .hdt-card-product .hdt-price-wrapp {
+                          display: none;
+                      }
+                      #shopify-section-{{ section.id }} .hdt-pr-style11 .hdt-product-btns.hdt-pr-btns-group1 {
+                          width: 100% !important;
+                      }
+                  {% endif %}
+
+                  {% if block.settings.hide_descriptionn %}
+                      #shopify-section-{{ section.id }} .pro-short-description, #shopify-section-{{ section.id }} button.pro-des-btn.toggle-description {
+                          display: none;
+                      }
+                  {% endif %}
+                </style>
+              {% endfor %}
+            </div>
+          </div>
+          <style>
+            #shopify-section-{{ section.id }} .how-to-step:not(.how-to-step:first-child)::before {
+                    content: '';
+                    position: absolute;
+                    left: 29px;
+                    top: -910px !important;
+                    bottom: 255px !important;
+                    width: 1px;
+                    border-left: 2px dotted #ccc;
+                    z-index: 0;
+                }
+            @media (max-width:768px){
+            #shopify-section-{{ section.id }} .how-to-step:not(.how-to-step:first-child)::before {
+                    left: 18px;
+                    top: -1154px !important;
+                    bottom: 288px !important;
+                }
+            }
+          </style>
+        {% endif %}
+      </div>
+      {% if block.settings.steps_img != blank %}</div>{% endif %}
+
+      <style>
+            {% if block.settings.steps_img != blank %}
+        #shopify-section-{{ section.id }} .how-to-step:not(.how-to-step:first-child)::before {
+            content: '';
+            position: absolute;
+            left: 29px;
+            top: 60px !important;
+            bottom: 130px;
+            width: 1px;
+            border-left: 2px dotted #ccc;
+            z-index: 0;
+            height: 100% !important;
+        }
+              #step_qrn9CB.how-to-step::before {
+            border: none !important;
+        }
+
+        @media (max-width:768px){
+         #shopify-section-{{ section.id }} .left-step-img {
+            width: 100%;
+            height: auto;
+            padding: 38px 38px 0;
+         }
+          #shopify-section-template--24337965744423__custom_block_steps_4qgUYQ .flex-imgdiv {
+           flex-direction: column;
+         }
+          #shopify-section-{{ section.id }} .how-to-step:not(.how-to-step:first-child)::before {
+            left: 18px;
+            top: 40px !important;
+            bottom: -236px !important;
+            height: auto !important;
+          }
+          #shopify-section-{{ section.id }} .how-to-step {
+            margin-bottom: 0 !important;
+          }
+        }
+              /* .flex-imgdiv:not(:last-child)::before {
+                  content: '';
+                  position: absolute;
+                  left: 237px;
+                  top: 55px;
+                  bottom: -20px;
+                  width: 1px;
+                  border-left: 2px dotted #ccc;
+                  z-index: 0;
+              }
+
+              .flex-imgdiv:last-child::before {
+                height: 20px;
+                bottom: auto;
+              }
+              .flex-imgdiv:last-child::before {
+                  border: none !important;
+              }
+              .flex-imgdiv:last-child::before {
+                  border: none !important;
+                  opacity: 0;
+                  height: 20px;
+                  bottom: auto;
+                } */
+           {% endif %}
+
+
+
+              {% if block.settings.selected_collection != blank or block.settings.box_txt != blank %}
+              #shopify-section-{{ section.id }} .how-to-step::before { top: -886px;  bottom: 255px; }
+              {% endif %}
+      </style>
+    {% endfor %}
+  </div>
+
+  {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+    <a href="{{ section.settings.button_link }}" class="cta-button">
+      {{ section.settings.button_label }}
+    </a>
+  {% endif %}
+</section>
+{%- if section.settings.section_btmimg != blank -%}
+  <img class="sec-btm-img" src="{{ section.settings.section_btmimg | img_url: 'master' }}">
+{%- endif -%}
+
+<style>
+  .cont-txt.b-points {
+      margin-top: 20px;
+  }
+    /* .cont-txt.b-points ul li:before {
+      content: "";
+      background: url({{block.settings.points_icon | img_url: 'master' }});
+      background-repeat: no-repeat;
+      background-size: cover;
+      width: 20px;
+      height: 20px;
+  } */
+  .cont-txt.b-points ul li {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 10px;
+      font-size: 16px;
+  }
+
+  .step-title.hdt-h4 {
+      font-size: 32px !important;
+  }
+  .step-title2.hdt-h6 {
+      font-size: 24px !important;
+  }
+</style>
+{% schema %}
+{
+  "name": "Custom Block Steps",
+  "settings": [
+     {
+      "type": "image_picker",
+      "id": "section_topimg",
+      "label": "Section Background Top-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_btmimg",
+      "label": "Section Background bottom-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "sec_bgimg",
+      "label": "Section Background image"
+    },
+    {
+      "type": "color",
+      "id": "sec_bgcolor",
+      "label": "Section Background color"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Section SubHeading",
+    },
+    {
+      "type": "select",
+      "id": "subheading_fs",
+      "label": "t:sections.image_text.blocks.heading.settings.heading_fs.label",
+      "options": [
+        {
+          "value": "base",
+          "label": "Smallest"
+        },
+        {
+          "value": "h6",
+          "label": "Extra Small"
+        },
+        {
+          "value": "h5",
+          "label": "Small"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_2"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_1"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_3"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "How to Get Started"
+    },
+    {
+      "type": "select",
+      "id": "heading_fs",
+      "label": "t:sections.image_text.blocks.heading.settings.heading_fs.label",
+      "options": [
+        {
+          "value": "base",
+          "label": "Smallest"
+        },
+        {
+          "value": "h6",
+          "label": "Extra Small"
+        },
+        {
+          "value": "h5",
+          "label": "Small"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_2"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_1"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_3"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Become a Distributor"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "cont_bgcolor",
+      "label": "Container Box Background color",
+    },
+
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "steps_img",
+          "label": "Step Image",
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Step 1: Enroll at No Cost"
+        },
+        {
+          "type": "select",
+          "id": "title_fs",
+          "label": "t:sections.image_text.blocks.heading.settings.heading_fs.label",
+          "options": [
+            {
+              "value": "base",
+              "label": "Smallest"
+            },
+            {
+              "value": "h6",
+              "label": "Extra Small"
+            },
+            {
+              "value": "h5",
+              "label": "Small"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_2"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_1"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.image_text.blocks.heading.settings.heading_fs.options.option_3"
+            }
+          ],
+          "default": "h3"
+        },
+        {
+          "type": "text",
+          "id": "title2",
+          "label": "Step Title 2",
+        },
+        {
+          "type": "select",
+          "id": "title_fs2",
+          "label": "Title2 Font Size",
+          "options": [
+            { "value": "base", "label": "Smallest" },
+            { "value": "h6", "label": "Extra Small" },
+            { "value": "h5", "label": "Small" },
+            { "value": "h4", "label": "Medium" },
+            { "value": "h3", "label": "Large" },
+            { "value": "h1", "label": "Huge" }
+          ],
+          "default": "h3"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step Description",
+          "default": "Fill out the Independent Sales Associate Agreement for free."
+        },
+        {
+          "type": "richtext",
+          "id": "description_point",
+          "label": "Step Points",
+        },
+        {
+          "type": "image_picker",
+          "id": "points_icon",
+          "label": "Step Points Icon",
+        },
+
+        {
+          "type": "header",
+          "content": "2 Textbox",
+        },
+        {
+          "type": "textarea",
+          "id": "box_txt",
+          "label": "Text",
+        },
+        {
+          "type": "text",
+          "id": "btn1_txt",
+          "label": "Button Text",
+        },
+        {
+          "type": "url",
+          "id": "btn1_link",
+          "label": "Button Link",
+        },
+        {
+          "type": "textarea",
+          "id": "box_txt2",
+          "label": "Text 2",
+        },
+        {
+          "type": "text",
+          "id": "btn2_txt",
+          "label": "Button 2 Text",
+        },
+        {
+          "type": "url",
+          "id": "btn2_link",
+          "label": "Button 2 Link",
+        },
+        {
+          "type": "header",
+          "content": "Product Grid",
+        },
+
+        {
+          "type": "collection",
+          "id": "selected_collection",
+          "label": "Choose a Collection"
+        },
+        {
+          "type": "select",
+          "id": "image_ratio",
+          "options": [
+            {
+              "value": "adapt_image",
+              "label": "t:sections.all.images.ratio.adapt_image.label"
+            },
+            {
+              "value": "square",
+              "label": "t:sections.all.images.ratio.square.label"
+            },
+            {
+              "value": "portrait",
+              "label": "t:sections.all.images.ratio.portrait.label"
+            },
+            {
+              "value": "asos",
+              "label": "t:sections.all.images.ratio.asos.label"
+            },
+            {
+              "value": "landscape",
+              "label": "t:sections.all.images.ratio.landscape.label"
+            },
+            {
+              "value": "custom-pr",
+              "label": "t:sections.all.images.ratio.custom.label"
+            }
+          ],
+          "label": "t:sections.all.images.ratio.label",
+          "default": "adapt_image"
+        },
+        {
+          "type": "range",
+          "id": "limit",
+          "min": 4,
+          "max": 20,
+          "step": 1,
+          "default": 8,
+          "label": "Number of Products to Show"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_pricee",
+          "label": "Hide price (design 11)",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_descriptionn",
+          "label": "Hide Description (design 11)",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "cs_btn_design",
+          "label": "Show custom-button design",
+          "info": "For product design 11",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "bk_bgcolor",
+          "label": "Step Background",
+          "default": "rgba(255, 255, 255, 0.07)"
+        }
+
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Block Steps",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Step 1: Enroll at No Cost",
+            "description": "Fill out the Independent Sales Associate Agreement for free."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Step 2: Make a One-Time Product Purchase",
+            "description": "To unlock the full compensation plan, we recommend a $1,500 minimum in business volume. This is optional, but helps increase bonus access."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Step 3: Launch Your Business",
+            "description": "You’ll receive onboarding support and tools to help you make your first sale."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,284 @@
+{% comment %}
+  Customer Feedback - IMAGE ONLY (Desktop same + Mobile optimized)
+{% endcomment %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<style>
+.feedback-section {
+  background: #F8F6F0;
+  padding: 40px 20px 50px;
+  overflow: hidden;
+}
+
+.feedback-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feedback-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* KEEP THIS */
+.feedback-stars-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.feedback-stars {
+  display: flex;
+}
+
+.star svg {
+  width: 22px;
+}
+
+.review-count {
+  font-size: 16px;
+  font-weight: 400;
+  color: #3C3B40;
+}
+
+.section-heading{
+  font-size: 44px;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 120%;
+}
+
+/* SLIDER */
+.reviews-slider {
+  position: relative;
+}
+
+.swiper-container {
+  overflow: visible;
+}
+
+.swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+/* CARD */
+.review-card {
+  width: 100%;
+  height: 462px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* IMAGE */
+.review-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* desktop unchanged */
+}
+
+/* ARROWS */
+.feedback-section .swiper-button-prev,
+.feedback-section .swiper-button-next {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: rgba(0,0,0,0.15) 0 5px 15px;
+}
+
+.feedback-section .swiper-button-prev { left: -20px; }
+.feedback-section .swiper-button-next { right: -20px; }
+
+
+/* ================= MOBILE FIX ================= */
+@media (max-width: 768px){
+
+  .feedback-section {
+    padding: 30px 12px 25px;
+  }
+
+  .section-heading{
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .feedback-stars-wrapper{
+    margin-bottom: 12px;
+  }
+
+  .review-count{
+    font-size: 14px;
+  }
+
+  .review-card {
+    height: 260px;
+    border-radius: 10px;
+  }
+
+  .review-image img {
+    object-fit: contain; /* full image visible */
+    padding: 8px;
+  }
+
+  .swiper-container {
+    padding: 0 5px;
+  }
+
+  .feedback-section .swiper-button-prev,
+  .feedback-section .swiper-button-next {
+    width: 28px;
+    height: 28px;
+  }
+
+  .feedback-section .swiper-button-prev {
+    left: 0;
+  }
+
+  .feedback-section .swiper-button-next {
+    right: 0;
+  }
+}
+.swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+</style>
+
+<section class="feedback-section">
+  <div class="feedback-container">
+
+    <div class="feedback-header">
+
+      <h2 class="section-heading">{{ section.settings.title }}</h2>
+
+      <!-- ⭐ DO NOT REMOVE -->
+      <div class="feedback-stars-wrapper">
+        <div class="feedback-stars">
+          {% for i in (1..5) %}
+            <span class="star">
+              <svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+                <path d="M11.3594 16.6938L17.5394 20.4238L15.8994 13.3938L21.3594 8.66383L14.1694 8.05383L11.3594 1.42383L8.54938 8.05383L1.35938 8.66383L6.81938 13.3938L5.17938 20.4238L11.3594 16.6938Z" fill="#FFAA00"/>
+              </svg>
+            </span>
+          {% endfor %}
+        </div>
+        <span class="review-count">{{ section.settings.review_count }}</span>
+      </div>
+
+    </div>
+
+    <div class="reviews-slider">
+      <div class="swiper-container">
+        <div class="swiper-wrapper">
+
+          {% for block in section.blocks %}
+            <div class="swiper-slide">
+              <div class="review-card">
+                <div class="review-image">
+                  {% if block.settings.image %}
+                    <img src="{{ block.settings.image | img_url: '800x' }}">
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+
+        </div>
+      </div>
+
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  new Swiper('.swiper-container', {
+    loop: true,
+    slidesPerView: 5,
+    spaceBetween: 20,
+
+    speed: 4000, // jitna zyada utna smooth slow flow
+
+    autoplay: {
+      delay: 0, // ⚡ no stop
+      disableOnInteraction: false,
+    },
+
+    allowTouchMove: true, // swipe still works
+
+    breakpoints: {
+      0: {
+        slidesPerView: 1.2,
+        spaceBetween: 12,
+      },
+      640: {
+        slidesPerView: 2,
+        spaceBetween: 15,
+      },
+      1024: {
+        slidesPerView: 5,
+        spaceBetween: 20,
+      }
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Customer Feedback Images",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Customer Reviews"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review Count",
+      "default": "33,395 reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Upload Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feedback Images"
+    }
+  ]
+}
+{% endschema %}

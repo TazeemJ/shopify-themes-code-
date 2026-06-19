@@ -1,0 +1,106 @@
+
+
+<style>.gps-539933328707421088 .gp-relative{position:relative}.gps-539933328707421088 .gp-mx-auto{margin-left:auto;margin-right:auto}.gps-539933328707421088 .gp-mb-0{margin-bottom:0}.gps-539933328707421088 .gp-flex{display:flex}.gps-539933328707421088 .gp-grid{display:grid}.gps-539933328707421088 .\!gp-hidden{display:none!important}.gps-539933328707421088 .gp-hidden{display:none}.gps-539933328707421088 .gp-max-w-full{max-width:100%}.gps-539933328707421088 .gp-grid-rows-\[1fr\]{grid-template-rows:1fr}.gps-539933328707421088 .gp-flex-col{flex-direction:column}.gps-539933328707421088 .gp-gap-y-0{row-gap:0}.gps-539933328707421088 .gp-transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.gps-539933328707421088 .gp-duration-200{transition-duration:.2s}.gps-539933328707421088 .gp-ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (max-width:1024px){.gps-539933328707421088 .tablet\:\!gp-hidden{display:none!important}.gps-539933328707421088 .tablet\:gp-hidden{display:none}}@media (max-width:767px){.gps-539933328707421088 .mobile\:\!gp-hidden{display:none!important}.gps-539933328707421088 .mobile\:gp-hidden{display:none}}.gps-539933328707421088 .\[\&_\*\]\:gp-max-w-full *{max-width:100%}</style>
+
+       
+      
+            <section
+              class="gp-mx-auto gp-max-w-full {% if section.settings.section_preload == "false" %}gps-lazy {% endif %}"
+              style="--w:calc(var(--g-ct-w, 1200px) + 2 * var(--g-ct-p, 15px));--w-tablet:calc(var(--g-ct-w, 100%) + 2 * var(--g-ct-p, 15px));--w-mobile:calc(var(--g-ct-w, 100%) + 2 * var(--g-ct-p, 15px));--pl:var(--g-ct-p, 15px);--pl-tablet:var(--g-ct-p, 15px);--pl-mobile:var(--g-ct-p, 15px);--pr:var(--g-ct-p, 15px);--pr-tablet:var(--g-ct-p, 15px);--pr-mobile:var(--g-ct-p, 15px)"
+            >
+              
+    <div
+      id="gLMB6BVcuh" data-id="gLMB6BVcuh"
+        style="--bs:none;--bw:1px 1px 1px 1px;--bc:#121212;--shadow:none;--d:grid;--d-mobile:grid;--d-tablet:grid;--op:100%;--pt:0px;--pb:0px;--cg:32px;--pc:start;--gtc:minmax(0, 12fr);--w:var(--g-ct-w, 1200px);--w-tablet:var(--g-ct-w, 100%);--w-mobile:var(--g-ct-w, 100%);--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll"
+        class="gLMB6BVcuh gp-mx-auto gp-mb-0 gp-grid gp-max-w-full gp-gap-y-0 gp-transition-colors gp-duration-200 gp-ease-in-out [&_*]:gp-max-w-full gp-grid-rows-[1fr]"
+    >
+    <div
+      label="Block" tag="Col" type="component"
+      style="--jc:start"
+      class="gsyZ-bF_8Q gp-relative gp-flex gp-flex-col"
+    >
+      
+  
+    <div
+      
+      style="--bs:none;--bw:1px 1px 1px 1px;--bc:#121212;--shadow:none;--d:block;--d-mobile:block;--d-tablet:block;--op:100%;--bgc:transparent;--bgi:url();--bgp:50% 50%;--bgs:cover;--bgr:no-repeat;--bga:scroll;--ta:left"
+      data-keep-class="true"
+      class="gwakvWjPSs "
+    ><div></div></div>
+  
+      <style id="custom-css-gwakvWjPSs">
+        @media only screen and (max-width: 600px){
+    .gps h1,
+    .gps h2,
+    .gps h3,
+    .gps h4,
+    .gps h5,
+    .gps h6,
+    h1.gp-text,
+    h2.gp-text,
+    h3.gp-text,
+    h4.gp-text,
+    h5.gp-text,
+    h6.gp-text{
+        font-size: var(--size-mobile) !important;
+    }
+}
+      </style>
+    
+      <script id="custom-js-gwakvWjPSs">
+        try {
+          function addedToCart() {
+    var arrdata = [];
+    var arrstatus = [];
+    $( document ).ajaxComplete(function( event, xhr, settings ) {
+        if ( settings.url === "/cart/add.js" ) {
+            arrdata.push(xhr.responseJSON);
+            arrstatus.push(xhr.responseJSON.status);
+        }
+    });
+        
+    setTimeout(function() {               
+        $.getJSON('/cart.js').done(function (data) {
+            var _lastStatus = arrstatus[arrstatus.length-1];
+            if (_lastStatus == 422)
+                return false;
+            var _lastItem = arrdata[arrdata.length-1];
+            Shopify.onItemAdded(_lastItem);
+            Shopify.onCartUpdate(data);
+        });
+    }, 500)
+};
+(function (ns, fetch) {
+  ns.fetch = function() {
+    const response = fetch.apply(this, arguments);
+    response.then(res => {
+      if (`${window.location.origin}/cart/add.js`
+      	.includes(res.url)) {
+        	addedToCart()
+      }
+    });
+    return response
+  }
+}(window, window.fetch));
+        } catch(err){}
+      </script>
+    
+    </div>
+    </div>
+  
+            </section>
+           
+    
+
+
+{% schema %}
+  {
+    
+    "name": "Section 11",
+    "tag": "section",
+    "class": "gps-539933328707421088 gps gpsi",
+    "settings": [{"type":"paragraph","content":"Section design by GemPages. [Click here to start design](https://admin.shopify.com/store/biomat-4927/apps/gempages-cro/app/shopify/edit?pageType=GP_PRODUCT&editorId=539933328556426144&sectionId=539933328707421088)"},{"type":"select","label":"Section Preload","id":"section_preload","options":[{"label":"On","value":"true"},{"label":"Off","value":"false"},{"label":"Off Lazy Script","value":"off_lazy_script"}],"default":"off_lazy_script"},{"type":"text","label":"Checksum","id":"checksum"}],
+    "blocks": [{"type": "@app"}],
+    "locales": {}
+  }
+{% endschema %}

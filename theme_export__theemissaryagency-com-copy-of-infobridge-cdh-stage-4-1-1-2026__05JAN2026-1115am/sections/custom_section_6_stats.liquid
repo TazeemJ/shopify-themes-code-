@@ -1,0 +1,209 @@
+<div class="section-stats">
+  <div class="container-medium">
+    <div class="padding-section-large">
+      <div class="v-space-12 is--touch"></div>
+      <div class="z-index-2">
+        <div class="margin-bottom margin-xlarge">
+          <div class="max-width-medium">
+            <h2 words-slide-up="" text-split="" class="heading-style-c10">{{ section.settings.heading }}</h2>
+          </div>
+        </div>
+        <div item-wrapper="" class="flex-left-wrapped">
+          <div class="stat-item">
+            <div class="stat-top padding-small">
+              <div class="heading-style-c2">{{ section.settings.box_1_precentage }}</div>
+            </div>
+            <div class="padding-small">
+              <p class="text-size-medium">{{ section.settings.box_1text }}</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-top padding-small">
+              <div class="heading-style-c2">{{ section.settings.box_2x_no }}</div>
+            </div>
+            <div class="padding-small">
+              <p class="text-size-medium">{{ section.settings.box_2text }}</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-top padding-small">
+              <div class="heading-style-c2">{{ section.settings.box_3_precentage }}</div>
+            </div>
+            <div class="padding-small">
+              <p class="text-size-medium">{{ section.settings.box_3text }}</p>
+            </div>
+          </div>
+          <div class="stat-item is--last">
+            <div class="stat-top padding-small">
+              <div class="heading-style-c2">{{ section.settings.box_4x_no }}</div>
+            </div>
+            <div class="padding-small">
+              <p class="text-size-medium">{{ section.settings.box_4text }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="padding-top padding-xlarge relative">
+        <div class="v-flex-center">
+          <a href="{{ section.settings.btnurl }}" class="cta w-inline-block">
+            <div class="cta-inner">
+              <div class="text-size-large">{{ section.settings['btn-label'] }}</div>
+              <div class="cta-arrow-box">
+                <div class="cta-arrow-of">
+                  <img
+                    src="{{ section.settings.arrow_2 | img_url: 'master' }}"
+                    loading="lazy"
+                    alt=""
+                    class="cta-arrow arr-2"
+                  >
+                  <img
+                    src="{{ section.settings.arrow_1 | img_url: 'master' }}"
+                    loading="lazy"
+                    alt=""
+                    class="cta-arrow arr-1"
+                  >
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="v-space-12 is--touch"></div>
+    </div>
+  </div>
+  <div class="abs-vid">
+    <div class="vid-embed w-embed">
+      {{
+        section.settings.videoblock1
+        | video_tag:
+          image_size: '1100x',
+          autoplay: true,
+          loop: true,
+          playsinline: true,
+          controls: false,
+          muted: true,
+          id: 'background-video',
+          class: 'lazy only-tablete'
+      }}
+    </div>
+  </div>
+</div>
+
+<style>
+     #shopify-section-{{ section.id }} {
+        background: #000;
+    }
+      #shopify-section-{{ section.id }} .section-stats {
+        {% comment %} border-radius: 0 0 1.5rem 1.5rem; {% endcomment %}
+        border-radius: 1.5rem;
+    }
+    #shopify-section-{{ section.id }} .vid-embed {
+      overflow: hidden;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Custom stats Section 6",
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "heading",
+       "label": "Heading"
+    },
+    {
+      "type": "video",
+      "id": "videoblock1",
+      "label": "video1 block"
+    },
+    {
+      "type": "header",
+      "content": "Box 1"
+    },
+    {
+      "type": "text",
+      "id": "box_1_precentage",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "box_1text",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Box 2"
+    },
+    {
+      "type": "text",
+      "id": "box_2x_no",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "box_2text",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Box 3"
+    },
+    {
+      "type": "text",
+      "id": "box_3_precentage",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "box_3text",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Box 4"
+    },
+    {
+      "type": "text",
+      "id": "box_4x_no",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "box_4text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "btn-label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "btnurl",
+      "label": "Button url"
+    },
+    {
+      "type": "image_picker",
+      "id": "arrow_1",
+      "label": "Arrow 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "arrow_2",
+      "label": "Arrow 2"
+    },
+  ],
+  "blocks": [
+
+  ],
+   "presets": [
+  {
+    "name": "Custom state Section 6",
+    "blocks": [
+
+    ]
+  }
+],
+}
+{% endschema %}

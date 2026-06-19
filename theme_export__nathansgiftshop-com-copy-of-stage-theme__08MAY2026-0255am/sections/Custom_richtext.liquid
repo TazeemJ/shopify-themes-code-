@@ -1,0 +1,281 @@
+<style>
+  .journey-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 500px;
+      overflow: hidden;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 120px 0px;
+  }
+
+  .journey-left {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+  }
+.journey-left img {
+       width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0px;
+    background: #8a5c35;
+}
+
+  .journey-right {
+     padding: 45px 50px;
+    background: linear-gradient(94deg, #eaebb9 -25%, #789b4a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 10px;
+  }
+
+ .journey-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    margin: 0px;
+}
+
+  .journey-subtitle {
+   font-size: 20px;
+    color: #3C3B40;
+    margin-bottom: 30px;
+    line-height: 1;
+    font-weight: 200;
+  }
+
+  .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+  }
+
+  .timeline-item {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+  }
+
+  .timeline-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+  }
+
+  .timeline-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+  }
+
+  .timeline-icon::before {
+      font-size: 18px;
+      color: #1a1a1a;
+      font-weight: bold;
+  }
+
+  .timeline-content {
+      flex: 1;
+  }
+
+  .timeline-year {
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 5px;
+      font-size: 14px;
+  }
+
+  .timeline-description {
+       font-size: 18px;
+    color: #3C3B40;
+    line-height: 1;
+    font-weight: 200;
+
+  }
+  
+  .timeline-description  strong {
+font-weight:700;
+}
+
+  .timeline-description p,
+  .timeline-description h1,
+  .timeline-description h2,
+  .timeline-description h3,
+  .timeline-description h4,
+  .timeline-description h5,
+  .timeline-description h6,
+  .timeline-description strong,
+  .timeline-description em {
+      margin: 0;
+      padding: 0;
+  }
+
+  .cta-button {
+        background-color: #09341c;
+    color: white;
+    padding: 20px 45px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 400;
+    font-size: 23px;
+    margin-top: 30px;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    /* width: 281px; */
+    width: fit-content;
+  }
+
+  .cta-button:hover {
+      background-color: #333;
+  }
+
+  @media (max-width: 768px) {
+    .journey-container {
+    padding: 60px 13px;
+}
+      .journey-container {
+          grid-template-columns: 1fr;
+          min-height: auto;
+      }
+
+      .journey-left {
+          min-height: 300px;
+      }
+
+      .journey-right {
+               padding: 35px 25px;
+        border-radius: 0px;
+    }
+.timeline-description {
+    font-size: 14px;
+    line-height: 1.2;
+}
+      .journey-title {
+          font-size: 24px;
+      }
+
+      .journey-subtitle {
+          font-size: 13px;
+      }
+
+      .timeline {
+          gap: 20px;
+      }
+      .cta-button {
+    font-size: 12px;
+        padding: 11px 34px;
+}
+  }
+    @media (max-width: 568px) { }
+</style>
+
+<div class="journey-container">
+  <div class="journey-left">
+    {% if section.settings.journey_image %}
+      <img src="{{ section.settings.journey_image | image_url: width: 500 }}" alt="Journey Products">
+    {% endif %}
+  </div>
+
+  <div class="journey-right">
+    <h2 class="journey-title">{{ section.settings.section_title }}</h2>
+    <p class="journey-subtitle">{{ section.settings.section_subtitle }}</p>
+
+    <div class="timeline">
+      {% for block in section.blocks %}
+        <div class="timeline-item" {{ block.shopify_attributes }}>
+          <div class="timeline-icon">
+            {% if block.settings.icon %}
+              <img src="{{ block.settings.icon | image_url: width: 30 }}" alt="Icon">
+            {% endif %}
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-year">{{ block.settings.year }}</div>
+            <div class="timeline-description">{{ block.settings.description }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="cta-button">Start Your Journey</button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Journey of Quality & Care",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "A Journey Of Our Quality & Care"
+    },
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Section Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "journey_image",
+      "label": "Journey Image"
+    },
+    {
+      "type": "color",
+      "id": "left_bg_color",
+      "label": "Left Section Background",
+      "default": "#8B6F47"
+    },
+    {
+      "type": "color",
+      "id": "right_bg_color",
+      "label": "Right Section Background",
+      "default": "#A4C77D"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "timeline_item",
+      "name": "Timeline Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "year",
+          "label": "Year",
+          "default": "2019"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Established To Provide Premium, Consistent Kratom You Can Trust</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Journey of Quality & Care"
+    }
+  ]
+}
+{% endschema %}

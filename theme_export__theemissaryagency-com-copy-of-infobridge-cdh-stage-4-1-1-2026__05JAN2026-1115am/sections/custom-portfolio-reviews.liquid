@@ -1,0 +1,1085 @@
+<div class="portfolio-list">
+  <div class="container-medium">
+    <div class="padding-section-large">
+      {% if section.settings.title_top != blank %}
+      <h2 class="top-title">{{ section.settings.title_top }}</h2>
+      {% endif %}
+      {% if section.settings.title_top2 != blank %}
+      <h2 class="top-title">{{ section.settings.title_top2 }}</h2>
+      {% endif %}
+      {% if section.settings.sub_heading != blank %}
+      <div class="sub-heading">{{ section.settings.sub_heading }}</div>
+      {% endif %}
+      <div
+        data-current="Tab 1"
+        data-easing="ease"
+        data-duration-in="300"
+        data-duration-out="100"
+        class="portfolio-tabs w-tabs"
+      >
+        <div class="portfolio-tabs-menu w-tab-menu">
+          {% comment %} {% for i in (1..2) %} {% endcomment %}
+            {% assign tab = 'tab1' %}
+            {% if section.settings[tab] != blank %}
+              <a data-w-tab="Tab {{ i }}" class="portfolio-tab-link w-inline-block w-tab-link w--current">
+                <div>{{ section.settings[tab] }}</div>
+              </a>
+            {% endif %}
+          {% comment %} {% endfor %} {% endcomment %}
+        </div>
+        <div class="portfolio-tabs-content w-tab-content">
+          {% comment %} {% for i in (1..2) %} {% endcomment %}
+            {% assign tab = 'tab1' %}
+            <div data-w-tab="Tab {{ i }}" class="w-tab-pane w--tab-active">
+              <div class="portfolio-collection-list-wrap w-dyn-list">
+                
+                <div
+                  fs-cmsload-resetix="true"
+                  fs-cmsload-element="list"
+                  fs-cmsload-mode="load-under"
+                  role="list"
+                  class="portfolio-collection-list w-dyn-items"
+                >
+                  {% assign popup_forloop_index = 0 %}
+                  {% assign image_forloop_index = 0 %}
+                  {% assign pair_index = 0 %}
+                  {% for block in section.blocks %}
+                    {% if block.settings.text == section.settings[tab] %}
+                      {% if block.settings.popup %}
+                        {% assign popup_forloop_index = popup_forloop_index | plus: 1 %}
+                        {% for j in (1..10) %}
+                          {% assign blockvideocount = 'video' | append: j %}
+                          {% assign blockimagecount = 'image' | append: j %}
+                          {% if block.settings[blockvideocount] != blank %}
+                            
+                            <div
+                              role="listitem"
+                              class="portfolio-3d-collection-list-item w-dyn-item"
+                              {% if popup_forloop_index > 8 %}
+                                style="display:none;"
+                              {% endif %}
+                            >
+                              <a href="#" class="portfolio-lightbox-link w-inline-block w-lightbox">
+                                {{
+                                  block.settings[blockvideocount]
+                                  | video_tag:
+                                    image_size: '1100x',
+                                    autoplay: false,
+                                    loop: true,
+                                    playsinline: true,
+                                    controls: true,
+                                    muted: false,
+                                    id: 'item-video',
+                                    class: 'lazy portfolio-item-video',
+                                    style: 'width:100%;'
+                                }}
+                              </a>
+                            </div>
+                          {% elsif block.settings[blockimagecount] != blank %}
+                            
+                            <div
+                              role="listitem"
+                              class="portfolio-3d-collection-list-item w-dyn-item"
+                              {% if popup_forloop_index > 8 %}
+                                style="display:none;"
+                              {% endif %}
+                            >
+                              <a
+                                href="#"
+                                style="background-image:url('{{ block.settings[blockimagecount] | img_url: 'master' }}')"
+                                class="portfolio-lightbox-link w-inline-block w-lightbox"
+                              >
+                                <script type="application/json" class="w-json">
+                                  {
+                                    "items": [
+                                      {
+                                        "url": "{{ block.settings[blockimagecount] | img_url: 'master' }}",
+                                        "type": "image"
+                                      }
+                                    ],
+                                    "group": ""
+                                  }
+                                </script>
+                              </a>
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+
+                      {% else %}
+                        {% for j in (1..5) %}
+  {% assign idx1 = j | minus: 1 | times: 2 | plus: 1 %}
+  {% assign idx2 = idx1 | plus: 1 %}
+                          {% assign blockvideocount1 = 'video' | append: idx1 %}
+{% assign blockimagecount1 = 'image' | append: idx1 %}
+{% assign blocklabelcount1 = 'label' | append: idx1 %}
+{% assign blockconversioncount1 = 'conversion' | append: idx1 %}
+{% assign blocktypecount1 = 'label_type' | append: idx1 %}
+
+{% assign blockvideocount2 = 'video' | append: idx2 %}
+{% assign blockimagecount2 = 'image' | append: idx2 %}
+{% assign blocklabelcount2 = 'label' | append: idx2 %}
+{% assign blockconversioncount2 = 'conversion' | append: idx2 %}
+{% assign blocktypecount2 = 'label_type' | append: idx2 %}
+                          
+                          {% assign has_item1 = false %}
+                          {% assign has_item2 = false %}
+                          
+                          {% if block.settings[blockvideocount1] != blank or block.settings[blockimagecount1] != blank %}
+                            {% assign has_item1 = true %}
+                          {% endif %}
+                          {% if block.settings[blockvideocount2] != blank or block.settings[blockimagecount2] != blank %}
+                            {% assign has_item2 = true %}
+                          {% endif %}
+                          
+                          {% if has_item1 or has_item2 %}
+                            {% assign pair_index = pair_index | plus: 1 %}
+                            {% assign label_type1 = block.settings[blocktypecount1] | default: 'after' %}
+                            {% assign label_type2 = block.settings[blocktypecount2] | default: 'after' %}
+                            
+                            <!-- Pair Container with 2 images -->
+                            <div class="portfolio-pair-container 
+                                {% comment %} {% if pair_index > 6 %}hidden-pair{% endif %} {% endcomment %}
+                                 ">
+                              
+                              <!-- Left Item (Image 1 of pair) -->
+                              {% if has_item1 %}
+                              <div class="portfolio-item-outer-wrap {{ label_type1 }}-style">
+                                {% if block.settings[blocklabelcount1] != blank %}
+                                <div class="portfolio-label-top {{ label_type1 }}-label">{{ block.settings[blocklabelcount1] }}</div>
+                                {% endif %}
+                                
+                                <div class="portfolio-collection-list-wrap2 w-dyn-list2">
+                                  <div class="portfolio-collection-list-item w-dyn-item">
+                                    {% if block.settings[blockvideocount1] != blank %}
+                                      {{
+                                        block.settings[blockvideocount1]
+                                        | video_tag:
+                                          image_size: '1100x',
+                                          autoplay: false,
+                                          loop: true,
+                                          playsinline: true,
+                                          controls: true,
+                                          muted: false,
+                                          class: 'lazy portfolio-item-video',
+                                          style: 'width:100%;'
+                                      }}
+                                    {% else %}
+                                      <img
+                                        src="{{ block.settings[blockimagecount1] | img_url: 'master' }}"
+                                        loading="eager"
+                                        class="portfolio-item-img"
+                                        style="transition: transform 16s linear;"
+                                      >
+                                    {% endif %}
+                                  </div>
+                                </div>
+                                
+                                {% if block.settings[blockconversioncount1] != blank %}
+                                <div class="portfolio-conversion-text {{ label_type1 }}-conversion">{{ block.settings[blockconversioncount1] }}</div>
+                                {% endif %}
+                              </div>
+                              {% endif %}
+                              
+                              <!-- Right Item (Image 2 of pair) -->
+                              {% if has_item2 %}
+                              <div class="portfolio-item-outer-wrap {{ label_type2 }}-style">
+                                {% if block.settings[blocklabelcount2] != blank %}
+                                <div class="portfolio-label-top {{ label_type2 }}-label">{{ block.settings[blocklabelcount2] }}</div>
+                                {% endif %}
+                                
+                                <div class="portfolio-collection-list-wrap2 w-dyn-list2">
+                                  <div class="portfolio-collection-list-item w-dyn-item">
+                                    {% if block.settings[blockvideocount2] != blank %}
+                                      {{
+                                        block.settings[blockvideocount2]
+                                        | video_tag:
+                                          image_size: '1100x',
+                                          autoplay: false,
+                                          loop: true,
+                                          playsinline: true,
+                                          controls: true,
+                                          muted: false,
+                                          class: 'lazy portfolio-item-video',
+                                          style: 'width:100%;'
+                                      }}
+                                    {% else %}
+                                      <img
+                                        src="{{ block.settings[blockimagecount2] | img_url: 'master' }}"
+                                        loading="eager"
+                                        class="portfolio-item-img"
+                                        style="transition: transform 16s linear;"
+                                      >
+                                    {% endif %}
+                                  </div>
+                                </div>
+                                
+                                {% if block.settings[blockconversioncount2] != blank %}
+                                <div class="portfolio-conversion-text {{ label_type2 }}-conversion">{{ block.settings[blockconversioncount2] }}</div>
+                                {% endif %}
+                              </div>
+                              {% endif %}
+                              
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+                      {% endif %}
+                    {% endif %}
+                  {% endfor %}
+                </div>
+                <div role="navigation" aria-label="List" class="w-pagination-wrapper pagination">
+                  <a href="#" aria-label="Next Page" class="w-pagination-next btn-load-more">
+                    <div class="w-inline-block">Load More</div>
+                  </a>
+                </div>
+              </div>
+              
+            </div>
+          {% comment %} {% endfor %} {% endcomment %}
+        </div>
+      </div>
+    </div>
+      {% if section.settings.btn_label != blank %}
+    <a
+      id="w-node-_1f86679e-5359-cdb8-79c6-db388af79ce2-8af79cd2"
+      href="{{ section.settings.btn_link }}"
+      class="portfolio_button portfolio-image-sec"
+    >
+      <div class="cta-inner nav--cta-inner portfolio_btn portfolio-image-sec cta is--nav w-inline-block">
+        <div class="text-size-medium">{{ section.settings.btn_label }}</div>
+        <div class="cta-arrow-box nav-arrow-box">
+          <div class="cta-arrow-of nav--cta-arrow-of">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg"
+              loading="lazy"
+              alt=""
+              class="cta-arrow arr-2"
+            >
+            <img
+              src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg"
+              loading="lazy"
+              alt=""
+              class="cta-arrow arr-1"
+            >
+          </div>
+        </div>
+      </div>
+    </a>
+  {% endif %}
+  </div>
+
+</div>
+<style>
+  /* ============================================
+     MAIN GRID - 2 PAIR CONTAINERS PER ROW
+     ============================================ */
+  
+  #shopify-section-{{ section.id }} .portfolio-collection-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 60px;
+  }
+  
+  /* ============================================
+     PAIR CONTAINER - 2 IMAGES WITH DIVIDER
+     ============================================ */
+  
+  #shopify-section-{{ section.id }} .portfolio-pair-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    position: relative;
+  }
+  
+  /* Vertical Divider between pairs (after each pair container except last in row) */
+  #shopify-section-{{ section.id }} .portfolio-pair-container::after {
+    content: '';
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 70%;
+    background: linear-gradient(180deg, 
+      transparent 0%, 
+      rgba(255, 255, 255, 0.2) 15%, 
+      rgba(255, 255, 255, 0.4) 50%, 
+      rgba(255, 255, 255, 0.2) 85%, 
+      transparent 100%
+    );
+  }
+  
+  /* Hide divider on right-side pairs (even) */
+  #shopify-section-{{ section.id }} .portfolio-pair-container:nth-child(2n)::after {
+    display: none;
+  }
+  
+  /* Hidden pairs for load more */
+  #shopify-section-{{ section.id }} .portfolio-pair-container.hidden-pair {
+    display: none;
+  }
+  
+  #shopify-section-{{ section.id }} .padding-section-large { 
+    padding-top: 4rem !important; 
+  }
+  
+  .portfolio-item-video {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+  
+  #shopify-section-{{ section.id }} .portfolio_btn.portfolio-image-sec.cta.is--nav.w-inline-block {
+    max-width: 100%;
+    width: 20%;
+    padding: 20px 11px;
+    margin: 33px auto;
+    justify-content: center;
+    align-items: center;
+    animation: pulsee 1.5s infinite;
+  }
+  
+  /* ============================================
+     INDIVIDUAL ITEM STYLES
+     ============================================ */
+  
+  #shopify-section-{{ section.id }} .portfolio-item-outer-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  #shopify-section-{{ section.id }} .portfolio-collection-list-wrap2.w-dyn-list2 {
+    background: #d5caff1f;
+    border-radius: 43.207px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 24%);
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, .4);
+    position: relative;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .portfolio-collection-list-wrap2.w-dyn-list2 .portfolio-collection-list-item {
+    border-radius: 30.207px;
+    overflow: hidden;
+    max-height: 600px;
+  }
+
+  /* ============================================
+     LABEL TOP STYLES (After/Before)
+     ============================================ */
+
+  #shopify-section-{{ section.id }} .portfolio-label-top {
+    font-family: 'Sergio Trendy';
+    font-size: 28px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  /* AFTER Label - Colorful Gradient */
+  #shopify-section-{{ section.id }} .portfolio-label-top.after-label {
+    background: linear-gradient(90deg, #FF6B6B 0%, #FFE66D 25%, #4ECDC4 50%, #45B7D1 75%, #96E6A1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* BEFORE Label - White Color */
+  #shopify-section-{{ section.id }} .portfolio-label-top.before-label {
+    color: #FFFFFF;
+    -webkit-text-fill-color: #FFFFFF;
+  }
+
+  /* ============================================
+     CONVERSION TEXT STYLES
+     ============================================ */
+
+  #shopify-section-{{ section.id }} .portfolio-conversion-text {
+         text-align: center;
+    padding: 11px 29px;
+    font-size: 14px;
+    line-height: 1.3;
+    margin-top: 12px;
+    border-radius: 30px;
+    width: 100%;
+    /* min-height: 66px; */
+    display: flex;
+    line-height: 1.5;
+    justify-content: center;
+    align-items: center;
+    height: 75px;
+    font-family: 'Ae';
+    font-weight: 700;
+    font-family: 'Ae';
+  }
+
+  /* AFTER Conversion - White Background */
+  #shopify-section-{{ section.id }} .portfolio-conversion-text.after-conversion {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+  }
+
+  /* BEFORE Conversion - Glassy Background */
+  #shopify-section-{{ section.id }} .portfolio-conversion-text.before-conversion {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+  }
+  #shopify-section-{{ section.id }} .padding-section-large {
+    padding-bottom: 2rem;
+}
+  /* ============================================
+     TABLET STYLES
+     ============================================ */
+      @media (min-width: 992px) and (max-width: 1200px) {
+     #shopify-section-{{ section.id }} .portfolio-conversion-text {
+      padding: 8px 10px;
+    } 
+}
+  @media screen and (max-width: 991px) {
+    #shopify-section-{{ section.id }} .portfolio-collection-list {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    
+    #shopify-section-{{ section.id }} .portfolio-pair-container::after {
+      display: none;
+    }
+    
+    #shopify-section-{{ section.id }} .cta.is--nav {
+      display: flex !important;
+    }
+    #shopify-section-{{ section.id }} .portfolio_btn.portfolio-image-sec.cta.is--nav.w-inline-block {
+      width: 40%;
+      padding: 15px 11px;
+    }
+  }
+  
+  /* ============================================
+     MOBILE STYLES
+     ============================================ */
+  
+  @media (max-width:767px) {
+    #shopify-section-{{ section.id }} .portfolio-pair-container {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    
+    #shopify-section-{{ section.id }} .portfolio-label-top {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    
+    #shopify-section-{{ section.id }} .portfolio-conversion-text {
+      font-size: 8px;
+        padding: 8px 20px;
+        min-height: 52px;
+        margin-top: 8px;
+        height: 35px;
+        font-weight: 500;
+    }
+    
+    #shopify-section-{{ section.id }} .portfolio-collection-list-wrap2.w-dyn-list2 {
+      border-radius: 20px;
+      padding: 8px;
+    }
+    
+    #shopify-section-{{ section.id }} .portfolio-collection-list-wrap2.w-dyn-list2 .portfolio-collection-list-item {
+      border-radius: 15px;
+      {% comment %} max-height: 250px; {% endcomment %}
+    }
+  }
+  
+  @media (max-width:400px) {
+    #shopify-section-{{ section.id }} .portfolio-conversion-text {
+      font-size: 7px;
+      padding: 6px 8px;
+    }
+    
+    #shopify-section-{{ section.id }} .portfolio-label-top {
+      font-size: 12px;
+    }
+  }
+</style>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Function to load more portfolio pairs
+    function loadMorePortfolioPairs(button) {
+      const parentWrap = button.closest('.portfolio-collection-list-wrap');
+      const hiddenPairs = parentWrap.querySelectorAll('.portfolio-pair-container.hidden-pair');
+      
+      let counter = 0;
+
+      hiddenPairs.forEach((pair) => {
+        if (counter < 3) {
+          pair.classList.remove('hidden-pair');
+          pair.style.display = 'grid';
+          counter++;
+        }
+      });
+
+      // Hide the "Load More" button if no more hidden pairs exist
+      if (parentWrap.querySelectorAll('.portfolio-pair-container.hidden-pair').length === 0) {
+        button.style.display = 'none';
+      }
+    }
+
+    // Attach IntersectionObserver to all "Load More" buttons
+    const loadMoreButtons = document.querySelectorAll('.w-pagination-next.btn-load-more');
+    
+    if (loadMoreButtons.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const loadMoreButton = entry.target;
+            loadMorePortfolioPairs(loadMoreButton);
+          }
+        });
+      }, {
+        root: null,
+        threshold: 0.5
+      });
+
+      loadMoreButtons.forEach((button) => {
+        observer.observe(button);
+      });
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const images = document.querySelectorAll(".portfolio-item-img");
+
+    images.forEach((img) => {
+      img.addEventListener("mouseover", () => {
+        const imgHeight = img.scrollHeight;
+        const wrapperHeight = img.parentElement.offsetHeight;
+        const scrollDistance = imgHeight - wrapperHeight;
+        img.style.transform = `translateY(-${scrollDistance}px)`;
+      });
+
+      img.addEventListener("mouseout", () => {
+        img.style.transform = "translateY(0)";
+      });
+    });
+  });
+</script>
+<style>
+  h2.top-title {
+    font-size: 3rem;
+    margin: 20px auto;
+    text-align:center;
+  }
+
+  #shopify-section-{{ section.id }} h2.top-title {
+    color: #FFF;
+    text-align: center;
+    font-family: "Sergio Trendy";
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 59px;
+    max-width: 770px;
+  }
+
+  #shopify-section-{{ section.id }} .sub-heading p {
+    color: #FFF;
+    text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 30px;
+    margin: 0 auto 40px;
+    max-width: 670px;
+  }
+
+  @media (max-width:767px) {
+    h2.top-title {
+      text-align: center;
+      font-size: 26px !important;
+      margin: 10px 0;
+      line-height: normal !important;
+    }
+  }  
+</style>
+{% schema %}
+{
+  "name": "custom portfolio reviews",
+  "settings": [
+     {
+      "id": "title_top",
+      "type": "textarea",
+      "label": "Top Title (textarea)"
+    },
+    {
+      "id": "title_top2",
+      "type": "text",
+      "label": "Top Title"
+    },
+     {
+      "id": "sub_heading",
+      "type": "richtext",
+      "label": "Sub Heading"
+    },
+    {
+      "id": "tab1",
+      "type": "text",
+      "label": "Tab 1"
+    },
+    {
+      "id": "tab2",
+      "type": "text",
+      "label": "Tab 2"
+    },
+    {
+      "id": "tab3",
+      "type": "text",
+      "label": "Tab 3"
+    },
+    {
+      "id": "tab4",
+      "type": "text",
+      "label": "Tab 4"
+    },
+    {
+      "id": "tab5",
+      "type": "text",
+      "label": "Tab 5"
+    },
+    {
+      "id": "tab6",
+      "type": "text",
+      "label": "Tab 6"
+    },
+    {
+      "id": "tab7",
+      "type": "text",
+      "label": "Tab 7"
+    },
+    {
+      "id": "tab8",
+      "type": "text",
+      "label": "Tab 8"
+    },
+    {
+      "id": "tab9",
+      "type": "text",
+      "label": "Tab 9"
+    },
+    {
+      "id": "tab10",
+      "type": "text",
+      "label": "Tab 10"
+    },
+    {
+      "id": "tab11",
+      "type": "text",
+      "label": "Tab 11"
+    },
+    {
+      "id": "tab12",
+      "type": "text",
+      "label": "Tab 12"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Tab Text"
+        },
+        {
+          "id": "popup",
+          "type": "checkbox",
+          "label": "Popup Style",
+          "default": false
+        },
+        {
+          "type": "video",
+          "id": "video1",
+          "label": "Video 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image1",
+          "label": "Image 1"
+        },
+        {
+          "type": "text",
+          "id": "label1",
+          "label": "Label 1 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type1",
+          "label": "Label Type 1",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion1",
+          "label": "Conversion Text 1"
+        },
+        {
+          "type": "video",
+          "id": "video2",
+          "label": "Video 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image2",
+          "label": "Image 2"
+        },
+        {
+          "type": "text",
+          "id": "label2",
+          "label": "Label 2 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type2",
+          "label": "Label Type 2",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion2",
+          "label": "Conversion Text 2"
+        },
+        {
+          "type": "video",
+          "id": "video3",
+          "label": "Video 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image3",
+          "label": "Image 3"
+        },
+        {
+          "type": "text",
+          "id": "label3",
+          "label": "Label 3 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type3",
+          "label": "Label Type 3",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion3",
+          "label": "Conversion Text 3"
+        },
+        {
+          "type": "video",
+          "id": "video4",
+          "label": "Video 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "image4",
+          "label": "Image 4"
+        },
+        {
+          "type": "text",
+          "id": "label4",
+          "label": "Label 4 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type4",
+          "label": "Label Type 4",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion4",
+          "label": "Conversion Text 4"
+        },
+        {
+          "type": "video",
+          "id": "video5",
+          "label": "Video 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "image5",
+          "label": "Image 5"
+        },
+        {
+          "type": "text",
+          "id": "label5",
+          "label": "Label 5 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type5",
+          "label": "Label Type 5",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion5",
+          "label": "Conversion Text 5"
+        },
+        {
+          "type": "video",
+          "id": "video6",
+          "label": "Video 6"
+        },
+        {
+          "type": "image_picker",
+          "id": "image6",
+          "label": "Image 6"
+        },
+        {
+          "type": "text",
+          "id": "label6",
+          "label": "Label 6 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type6",
+          "label": "Label Type 6",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion6",
+          "label": "Conversion Text 6"
+        },
+        {
+          "type": "video",
+          "id": "video7",
+          "label": "Video 7"
+        },
+        {
+          "type": "image_picker",
+          "id": "image7",
+          "label": "Image 7"
+        },
+        {
+          "type": "text",
+          "id": "label7",
+          "label": "Label 7 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type7",
+          "label": "Label Type 7",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion7",
+          "label": "Conversion Text 7"
+        },
+        {
+          "type": "video",
+          "id": "video8",
+          "label": "Video 8"
+        },
+        {
+          "type": "image_picker",
+          "id": "image8",
+          "label": "Image 8"
+        },
+        {
+          "type": "text",
+          "id": "label8",
+          "label": "Label 8 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type8",
+          "label": "Label Type 8",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion8",
+          "label": "Conversion Text 8"
+        },
+        {
+          "type": "video",
+          "id": "video9",
+          "label": "Video 9"
+        },
+        {
+          "type": "image_picker",
+          "id": "image9",
+          "label": "Image 9"
+        },
+        {
+          "type": "text",
+          "id": "label9",
+          "label": "Label 9 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type9",
+          "label": "Label Type 9",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion9",
+          "label": "Conversion Text 9"
+        },
+        {
+          "type": "video",
+          "id": "video10",
+          "label": "Video 10"
+        },
+        {
+          "type": "image_picker",
+          "id": "image10",
+          "label": "Image 10"
+        },
+        {
+          "type": "text",
+          "id": "label10",
+          "label": "Label 10 (After/Before)"
+        },
+        {
+          "type": "select",
+          "id": "label_type10",
+          "label": "Label Type 10",
+          "options": [
+            {
+              "value": "after",
+              "label": "After (Colorful)"
+            },
+            {
+              "value": "before",
+              "label": "Before (White)"
+            }
+          ],
+          "default": "after"
+        },
+        {
+          "type": "text",
+          "id": "conversion10",
+          "label": "Conversion Text 10"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom portfolio reviews"
+    }
+  ]
+}
+{% endschema %}

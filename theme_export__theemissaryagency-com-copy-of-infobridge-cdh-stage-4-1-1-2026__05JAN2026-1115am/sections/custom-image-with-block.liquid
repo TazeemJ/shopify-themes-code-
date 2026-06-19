@@ -1,0 +1,453 @@
+{% comment %}
+  Conversion Agency Section
+  - Left: Headline + paragraph + 4 stats (block-based)
+  - Right: Image collage (stacked static) OR slider (toggle in settings)
+  - Background color/image + overlay
+  - Full schema: padding/margin ranges, desktop & mobile font sizes, colors
+  - Mobile-first responsive with pixel-precise spacing
+{% endcomment %}
+
+{% liquid
+  assign s = section.settings
+  assign use_slider = false
+  if s.layout_mode == 'slider'
+    assign use_slider = true
+  endif
+%}
+
+
+<section
+  id="conversion-agency-{{ section.id }}"
+  class="conv-agency"
+  style="
+    --max-w: {{ s.container_width }}px;
+    --pad-t: {{ s.pad_top }}px;
+    --pad-b: {{ s.pad_bottom }}px;
+    --mar-t: {{ s.mar_top }}px;
+    --mar-b: {{ s.mar_bottom }}px;
+
+    --bg: {{ s.bg_color }};
+    --ov: {{ s.overlay_color }};
+    --ov-o: {{ s.overlay_opacity | divided_by: 100.0 }};
+
+    --h1-size: {{ s.h1_size }}px;
+    --h1-size-sm: {{ s.h1_size_sm }}px;
+    --p-size: {{ s.p_size }}px;
+    --p-size-sm: {{ s.p_size_sm }}px;
+
+    --stat-val-size: {{ s.stat_value_size }}px;
+    --stat-val-size-sm: {{ s.stat_value_size_sm }}px;
+    --stat-caption-size: {{ s.stat_caption_size }}px;
+    --stat-caption-size-sm: {{ s.stat_caption_size_sm }}px;
+
+    --h-color: {{ s.h_color }};
+    --p-color: {{ s.p_color }};
+    --stat-value-color: {{ s.stat_value_color }};
+    --stat-caption-color: {{ s.stat_caption_color }};
+    --card-shadow: 0 14px 40px rgba(0,0,0,.25);
+  "
+>
+  {% if s.bg_image != blank %}
+    <div class="conv-bg">
+      {{ s.bg_image | image_url: width: 3000 | image_tag: class: 'conv-bg__img', loading: 'lazy', alt: s.bg_alt }}
+    </div>
+  {% endif %}
+  <div class="conv-bg__overlay"></div>
+
+  <div class="conv-wrap">
+    <div class="conv-grid {% if use_slider %}is-slider{% endif %}">
+      <!-- LEFT: Headline + Copy + Stats -->
+      <div class="conv-left">
+        <h2 class="conv-title">
+          <span class="line1">{{ s.heading_line1 }}</span>
+          <span class="line2">{{ s.heading_line2 }}</span>
+        </h2>
+        {% if s.paragraph != blank %}
+          <p class="conv-desc">{{ s.paragraph }}</p>
+        {% endif %}
+
+        <div class="stats">
+          {% for block in section.blocks %}
+            {% if block.type == 'stat' %}
+              <div class="stat" {{ block.shopify_attributes }}>
+                <div class="stat__value">
+                  {{ block.settings.value }}
+                  {% if block.settings.value_suffix != blank %}
+                    <span class="stat__suffix">{{ block.settings.value_suffix }}</span>
+                  {% endif %}
+                </div>
+                <div class="stat__caption">{{ block.settings.caption }}</div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- RIGHT: Collage / Slider -->
+      <div class="conv-right">
+        {% if use_slider %}
+          <div class="collage-slider" data-snap="{{ s.slider_snap | json }}">
+            {% for block in section.blocks %}
+              {% if block.type == 'collage_item' %}
+                {% assign b = block.settings %}
+                <div class="slide">
+                  <div class="slide__card" style="width: {{ b.width_percent }}%; ">
+                    {% if b.image != blank %}
+                      {{ b.image | image_url: width: 1400 | image_tag: class: 'slide__img', loading: 'lazy', alt: b.alt }}
+                    {% endif %}
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          {% if s.show_scroll_buttons %}
+            <div class="scroll-nav">
+              <button class="sn-btn prev" aria-label="Previous">◀ PREV</button>
+              <span class="dots">• • • •</span>
+              <button class="sn-btn next" aria-label="Next">NEXT ▶</button>
+            </div>
+          {% endif %}
+
+          <div class="fade fade--l" aria-hidden="true"></div>
+          <div class="fade fade--r" aria-hidden="true"></div>
+
+        {% else %}
+          <div class="collage-static">
+            {% for block in section.blocks %}
+              {% if block.type == 'collage_item' %}
+                {% assign b = block.settings %}
+                <div
+                  class="c-item"
+                  style="
+                    width: {{ b.width_percent }}%;
+                    transform: translate({{ b.offset_x }}px, {{ b.offset_y }}px) rotate({{ b.rotate_deg }}deg);
+                    z-index: {{ b.z_index }};
+                  "
+                  {{ block.shopify_attributes }}
+                >
+                  {% if b.image != blank %}
+                    {{ b.image | image_url: width: 1600 | image_tag: class: 'c-item__img', loading: 'lazy', alt: b.alt }}
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+
+            {% if section.settings.absol_image1 %}
+              <img src="{{ section.settings.absol_image1 | img_url: 'medium' }}" class="absol-img1" style="position: absolute; top: {{ section.settings.absol_image1_position_top }}px; left: {{ section.settings.absol_image1_position_left }}px; width:{{ section.settings.absol_image1_size }}px; height: auto; ">
+            {% endif %}
+            {% if section.settings.absol_image2 %}
+              <img src="{{ section.settings.absol_image2 | img_url: 'medium' }}" class="absol-img2" style="position: absolute; top: {{ section.settings.absol_image2_position_top }}px; left: {{ section.settings.absol_image2_position_left }}px; width:{{ section.settings.absol_image2_size }}px; height: auto; ">
+            {% endif %}
+            {% if section.settings.absol_image3 %}
+              <img src="{{ section.settings.absol_image3 | img_url: 'medium' }}" class="absol-img3" style="position: absolute; top: {{ section.settings.absol_image3_position_top }}px; left: {{ section.settings.absol_image3_position_left }}px; width:{{ section.settings.absol_image3_size }}px; height: auto; ">
+            {% endif %}
+            {% if section.settings.absol_image4 %}
+              <img src="{{ section.settings.absol_image4 | img_url: 'medium' }}" class="absol-img4" style="position: absolute; top: {{ section.settings.absol_image4_position_top }}px; left: {{ section.settings.absol_image4_position_left }}px; width:{{ section.settings.absol_image4_size }}px; height: auto; ">
+            {% endif %}
+            {% if section.settings.absol_image5 %}
+              <img src="{{ section.settings.absol_image5 | img_url: 'medium' }}" class="absol-img5" style="position: absolute; top: {{ section.settings.absol_image5_position_top }}px; left: {{ section.settings.absol_image5_position_left }}px; width:{{ section.settings.absol_image5_size }}px; height: auto; ">
+            {% endif %}
+            {% if section.settings.absol_image6 %}
+              <img src="{{ section.settings.absol_image6 | img_url: 'medium' }}" class="absol-img6" style="position: absolute; top: {{ section.settings.absol_image6_position_top }}px; left: {{ section.settings.absol_image6_position_left }}px; width:{{ section.settings.absol_image6_size }}px; height: auto; ">
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+{% if section.settings.enable_float_animation %}
+#conversion-agency-{{ section.id }} .c-item .c-item__img {animation: floatAnimation 3s ease-in-out infinite;}
+@keyframes floatAnimation {
+    0% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  } 
+{% endif %}
+#conversion-agency-{{ section.id }} collage-static {position: relative;}
+#conversion-agency-{{ section.id }} .absol-img1, 
+#conversion-agency-{{ section.id }} .absol-img2, 
+#conversion-agency-{{ section.id }} .absol-img3,
+#conversion-agency-{{ section.id }} .absol-img4, 
+#conversion-agency-{{ section.id }} .absol-img5, 
+#conversion-agency-{{ section.id }} .absol-img6 {
+  position: absolute;
+  object-fit: contain;
+  transition: all 0.3s ease-in-out;
+  z-index: 10 !important;
+  animation: floatAnimation1 3s ease-in-out infinite;
+}
+
+
+@keyframes floatAnimation1 {
+    0% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+} 
+
+
+@media (max-width: 767px) { 
+  #conversion-agency-{{ section.id }} .absol-img1 {top: {{ section.settings.absol_image1_position_top_mobile }}px !important; left: {{ section.settings.absol_image1_position_left_mobile }}px !important; width: {{ section.settings.absol_image1_size_mobile }}px !important;}
+#conversion-agency-{{ section.id }} .absol-img2 { top: {{ section.settings.absol_image2_position_top_mobile }}px !important; left: {{ section.settings.absol_image2_position_left_mobile }}px !important; width: {{ section.settings.absol_image2_size_mobile }}px !important;}
+#conversion-agency-{{ section.id }} .absol-img3 { top: {{ section.settings.absol_image3_position_top_mobile }}px !important; left: {{ section.settings.absol_image3_position_left_mobile }}px !important; width: {{ section.settings.absol_image3_size_mobile }}px !important;}
+#conversion-agency-{{ section.id }} .absol-img4 { top: {{ section.settings.absol_image4_position_top_mobile }}px !important; left: {{ section.settings.absol_image4_position_left_mobile }}px !important; width: {{ section.settings.absol_image4_size_mobile }}px !important;} 
+#conversion-agency-{{ section.id }} .absol-img5 { top: {{ section.settings.absol_image5_position_top_mobile }}px !important; left: {{ section.settings.absol_image5_position_left_mobile }}px !important; width: {{ section.settings.absol_image5_size_mobile }}px !important;}
+#conversion-agency-{{ section.id }} .absol-img6 { top: {{ section.settings.absol_image6_position_top_mobile }}px !important; left: {{ section.settings.absol_image6_position_left_mobile }}px !important; width: {{ section.settings.absol_image6_size_mobile }}px !important;}
+  
+}
+
+/* ====== Base & Background ====== */
+#conversion-agency-{{ section.id }}{position:relative;margin-top:var(--mar-t);margin-bottom:var(--mar-b);padding-top:var(--pad-t);padding-bottom:var(--pad-b);background:var(--bg);overflow:hidden;}
+#conversion-agency-{{ section.id }} .conv-bg{position:absolute;inset:0;pointer-events:none;}
+#conversion-agency-{{ section.id }} .conv-bg__img{width:100%;height:100%;object-fit:fill;display:block;}
+#conversion-agency-{{ section.id }} .conv-bg__overlay{position:absolute;inset:0;background:var(--ov);opacity:var(--ov-o);}
+#conversion-agency-{{ section.id }} .conv-wrap{position:relative;z-index:1;width:min(100%,var(--max-w));margin-inline:auto;padding-inline:20px;}
+
+#conversion-agency-{{ section.id }} .conv-grid{display:grid;grid-template-columns: 1.05fr 0.95fr;gap:40px;align-items:center;}
+#conversion-agency-{{ section.id }} .conv-grid.is-slider{align-items:flex-start}
+
+/* ====== Left ====== */
+#conversion-agency-{{ section.id }} .conv-title{color:var(--h-color);font-weight:400;line-height:1.05;letter-spacing:.2px;margin:0 0 14px;font-family: 'Sergio Trendy';}
+#conversion-agency-{{ section.id }} .conv-title .line1,
+#conversion-agency-{{ section.id }} .conv-title .line2{display:block;font-size:var(--h1-size);}
+#conversion-agency-{{ section.id }} .conv-desc{color:var(--p-color);font-size:var(--p-size);line-height:1.6;max-width:56ch;margin:10px 0 28px;opacity:.95; color: #fff;}
+
+#conversion-agency-{{ section.id }} .stats{display:grid;grid-template-columns: repeat(2, minmax(0,1fr));gap:22px 34px;}
+#conversion-agency-{{ section.id }} .stat__value{font-size:var(--stat-val-size);font-weight:400;color:var(--stat-value-color);line-height:1.0;font-family: 'Sergio Trendy'; display: flex;  align-items: center;  gap: 5px;}
+#conversion-agency-{{ section.id }} .stat__suffix{font-weight:800; font-family: 'Ae';}
+#conversion-agency-{{ section.id }} .stat__caption{color:var(--stat-caption-color);font-size:var(--stat-caption-size);line-height:1.5;opacity:.95;margin-top:6px;    max-width: 160px; max-width: 240px; font-size: 21px;  color: #fff;}
+
+/* ====== Right: Static Collage ====== */
+#conversion-agency-{{ section.id }} .conv-right{position:relative;}
+#conversion-agency-{{ section.id }} .collage-static{position:relative;min-height:620px;}
+#conversion-agency-{{ section.id }} .c-item{position:absolute;filter: drop-shadow(0 14px 40px rgba(0,0,0,.28));}
+#conversion-agency-{{ section.id }} .c-item__img{width:100%;height:auto;border-radius:14px;display:block;}
+
+/* ====== Right: Slider Mode (native scroll) ====== */
+#conversion-agency-{{ section.id }} .collage-slider{
+  display:flex;gap:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 6px;
+  scroll-snap-type: x var(--snap-type, proximity);
+  mask-image: linear-gradient(to right, transparent 0, black 28px, black calc(100% - 28px), transparent 100%);
+}
+#conversion-agency-{{ section.id }} .collage-slider[data-snap="true"]{--snap-type: mandatory;}
+#conversion-agency-{{ section.id }} .slide{flex:0 0 78%;scroll-snap-align:start;}
+#conversion-agency-{{ section.id }} .slide__card{background:#0b0b0b;border-radius:16px;box-shadow:var(--card-shadow);padding:10px;}
+#conversion-agency-{{ section.id }} .slide__img{width:100%;height:auto;border-radius:12px;display:block;}
+
+#conversion-agency-{{ section.id }} .scroll-nav{display:none;justify-content:center;align-items:center;gap:14px;margin-top:10px;color:#fff;opacity:.95;}
+#conversion-agency-{{ section.id }} .sn-btn{background:transparent;border:none;color:inherit;cursor:pointer;font-size:13px;}
+#conversion-agency-{{ section.id }} .dots{letter-spacing:4px;opacity:.8;}
+
+#conversion-agency-{{ section.id }} .fade{display:none;position:absolute;top:0;bottom:0;width:28px;pointer-events:none;}
+#conversion-agency-{{ section.id }} .fade--l{left:0;background:linear-gradient(to right, rgba(0,0,0,.6), rgba(0,0,0,0));}
+#conversion-agency-{{ section.id }} .fade--r{right:0;background:linear-gradient(to left, rgba(0,0,0,.6), rgba(0,0,0,0));}
+
+/* ====== Responsive ====== */
+@media (max-width: 1100px){
+  #conversion-agency-{{ section.id }} .conv-grid{grid-template-columns: 1fr;gap:50px;}
+  #conversion-agency-{{ section.id }} .conv-right{order:2}
+  #conversion-agency-{{ section.id }} .conv-left{order:1}
+}
+@media (max-width: 740px){
+  #conversion-agency-{{ section.id }} {padding-top: 0px !important;
+    padding-bottom: 0px !important;}
+  #conversion-agency-{{ section.id }} .conv-title .line1,
+  #conversion-agency-{{ section.id }} .conv-title .line2{font-size:var(--h1-size-sm);}
+  #conversion-agency-{{ section.id }} .conv-desc{font-size:var(--p-size-sm);}
+  #conversion-agency-{{ section.id }} .stat__value{font-size:var(--stat-val-size-sm);}
+  #conversion-agency-{{ section.id }} .stat__caption{font-size:var(--stat-caption-size-sm);}
+
+  /* slider UI visible on mobile when in slider mode */
+  #conversion-agency-{{ section.id }} .conv-grid.is-slider .scroll-nav{display:flex;}
+  #conversion-agency-{{ section.id }} .conv-grid.is-slider .fade{display:block;}
+  #conversion-agency-{{ section.id }} .collage-static{min-height:520px;}
+}
+</style>
+
+{% javascript %}
+document.addEventListener('DOMContentLoaded', function(){
+  const root = document.querySelector('#conversion-agency-{{ section.id }}');
+  if(!root) return;
+
+  const slider = root.querySelector('.collage-slider');
+  if(!slider) return;
+
+  const prev = root.querySelector('.sn-btn.prev');
+  const next = root.querySelector('.sn-btn.next');
+
+  const amount = () => Math.round(slider.clientWidth * 0.8);
+
+  if(prev){ prev.addEventListener('click', () => slider.scrollBy({ left: -amount(), behavior:'smooth' })); }
+  if(next){ next.addEventListener('click', () => slider.scrollBy({ left: amount(), behavior:'smooth' })); }
+});
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "custom image with block",
+  "settings": [
+    { "type": "range", "id": "container_width", "label": "Max content width", "min": 980, "max": 1600, "step": 10, "default": 1240 },
+    { "type": "checkbox", "id": "enable_float_animation", "label": "Enable Floating Animation for Image", "default": false },
+
+    { "type": "header", "content": "Layout mode (right side)" },
+    { "type": "select", "id": "layout_mode", "label": "Right side layout", "options": [
+        { "value": "static", "label": "Static stacked collage" },
+        { "value": "slider", "label": "Horizontal slider (mobile/desktop)" }
+      ], "default": "static"
+    },
+    { "type": "checkbox", "id": "slider_snap", "label": "Slider: snap to slides", "default": true },
+    { "type": "checkbox", "id": "show_scroll_buttons", "label": "Show Prev/Next buttons (slider mode)", "default": true },
+
+    { "type": "header", "content": "Background" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#0f0d12" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image (optional)" },
+    { "type": "text", "id": "bg_alt", "label": "Background image alt", "default": "Background" },
+    { "type": "color", "id": "overlay_color", "label": "Overlay color", "default": "#000000" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 100, "step": 1, "default": 25 },
+
+    { "type": "header", "content": "Text content" },
+    { "type": "text", "id": "heading_line1", "label": "Heading line 1", "default": "WE ARE A CONVERSION" },
+    { "type": "text", "id": "heading_line2", "label": "FOCUSED AGENCY" },
+    { "type": "textarea", "id": "paragraph", "label": "Paragraph", "default": "Our design team consists of thoroughly vetted designers who have become masters of their craft, allowing us to provide you with the best website or funnel, every single time." },
+
+    { "type": "header", "content": "Typography & colors" },
+    { "type": "color", "id": "h_color", "label": "Heading color", "default": "#ffffff" },
+    { "type": "color", "id": "p_color", "label": "Paragraph color", "default": "#e7e7e7" },
+    { "type": "range", "id": "h1_size", "label": "Heading size (desktop)", "min": 28, "max": 80, "step": 2, "default": 54 },
+    { "type": "range", "id": "h1_size_sm", "label": "Heading size (mobile)", "min": 22, "max": 48, "step": 1, "default": 34 },
+    { "type": "range", "id": "p_size", "label": "Paragraph size (desktop)", "min": 12, "max": 22, "step": 1, "default": 15 },
+    { "type": "range", "id": "p_size_sm", "label": "Paragraph size (mobile)", "min": 12, "max": 20, "step": 1, "default": 14 },
+
+    { "type": "header", "content": "Stats typography & colors" },
+    { "type": "color", "id": "stat_value_color", "label": "Stat value color", "default": "#ffffff" },
+    { "type": "color", "id": "stat_caption_color", "label": "Stat caption color", "default": "#e7e7e7" },
+    { "type": "range", "id": "stat_value_size", "label": "Stat value size (desktop)", "min": 26, "max": 80, "step": 2, "default": 48 },
+    { "type": "range", "id": "stat_value_size_sm", "label": "Stat value size (mobile)", "min": 20, "max": 60, "step": 2, "default": 34 },
+    { "type": "range", "id": "stat_caption_size", "label": "Stat caption size (desktop)", "min": 12, "max": 22, "step": 1, "default": 14 },
+    { "type": "range", "id": "stat_caption_size_sm", "label": "Stat caption size (mobile)", "min": 12, "max": 20, "step": 1, "default": 13 },
+
+    { "type": "header", "content": "Absolute images 1" },
+    { "type": "image_picker", "id": "absol_image1", "label": "Absolute image1" },
+    { "type": "range", "id": "absol_image1_size", "label": "Image 1 size", "min": 10, "max": 200, "step": 2, "default": 20 },
+    { "type": "text", "id": "absol_image1_position_top", "label": "Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image1_position_left", "label": "Position Left (px)", "default": "20" },
+
+    { "type": "range", "id": "absol_image1_size_mobile", "label": "Mobile Image 1 Size", "min": 10, "max": 200, "step": 2,"default": 100 },
+    { "type": "text","id": "absol_image1_position_top_mobile", "label": "Mobile Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image1_position_left_mobile", "label": "Mobile Position Left (px)", "default": "20" },
+
+    { "type": "header", "content": "Absolute images 2" },
+    { "type": "image_picker", "id": "absol_image2", "label": "Absolute image2" },
+    { "type": "range", "id": "absol_image2_size", "label": "Image 2 size", "min": 10, "max": 200, "step": 2, "default": 20 },
+    { "type": "text", "id": "absol_image2_position_top", "label": "Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image2_position_left", "label": "Position Left (px)", "default": "20" },
+
+    { "type": "range", "id": "absol_image2_size_mobile", "label": "Mobile Image 2 Size", "min": 10, "max": 200, "step": 2,"default": 100 },
+    { "type": "text","id": "absol_image2_position_top_mobile", "label": "Mobile Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image2_position_left_mobile", "label": "Mobile Position Left (px)", "default": "20" },
+
+    { "type": "header", "content": "Absolute images 3" },
+    { "type": "image_picker", "id": "absol_image3", "label": "Absolute image3" },
+    { "type": "range", "id": "absol_image3_size", "label": "Image 3 size", "min": 10, "max": 200, "step": 2, "default": 20 },
+    { "type": "text", "id": "absol_image3_position_top", "label": "Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image3_position_left", "label": "Position Left (px)", "default": "20" },
+
+    { "type": "range", "id": "absol_image3_size_mobile", "label": "Mobile Image 3 Size", "min": 10, "max": 200, "step": 2,"default": 100 },
+    { "type": "text","id": "absol_image3_position_top_mobile", "label": "Mobile Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image3_position_left_mobile", "label": "Mobile Position Left (px)", "default": "20" },
+
+    { "type": "header", "content": "Absolute images 4" },
+    { "type": "image_picker", "id": "absol_image4", "label": "Absolute image4" },
+    { "type": "range", "id": "absol_image4_size", "label": "Image 4 size", "min": 10, "max": 200, "step": 2, "default": 20 },
+    { "type": "text", "id": "absol_image4_position_top", "label": "Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image4_position_left", "label": "Position Left (px)", "default": "20" },
+
+    { "type": "range", "id": "absol_image4_size_mobile", "label": "Mobile Image 4 Size", "min": 10, "max": 200, "step": 2,"default": 100 },
+    { "type": "text","id": "absol_image4_position_top_mobile", "label": "Mobile Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image4_position_left_mobile", "label": "Mobile Position Left (px)", "default": "20" },
+
+    { "type": "header", "content": "Absolute images 5" },
+    { "type": "image_picker", "id": "absol_image5", "label": "Absolute image5" },
+    { "type": "range", "id": "absol_image5_size", "label": "Image 5 size", "min": 10, "max": 200, "step": 2, "default": 20 },
+    { "type": "text", "id": "absol_image5_position_top", "label": "Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image5_position_left", "label": "Position Left (px)", "default": "20" },
+
+    { "type": "range", "id": "absol_image5_size_mobile", "label": "Mobile Image 5 Size", "min": 10, "max": 200, "step": 2,"default": 100 },
+    { "type": "text","id": "absol_image5_position_top_mobile", "label": "Mobile Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image5_position_left_mobile", "label": "Mobile Position Left (px)", "default": "20" },
+
+    { "type": "header", "content": "Absolute images 6" },
+    { "type": "image_picker", "id": "absol_image6", "label": "Absolute image6" },
+    { "type": "range", "id": "absol_image6_size", "label": "Image 6 size", "min": 20, "max": 400, "step": 4, "default": 20 },
+    { "type": "text", "id": "absol_image6_position_top", "label": "Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image6_position_left", "label": "Position Left (px)", "default": "20" },
+
+    { "type": "range", "id": "absol_image6_size_mobile", "label": "Mobile Image 6 Size", "min": 10, "max": 200, "step": 2,"default": 100 },
+    { "type": "text","id": "absol_image6_position_top_mobile", "label": "Mobile Position Top (px)", "default": "20" },
+    { "type": "text", "id": "absol_image6_position_left_mobile", "label": "Mobile Position Left (px)", "default": "20" },
+
+
+    { "type": "header", "content": "Section spacing" },
+    { "type": "range", "id": "pad_top", "label": "Padding top", "min": 0, "max": 200, "step": 2, "default": 80 },
+    { "type": "range", "id": "pad_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 2, "default": 80 },
+    { "type": "range", "id": "mar_top", "label": "Margin top", "min": 0, "max": 200, "step": 2, "default": 0 },
+    { "type": "range", "id": "mar_bottom", "label": "Margin bottom", "min": 0, "max": 200, "step": 2, "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat item",
+      "limit": 7,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "65%" },
+        { "type": "text", "id": "value_suffix", "label": "Value suffix (optional)" },
+        { "type": "textarea", "id": "caption", "label": "Caption", "default": "Higher conversion rates with our agency" }
+      ]
+    },
+    {
+      "type": "collage_item",
+      "name": "Collage image",
+      "limit": 10,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "alt", "label": "Alt text", "default": "mockup" },
+        { "type": "range", "id": "width_percent", "label": "Width (%)", "min": 4, "max": 120, "step": 2, "default": 60 },
+        { "type": "range", "id": "offset_x", "label": "Offset X (px)", "min": -300, "max": 300, "step": 6, "default": 0 },
+        { "type": "range", "id": "offset_y", "label": "Offset Y (px)", "min": -300, "max": 300, "step": 6, "default": 0 },
+        { "type": "range", "id": "rotate_deg", "label": "Rotation (°)", "min": -30, "max": 30, "step": 1, "default": 0 },
+        { "type": "range", "id": "z_index", "label": "Z-index", "min": 1, "max": 20, "step": 1, "default": 10 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom image with block",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "65%", "caption": "Higher conversion rates with our agency" } },
+        { "type": "stat", "settings": { "value": "4X", "caption": "Faster and frictionless checkout experience" } },
+        { "type": "stat", "settings": { "value": "25%", "caption": "Increased average order value" } },
+        { "type": "stat", "settings": { "value": "100M+", "caption": "In ad spend has been tested at our agency" } },
+        { "type": "collage_item" },
+        { "type": "collage_item" },
+        { "type": "collage_item" },
+        { "type": "collage_item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

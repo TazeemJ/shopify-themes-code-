@@ -1,0 +1,236 @@
+<div class="row">
+    <div class="container">
+        <div class="event-registration-main">
+
+            <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+            <script>
+                var kp_2_input;
+                var kp_2_token;
+                var kp_2_request = {
+                    input: "",
+                    language: "en-US",
+                    region: "us",
+                };
+
+                function kpgf_fillInAddress(placeDetails) {
+                    let kpgf_address1 = "";
+                    let kpgf_postcode = "";
+                    let kpgf_city = "";
+                    let kpgf_country = "";
+                    let kpgf_state = "";
+                    let kpgf_state_name = "";
+                    let kpgf_state_found = false;
+                    let kpgf_number = "";
+                    let kpgf_subpremise = "";
+
+                    const longNameKey = 'Fg'; // long_name
+                    const shortNameKey = 'Hg'; // short_name
+
+                    for (const component of placeDetails.addressComponents) {
+                        const componentType = component['Eg'][0];
+
+                        switch (componentType) {
+                            case "street_number":
+                                kpgf_number = component[longNameKey];
+                                break;
+                            case "subpremise":
+                            case "premise":
+                                kpgf_subpremise = component[longNameKey];
+                                break;
+                            case "route":
+                                kpgf_address1 += component[shortNameKey];
+                                break;
+
+                            case "postal_code":
+                                kpgf_postcode = `${component[longNameKey]}${kpgf_postcode}`;
+                                break;
+
+                            case "political":
+                            case "administrative_area_level_3":
+                                if (kpgf_city == '') {
+                                    kpgf_city = component[longNameKey];
+                                }
+                                break;
+
+                            case "sublocality":
+                            case "sublocality_level_1":
+                            case "locality":
+                            case "postal_town":
+                                kpgf_city = component[longNameKey];
+                                break;
+
+                            case "administrative_area_level_1":
+                                kpgf_state = component[shortNameKey];
+                                kpgf_state_name = component[longNameKey];
+                                break;
+
+                            case "country":
+                                kpgf_country = component[longNameKey];
+                                break;
+                        }
+                    }
+
+                    if (kpgf_address1 == '') {
+                        kpgf_address1 = placeDetails.formattedAddress;
+                    } else {
+                        if (kpgf_subpremise != '') {
+                            if (kpgf_number != '') {
+                                kpgf_number = kpgf_subpremise + '/' + kpgf_number;
+                            } else {
+                                kpgf_number = kpgf_subpremise;
+                            }
+                        }
+
+                        if (kpgf_number != '') {
+                            kpgf_address1 = kpgf_number + ' ' + kpgf_address1;
+                        }
+                    }
+
+                    setTimeout(function() {
+                        console.log(kpgf_address1)
+                        window.eventRegisterForm.find('input[name="address"]').val(kpgf_address1).change();
+                        window.eventRegisterForm.find('input[name="zip"]').val(kpgf_postcode).change();
+                        window.eventRegisterForm.find('input[name="city"]').val(kpgf_city).change();
+                        window.eventRegisterForm.find('input[name="state"]').val(kpgf_state).change();
+                        window.eventRegisterForm.find('input[name="country"]').val(kpgf_country).change();
+                    }, 500)
+                }
+
+
+                async function kp_2_init() {
+                    kp_2_token = new google.maps.places.AutocompleteSessionToken();
+                    kp_2_input = window.eventRegisterForm.find('input[name="address"]')[0];
+                    kp_2_input.addEventListener("input", makeAcRequest);
+                    kp_2_input.addEventListener("focusout", (event) => {
+                        setTimeout(function() {
+                            window.eventRegisterForm.find('input[name="address"]').closest('.hs_address').find('.kp-pac-container').hide()
+                        }, 200)
+                    });
+                    kp_2_input.addEventListener("focusin", (event) => {
+                        window.eventRegisterForm.find('input[name="address"]').closest('.hs_address').find('.kp-pac-container').show()
+                    });
+                    kp_2_request = refreshToken(kp_2_request);
+
+                    const styleIframe = document.createElement('style');
+                    styleIframe.innerHTML = `.pac-container {
+                            display: none !important;
+                        }
+
+                        .kp-pac-container {
+                            background-color: #fff;
+                            position: absolute !important;
+                            z-index: 1000;
+                            border-radius: 2px;
+                            border-top: 1px solid #d9d9d9;
+                            font-family: Arial, sans-serif;
+                            -webkit-box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+                            box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+                            -webkit-box-sizing: border-box;
+                            box-sizing: border-box;
+                            overflow: hidden;
+                        }
+
+                        .kp-pac-item {
+                            cursor: default;
+                            padding: 0 4px;
+                            text-overflow: ellipsis;
+                            overflow: hidden;
+                            white-space: nowrap;
+                            line-height: 30px;
+                            text-align: left;
+                            border-top: 1px solid #e6e6e6;
+                            font-size: 11px;
+                            color: #515151;
+                        }
+                            
+                        .submitted-message {
+                            padding-top: 50px;
+                            text-align: center;
+                            font-size: 24px;
+                        }`;
+                    document.querySelector('.hs-form-iframe').contentWindow.document.querySelector('body').append(styleIframe)
+                }
+
+                async function makeAcRequest(input) {
+                    // Reset elements and exit if an empty string is received.
+                    if (input.target.value == "") {
+                        window.eventRegisterForm.find('input[name="address"]').closest('.hs_address').find('.kp-pac-container').remove()
+                        return;
+                    }
+
+                    // Add the latest char sequence to the request.
+                    kp_2_request.input = input.target.value;
+
+                    // Fetch autocomplete suggestions and show them in a list.
+                    // @ts-ignore
+                    const {
+                        suggestions
+                    } =
+                    await google.maps.places.AutocompleteSuggestion.fetchAutocompleteSuggestions(
+                        kp_2_request,
+                    );
+
+                    // Clear the list first.
+                    window.eventRegisterForm.find('input[name="address"]').closest('.hs_address').find('.kp-pac-container').remove()
+
+                    const resultsDiv = document.createElement("div");
+                    resultsDiv.classList.add('kp-pac-container');
+
+                    for (const suggestion of suggestions) {
+                        const placePrediction = suggestion.placePrediction;
+                        // Create a link for the place, add an event handler to fetch the place.
+                        const spanItem = document.createElement("span");
+
+                        spanItem.addEventListener("click", () => {
+                            onPlaceSelected(placePrediction.toPlace());
+                        });
+                        spanItem.innerText = placePrediction.text.toString();
+
+                        // Create a new list element.
+                        const divItem = document.createElement("div");
+                        divItem.classList.add('kp-pac-item')
+
+                        divItem.appendChild(spanItem);
+                        resultsDiv.appendChild(divItem);
+                    }
+                    window.eventRegisterForm.find('input[name="address"]').closest('.hs_address').append(resultsDiv)
+                }
+
+                // Event handler for clicking on a suggested place.
+                async function onPlaceSelected(place) {
+                    await place.fetchFields({
+                        fields: ["displayName", "formattedAddress", "addressComponents"],
+                    });
+
+                    kpgf_fillInAddress(place);
+                    window.eventRegisterForm.find('input[name="address"]').closest('.hs_address').find('.kp-pac-container').remove()
+                    kp_2_input.value = "";
+                    refreshToken(kp_2_request);
+                }
+
+                // Helper function to refresh the session token.
+                async function refreshToken(request) {
+                    // Create a new session token and add it to the request.
+                    token = new google.maps.places.AutocompleteSessionToken();
+                    request.sessionToken = token;
+                    return request;
+                }
+
+                hbspt.forms.create({
+                    portalId: "22653731",
+                    formId: "974cc9ea-7e19-4d75-892c-3a69a497bda2",
+                    inlineMessage: "Thank you for submitting your information. Our team will review your submission and get in touch if we require further details or next steps.",
+                    onFormReady: function($form) {
+                        window.eventRegisterForm = $form;
+                        var existscr = document.getElementsByTagName('script')[0];
+                        var newscr = document.createElement('script');
+                        newscr.async = true;
+                        newscr.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDqxV8qCIYFM7Yukyqs0jcR0_5GSBIOKzA&language=en&libraries=places&v=weekly&callback=kp_2_init';
+                        existscr.parentNode.insertBefore(newscr, existscr);
+                        window.eventRegisterForm.find('.form-columns-0').after('<p style="margin-bottom:10px;" class="hs-richtext hs-main-font-element">Please note that completing this form does not guarantee approval. It is for verification purposes only. Our team will get in touch if we require further details or next steps.</p>');
+                    },
+                });
+            </script>
+        </div>
+    </div>
+</div>

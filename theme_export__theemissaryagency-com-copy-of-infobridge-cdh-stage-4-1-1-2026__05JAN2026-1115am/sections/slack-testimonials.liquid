@@ -1,0 +1,590 @@
+{%- comment -%}
+  SLACK TESTIMONIALS SECTION
+  - Block-based screenshot upload
+  - 2-column masonry layout (auto-alternate)
+  - Single column on mobile
+  - Fully responsive
+{%- endcomment -%}
+
+{%- style -%}
+  .slack-testimonials-{{ section.id }} {
+    --st-bg: {{ section.settings.background_color }};
+    --st-card-bg: {{ section.settings.card_background }};
+    --st-card-border: {{ section.settings.card_border_color }};
+    --st-glow: {{ section.settings.glow_color }};
+  }
+{%- endstyle -%}
+
+<section class="slack-testimonials slack-testimonials-{{ section.id }}" >
+  
+  <!-- Red Glow Effects -->
+  <div class="slack-testimonials__glow slack-testimonials__glow--left"></div>
+  <div class="slack-testimonials__glow slack-testimonials__glow--right"></div>
+
+  <div class="slack-testimonials__wrapper  {{section.settings.custom_class }}">
+    
+    <!-- Heading -->
+{% if section.settings.heading_line1 != blank or section.settings.heading_line2 != blank %}
+  <div class="slack-testimonials__header">
+    <h2 class="slack-testimonials__title">
+      {% if section.settings.heading_line1 != blank %}
+        <span class="slack-testimonials__title-line">{{ section.settings.heading_line1 }}</span>
+      {% endif %}
+      {% if section.settings.heading_line2 != blank %}
+        <span class="slack-testimonials__title-line">
+          {{ section.settings.heading_line2 }}
+          {% if section.settings.heading_image != blank %}
+            <img 
+              src="{{ section.settings.heading_image | image_url: width: 200 }}"
+              alt="{{ section.settings.heading_image.alt | default: 'Slack' }}"
+              class="slack-testimonials__title-img"
+              width="auto"
+              height="auto"
+              loading="eager"
+            >
+          {% endif %}
+        </span>
+      {% endif %}
+    </h2>
+  </div>
+{% endif %}
+
+    <!-- Desktop: 2 Column Grid -->
+    <div class="slack-testimonials__grid slack-testimonials__grid--desktop">
+      
+      <!-- Column 1 (Left) - Odd blocks (1, 3, 5, 7...) -->
+      <div class="slack-testimonials__col slack-testimonials__col--left">
+        {% for block in section.blocks %}
+          {% assign block_index = forloop.index %}
+          {% assign remainder = block_index | modulo: 2 %}
+          {% if remainder == 1 %}
+            <div class="slack-testimonials__card" {{ block.shopify_attributes }}>
+              {% if block.settings.screenshot != blank %}
+                <img 
+                  src="{{ block.settings.screenshot | image_url: width: 800 }}"
+                  srcset="{{ block.settings.screenshot | image_url: width: 400 }} 400w,
+                          {{ block.settings.screenshot | image_url: width: 600 }} 600w,
+                          {{ block.settings.screenshot | image_url: width: 800 }} 800w"
+                  sizes="(max-width: 749px) 100vw, (max-width: 989px) 48vw, 560px"
+                  alt="{{ block.settings.screenshot.alt | default: 'Client testimonial' }}"
+                  loading="lazy"
+                  width="{{ block.settings.screenshot.width }}"
+                  height="{{ block.settings.screenshot.height }}"
+                  class="slack-testimonials__img"
+                >
+              {% else %}
+                <div class="slack-testimonials__empty">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <span>Upload Screenshot</span>
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Column 2 (Right) - Even blocks (2, 4, 6, 8...) -->
+      <div class="slack-testimonials__col slack-testimonials__col--right">
+        {% for block in section.blocks %}
+          {% assign block_index = forloop.index %}
+          {% assign remainder = block_index | modulo: 2 %}
+          {% if remainder == 0 %}
+            <div class="slack-testimonials__card" {{ block.shopify_attributes }}>
+              {% if block.settings.screenshot != blank %}
+                <img 
+                  src="{{ block.settings.screenshot | image_url: width: 800 }}"
+                  srcset="{{ block.settings.screenshot | image_url: width: 400 }} 400w,
+                          {{ block.settings.screenshot | image_url: width: 600 }} 600w,
+                          {{ block.settings.screenshot | image_url: width: 800 }} 800w"
+                  sizes="(max-width: 749px) 100vw, (max-width: 989px) 48vw, 560px"
+                  alt="{{ block.settings.screenshot.alt | default: 'Client testimonial' }}"
+                  loading="lazy"
+                  width="{{ block.settings.screenshot.width }}"
+                  height="{{ block.settings.screenshot.height }}"
+                  class="slack-testimonials__img"
+                >
+              {% else %}
+                <div class="slack-testimonials__empty">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <span>Upload Screenshot</span>
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+    </div>
+
+    <!-- Mobile: Single Column (maintains block order) -->
+    <div class="slack-testimonials__grid slack-testimonials__grid--mobile">
+      {% for block in section.blocks %}
+        <div class="slack-testimonials__card" {{ block.shopify_attributes }}>
+          {% if block.settings.screenshot != blank %}
+            <img 
+              src="{{ block.settings.screenshot | image_url: width: 800 }}"
+              srcset="{{ block.settings.screenshot | image_url: width: 400 }} 400w,
+                      {{ block.settings.screenshot | image_url: width: 600 }} 600w,
+                      {{ block.settings.screenshot | image_url: width: 800 }} 800w"
+              sizes="100vw"
+              alt="{{ block.settings.screenshot.alt | default: 'Client testimonial' }}"
+              loading="lazy"
+              width="{{ block.settings.screenshot.width }}"
+              height="{{ block.settings.screenshot.height }}"
+              class="slack-testimonials__img"
+            >
+          {% else %}
+            <div class="slack-testimonials__empty">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Upload Screenshot</span>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* =============================================
+     SLACK TESTIMONIALS - Base Styles
+     ============================================= */
+     
+  .slack-testimonials {
+    position: relative;
+    background-color: var(--st-bg, #080808);
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    overflow: hidden;
+  }
+
+  .slack-testimonials__wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .new-rivews .slack-testimonials__header:after{
+      content: unset;
+  }
+  /* =============================================
+     Heading Styles - Italic Gradient
+     ============================================= */
+  .slack-testimonials__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .slack-testimonials__header:before {
+    content: "";
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #FFF 50%, rgba(255, 255, 255, 0.00) 100%);
+    width: 60%;
+    height: 2px;
+    display: block;
+    top: -50px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+  .slack-testimonials__header:after {
+    content: "";
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #FFF 50%, rgba(255, 255, 255, 0.00) 100%);
+    width: 60%;
+    height: 2px;
+    display: block;
+    top: 1650px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+
+  .slack-testimonials__title {
+    font-family: 'Sergio Trendy';
+    font-size: 57px;
+    font-weight: 400;
+    line-height: 80px;
+    margin: 0;
+    letter-spacing: -0.5px;
+  }
+
+  .slack-testimonials__title-line {
+    display: block;
+    background: linear-gradient(95deg, #fff060, #d1eb81, #a3e6a2, #47dde3, #a0cedb, #ccc7d6, #f8c0d2, #f6abc3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* =============================================
+     2-Column Masonry Grid (Desktop)
+     ============================================= */
+  .slack-testimonials__grid--desktop {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .slack-testimonials__grid--mobile {
+    display: none;
+  }
+
+  .slack-testimonials__col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  /* =============================================
+     Card Styles
+     ============================================= */
+  .slack-testimonials__card {
+    background: var(--st-card-bg, #151515);
+    border: 1px solid var(--st-card-border, #252525);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  {% comment %} .slack-testimonials__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  } {% endcomment %}
+
+  .slack-testimonials__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* Empty State */
+  .slack-testimonials__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    padding: 30px;
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 13px;
+    border: 2px dashed var(--st-card-border, #252525);
+    border-radius: 10px;
+    margin: 8px;
+  }
+
+  .slack-testimonials__empty svg {
+    opacity: 0.5;
+  }
+
+  /* =============================================
+     Glow Effects
+     ============================================= */
+  .slack-testimonials__glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(200px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .slack-testimonials__glow--left {
+    bottom: -200px;
+    left: -200px;
+    background: var(--st-glow, #8B0000);
+    opacity: 0.55;
+  }
+
+  .slack-testimonials__glow--right {
+    bottom: -150px;
+    right: -200px;
+    background: var(--st-glow, #8B0000);
+    opacity: 0.35;
+  }
+.slack-testimonials__title-img {
+  display: inline-block;
+  vertical-align: middle;
+  height: 0.9em;
+  width: auto;
+  {% comment %} margin-left: 10px; {% endcomment %}
+  position: relative;
+  top: -2px;
+}
+  /* =============================================
+     RESPONSIVE - Tablet (750px - 989px)
+     ============================================= */
+  @media screen and (max-width: 989px) {
+    .slack-testimonials__wrapper {
+      padding: 0 20px;
+    }
+.slack-testimonials__title-img {
+    height: 0.85em;
+    margin-left: 4px;
+  }
+    .slack-testimonials__title {
+      font-size: 40px;
+      line-height: 1.3;
+    }
+
+    .slack-testimonials__header {
+      margin-bottom: 40px;
+    }
+
+    .slack-testimonials__grid--desktop {
+      gap: 16px;
+    }
+
+    .slack-testimonials__col {
+      gap: 16px;
+    }
+
+    .slack-testimonials__card {
+      border-radius: 10px;
+    }
+
+    .slack-testimonials__glow {
+      width: 400px;
+      height: 400px;
+      filter: blur(150px);
+    }
+  }
+
+  /* =============================================
+     RESPONSIVE - Mobile (below 750px)
+     Single Column Layout
+     ============================================= */
+  @media screen and (max-width: 749px) {
+    .slack-testimonials {
+      padding: {{ section.settings.padding_top | divided_by: 1.5 | round }}px 0 {{ section.settings.padding_bottom | divided_by: 1.5 | round }}px;
+    }
+  .slack-testimonials__title-img {
+    height: 0.8em;
+    margin-left: 4px;
+  }
+    .slack-testimonials__wrapper {
+      padding: 0 16px;
+    }
+
+    .slack-testimonials__title {
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .slack-testimonials__header {
+      margin-bottom: 24px;
+    }
+
+    /* Hide desktop grid, show mobile single column */
+    .slack-testimonials__grid--desktop {
+      display: none;
+    }
+
+    .slack-testimonials__grid--mobile {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slack-testimonials__card {
+      border-radius: 8px;
+    }
+
+    .slack-testimonials__card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .slack-testimonials__empty {
+      min-height: 120px;
+      padding: 20px;
+      font-size: 11px;
+      gap: 8px;
+    }
+
+    .slack-testimonials__empty svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .slack-testimonials__glow {
+      width: 280px;
+      height: 280px;
+      filter: blur(120px);
+    }
+
+    .slack-testimonials__glow--left {
+      bottom: -100px;
+      left: -100px;
+    }
+
+    .slack-testimonials__glow--right {
+      bottom: -80px;
+      right: -100px;
+    }
+  }
+
+  /* =============================================
+     RESPONSIVE - Small Mobile (below 480px)
+     ============================================= */
+  @media screen and (max-width: 479px) {
+    .slack-testimonials__wrapper {
+      padding: 0 12px;
+    }
+
+    .slack-testimonials__title {
+      font-size: 20px;
+       margin-left: 2px;
+    }
+    .slack-testimonials__header:after {
+     width: 0;
+     height: 0;
+     opacity: 0;
+    }
+
+    .slack-testimonials__grid--mobile {
+      gap: 10px;
+    }
+
+    .slack-testimonials__card {
+      border-radius: 6px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Slack Testimonials",
+  "tag": "section",
+  "class": "section-slack-testimonials",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+     {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class"
+    },
+    {
+      "type": "image_picker",
+      "id": "heading_image",
+      "label": "Heading Image (Slack Logo)"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading Line 1",
+      "default": "Straight From"
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Heading Line 2",
+      "default": "Our Clients Slack"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#080808"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card Background",
+      "default": "#151515"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border",
+      "default": "#252525"
+    },
+    {
+      "type": "color",
+      "id": "glow_color",
+      "label": "Glow Color",
+      "default": "#8B0000"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 20,
+      "max": 150,
+      "step": 5,
+      "default": 70,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 20,
+      "max": 150,
+      "step": 5,
+      "default": 70,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "screenshot",
+      "name": "Screenshot",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "screenshot",
+          "label": "Screenshot Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slack Testimonials",
+      "blocks": [
+        { "type": "screenshot" },
+        { "type": "screenshot" },
+        { "type": "screenshot" },
+        { "type": "screenshot" },
+        { "type": "screenshot" },
+        { "type": "screenshot" },
+        { "type": "screenshot" },
+        { "type": "screenshot" },
+        { "type": "screenshot" },
+        { "type": "screenshot" }
+      ]
+    }
+  ]
+}
+{% endschema %}

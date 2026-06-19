@@ -1,0 +1,157 @@
+<style>
+.faq-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 70px;
+  width: 70%;
+  margin: 0 auto;
+}
+
+.faq-column {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid #ccc;
+  padding: 2rem 0 1rem;
+  cursor: pointer;
+}
+
+.faq-question {
+  font-weight: 600;
+  font-size: 18px;
+  color: #000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-question span {
+  font-weight: 700;
+}
+.faq-question svg {
+  width: 20px;
+  height: 20px;
+  color: #000;
+}
+.faq-answer {
+  display: none;
+  padding-top: 0.5rem;
+  color: #555;
+}
+.faq-item.active .faq-answer {
+  display: block;
+}
+#shopify-section-{{ section.id }} .hdt-container.py-10 {
+  background: #fff;
+  border-radius: 40px;
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+#shopify-section-{{ section.id }} {
+  padding: 80px 0;
+}
+h2.text-center.text-3xl.font-bold.mb-8 {
+  color: #1B3E5A;
+  font-size: 42px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+@media screen and (max-width: 767px) {
+   #shopify-section-{{ section.id }} {
+       padding: 40px 0;
+   }
+   h2.text-center.text-3xl.font-bold.mb-8 {
+    font-size: 28px;
+   }
+  .faq-wrapper {
+    flex-direction: column;
+    gap: 0;
+    width: 95%;
+  }
+  .faq-column {
+    width: 100%;
+  }
+  .faq-question {
+    font-size: 14px;
+  }
+  .faq-answer {
+    font-size: 12px;
+  }
+}
+</style>
+
+<div class="hdt-container py-10">
+  <h2 class="text-center text-3xl font-bold mb-8">Frequently Asked Questions</h2>
+  <div class="faq-wrapper">
+    <!-- Left Column -->
+    <div class="faq-column">
+      {% assign midpoint = section.blocks.size | divided_by: 2 %}
+      {% for block in section.blocks limit: midpoint %}
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+          <div class="faq-question">
+            <span>{{ block.settings.question }}</span>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+          <div class="faq-answer">{{ block.settings.answer }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Right Column -->
+    <div class="faq-column">
+      {% assign midpoint = section.blocks.size | divided_by: 2 %}
+      {% for block in section.blocks offset: midpoint %}
+        <div class="faq-item" onclick="this.classList.toggle('active')">
+          <div class="faq-question">
+            <span>{{ block.settings.question }}</span>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+          <div class="faq-answer">{{ block.settings.answer }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "FAQ Section",
+  "tag": "section",
+  "class": "faq-section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What does the Gold Sea Moss Gel taste like?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Our Sea Moss Gel has a mild, slightly oceanic flavor with a smooth texture."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "FAQ Section",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

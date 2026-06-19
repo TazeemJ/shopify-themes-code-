@@ -1,0 +1,111 @@
+
+<section class="nathans-about" id="nathans-about">
+  <div class="nathans-about__bg-overlay"></div>
+  <div class="nathans-about__content">
+    <h2 class="nathans-about__heading">ABOUT NATHAN'S GIFT SHOP</h2>
+    <p class="nathans-about__text">
+    At Nathan's Gift Shop, We Believe That Every Gift Carries A Feeling. It Is Not Just About Giving Something, It Is About Creating A Meaningful Connection. Our Mission Is To Make Gifting Simple, Thoughtful, And Special For Everyone.
+    </p>
+  </div>
+</section>
+
+<style>
+  .nathans-about {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('{{ section.settings.background_image | img_url: "master" }}');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    padding: 60px 20px;
+    box-sizing: border-box;
+  }
+
+  .nathans-about__bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    z-index: 1;
+  }
+
+  .nathans-about__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .nathans-about__heading {
+    font-size: clamp(48px, 5vw, 46px);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin: 0 0 22px 0;
+    line-height: 1.1;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+
+  .nathans-about__text {
+    font-size: clamp(13px, 1.6vw, 20px);
+    font-weight: 400;
+    color: #f0f0f0;
+    line-height: 150%;
+    letter-spacing: 0%;
+    margin: 0;
+    font-weight: 400 !important;
+    font-size: 20px !important;
+  }
+
+  @media (max-width: 768px) {
+    .nathans-about {
+      min-height: 220px;
+      padding: 50px 24px;
+    }
+    .nathans-about__heading {
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    .nathans-about__text {
+      font-size: 16px !important ;
+      letter-spacing: 0;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "About Nathan's Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image",
+      "info": "Upload a wide background image (recommended: 1920x500px)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "ABOUT NATHAN'S GIFT SHOP"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description Text",
+      "default": "AT NATHAN'S GIFT SHOP, WE BELIEVE THAT EVERY GIFT CARRIES A FEELING. IT IS NOT JUST ABOUT GIVING SOMETHING, IT IS ABOUT CREATING A MEANINGFUL CONNECTION. OUR MISSION IS TO MAKE GIFTING SIMPLE, THOUGHTFUL, AND SPECIAL FOR EVERYONE."
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Nathan's Banner"
+    }
+  ]
+}
+{% endschema %}

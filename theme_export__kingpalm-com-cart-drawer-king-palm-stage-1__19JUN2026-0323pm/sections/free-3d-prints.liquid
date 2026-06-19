@@ -1,0 +1,206 @@
+<div class="container">
+    <div class="row">
+
+
+        <div class="shop-inner">
+            <div class="two columns">
+                <div>
+                    <aside id="secondary" class="widget-area">
+                        <div class="shop-sidebar">
+                            <div id="woocommerce_product_categories-5" class="widget woocommerce widget_product_categories">
+                                <p class="widget-title">Product categories</p>
+                                <ul class="product-categories">
+                                    {% for link in section.settings.menu.links -%}
+                                    <li class="cat-item cat-parent">{{ link.title | link_to: link.url }}</li>   
+                                    {%- endfor %}
+                                </ul>
+                            </div>
+                            <div id="widget_products-2" class="widget widget-products-slide widget widget-products-slide">
+                                <p class="widget-title">Recently Viewed:</p>  
+                                <div class="ovic-products">
+                                    <p><strong>No Product</strong></p>
+                                    <ul id="product-list">
+                                        
+                                    </ul>
+                                </div>
+
+
+                               <script>                               
+                                let lastProduct = JSON.parse(localStorage.getItem('lastProduct1'));
+                                let lastProduct2 = JSON.parse(localStorage.getItem('lastProduct2'));   
+                                if (lastProduct || lastProduct2 ) {
+                                    document.querySelector('.ovic-products > p').style.display = 'none';
+                                }                         
+                                function createProductHTML(product) {
+                                    let li = document.createElement('li');
+                                    let productInner = document.createElement('div');
+                                    productInner.className = 'product-inner';
+
+                                    let productThumb = document.createElement('div');
+                                    productThumb.className = 'product-thumb';
+                                    let img = document.createElement('img');
+                                    img.src = product.img;
+                                    img.alt = product.title;
+                                    productThumb.appendChild(img);
+
+                                    let productInfo = document.createElement('div');
+                                    productInfo.className = 'product-info';
+
+                                    let link = document.createElement('a');
+                                    link.href = product.link;
+                                    let title = document.createElement('h2');
+                                    title.className = 'woocommerce-loop-product__title';
+                                    title.textContent = product.title;
+                                    link.appendChild(title);
+                                    productInfo.appendChild(link);
+
+                                    let wishlistPriceWrapper = document.createElement('div');
+                                    wishlistPriceWrapper.className = 'wishlist-price--wrapper';
+
+                                    let priceDiv = document.createElement('div');
+                                    priceDiv.className = 'price';
+                                    let amountDiv = document.createElement('div');
+                                    amountDiv.className = 'woocommerce-Price-amount amount';
+                                    amountDiv.textContent = product.price;
+                                    priceDiv.appendChild(amountDiv);
+                                    wishlistPriceWrapper.appendChild(priceDiv);
+                                    productInfo.appendChild(wishlistPriceWrapper);
+
+                                    productInner.appendChild(productThumb);
+                                    productInner.appendChild(productInfo);
+                                    li.appendChild(productInner);
+
+                                    return li;
+                                }
+
+                                
+                                let productList = document.getElementById('product-list');
+
+                            
+                                if (lastProduct) {
+                                    let productHTML = createProductHTML(lastProduct);
+                                    productList.appendChild(productHTML);
+                                }
+
+                            
+                                if (lastProduct2) {
+                                    let productHTML = createProductHTML(lastProduct2);
+                                    productList.appendChild(productHTML);
+                                }
+                               </script>
+                                
+                                {% comment %} {% assign products_id = "7553006272623,7552998834287" | split: ',' %}
+
+                                {% paginate collections.all.products by 1000 %}
+                                   
+                                    {% for item in products_id %}                                      
+                                        {% assign product_id = item | plus: 0 %}                                       
+                                        {% assign products_obj = collections.all.products | where: 'id', product_id %}
+                                        {% assign product = products_obj[0] %}                                        
+                                        <img src="{{ product.featured_image | img_url: 'large' }}" alt="{{ product.title }}">                                       
+                                    {% endfor %}
+                                {% endpaginate %} {% endcomment %}
+
+                                
+
+
+
+
+
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+            <div class="ten columns">
+                <div class="main-content">
+                    <div class="woocommerce-products-header">
+                    <img src="{{ section.settings.img | img_url: 'master' }}" alt="{{section.settings.img.alt}}">                                <div class="banner-title">
+                            <h1 class="woocommerce-products-header__title page-title">{{ section.settings.title}}</h1>
+                    </div>
+                </div>
+                <div id="main-archive-products" class="main-archive-products">
+                    <div class="row">
+                        <ul class="products columns-4 product-grid 3d-pic_shorcode-grid">
+                            {% for block in section.blocks %}
+                                {% if block.type == 'free-3d-prints' %}
+                                    <li id="kp_3d_block" class="pic-3d product-card four columns product">
+                                        <div class="3d-slider-thumbs">
+                                            <div class="3d-slider-thumb">
+                                                <img loading="lazy" class="lazyload" src="{{ block.settings.item_img | img_url: 'master' }}" alt="{{ block.settings.item_img.alt}}">
+                                            </div>
+                                        </div>        
+                                        <div class="product-info">
+                                            <h2 class="woocommerce-loop-product__title">{{ block.settings.item_title}}</h2>
+                                                <span>$0.00</span>
+                                                <a class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart" href="{{block.settings.btn_url}}" download="">
+                                                    {{ block.settings.btn}}
+                                                </a>
+                                        </div>
+                                    </li>
+                                {% endif %}      
+                            {% endfor %}                                                                           
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>  
+
+
+
+
+{% schema %}
+    {
+        "name": "Free 3D Prints",
+        
+        "settings": [            
+          {
+            "id": "title",
+            "type": "text",
+            "label": "title"
+          },
+          {
+              "id": "img",
+              "type": "image_picker",
+              "label": "img"
+        },
+        {
+            "id": "menu",
+            "type": "link_list",
+            "label": "Menu"
+          }     
+        ],
+        "blocks": [
+        {
+          "type": "free-3d-prints",
+          "name": "item",
+          "settings": [   
+            {
+              "id": "item_title",
+              "type": "text",
+              "label": "item title"
+            },             
+            {
+              "id": "item_img",
+              "type": "image_picker",
+              "label": "item img"
+            },
+            {
+                "id": "btn",
+                "type": "text",
+                "label": "item btn",
+                "default": "Free Download"
+            },
+            {
+                "id": "btn_url",
+                "type": "url",
+                "label": "item btn url"
+            }
+          ]
+        }
+      ]
+    }
+    
+    {% endschema %}

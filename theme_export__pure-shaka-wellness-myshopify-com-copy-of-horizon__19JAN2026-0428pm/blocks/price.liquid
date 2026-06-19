@@ -1,0 +1,99 @@
+{%- liquid
+  assign block_settings = block.settings
+  assign product_resource = closest.product
+  assign selected_variant = product_resource.selected_or_first_available_variant
+-%}
+
+<product-price
+  class="price-inline-wrapper"
+  data-product-id="{{ product_resource.id }}"
+  {{ block.shopify_attributes }}
+>
+  {%- assign on_sale = false -%}
+  {%- if selected_variant.compare_at_price > selected_variant.price -%}
+    {%- assign on_sale = true -%}
+    {%- assign discount_amount = selected_variant.compare_at_price | minus: selected_variant.price -%}
+    {%- assign discount_percent = discount_amount | times: 100 | divided_by: selected_variant.compare_at_price -%}
+  {%- endif -%}
+
+  <div class="price-inline">
+
+    <!-- CURRENT PRICE -->
+    <span class="price-current">
+      {{ selected_variant.price | money }}
+    </span>
+
+    {% if on_sale %}
+      <!-- COMPARE PRICE -->
+      <span class="price-compare">
+        {{ selected_variant.compare_at_price | money }}
+      </span>
+
+      <!-- DISCOUNT BADGE -->
+      <span class="price-badge">
+        {{ discount_percent }}% OFF
+      </span>
+    {% endif %}
+
+  </div>
+</product-price>
+
+<style>
+.price-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Main price */
+.price-current {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000;
+}
+
+/* Compare at price */
+.price-compare {
+  font-size: 18px;
+  color: #8c8c8c;
+  text-decoration: line-through;
+}
+
+/* Discount badge */
+.price-badge {
+  background: #ff5a1f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 3px;
+  border-radius: 6px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+  .price-current {
+    font-size: 26px;
+  }
+  .price-compare {
+    font-size: 16px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Product Price Inline",
+  "tag": "section",
+  "class": "product-price-inline",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Product Price Inline",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+{
+    "wrapper": "div.page-marketing",
+    "sections": {
+        "page-marketing": {
+            "type": "page-marketing",
+            "custom_css": [],
+            "settings": {}
+        }
+    },
+    "order": [
+        "page-marketing"
+    ]
+}

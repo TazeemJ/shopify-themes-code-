@@ -1,0 +1,100 @@
+{% if section.blocks.size > 0 %}
+  
+<div class="kp-hero">
+	<div class="kp-hero-banner">
+		<div class="kp-hero-slider-wrapper">
+      <div class="kp-hero-slider">
+        <div class="kp-hero-slider__kp-hero-slider__slide" onclick="window.location.href='/products/lovers-box '">  
+          <div class="kp-hero-slider__wrap-video">
+             <video id="videoHeroSlideDesktop" style="width:100%; object-fit: cover;" autoplay muted loop playsinline poster="https://cdn.shopify.com/s/files/1/0883/8414/3656/files/frame-1_29bf9b64-e8ce-437c-9964-a424a2e8f651.png?v=1770232492" >
+                <source src="https://cdn.shopify.com/videos/c/o/v/65d070010b444a1186928384e564b4c8.mp4" type="video/mp4" />
+              </video>
+              <video id="videoHeroSlideMobile" style="width:100%; object-fit: cover;" autoplay muted loop playsinline poster="https://cdn.shopify.com/s/files/1/0883/8414/3656/files/frame-2.png?v=1770232482" >
+                <source src="https://cdn.shopify.com/videos/c/o/v/753941557df845999e67e3f0c2bb9826.mp4" type="video/mp4" />
+              </video>
+              <div class="kp-hero-slider__btn">SHOP NOW</div>
+            </div>
+        </div>
+         
+      {% for block in section.blocks %}
+        {% if block.type == 'slide' %}
+          <a href="{{block.settings.slide_url}}" class="kp-hero-slider__slide" >
+            <div class="kp-hero-images">
+              <figure class="kp-hero-images__desktop">
+
+                <img width="1903" height="833" src="{{ block.settings.slide_img | img_url: '2000x' }}" 
+                srcset="{{ block.settings.slide_img | img_url: '768x' }} 768w, 
+                        {{ block.settings.slide_img | img_url: '990x' }} 990w, 
+                        {{ block.settings.slide_img | img_url: '1920x' }} 1920w"
+                sizes="(min-width: 768px) 100vw, 50vw"
+                alt="{{ block.settings.slide_img.alt }}">
+              </figure>
+              
+              
+              <figure class="kp-hero-images__mobile">
+                <img width="390" height="717" 
+                     src="{{ block.settings.slide_img_mob | img_url: '390x' }}" 
+                     srcset="{{ block.settings.slide_img_mob | img_url: '360x' }} 360w, 
+                             {{ block.settings.slide_img_mob | img_url: '540x' }} 540w, 
+                             {{ block.settings.slide_img_mob | img_url: '720x' }} 720w"
+                     sizes="(max-width: 768px) 100vw, 50vw"
+                     alt="{{ block.settings.slide_img_mob.alt }}">
+              </figure>
+            </div>
+          </a>
+        {% endif %}      
+      {% endfor %} 
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #videoHeroSlideMobile {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+      #videoHeroSlideDesktop { display: block; }
+      #videoHeroSlideMobile { display: none; }
+  }
+
+  @media (max-width: 767px) {
+    #videoHeroSlideMobile { display: block; }
+    #videoHeroSlideDesktop { display: none; }
+  } 
+</style>
+{% endif %}
+{% schema %}
+  {
+    "name": "home slideshow top",
+   
+    "settings": [
+     
+    ],
+    "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "id": "slide_url",
+          "type": "url",
+          "label": "slide url"
+        },
+        {
+          "id": "slide_img",
+          "type": "image_picker",
+          "label": "slide img"
+        },
+        {
+          "id": "slide_img_mob",
+          "type": "image_picker",
+          "label": "slide img mob"
+        }
+      ]
+    }
+  ]
+}
+
+{% endschema %}

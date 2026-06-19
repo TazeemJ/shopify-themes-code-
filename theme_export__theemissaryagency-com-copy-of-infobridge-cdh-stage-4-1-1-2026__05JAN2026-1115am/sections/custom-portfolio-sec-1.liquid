@@ -1,0 +1,611 @@
+<div class="portfolio-list">
+  <div class="container-medium">
+    <div class="padding-section-large">
+      {% if section.settings.title_top != blank %}
+      <h2 class="top-title">{{ section.settings.title_top }}</h2>
+      {% endif %}
+      {% if section.settings.title_top2 != blank %}
+      <h2 class="top-title">{{ section.settings.title_top2 }}</h2>
+      {% endif %}
+      {% if section.settings.sub_heading != blank %}
+      <div class="sub-heading">{{ section.settings.sub_heading }}</div>
+      {% endif %}
+      <div
+        data-current="Tab 1"
+        data-easing="ease"
+        data-duration-in="300"
+        data-duration-out="100"
+        class="portfolio-tabs w-tabs"
+      >
+        <div class="portfolio-tabs-menu w-tab-menu">
+          {% for i in (1..12) %}
+            {% assign tab = 'tab' | append: i %}
+            {% if section.settings[tab] != blank %}
+              <a data-w-tab="Tab {{ i }}" class="portfolio-tab-link w-inline-block w-tab-link w--current">
+                <div>{{ section.settings[tab] }}</div>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="portfolio-tabs-content w-tab-content">
+          {% for i in (1..12) %}
+            {% assign tab = 'tab' | append: i %}
+            <div data-w-tab="Tab {{ i }}" class="w-tab-pane w--tab-active">
+              <div class="portfolio-collection-list-wrap w-dyn-list">
+                
+                <div
+                  fs-cmsload-resetix="true"
+                  fs-cmsload-element="list"
+                  fs-cmsload-mode="load-under"
+                  role="list"
+                  class="portfolio-collection-list w-dyn-items"
+                >
+                  {% assign popup_forloop_index = 0 %}
+                  {% assign image_forloop_index = 0 %}
+                  {% for block in section.blocks %}
+                    {% if block.settings.text == section.settings[tab] %}
+                      {% if block.settings.popup %}
+                        {% assign popup_forloop_index = popup_forloop_index | plus: 1 %}
+                        {% for i in (1..10) %}
+                          {% assign blockvideocount = 'video' | append: i %}
+                          {% assign blockimagecount = 'image' | append: i %}
+                          {% if block.settings[blockvideocount] != blank %}
+                            
+                            <div
+                              role="listitem"
+                              class="portfolio-3d-collection-list-item w-dyn-item"
+                              {% if popup_forloop_index > 6 %}
+                                style="display:none;"
+                              {% endif %}
+                            >
+                              <a href="#" class="portfolio-lightbox-link w-inline-block w-lightbox">
+                                {{
+                                  block.settings[blockvideocount]
+                                  | video_tag:
+                                    image_size: '1100x',
+                                    autoplay: false,
+                                    loop: true,
+                                    playsinline: true,
+                                    controls: true,
+                                    muted: false,
+                                    id: 'item-video',
+                                    class: 'lazy portfolio-item-video',
+                                    style: 'width:100%;'
+                                }}
+                              </a>
+                            </div>
+                          {% elsif block.settings[blockimagecount] != blank %}
+                            
+                            <div
+                              role="listitem"
+                              class="portfolio-3d-collection-list-item w-dyn-item"
+                              {% if popup_forloop_index > 6 %}
+                                style="display:none;"
+                              {% endif %}
+                            >
+                              <a
+                                href="#"
+                                style="background-image:url('{{ block.settings[blockimagecount] | img_url: 'master' }}')"
+                                class="portfolio-lightbox-link w-inline-block w-lightbox"
+                              >
+                                <script type="application/json" class="w-json">
+                                  {
+                                    "items": [
+                                      {
+                                        "url": "{{ block.settings[blockimagecount] | img_url: 'master' }}",
+                                        "type": "image"
+                                      }
+                                    ],
+                                    "group": ""
+                                  }
+                                </script>
+                              </a>
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+
+                      {% else %}
+                        {% for i in (1..10) %}
+                          {% assign image_forloop_index = image_forloop_index | plus: 1 %}
+                          {% assign blockvideocount = 'video' | append: i %}
+                          {% assign blockimagecount = 'image' | append: i %}
+                          {% if block.settings[blockvideocount] != blank %}
+                            <div
+                              data-w-id="740586af-e321-b7a9-4b21-908abf8b69eb"
+                              role="listitem"
+                              class="portfolio-collection-list-item w-dyn-item"
+                              {% if image_forloop_index > 6 %}
+                                style="display:none;"
+                              {% endif %}
+                            >
+                              {{
+                                block.settings[blockvideocount]
+                                | video_tag:
+                                  image_size: '1100x',
+                                  autoplay: false,
+                                  loop: true,
+                                  playsinline: true,
+                                  controls: true,
+                                  muted: false,
+                                  id: 'item-video',
+                                  class: 'lazy portfolio-item-video',
+                                  style: 'width:100%;'
+                              }}
+                            </div>
+                          {% elsif block.settings[blockimagecount] != blank %}
+                            <div class="portfolio-collection-list-wrap2 w-dyn-list2" {% if image_forloop_index > 6 %}
+                                style="display:none;"
+                              {% endif %}>
+                            <div
+                              data-w-id="740586af-e321-b7a9-4b21-908abf8b69eb"
+                              role="listitem"
+                              class="portfolio-collection-list-item item-{{ image_forloop_index }} w-dyn-item"
+                              {% if image_forloop_index > 6 %}
+                                style="display:none;"
+                              {% endif %}
+                            >
+                              <img
+                                src="{{ block.settings[blockimagecount] | img_url: 'master' }}"
+                                loading="eager"
+                                class="portfolio-item-img {{ block.settings[blockimagecount].name | handle }}"
+                                style="transition: transform 16s linear;"
+                              >
+                            </div>
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+                      {% endif %}
+                    {% endif %}
+                  {% endfor %}
+                </div>
+                <div role="navigation" aria-label="List" class="w-pagination-wrapper pagination">
+                  <a
+                    href="?bf8b69e9_page=1"
+                    aria-label="Previous Page"
+                    class="w-pagination-previous"
+                    style="display: none;"
+                  >
+                    <svg
+                      class="w-pagination-previous-icon"
+                      height="12px"
+                      width="12px"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 12 12"
+                      transform="translate(0, 1)"
+                    >
+                      <path fill="none" stroke="currentColor" fill-rule="evenodd" d="M8 10L4 6l4-4"></path>
+                    </svg>
+                    <div class="w-inline-block">Previous</div>
+                  </a>
+                  <a href="#" aria-label="Next Page" class="w-pagination-next btn-load-more">
+                    <div class="w-inline-block">Load More</div></a
+                  ><link rel="prerender" href="#">
+                </div>
+              </div>
+              
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+      {% if section.settings.btn_label != blank %}
+    <a
+      id="w-node-_1f86679e-5359-cdb8-79c6-db388af79ce2-8af79cd2"
+      href="{{ section.settings.btn_link }}"
+      class="portfolio_button portfolio-image-sec"
+    >
+      <div class="cta-inner nav--cta-inner portfolio_btn portfolio-image-sec cta is--nav w-inline-block">
+        <div class="text-size-medium">{{ section.settings.btn_label }}</div>
+        <div class="cta-arrow-box nav-arrow-box">
+          <div class="cta-arrow-of nav--cta-arrow-of">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg"
+              loading="lazy"
+              alt=""
+              class="cta-arrow arr-2"
+            >
+            <img
+              src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg"
+              loading="lazy"
+              alt=""
+              class="cta-arrow arr-1"
+            >
+          </div>
+        </div>
+      </div>
+    </a>
+  {% endif %}
+  </div>
+
+</div>
+<style>
+    #shopify-section-{{ section.id }} .portfolio-list { background: #000; }
+    #shopify-section-{{ section.id }} .padding-section-large { padding-top: 4rem !important; }
+    .portfolio-item-video {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+  }
+    #shopify-section-{{ section.id }} .portfolio_btn.portfolio-image-sec.cta.is--nav.w-inline-block {
+      max-width: 100%;
+      width: 20%;
+      padding: 20px 11px;
+      margin: 33px auto;
+      justify-content: center;
+      align-items: center;
+      animation: pulsee 1.5s infinite;
+  }
+  #shopify-section-{{ section.id }} .portfolio-collection-list-wrap2.w-dyn-list2 {
+    background: #d5caff1f;
+    border-radius: 43.207px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 24%);
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, .4);
+}
+
+    @media screen and (max-width: 991px) {
+     #shopify-section-{{ section.id }} .cta.is--nav {
+          display: flex !important;
+      }
+      #shopify-section-{{ section.id }} .portfolio_btn.portfolio-image-sec.cta.is--nav.w-inline-block {
+      width: 40%;
+      padding: 15px 11px;
+      }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  // Function to load more portfolio items
+  function loadMorePortfolioItems(button) {
+    // Find the closest parent .portfolio-collection-list-wrap
+    const parentWrap = button.closest('.portfolio-collection-list-wrap');
+    
+    // Find hidden items within the current wrap
+    const hiddenItems = parentWrap.querySelectorAll('.portfolio-collection-list-item[style="display:none;"], .portfolio-3d-collection-list-item[style="display:none;"],.portfolio-collection-list-wrap2.w-dyn-list2[style="display:none;"]');
+    
+    let counter = 0; // Counter to track how many items are displayed
+
+    // Show the next 6 hidden items
+    hiddenItems.forEach((item) => {
+      if (counter < 6) {
+        item.style.display = 'block';
+        counter++;
+      }
+    });
+
+    // Hide the "Load More" button if no more hidden items exist
+    if (parentWrap.querySelectorAll('.portfolio-collection-list-item[style="display:none;"], .portfolio-3d-collection-list-item[style="display:none;"],.portfolio-collection-list-wrap2.w-dyn-list2[style="display:none;"]').length === 0) {
+      button.style.display = 'none';
+    }
+  }
+
+  // Attach IntersectionObserver to all "Load More" buttons
+  const loadMoreButtons = document.querySelectorAll('.w-pagination-next.btn-load-more');
+  
+  if (loadMoreButtons.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const loadMoreButton = entry.target;
+          loadMorePortfolioItems(loadMoreButton); // Trigger loading of more items
+        }
+      });
+    }, {
+      root: null, // Use the viewport as the root
+      threshold: 0.5 // Trigger when 50% of the button is visible
+    });
+
+    // Observe each load more button
+    loadMoreButtons.forEach((button) => {
+      observer.observe(button);
+    });
+  }
+});
+document.addEventListener("DOMContentLoaded", function () {
+  const images = document.querySelectorAll(".portfolio-item-img");
+
+  images.forEach((img) => {
+    img.addEventListener("mouseover", () => {
+      const imgHeight = img.scrollHeight;
+      const wrapperHeight = img.parentElement.offsetHeight;
+
+      // Calculate how much to scroll
+      const scrollDistance = imgHeight - wrapperHeight;
+
+      // Animate image to scroll to the bottom
+      img.style.transform = `translateY(-${scrollDistance}px)`;
+    });
+
+    img.addEventListener("mouseout", () => {
+      // Reset position to the top
+      img.style.transform = "translateY(0)";
+    });
+  });
+});
+</script>
+<style>
+  h2.top-title {
+    font-size: 3rem;
+    margin: 20px auto;
+    text-align:center;
+  }
+
+  #shopify-section-{{ section.id }} h2.top-title {
+    color: #FFF;
+    text-align: center;
+    font-family: "Sergio Trendy";
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 59px;
+    max-width: 770px;
+  }
+
+  #shopify-section-{{ section.id }} .sub-heading p {
+    color: #FFF;
+    text-align: center;
+    {% comment %} font-family: Inter; {% endcomment %}
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 30px;
+    margin: 0 auto 40px;
+    max-width: 670px;
+  }
+#shopify-section-{{ section.id }} .portfolio-collection-list-wrap2.w-dyn-list2 .portfolio-collection-list-item {
+    border-radius: 30.207px;
+}
+
+
+  @media (max-width:767px) {
+    h2.top-title {
+      text-align: center;
+      font-size: 26px !important;
+      margin: 10px 0;
+     line-height: normal !important;
+    }
+    #shopify-section-{{ section.id }} .portfolio-collection-list-wrap2.w-dyn-list2 .portfolio-collection-list-item {
+       border-radius: 15.207px;
+    }
+    #shopify-section-{{ section.id }} .portfolio-collection-list-wrap2.w-dyn-list2 {
+        border-radius: 26.207px;
+    }
+  }  
+</style>
+{% schema %}
+{
+  "name": "custom portfolio sec 1",
+  "settings": [
+     {
+      "id": "title_top",
+      "type": "textarea",
+      "label": "Top Title (textarea)"
+    },
+    {
+      "id": "title_top2",
+      "type": "text",
+      "label": "Top Title"
+    },
+     {
+      "id": "sub_heading",
+      "type": "richtext",
+      "label": "Sub Heading"
+    },
+    {
+      "id": "tab1",
+      "type": "text",
+      "label": "Tab 1"
+    },
+    {
+      "id": "tab2",
+      "type": "text",
+      "label": "Tab 2"
+    },
+    {
+      "id": "tab3",
+      "type": "text",
+      "label": "Tab 3"
+    },
+    {
+      "id": "tab4",
+      "type": "text",
+      "label": "Tab 4"
+    },
+    {
+      "id": "tab5",
+      "type": "text",
+      "label": "Tab 5"
+    },
+    {
+      "id": "tab6",
+      "type": "text",
+      "label": "Tab 6"
+    },
+    {
+      "id": "tab7",
+      "type": "text",
+      "label": "Tab 7"
+    },
+    {
+      "id": "tab8",
+      "type": "text",
+      "label": "Tab 8"
+    },
+    {
+      "id": "tab9",
+      "type": "text",
+      "label": "Tab 9"
+    },
+    {
+      "id": "tab10",
+      "type": "text",
+      "label": "Tab 10"
+    },
+    {
+      "id": "tab11",
+      "type": "text",
+      "label": "Tab 11"
+    },
+    {
+      "id": "tab12",
+      "type": "text",
+      "label": "Tab 12"
+    },
+         {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+      "id": "text",
+      "type": "text",
+      "label": "Tab Text"
+    },
+        {
+      "id": "popup",
+      "type": "checkbox",
+      "label": "Tab Text",
+          "default": false
+    },
+    {
+          "type": "video",
+          "id": "video1",
+          "label": "Video1"
+     },
+    {
+          "type": "image_picker",
+          "id": "image1",
+          "label": "Image1"
+     },
+    {
+          "type": "video",
+          "id": "video2",
+          "label": "Video2"
+     },
+    {
+          "type": "image_picker",
+          "id": "image2",
+          "label": "Image2"
+     },
+    {
+          "type": "video",
+          "id": "video3",
+          "label": "Video3"
+     },
+    {
+          "type": "image_picker",
+          "id": "image3",
+          "label": "Image3"
+     },
+    {
+          "type": "video",
+          "id": "video4",
+          "label": "Video4"
+     },
+    {
+          "type": "image_picker",
+          "id": "image4",
+          "label": "Image4"
+     },
+    {
+          "type": "video",
+          "id": "video5",
+          "label": "Video5"
+     },
+    {
+          "type": "image_picker",
+          "id": "image5",
+          "label": "Image5"
+     },
+    {
+          "type": "video",
+          "id": "video6",
+          "label": "Video6"
+     },
+    {
+          "type": "image_picker",
+          "id": "image6",
+          "label": "Image6"
+     },
+    {
+          "type": "video",
+          "id": "video7",
+          "label": "Video7"
+     },
+    {
+          "type": "image_picker",
+          "id": "image7",
+          "label": "Image7"
+     },
+    {
+          "type": "video",
+          "id": "video8",
+          "label": "Video8"
+     },
+    {
+          "type": "image_picker",
+          "id": "image8",
+          "label": "Image8"
+     },
+    {
+          "type": "video",
+          "id": "video9",
+          "label": "Video9"
+     },
+    {
+          "type": "image_picker",
+          "id": "image9",
+          "label": "Image9"
+     },
+    {
+          "type": "video",
+          "id": "video10",
+          "label": "Video10"
+     },
+    {
+          "type": "image_picker",
+          "id": "image10",
+          "label": "Image10"
+     },
+    {
+          "type": "video",
+          "id": "video11",
+          "label": "Video11"
+     },
+    {
+          "type": "image_picker",
+          "id": "image11",
+          "label": "Image11"
+     },
+    {
+          "type": "video",
+          "id": "video12",
+          "label": "Video12"
+     },
+    {
+          "type": "image_picker",
+          "id": "image12",
+          "label": "Image12"
+     },
+    ]
+   }
+  ],
+  "presets": [
+  {
+    "name": "Custom portfolio sec 1",
+  }
+]
+}
+{% endschema %}

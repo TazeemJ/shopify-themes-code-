@@ -1,0 +1,242 @@
+{%- if section.settings.section_topimg != blank -%}
+  <img class="sec-top-img" src="{{ section.settings.section_topimg | img_url: 'master' }}">
+{%- endif -%}
+<section class="financing-options-section" style=" padding: 80px 20px; text-align: center;">
+  <div class="page-width hdt-container ">
+    <h2 class="fi-heading" style=" font-size: 40px; margin-bottom: 15px; color:{{ section.settings.txtcolor }};">
+      {{ section.settings.heading }}
+    </h2>
+    <p style="color:{{ section.settings.txtcolor }};">{{ section.settings.subheading }}</p>
+
+    <div
+      class="financing-options-grid"
+      style="display: grid; gap: 30px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));"
+    >
+      {% for block in section.blocks %}
+        <div
+          id="{{ block.id }}"
+          class="financing-option"
+          style="background: #ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); text-align: left; "
+        >
+          <div style="margin-bottom: 10px;">
+            <h3 style="margin: 10px 0; font-size: 28px;  margin-bottom: 25px;color:{{ section.settings.content_txtcolor }};">
+              {{ block.settings.title }}
+            </h3>
+            {% if block.settings.logo != blank %}
+              <img
+                src="{{ block.settings.logo | img_url: 'master' }}"
+                class="fine-img"
+                alt="Logo"
+                style="max-height: 50px;"
+              >
+            {% endif %}
+          </div>
+          <div
+            class="option-description"
+            style="font-size: {{ block.settings.content_fontsize }};color:{{ section.settings.content_txtcolor }};font-family: 'Boston';"
+          >
+            {{ block.settings.description }}
+          </div>
+        </div>
+        <style>
+            {% if block.settings.top_borderr != blank %}
+                 #{{ block.id }} .option-description { border-top: 1px solid #999; padding-top: 30px; margin-top: 20px; }
+            {% endif %}
+          {% if block.settings.list_iconn != blank %}
+            #{{ block.id }} .option-description li:before {
+                content: "";
+                background: url({{ block.settings.list_iconn | img_url: 'master' }});
+                background-size: cover;
+                background-repeat: no-repeat;
+                width: 21px;
+                height: 20px;
+            }
+            #{{ block.id }} .option-description li {
+                list-style: none;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                  margin-bottom: 10px;
+            }
+            #{{ block.id }} .option-description ul{margin-left: 0 !important;}
+
+            @media(max-width:768px){
+              #{{ block.id }} .option-description li:before {
+                position: absolute;
+                left: 0;
+              }
+              #{{ block.id }} .option-description li {
+                  position: relative;
+                  padding-left: 30px;
+              }
+            }
+           {% endif %}
+        </style>
+      {% endfor %}
+    </div>
+    {% if section.settings.btm_subheading != blank %}
+      <p class="bbtm-txt" style="color:{{ section.settings.txtcolor }};">{{ section.settings.btm_subheading }}</p>
+    {% endif %}
+  </div>
+</section>
+{%- if section.settings.section_btmimg != blank -%}
+  <img class="sec-btm-img" src="{{ section.settings.section_btmimg | img_url: 'master' }}">
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }} .option-description ul {
+      list-style: disc;
+      margin: 16px 0 16px 15px;
+  }
+    #shopify-section-{{ section.id }} .sec-top-img,
+    #shopify-section-{{ section.id }} .sec-btm-img {
+      width: 100%;
+      margin-bottom: -2px;
+    }
+   #shopify-section-{{ section.id }} p.bbtm-txt {
+      margin-top: 40px;
+      font-size: 20px;
+  }
+    {% if section.settings.sec_bgimg != blank %}
+    #shopify-section-{{ section.id }} .financing-options-section {
+        background-image: url({{ section.settings.sec_bgimg | img_url: 'master' }});
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        background-position: bottom;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+    }
+    @media (max-width:768px){
+    #shopify-section-{{ section.id }} .financing-options-section {
+        background-size:cover;
+        background-position: left;
+    }}
+    {% else %}
+     #shopify-section-{{ section.id }} .financing-options-section {
+        background: {{ section.settings.sec_bgcolor }};
+    }
+   {% endif %}
+
+  @media (max-width:768px){
+   #shopify-section-{{ section.id }} .fi-heading {
+      font-size: 32px !important;
+   }
+    #shopify-section-{{ section.id }} .financing-option h3 {
+      font-size: 24px !important;
+    }
+    #shopify-section-{{ section.id }} .financing-options-section {
+          padding: 60px 20px !important;
+    }
+  }
+</style>
+{% schema %}
+{
+  "name": "Financing Options",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "section_topimg",
+      "label": "Section Background Top-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_btmimg",
+      "label": "Section Background bottom-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "sec_bgimg",
+      "label": "Section Background image"
+    },
+    {
+      "type": "color",
+      "id": "sec_bgcolor",
+      "label": "Section Background Color"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Financing Options Overview"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "All financing is offered through PayPal at checkout."
+    },
+    {
+      "type": "textarea",
+      "id": "btm_subheading",
+      "label": "Bottom Text",
+    },
+
+    {
+      "type": "color",
+      "id": "txtcolor",
+      "label": "Text Color",
+      "default": "#472353"
+    },
+    {
+      "type": "color",
+      "id": "content_txtcolor",
+      "label": "Textblock Content Color",
+      "default": "#472353"
+    }
+
+
+  ],
+  "blocks": [
+    {
+      "type": "option",
+      "name": "Financing Option",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "checkbox",
+          "id": "top_borderr",
+          "label": "Top border",
+          "default": true
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "PayPal in 4 Payments"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Break your total into 4 interest-free payments—split across 6 weeks. No interest, no fees.</p>"
+        },
+        {
+          "type": "text",
+          "id": "content_fontsize",
+          "label": "Description Fontsize",
+          "default": "14px"
+        },
+        {
+          "type": "image_picker",
+          "id": "list_iconn",
+          "label": "list icon"
+        },
+
+
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Financing Options Overview",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

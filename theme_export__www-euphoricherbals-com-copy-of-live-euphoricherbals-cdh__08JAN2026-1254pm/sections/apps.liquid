@@ -1,0 +1,100 @@
+<div class="{% if section.settings.include_margins %}hdt-container{% endif %}"{% if settings.animations_reveal_on_scroll %} hdt-reveal="fade-in"{% endif %}>
+  {%- for block in section.blocks -%}
+    {%- render block -%}
+  {%- endfor -%}
+</div>
+<style>
+  @media (min-width:1400px){
+    {% comment %} #stamped-reviews-widget[data-widget-type=carousel], {% endcomment %}
+    #shopify-section-{{ section.id }} .hdt-container  {
+        max-width: 100%;
+        width: 60%;
+    }
+  }
+
+
+  {% if section.settings.bg_img != blank %}
+#shopify-section-{{ section.id }}.shopify-section {
+  background: url({{ section.settings.bg_img | img_url: 'master' }});
+  background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: cover;
+    padding: 100px 0;
+}
+{% endif %}
+
+#stamped-reviews-widget[data-widget-type=carousel] .stamped-carousel-title {
+    font-size: 36px !important;
+    font-family: "Libre Baskerville", serif !important;
+}
+#stamped-reviews-widget[data-widget-type=carousel] .stamped-carousel-button-left:before,
+#stamped-reviews-widget[data-widget-type=carousel] .stamped-carousel-button-right:before {
+    content: "";
+    background: url(https://cdn.shopify.com/s/files/1/1093/4358/files/slide-nav-ico.svg?v=1754323299);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 7px;
+    height: 16px;
+    display: block;
+    margin: 5px auto;
+}
+#stamped-reviews-widget[data-widget-type=carousel] .stamped-carousel-button-right:before {
+     transform: rotate(180deg);
+}
+#stamped-reviews-widget[data-widget-type=carousel] .stamped-carousel-buttons div {
+    border-radius: 50%;
+    border: 1px solid #000;
+}
+#stamped-reviews-widget[data-widget-type=carousel] span.stamped-carousel-subtitle-count,
+#stamped-reviews-widget[data-widget-type=carousel] .stamped-reviews-date {
+    color: #000;
+}
+#stamped-reviews-widget[data-widget-type=carousel] .stamped-carousel-scroll .stamped-reviews-image {
+    height: 100px;
+    width: 100px;
+}
+#stamped-reviews-widget[data-widget-type=carousel] .stamped-carousel-scroll .stamped-reviews-image a {
+    height: 100px;
+}
+
+@media (max-width:768px){
+ #stamped-reviews-widget[data-widget-type=carousel] .stamped-carousel-title {
+   text-align: center;
+ }
+ #shopify-section-{{ section.id }}.shopify-section {
+    padding: 50px 0;
+ }
+  
+}
+</style>
+
+{% schema %}
+{
+  "name": "t:sections.apps.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_img",
+      "label": "Background Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "include_margins",
+      "default": true,
+      "label": "t:sections.apps.settings.include_margins.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.apps.presets.name"
+    }
+  ]
+}
+{% endschema %}

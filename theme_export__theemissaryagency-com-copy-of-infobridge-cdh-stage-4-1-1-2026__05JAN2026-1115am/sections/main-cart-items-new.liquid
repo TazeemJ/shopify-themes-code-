@@ -1,0 +1,378 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+{{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- unless settings.cart_type == 'drawer' -%}
+  <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+<script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+
+<cart-items class="gradient color-{{ section.settings.color_scheme }} isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}">
+  <div class="page-width">
+    <div class="title-wrapper-with-link">
+      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
+      <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
+        {{- 'general.continue_shopping' | t -}}
+      </a>
+    </div>
+
+    <div class="cart__warnings">
+      <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
+      <a href="{{ routes.all_products_collection_url }}" class="button">
+        {{ 'general.continue_shopping' | t }}
+      </a>
+
+      {%- if shop.customer_accounts_enabled and customer == null -%}
+        <h2 class="cart__login-title">{{ 'sections.cart.login.title' | t }}</h2>
+        <p class="cart__login-paragraph">
+          {{ 'sections.cart.login.paragraph_html' | t: link: routes.account_login_url }}
+        </p>
+      {%- endif -%}
+    </div>
+
+
+
+    <form action="{{ routes.cart_url }}" class="cart__contents critical-hidden" method="post" id="cart">
+      <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
+        <div class="js-contents">
+          {%- if cart != empty -%}
+
+<div class="custom-cart-wrapper" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px">
+  {% if cart != empty %}
+    {% for item in cart.items %}
+      <div class="custom-cart-item">
+        <div class="custom-cart-inner">
+          <div class="custom-cart-left">
+            {% if item.image %}
+              <img
+                src="{{ item.image | image_url: width: 400 }}"
+                alt="{{ item.image.alt | escape }}"
+                class="custom-cart-banner"
+                loading="lazy">
+            {% endif %}
+          </div>
+          <div class="custom-cart-right">
+            <h2 class="custom-cart-title">{{ item.product.title }}</h2>
+            {% unless item.product.has_only_default_variant %}
+              <p class="custom-cart-subtitle"><strong>Variant:</strong> {{ item.variant.title }}</p>
+            {% endunless %}
+            <p class="custom-cart-subtitle">{{ item.product.description | strip_html | truncate: 200 }}</p>
+            <div class="custom-cart-pricing">
+              <span class="price-current">{{ item.final_price | money }}</span>
+              {% if item.original_price > item.final_price %}
+                <span class="price-original">{{ item.original_price | money }}</span>
+              {% endif %}
+            </div>
+            {%- assign has_benefits = false -%}
+            {%- assign max_benefits = 6 -%}
+            
+            {%- comment -%}
+              First, check if any benefit is set, to avoid rendering an empty <ul>
+            {%- endcomment -%}
+            {%- for i in (1..max_benefits) -%}
+              {%- assign key = 'benefits_text' | append: i -%}
+              {%- assign benefit_text = section.settings[key] -%}
+              {%- if benefit_text != blank -%}
+                {%- assign has_benefits = true -%}
+              {%- endif -%}
+            {%- endfor -%}
+            
+            {%- if has_benefits -%}
+            <ul class="custom-cart-benefits">
+              {%- for i in (1..max_benefits) -%}
+                {%- assign text_key = 'benefits_text' | append: i -%}
+                {%- assign img_key = 'benefits_img' | append: i -%}
+                {%- assign benefit_text = section.settings[text_key] -%}
+                {%- assign benefit_img = section.settings[img_key] -%}
+                {%- if benefit_text != blank -%}
+                  <li>
+                    {%- if benefit_img != blank -%}
+                      <img src="{{ benefit_img | img_url: 'master' }}" class="benifits-img">
+                    {%- endif -%}
+                    [{{ benefit_text }}]
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+            {%- endif -%}
+
+            {% if section.settings.badge_img != blank %}
+            <div class="custom-cart-highlight">
+              <img src="{{ section.settings.badge_img | img_url: 'master' }}" class="badge-img">
+            </div>
+            {% endif %}
+            <a href="{{ item.url_to_remove }}" class="cart-remove-btn btn-remove">REMOVE FROM CART</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>Your cart is currently empty.</p>
+  {% endif %}
+</div>
+            
+          {%- endif -%}
+        </div>
+      </div>
+
+      <p class="visually-hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
+      <p
+        class="visually-hidden"
+        id="shopping-cart-line-item-status"
+        aria-live="polite"
+        aria-hidden="true"
+        role="status"
+      >
+        {{ 'accessibility.loading' | t }}
+      </p>
+    </form>
+
+    
+  </div>
+</cart-items>
+
+
+<style>
+.custom-cart-item {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 32px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.06);
+}
+
+.custom-cart-inner {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  /* padding: 24px; */
+  align-items: flex-start;
+  position: relative;
+}
+
+.custom-cart-left {
+  flex: 1;
+  max-width: 50%;
+  /* max-width: 180px; */
+}
+
+.custom-cart-banner {
+  width: 100%;
+  border-radius: 12px 0 0 12px;
+  object-fit: cover;
+}
+.custom-cart-right {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 40px 10px;
+}
+.custom-cart-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+.custom-cart-subtitle {
+  font-size: 14px;
+  color: #666;
+}
+.custom-cart-pricing {
+  font-size: 34px;
+  font-weight: bold;
+  font-family: Me, sans-serif;
+  color: rgb(var(--color-foreground));
+}
+.price-original {
+  text-decoration: line-through;
+  color: red;
+  font-size: 18px;
+  margin-left: 8px;
+}
+.custom-cart-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+.custom-cart-benefits li {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+/* .custom-cart-highlight .badge {
+  background: #fbbc04;
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 10px;
+  line-height: 1.2;
+} */
+
+.btn-remove {
+  background: #000;
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  max-width: 250px;
+  display: inline-block;
+  border-radius: 7px;
+  text-align: center;
+  margin-top: 16px;
+  font-weight: 500;
+  text-decoration: none;
+
+  position: absolute;
+  bottom: 35px;
+  right: 35px;
+}
+
+@media (max-width: 768px) {
+  .custom-cart-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .custom-cart-left {
+    max-width: 100%;
+  }
+
+  .custom-cart-right {
+    align-items: center;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Main Cart Items",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Icon Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "benefits_img1",
+      "label": "Icon 1",
+    },
+    {
+      "type": "text",
+      "id": "benefits_text1",
+      "label": "Text 1",
+    },
+    {
+      "type": "image_picker",
+      "id": "benefits_img2",
+      "label": "Icon 2",
+    },
+    {
+      "type": "text",
+      "id": "benefits_text2",
+      "label": "Text 2",
+    },
+    {
+      "type": "image_picker",
+      "id": "benefits_img3",
+      "label": "Icon 3",
+    },
+    {
+      "type": "text",
+      "id": "benefits_text3",
+      "label": "Text 3",
+    },
+    {
+      "type": "image_picker",
+      "id": "benefits_img4",
+      "label": "Icon 4",
+    },
+    {
+      "type": "text",
+      "id": "benefits_text4",
+      "label": "Text 4",
+    },
+    {
+      "type": "image_picker",
+      "id": "benefits_img5",
+      "label": "Icon 5",
+    },
+    {
+      "type": "text",
+      "id": "benefits_text5",
+      "label": "Text 5",
+    },
+    {
+      "type": "image_picker",
+      "id": "benefits_img6",
+      "label": "Icon 6",
+    },
+    {
+      "type": "text",
+      "id": "benefits_text6",
+      "label": "Text 6",
+    },
+    {
+      "type": "header",
+      "content": "Cart Badge"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_img",
+      "label": "Badge Image",
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main Cart Items",
+    }
+  ]
+}
+{% endschema %}

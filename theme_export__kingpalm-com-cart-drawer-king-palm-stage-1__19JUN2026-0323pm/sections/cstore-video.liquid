@@ -1,0 +1,113 @@
+
+
+<div class="holder-video"> 
+  <iframe src="https://www.youtube.com/embed/1vix-SumUes?enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" data-kmt="1" id="widget2" data-gtm-yt-inspected-9="true" data-gtm-yt-inspected-26="true"></iframe>
+        <a href="#wholesale-form" class="arrow-down custom-arrow" ><span>CONTINUE</span></a>
+</div>
+
+<div class="wholesale-product">
+    <div class="container container-slider">
+        <div class="wholesale-slider">
+
+        {% for block in section.blocks %}
+            {% if block.type == 'states-product' %}
+                <div class="slider-items">
+                    <a href="{{ block.settings.item_url}}" tabindex="0">                        
+                        <figure class="post-thumbnail img">
+                           <img src="{{ block.settings.item_img | img_url: 'master' }}" alt="{{ block.settings.item_img.alt}}">
+                        </figure>    
+                    </a> 
+                    <div class="items-content">
+                        <a href="{{ block.settings.item_url}}" tabindex="0">
+                            <h2>{{ block.settings.item_title }}</h2> 
+                        </a>
+                        <p>{{ block.settings.item_text }} #<br>{{ block.settings.item_number }}</p>
+                        <img src="{{ block.settings.item_barcode | img_url: 'master' }}" alt="{{ block.settings.item_barcode | img_url: 'master' }}">
+                    </div>
+                </div>
+            {% endif %}      
+        {% endfor %}
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+               
+                
+           
+
+
+            <div class="holder-form" id="wholesale-form">
+                <h1><span>Request King Palm Wraps</span></h1>
+                <p><em>Fill out the form to request any of  our products.</em></p>
+                <div class="holder-content">
+                  <div style="margin:0 auto;" class="pxFormGenerator" id="o3S0HIp0kyY2I2yemxG7Bg"></div>
+                </div>
+                <script>
+                    jQuery(function ($) {
+                        window.addEventListener("load", (event) => {
+                            const url = window.location.href;
+                            $('.url_field input').val(url);
+                        });
+                    });
+                </script>
+            </div>
+            
+
+{% schema %}
+{
+  "name": "States available video",
+  "settings": [
+   
+  ],
+  "blocks": [
+        {
+          "type": "states-product",
+          "name": "item",
+          "settings": [   
+            {
+              "id": "item_title",
+              "type": "text",
+              "label": "item title"
+            },   
+            {
+              "id": "item_text",
+              "type": "text",
+              "label": "item text",
+              "default": "Mclane Item"
+            },
+            {
+              "id": "item_number",
+              "type": "text",
+              "label": "item number"
+            },          
+            {
+              "id": "item_img",
+              "type": "image_picker",
+              "label": "item img"
+            },
+            {
+              "id": "item_barcode",
+              "type": "image_picker",
+              "label": "barcode"
+            },           
+            {
+                "id": "item_url",
+                "type": "url",
+                "label": "item url"
+            }
+          ]
+        }
+      ],
+  "presets": [
+    {
+      "name" : "States available video"
+    }
+  ]
+}
+{% endschema %}

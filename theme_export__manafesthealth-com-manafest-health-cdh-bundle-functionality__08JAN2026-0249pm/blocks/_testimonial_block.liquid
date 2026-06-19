@@ -1,0 +1,391 @@
+{% comment %} <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+
+<div class="testimonial-cardss swiper desktoponly main-p-review">
+  <div class="swiper-wrapper">
+        {% content_for "blocks" %}
+    </div>
+    <!-- Optional Pagination or Arrows -->
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+new Swiper('.testimonial-cardss.swiper', {
+  loop: false,
+  spaceBetween: 20,
+  slidesPerView: 1,
+  navigation: {
+    nextEl: '.swiper-button-next',
+    prevEl: '.swiper-button-prev',
+  },
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true,
+  },
+  breakpoints: {
+    0: {
+      slidesPerView: 1,
+    },
+    768: {
+      slidesPerView: 1,
+    },
+    1024: {
+      slidesPerView: 1,
+    }
+  }
+});
+
+</script> {% endcomment %}
+
+<section class="shopify-block section section-testimonials main-p-review">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+
+  <div class="swiper testimonial-swiper">
+    <div class="swiper-wrapper">
+      <!-- SLIDE 1 -->
+      <div class="swiper-slide">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-header-wrapper"> 
+              <img src="{{ block.settings.author_img_1 | img_url: 'master' }}" class="review-avatar">
+              <span class="review-name">
+                {{ block.settings.author_name_1 }}
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <path d="..." fill="#406BDA"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="review-info">
+              <div class="review-title">{{ block.settings.review_title_1 }}</div>     
+              <div class="review-stars">
+                ★★★★★
+              </div>
+            </div>
+          </div>
+          <div class="review-body">
+            <p>{{ block.settings.review_text_1 }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="swiper-slide">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-header-wrapper"> 
+              <img src="{{ block.settings.author_img_2 | img_url: 'master' }}" class="review-avatar">
+              <span class="review-name">
+                {{ block.settings.author_name_2 }}
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                  <path d="..." fill="#406BDA"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="review-info">
+              <div class="review-title">{{ block.settings.review_title_2 }}</div>     
+              <div class="review-stars">
+                ★★★★★
+              </div>
+            </div>
+          </div>
+          <div class="review-body">
+            <p>{{ block.settings.review_text_2 }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+  new Swiper('.testimonial-swiper', {
+    loop: false,
+    spaceBetween: 20,
+    slidesPerView: 1,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    breakpoints: {
+      768: {
+        slidesPerView: 1
+      },
+      1024: {
+        slidesPerView: 1
+      }
+    }
+  });
+</script>
+
+
+<style>
+.main-p-review .review-header {
+    display: flex;
+    align-items: flex-start;
+    padding: 0 10px;
+    width: 40%;
+    gap: 10px;
+    flex-direction: column;
+    border-right: 1px dashed #000;
+    padding-right: 0px;
+
+}
+
+.main-p-review .price.price--large.price--on-sale.price--show-badge {
+  display: flex;
+  align-items: center;
+}
+
+.main-p-review .review-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.main-p-review .review-info {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 12px;
+}
+
+.main-p-review .review-name {
+    margin-right: 5px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: #000;
+    font-family: Inter;
+    font-size: 17.34px;
+    font-weight: 700;
+}
+.main-p-review .verified-icon {
+  color: #1DA1F2; /* Blue check mark color */
+}
+
+.main-p-review .review-stars {
+  margin-top: 5px;
+}
+
+.main-p-review .star {
+  font-size: 18px;
+}
+
+.main-p-review .review-body img {
+  width: 130px !important;
+  height: 110px;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.main-p-review .review-body p {
+  color: #000;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 160%;
+  width: 501.891px;
+}
+
+.main-p-review .review-body {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 0 30px;
+  display: flex;
+  gap: 20px;
+  width: 50%;
+  justify-content: space-between;
+}
+
+.main-p-review .review-card {
+    background: #C7F0EB;
+    border-radius: 10px;
+    display: inline-flex !important;
+    flex-direction: row;
+    padding: 20px 20px;
+    width: 100%;
+    margin: 0 auto;
+    justify-content:center;
+}
+.main-p-review .review-header-wrapper {
+    display: flex;
+    align-items: center;
+}
+.main-p-review .testimonial-cardss {
+  width: 100%;
+  display: inline-block;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.main-p-review .testimonial-cardss .swiper-slide {
+  height: max-content !important;
+  flex-shrink: 1 !important;
+  width: 100% !important;
+  margin-right: 0 !important;
+}
+
+.main-p-review .swiper-wrapper {
+  height: max-content !important;
+}
+
+.main-p-review .testimonial-cardss.swiper {
+  display: inline-block;
+  width: 100%;
+  overflow: hidden !important;
+  margin: 0 auto;
+}
+.main-p-review .swiper-pagination.swiper-pagination-clickable.swiper-pagination-bullets.swiper-pagination-horizontal {
+    display: none;
+}
+.main-p-review .swiper-button-next:after {
+    content: "next";
+    width: 5px;
+    height: 15px;
+    color: #18666E;
+    font-size: 15px;
+    font-weight: 700;
+}
+.main-p-review .swiper-button-next {
+    background: #fff;
+    border-radius: 50%;
+    padding: 10px 10px;
+    right: 0;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    width: 30px;
+    height: 30px;
+    top: 55%;
+}
+.main-p-review .swiper-button-prev:after {
+    content: "prev";
+    width: 10px;
+    height: 15px;
+    color: #18666E;
+    font-size: 15px;
+    font-weight: 700;
+}
+.main-p-review .swiper-button-prev {
+    background: #fff;
+    border-radius: 50%;
+    padding: 10px 10px;
+    left: 0;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    width: 30px;
+    height: 30px;
+    top: 55%;
+}
+@media (max-width: 749px) {
+  /* .main-p-review .review-body {
+    align-items: center;
+    flex-direction: column;
+  } */
+  .main-p-review .review-body p {
+    width: 100%;
+    font-size: 12px;
+  }
+  .main-p-review .review-body img {
+    width: 100px;
+  }
+  .main-p-review .testimonial-cardss {
+    display: none;
+  }
+  .main-p-review .review-card {
+    padding: 20px 10px;
+  }
+  .main-p-review .review-header, 
+  .main-p-review .review-body {
+    width: 50%;
+  }
+  .main-p-review .review-header{
+    gap: 0;
+  }
+  .main-p-review .review-avatar{
+    width: 30px;
+    height: 30px;
+  }
+  .main-p-review .review-name{
+    font-size: 14px;
+  }
+  .review-stars {
+    width: 48%;
+  }
+  .review-title{
+    font-size: 14px !important;
+  }
+
+}
+</style>
+{% schema %}
+{
+  "name": "Testimonials Cards 2",
+  "tag": "section",
+  "class": "section section-testimonials",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Slide 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_img_1",
+      "label": "Author Image 1"
+    },
+    {
+      "type": "text",
+      "id": "author_name_1",
+      "label": "Author Name 1"
+    },
+    {
+      "type": "text",
+      "id": "review_title_1",
+      "label": "Review Title 1"
+    },
+    {
+      "type": "textarea",
+      "id": "review_text_1",
+      "label": "Review Text 1"
+    },
+    {
+      "type": "header",
+      "content": "Slide 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_img_2",
+      "label": "Author Image 2"
+    },
+    {
+      "type": "text",
+      "id": "author_name_2",
+      "label": "Author Name 2"
+    },
+    {
+      "type": "text",
+      "id": "review_title_2",
+      "label": "Review Title 2"
+    },
+    {
+      "type": "textarea",
+      "id": "review_text_2",
+      "label": "Review Text 2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials Cards 2",
+      "category": "Testimonials",
+    }
+  ]
+}
+{% endschema %}

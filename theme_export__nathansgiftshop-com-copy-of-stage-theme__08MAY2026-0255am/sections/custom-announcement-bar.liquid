@@ -1,0 +1,184 @@
+<!-- Slick CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+
+<style>
+.announcement-wrapper-{{ section.id }} {
+  padding: 12px 0;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-family: 'Legacy Sans ITC', sans-serif !important;
+}
+
+.announcement-wrapper-{{ section.id }} .announcement-container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.announcement-wrapper-{{ section.id }} .announcement-item {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.announcement-wrapper-{{ section.id }} .announcement-item > span {
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.announcement-wrapper-{{ section.id }} .stars {
+  margin-right: 10px;
+  font-size: 16px;
+}
+
+.announcement-wrapper-{{ section.id }} .links-group {
+  display: flex;
+  gap: 10px;
+}
+
+.announcement-wrapper-{{ section.id }} a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.announcement-wrapper-{{ section.id }} span a {
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.announcement-wrapper-{{ section.id }} .center-promo a {
+  text-decoration: underline;
+  margin-left: 5px;
+}
+
+/* Slick fixes */
+.announcement-wrapper-{{ section.id }} .slick-track {
+  display: flex;
+  align-items: center;
+}
+
+
+@media (max-width:550px) {
+.announcement-wrapper-{{ section.id }} .announcement-item > span {
+      font-size: 11px;
+    color: #ffffff;
+    font-weight: 400;
+}
+.announcement-wrapper-{{ section.id }} {
+  font-size: 11px;
+}
+
+}
+</style>
+
+<div class="announcement-wrapper-{{ section.id }}" style="background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="announcement-container">
+    {%- for block in section.blocks -%}
+      <div class="announcement-item" {{ block.shopify_attributes }}>
+        {%- if block.type == 'reviews' -%}
+          <div class="stars">{{ block.settings.stars }}</div>
+          <span>{{ block.settings.review_text }}</span>
+
+        {%- elsif block.type == 'promo' -%}
+          <span>
+            {{ block.settings.promo_text }}
+            <a href="{{ block.settings.link_url }}" style="color: {{ section.settings.text_color }};">
+              {{ block.settings.link_text }}
+            </a>
+          </span>
+
+        {%- elsif block.type == 'links' -%}
+          <div class="links-group">
+            <a href="{{ block.settings.link_1_url }}" style="color: {{ section.settings.text_color }};">{{ block.settings.link_1_label }}</a>
+            <a href="{{ block.settings.link_2_url }}" style="color: {{ section.settings.text_color }};">{{ block.settings.link_2_label }}</a>
+            <a href="{{ block.settings.link_3_url }}" style="color: {{ section.settings.text_color }};">{{ block.settings.link_3_label }}</a>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<!-- jQuery & Slick JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  $('.announcement-wrapper-{{ section.id }} .announcement-container').slick({
+    arrows: false,
+    dots: false,
+    infinite: true,
+    autoplay: true,
+    autoplaySpeed: 4000,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    responsive: [
+      {
+        breakpoint: 769,
+        settings: {
+          slidesToShow: 1
+        }
+      }
+    ]
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Dynamic Promo Bar",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#1a0033" },
+    { "type": "color", "id": "text_color", "label": "Text Color", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "reviews",
+      "name": "Reviews (Left)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "stars", "label": "Stars Icon", "default": "★★★★★" },
+        { "type": "text", "id": "review_text", "label": "Text", "default": "Over 15,000 5-Star Reviews" }
+      ]
+    },
+    {
+      "type": "promo",
+      "name": "Promo (Center)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "promo_text", "label": "Promo Text", "default": "NOT SURE WHICH STRAIN TO GET?" },
+        { "type": "text", "id": "link_text", "label": "Link Text", "default": "TRY OUR STRAIN SAMPLER" },
+        { "type": "url", "id": "link_url", "label": "Link URL" }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Links (Right)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "link_1_label", "label": "Link 1", "default": "REVIEWS" },
+        { "type": "url", "id": "link_1_url", "label": "Link 1 URL" },
+        { "type": "text", "id": "link_2_label", "label": "Link 2", "default": "OUR STORY" },
+        { "type": "url", "id": "link_2_url", "label": "Link 2 URL" },
+        { "type": "text", "id": "link_3_label", "label": "Link 3", "default": "CONTACT" },
+        { "type": "url", "id": "link_3_url", "label": "Link 3 URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dynamic Promo Bar",
+      "blocks": [
+        { "type": "reviews" },
+        { "type": "promo" },
+        { "type": "links" }
+      ]
+    }
+  ]
+}
+{% endschema %}

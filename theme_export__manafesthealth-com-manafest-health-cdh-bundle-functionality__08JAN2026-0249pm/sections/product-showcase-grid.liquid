@@ -1,0 +1,190 @@
+<section class="hdt-container product-showcase-section">
+  <div class="hdt-video-max product-showcase-grid">
+    {% for block in section.blocks %}
+      {% if block.type == 'image_block' %}
+        <div class="product-showcase-item">
+          <div class="product-showcase-img-wrapper" style="background-color: {{ block.settings.image_bg_color }}">
+            {% if block.settings.product_image %}
+              <img src="{{ block.settings.product_image | img_url: '400x' }}" alt="">
+            {% endif %}
+          </div>
+          {% if block.settings.label_text %}
+            <span class="label-tag" style="background-color: {{ block.settings.label_bg_color }}">{{ block.settings.label_text }}</span>
+          {% endif %}
+          {% if block.settings.block_title %}
+            <div class="product-block-title">{{ block.settings.block_title }}</div>
+          {% endif %}
+          {% if block.settings.block_content %}
+            <div class="product-block-content">{{ block.settings.block_content }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+<style>
+#shopify-section-{{ section.id }} .product-showcase-section {
+  background-color: {{ section.settings.background_color }};
+  {% if section.settings.background_image %}
+    background-image: url({{ section.settings.background_image | img_url: 'master' }});
+    background-size: cover;
+    background-position: center;
+  {% endif %}
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  margin-top: {{ section.settings.margin_top }}px;
+  margin-bottom: {{ section.settings.margin_bottom }}px;
+  color: white;
+  text-align: center;
+}
+#shopify-section-{{ section.id }} .product-showcase-grid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat({{ section.settings.columns }}, minmax(0, 1fr));
+}
+#shopify-section-{{ section.id }} .product-showcase-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#shopify-section-{{ section.id }} .product-showcase-img-wrapper {
+  border-radius: 50%;
+  padding: 40px;
+  margin-bottom: 16px;
+}
+#shopify-section-{{ section.id }} .product-showcase-img-wrapper img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+}
+#shopify-section-{{ section.id }} .label-tag {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  color: #000;
+  display: inline-block;
+  margin-top: 8px;
+}
+#shopify-section-{{ section.id }} .product-block-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-top: 12px;
+}
+#shopify-section-{{ section.id }} .product-block-content {
+  font-size: 1rem;
+  margin-top: 6px;
+  max-width: 300px;
+}
+</style>
+{% schema %}
+{
+  "name": "Product Showcase Grid",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin Top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns per Row",
+      "default": "3",
+      "options": [
+        { "label": "2", "value": "2" },
+        { "label": "3", "value": "3" },
+        { "label": "4", "value": "4" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Image Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product Image"
+        },
+        {
+          "type": "color",
+          "id": "image_bg_color",
+          "label": "Image Background Color",
+          "default": "#F0F0F0"
+        },
+        {
+          "type": "text",
+          "id": "label_text",
+          "label": "Label Text"
+        },
+        {
+          "type": "color",
+          "id": "label_bg_color",
+          "label": "Label Background Color",
+          "default": "#FFD700"
+        },
+        {
+          "type": "text",
+          "id": "block_title",
+          "label": "Block Title"
+        },
+        {
+          "type": "textarea",
+          "id": "block_content",
+          "label": "Block Content"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Product Showcase Grid",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

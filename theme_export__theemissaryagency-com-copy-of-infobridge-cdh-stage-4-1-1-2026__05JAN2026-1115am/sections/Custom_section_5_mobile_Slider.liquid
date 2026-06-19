@@ -1,0 +1,93 @@
+    <div class="section-mobile">
+        <div class="padding-section-large rel">
+            <div class="container-medium">
+                <div class="margin-bottom margin-large">
+                    <div class="flex-between m-verted">
+                        <h2 words-slide-up="" text-split="" class="heading-style-c3">{{ section.settings.heading_main }}</h2>
+                        <div class="swiper-arrows-wrapper is--bangers">
+                            <div class="swiper-button button-prev">
+                                <div class="swiper-icon"></div>
+                                <div class="text-size-medium">Prev</div>
+                            </div>
+                            <div class="swiper-button button-next">
+                                <div class="text-size-medium">Next</div>
+                                <div class="swiper-icon icon-next"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-large">
+                <div class="hr-dark margin-vertical margin-medium"></div>
+                <div class="swiper mobile-swiper w-dyn-list">
+                    <div role="list" class="swiper-wrapper w-dyn-items">
+                      {% for block in section.blocks %}
+                        <div role="listitem" class="swiper-slide mobile-swipe w-dyn-item">
+                            <div class="swiper-video-holder">
+                                <div class="mobile-vid-embed w-embed">
+                                    <div style="width: 100%; height: 100%;" class="w-background-video w-background-video-atom">
+                                       {{ block.settings.videoblock1 | video_tag: image_size: '1100x', autoplay: true, loop: true, playsinline: true, controls: false,  muted: true, id: 'background-video', class: 'phone-vid'}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<style>
+  @media screen and (max-width: 479px) {
+    #shopify-section-{{ section.id }} .swiper-slide.mobile-swipe {
+        width: 86vw !important;
+        padding-right: 0;
+    }
+    /* #shopify-section-{{ section.id }} .swiper-arrows-wrapper .swiper-icon {
+      display: none;
+    } */
+}
+</style>
+{% schema %}
+  {
+    "name": "Custom Slider Section 5",
+    "settings": [
+       {
+          "type": "text",
+          "id": "heading_main",
+          "label": "Heading"
+       },
+      
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "settings": [
+          {
+            "type": "text",
+            "id": "text",
+            "label": "best value button top"
+          },
+          {
+            "type": "video",
+            "id": "videoblock1",
+            "label": "Video"
+          },
+
+        ]
+      }
+    ],
+     "presets": [
+    {
+      "name": "Custom Slider Section 5",
+      "blocks": [
+       
+      ]
+    }
+  ],
+  }
+
+{% endschema %}

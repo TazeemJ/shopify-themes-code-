@@ -1,0 +1,307 @@
+{% comment %}
+  FAQ Accordion Section – Fully Dynamic
+{% endcomment %}
+
+<div class="faq-section">
+  <div class="page-width">
+    <div class="faq-container">
+
+      <!-- Left Side -->
+      <div class="faq-heading-wrapper">
+        <h2 class="faq-heading">
+          {{ section.settings.faq_heading }}
+        </h2>
+
+        <div id="subtext-wrap">
+          <div class="faq-subtext">
+            {{ section.settings.faq_subtext }}
+          </div>
+
+          {% if section.settings.faq_link_text != blank %}
+            <a href="{{ section.settings.faq_link_url }}" class="faq-link">
+              {{ section.settings.faq_link_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Right Side -->
+      <div class="faq-accordion-wrapper">
+        {% for block in section.blocks %}
+          <div class="faq-item" {{ block.shopify_attributes }}>
+            <button
+              class="faq-question"
+              aria-expanded="false"
+              data-allow-multiple="{{ section.settings.allow_multiple }}"
+            >
+              <span class="faq-question-text">
+                {{ block.settings.question }}
+              </span>
+
+              <span class="faq-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <rect x="5" width="3" height="13" fill="#14ABCB"/>
+            <rect x="0.5" y="5.5" width="12" height="2" stroke="#14ABCB"/>
+            </svg>
+              </span>
+            </button>
+
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+.faq-section {
+  padding: 120px 0;
+  background: #fff;
+}
+
+.page-width {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.faq-container {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.faq-heading {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: #1E1E1E;
+}
+#subtext-wrap {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.faq-subtext {
+  font-size: 18px;
+  color: #333;
+}
+
+.faq-link {
+  font-size: 18px;
+  color: #000;
+  text-decoration: underline;
+}
+
+.faq-accordion-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.faq-item {
+  border: 2px solid #00bcd4;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.faq-item:hover {
+  box-shadow: 0 4px 12px rgba(0,188,212,0.15);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 24px 28px;
+  background: none;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-question-text {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.faq-icon {
+  transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(30deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.faq-answer-content {
+  padding: 0 28px 24px;
+  font-size: 16px;
+  color: #555;
+}
+
+@media (max-width: 1024px) {
+  .faq-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .faq-heading {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  .faq-heading {
+    font-size: 32px;
+  }
+  .faq-question {
+    padding: 20px;
+  }
+  .faq-section {
+      padding: 60px 0;
+  }
+}
+
+@media (max-width: 768px) {
+ .faq-section {
+      padding: 30px 0;
+  }
+  .faq-heading {
+    font-size: 28px;
+}
+.faq-heading{
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+.faq-subtext  > * {
+    font-size: 14px !important;
+}
+.faq-container {
+    gap: 27px;
+}
+.faq-question-text {
+    font-size: 13px;
+}
+    .faq-question {
+        padding: 15px;
+    }
+    .faq-answer-content {
+    padding: 0 15px 15px;
+    font-size: 12px;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const items = document.querySelectorAll('.faq-item');
+
+  items.forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    const allowMultiple = btn.dataset.allowMultiple === "true";
+
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('active');
+
+      if (!allowMultiple) {
+        items.forEach(i => {
+          i.classList.remove('active');
+          i.querySelector('.faq-answer').style.maxHeight = null;
+          i.querySelector('.faq-question').setAttribute('aria-expanded','false');
+        });
+      }
+
+      if (!isOpen) {
+        item.classList.add('active');
+        answer.style.maxHeight = answer.scrollHeight + "px";
+        btn.setAttribute('aria-expanded','true');
+      } else {
+        item.classList.remove('active');
+        answer.style.maxHeight = null;
+        btn.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "Heading",
+      "default": "FREQUENTLY ASKED QUESTIONS"
+    },
+    {
+      "type": "richtext",
+      "id": "faq_subtext",
+      "label": "Subtext",
+      "default": "<p>Still have questions?</p>"
+    },
+    {
+      "type": "text",
+      "id": "faq_link_text",
+      "label": "Link text",
+      "default": "Send us a message"
+    },
+    {
+      "type": "text",
+      "id": "faq_link_url",
+      "label": "Link URL",
+      "default": "/pages/contact"
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_multiple",
+      "label": "Allow multiple FAQs open",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Enter your question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Enter your answer</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion"
+    }
+  ]
+}
+{% endschema %}

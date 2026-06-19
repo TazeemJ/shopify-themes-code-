@@ -1,0 +1,209 @@
+<div class="product-description for-{{ forloop.index }}"> {% assign descriptionparts = product.description | split: '<h5>' %} 
+    <ul class="accordion-cdh"> 
+        {% if block.settings.heading != blank %} 
+            <li class="accordion-item-cdh accordion-item-cdh{{ block.id }}{% if numbers == 1 %} is-activee{% endif %}" style="   border-top:none !important; ">
+                <h3 class="accordion-thumb-cdh">
+                    <span class="heading-clapss">
+                        {%- if block.settings.image != blank -%} 
+                            <img src="{{ block.settings.image | img_url: 'small' }}"> 
+                        {% endif -%} 
+                        {{- block.settings.heading -}}
+                    </span>
+                    <span class="accordion-thumb-icon"></span>
+                </h3>
+                <div class="accordion-panel-cdh">
+                    {% if block.settings.image_content != blank -%} 
+                        <img src="{{ block.settings.image_content | img_url: 'master' }}"> 
+                    {%- endif %} 
+                    {{ block.settings.content }}
+                </div>
+            </li> 
+        {% else %} 
+            {% for description in descriptionparts -%} {%- assign numbers = forloop.index0 -%} {%- if description contains '</h5>' -%}
+                {%- assign partsheading = description | split: '</h5>' -%} 
+                {%- assign partscontent = description | split: '</h5>' -%}
+             {%- else -%}
+                {%- assign partsheading = 'Product Details' -%} 
+                {%- assign partscontent = product.description | split: '<h5>' -%}
+             {%- endif -%} 
+             {%- if numbers > 0 %} 
+                <li class="accordion-item-cdh{{ block.id }}{% if numbers == 1 %} is-activee{% endif %}">
+                    <h3 class="accordion-thumb-cdh">
+                        {% if description contains '</h5>' -%} {{- partsheading[0] | capitalize -}} 
+                     {%- else -%} 
+                        {{- partsheading -}} 
+                     {%- endif %} 
+                     <span class="accordion-thumb-icon"></span>
+                    </h3>
+                    <div class="accordion-panel-cdh"> {% if description contains '</h5>' -%}
+                        {{- partscontent[1] -}} {%- else -%} {{- partscontent[0] -}} {%- endif %} 
+                    </div>
+                </li>
+             {% endif %} 
+            {% endfor %} 
+        {% endif %} 
+    </ul>
+    
+<script>
+    $(document).ready(function() {
+        $(".accordion-cdh > .accordion-item-cdh{{ block.id }}.is-active").children(".accordion-panel-cdh").slideDown();
+        $(document).on("click", ".accordion-cdh > .accordion-item-cdh{{ block.id }}", function() {
+            $(this).siblings(".accordion-item-cdh{{ block.id }}").removeClass("is-active").children(".accordion-panel-cdh").slideUp();
+            // Toggle the item
+            $(this).toggleClass("is-active").children(".accordion-panel-cdh").slideToggle("ease-out");
+        });
+    }); 
+</script>
+<style>
+.product-description {
+	margin: {{block.settings.padding}} !important;
+}
+
+span.heading-clapss {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+ul.accordion-cdh {
+margin-top: 20px;
+margin-bottom: 25px;
+list-style-type: none;
+padding: 0;
+margin: 0;
+}
+
+.accordion-item-cdh {
+border-bottom: 1px dashed #d9d9d9;
+position: relative;
+border-top: 1px dashed #d9d9d9;
+margin-bottom: -1px;
+}
+
+.accordion-thumb-cdh {
+    color: #000;
+    text-transform: capitalize;
+    margin: 0;
+    {% comment %} padding: 2.5rem 0; {% endcomment %}
+    font-style: normal;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    text-align: left;
+    padding-bottom: 30px !important;
+    padding-top: 0 !important;
+}
+
+.accordion-panel-cdh {
+font-size: 14px;
+margin: 0;
+padding-bottom: 1.8rem;
+display: none;
+color:#000;
+}
+
+.accordion-thumb-cdh:before {
+content: "";
+display: inline-block;
+height: 7px;
+width: 7px;
+margin-right: 1rem;
+margin-left: .5rem;
+vertical-align: middle;
+border-right: 1px solid;
+border-bottom: 1px solid;
+transform: rotate(45deg);
+transition: transform .2s ease-out;
+position: absolute;
+right: 0;
+top: 10px;
+}
+
+.accordion-panel-cdh ul {
+list-style: none;
+}
+
+.accordion-cdh {
+list-style-type: none;
+padding: 0;
+margin: 0;
+}
+
+.accordion-panel-cdh ul li {
+margin-bottom: 10px;
+}
+
+.product-description.for-10 {
+border-top: 1px dashed #d9d9d9;
+}
+
+.product-description {
+margin-bottom: 0px !important;
+}
+
+.accordion-cdh .heading-clapss img {
+width: 20px;
+height: auto;
+}
+
+@media (max-width:749px) {
+    span.heading-clapss {
+	 font-size: 16px;
+    }
+}
+</style>
+</div>
+            
+
+{% schema %}
+  {
+    "name": "Collapsible row",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "icon image"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "info": "Include a heading that explains the content.",
+            "label": "Heading"
+        },
+        {
+            "type": "checkbox",
+            "id": "open",
+            "default": false,
+            "label": "Open by default"
+        },
+        {
+           "type": "image_picker",
+    		"id": "image_content",
+			"label": "image"
+		},
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Row content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Row content from page"
+        },
+        {
+          "type": "text",
+          "id": "padding",
+          "label": "padding"
+        },
+    ],
+    "presets": [
+      {
+        "name": "Collapsible row"
+      }
+    ]
+  }
+{% endschema %}

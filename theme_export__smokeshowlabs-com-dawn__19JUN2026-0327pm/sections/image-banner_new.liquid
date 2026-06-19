@@ -1,0 +1,460 @@
+<style>
+  .hero-main {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    position: relative;
+  }
+
+  .main_image_mobile {
+    display: none;
+  }
+
+  .hero-section {
+    background: #F6EBF4;
+  }
+
+  .hero-box {
+    display: grid;
+    gap: 20px;
+    margin: auto;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+.hero-left h1 {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 50px;
+    text-transform: uppercase;
+    color: #000000;
+    max-width: 478px;
+    margin: 20px 0px;
+    max-width: 86%;
+}
+  .hero-left p {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #000000;
+    padding: 15px 0;
+    margin: 0;
+    max-width: 495px;
+    margin-bottom:15px;
+  }
+
+  .hero-list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 30px;
+    row-gap: 16px;
+    margin: 0px;
+  }
+
+  .hero-list li {
+    position: relative;
+    padding-left: 30px;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 150%;
+    color: #000000;
+  }
+
+  .hero-list li::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    background-image: url('{{ section.settings.check_icon | image_url }}');
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .hero-btn a {
+    background: #E95197;
+    color: #EBEDE0;
+    font-weight: 600;
+    padding: 16px 24px;
+    text-transform: uppercase;
+    text-decoration: none;
+    line-height: 24px;
+    font-size: 16px;
+    border-radius: 12px;
+    max-width: 320px;
+    width: 100%;
+    display: block;
+    text-align: center;
+
+  box-shadow:
+    -0.8px -0.8px 1.6px 1px #1B3926 inset,
+    5.6px 5.6px 11.2px 0px #CDD3CA,
+    0px 0px 1.6px 1px #EBEDE0 inset,
+    -3.2px -3.2px 11.2px 0px #FFFEFD99;
+
+    border: 1px solid #EBEDE0;
+  }
+
+  .hero-right img {
+    max-width: 100%;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    display: block;
+    {% comment %} bottom: -{{ section.settings.padding_bottom }}px; {% endcomment %}
+    object-fit: contain;
+  }
+
+  .bottom_para_text {
+    color: #000000;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    margin: 20px 0px;
+    text-align: start;
+    text-transform: uppercase;
+  }
+
+  .top_review {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+    font-size: 15px;
+    color: #000000;
+  }
+
+  .top_review .stars {
+    margin: 0px;
+    display: flex;
+    gap: 2px;
+  }
+  .top_review .page_new {
+         color: #000000;
+    letter-spacing: 0px;
+    font-weight:500;
+    text-transform: uppercase;
+    }
+
+  /* ===========================
+     TABLET (max 1050px)
+  =========================== */
+  @media (max-width: 1025px) {
+    .hero-main {
+      padding-top: {{ section.settings.padding_top | times: 0.85 | round }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.85 | round }}px;
+      {% comment %} padding-left: 38px;
+      padding-right: 38px; {% endcomment %}
+    }
+
+    .hero-right img {
+      scale: 1;
+      object-fit: contain;
+      position: static;
+      display: block;
+    }
+
+    .hero-box {
+      padding-bottom: 0;
+    }
+
+    .hero-left h1 {
+      font-size: 30px;
+    }
+
+    .hero-left p {
+      font-size: 17px;
+    }
+
+    .hero-btn a {
+      font-size: 16px;
+    }
+  }
+
+  /* ===========================
+     MOBILE (max 750px) — 70% padding
+  =========================== */
+  @media (max-width: 768px) {
+    .hero-main {
+      padding-top: {{ section.settings.padding_top | times: 0.7 | round }}px !important;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round }}px !important;
+      {% comment %} padding-left: 20px;
+      padding-right: 20px; {% endcomment %}
+    }
+
+    .hero-box {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .main_image_mobile {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      left: 0;
+      top: 0px;
+      display: block;
+    }
+
+    .top_review {
+      font-size: 12px;
+    }
+
+    .top_review {
+      justify-content: center;
+    }
+
+    .hero-left {
+      padding: 0 7px;
+      text-align: left;
+    }
+
+    .hero-left h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      text-align: center;
+      max-width: 100%;
+    }
+    .top_review .page_new {
+     margin-top:4px;
+         color: #000000;
+    letter-spacing: 0px;
+    text-transform: uppercase;
+    }
+
+    .hero-left p {
+      font-size: 16px;
+      text-align: center;
+      padding: 10px 0;
+      max-width: 100%;
+    }
+
+    .hero-list {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-list li {
+      font-size: 16px;
+    }
+
+    .hero-btn {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-right {
+      {% comment %} margin-top: 20px; {% endcomment %}
+      text-align: center;
+    }
+
+    .bottom_para_text {
+      text-align: center;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      position: relative;
+      {% comment %} bottom: 0; {% endcomment %}
+    }
+  }
+
+  {% comment %} /* ===========================
+     SMALL MOBILE (max 580px)
+  =========================== */
+  @media (max-width: 580px) {
+    .hero-main {
+      padding-top: {{ section.settings.padding_top | times: 0.7 | round }}px !important;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round }}px !important;
+      {% comment %} padding-left: 15px;
+      padding-right: 15px; {% endcomment %}
+    }
+
+    .hero-left h1 {
+      font-size: 24px;
+    }
+
+    .hero-left p {
+      font-size: 15px;
+    }
+
+    .hero-list li {
+      font-size: 15px;
+    }
+  } {% endcomment %}
+</style>
+
+<div class="hero-main">
+  {% if section.settings.bg_image_mobile != blank %}
+    <img
+      src="{{ section.settings.bg_image_mobile | image_url: width: 800 }}"
+      alt="{{ section.settings.heading }}"
+      class="hero-product-img"
+    >
+  {% endif %}
+
+  <div class="page-width">
+    <div class="hero-box">
+      <div class="hero-left">
+
+        <!-- Star Reviews -->
+        <div class="top_review">
+          <div class="stars">
+            {% for star in (1..5) %}
+              <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+                <g clip-path="url(#clip0_18981_242)">
+                  <path fill="#FEC214" d="M8.54991 0.927312C8.84927 0.006001 10.1527 0.0059998 10.4521 0.927311L11.9707 5.60107C12.1045 6.0131 12.4885 6.29206 12.9217 6.29206H17.836C18.8047 6.29206 19.2075 7.53167 18.4238 8.10107L14.448 10.9897C14.0976 11.2443 13.9509 11.6957 14.0848 12.1077L15.6034 16.7815C15.9027 17.7028 14.8482 18.4689 14.0645 17.8995L10.0888 15.0109C9.73827 14.7563 9.26367 14.7563 8.91318 15.0109L4.93745 17.8995C4.15373 18.4689 3.09925 17.7028 3.3986 16.7815L4.9172 12.1077C5.05108 11.6957 4.90442 11.2443 4.55393 10.9897L0.578194 8.10107C-0.20552 7.53167 0.197256 6.29206 1.16598 6.29206H6.08026C6.51349 6.29206 6.89744 6.0131 7.03132 5.60107L8.54991 0.927312Z" />
+                </g>
+                <defs>
+                  <clipPath id="clip0_18981_242">
+                    <rect width="19" height="19" fill="#FEC214"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            {% endfor %}
+          </div>
+          <div class="page_new main_para">{{ section.settings.start_text }}</div>
+        </div>
+
+        <h1>{{ section.settings.heading }}</h1>
+        <p>{{ section.settings.description }}</p>
+
+        <ul class="hero-list">
+          {% for block in section.blocks %}
+            <li>{{ block.settings.list_text }}</li>
+          {% endfor %}
+        </ul>
+
+        <div class="hero-btn">
+          <a href="{{ section.settings.button_link }}" class="primary-btn">
+            {{ section.settings.button_text }}
+          </a>
+        </div>
+
+        <div class="bottom_para_text">{{ section.settings.bottom_text_small }}</div>
+      </div>
+
+      <div class="hero-right">
+        {% if section.settings.product_image != blank %}
+          <img
+            src="{{ section.settings.product_image | image_url }}"
+            alt="{{ section.settings.heading }}"
+            class="hero-product-img"
+          >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "hero-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Section Padding Top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Section Padding Bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "start_text",
+      "label": "Product Review Text",
+      "default": "Over 15,000 5-Star Reviews"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text_small",
+      "label": "Bottom Paragraph",
+      "default": "FAST SHIPPING & PREMIUM HEMP PRODUCTS"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Right Product Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "check_icon",
+      "label": "List Icon (Check)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Premium Hemp Marketplace"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description Text",
+      "default": "Discover clean, carefully sourced hemp products at US Hemp Farm. From top-shelf THCA flower and smooth pre-rolls to flavorful edibles, every product is selected for purity, potency, and a natural experience."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "list_item",
+      "name": "List Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "list_text",
+          "label": "List Text",
+          "default": "No Medical Card Needed"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        { "type": "list_item" },
+        { "type": "list_item" },
+        { "type": "list_item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

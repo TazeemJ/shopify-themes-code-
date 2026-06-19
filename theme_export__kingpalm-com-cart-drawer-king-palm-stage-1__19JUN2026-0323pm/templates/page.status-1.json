@@ -1,0 +1,12 @@
+{
+  "wrapper": "div.legals-template",
+  "sections": {
+    "page-status-1": {
+      "type": "page-status-1",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page-status-1"
+  ]
+}

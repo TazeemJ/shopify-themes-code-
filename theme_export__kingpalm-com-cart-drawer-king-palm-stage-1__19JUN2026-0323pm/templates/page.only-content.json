@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "page-only-content": {
+      "type": "page-only-content",
+      "settings": {}
+    }
+  },
+  "order": [
+    "page-only-content"
+  ]
+}

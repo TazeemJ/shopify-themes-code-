@@ -1,0 +1,227 @@
+<div class="radius-section z-index-2">
+  <div class="section-task-faq z-index-2">
+    <div class="container-medium">
+      <div class="padding-section-medium">
+        <h2>{{ section.settings.faq_heading }}</h2>
+        <div class="task-faq-wrap">
+          {% for block in section.blocks %}
+            <div class="faq-wrap dark">
+              <div class="faq-question">
+                <div class="faq-q-text dark">{{ block.settings.faq_question }}</div>
+                <div class="faq-plus-wrap">
+                  <div class="faq-plus-l dark"></div>
+                  <div class="faq-plus dark"></div>
+                </div>
+              </div>
+              <div class="faq-answer">
+                <p class="faq-answer-text text-dark">
+                  {{ block.settings.faq_answer }}
+                </p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div is-inview="" init-gsap="" class="section-cta">
+    <div class="container-large">
+      <div class="padding-section-medium">
+        <div class="cta-block">
+          <div class="v-flex-center is--cta">
+            <div class="margin-bottom margin-medium">
+              <div class="text-size-xxhuge text-align-center is--cta">{{ section.settings.banner_subheading }}</div>
+            </div>
+            <div class="stagger-collection w-dyn-list">
+              <div role="list" class="heading-wrap w-dyn-items">
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading1 }}</h3>
+                </div>
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading2 }}</h3>
+                </div>
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading3 }}</h3>
+                </div>
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading4 }}</h3>
+                </div>
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading5 }}</h3>
+                </div>
+              </div>
+            </div>
+            <a href="{{ section.settings.btn_link }}" class="cta w-inline-block">
+              <div class="cta-inner is--between">
+                <div class="text-size-large">{{ section.settings.btn_text }}</div>
+                <div class="cta-arrow-box">
+                  <div class="cta-arrow-of">
+                    <img
+                      src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg"
+                      loading="lazy"
+                      alt="CTA Arrow"
+                      class="cta-arrow arr-2"
+                    >
+                    <img
+                      src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/64dcf2472ced385dfa684099_arr-up_40687cb9-027e-4cfe-9ed9-55baf3036d10.svg"
+                      loading="lazy"
+                      alt="CTA Arrow"
+                      class="cta-arrow arr-1"
+                    >
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="cta-trust-wrap">
+              {% if section.settings.cta_trust != blank %}
+                <img
+                  src="{{ section.settings.cta_trust | img_url: 'master' }}"
+                  loading="lazy"
+                  alt="CTA Trust"
+                  class="cta-trust-stars2"
+                >
+              {% endif %}
+
+              <div class="cta-trust-row">
+                <div class="cta-trust-text">
+                  {{ section.settings.cta_trust_text }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <img
+            src="{{ section.settings.bg_image1 | img_url: 'master' }}"
+            loading="eager"
+            sizes="(max-width: 479px) 100vw, (max-width: 767px) 77vw, (max-width: 991px) 58vw, (max-width: 1919px) 57vw, 921.59375px"
+            alt="Bg Image 1"
+            class="cta-blurry is--left"
+          >
+
+          <img
+            src="{{ section.settings.bg_image2 | img_url: 'master' }}"
+            loading="eager"
+            sizes="(max-width: 479px) 100vw, (max-width: 767px) 77vw, (max-width: 991px) 58vw, (max-width: 1919px) 57vw, 921.59375px"
+            alt="Bg Image 2"
+            class="cta-blurry is--right"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+    #shopify-section-{{ section.id }} .heading-style-c8.is--stagger {
+      color: #000;
+  }
+    #shopify-section-{{ section.id }} {
+      background: #000;
+  }
+</style>
+{% schema %}
+{
+  "name": "custom tasks sec 3",
+  "settings": [
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ Heading",
+      "default": "FREQUENTLY ASKED"
+    },
+    {
+      "type": "text",
+      "id": "banner_subheading",
+      "label": "Banner subheading",
+      "default": "Let’s talk about"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading1",
+      "label": "Banner heading 1",
+      "default": "Big Things"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading2",
+      "label": "Banner heading 2",
+      "default": "Killer Landers"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading3",
+      "label": "Banner heading 3",
+      "default": "Great Conversion"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading4",
+      "label": "Banner heading 4",
+      "default": "Realistic 3D"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading5",
+      "label": "Banner heading 5",
+      "default": "Big Things"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "Get in touch"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_trust",
+      "label": "Rating Image"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_trust_text",
+      "label": "Rating Text",
+      "default": "<strong>Rated 4.9/5</strong> by hundreds of conversion happy customers."
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image1",
+      "label": "Left Blurry Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image2",
+      "label": "Right Blurry Image"
+    }
+  ],
+   "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "faq_question",
+          "label": "Question",
+          "default": "How many projects can you handle? How big is your team?"
+        },
+        {
+          "type": "textarea",
+          "id": "faq_answer",
+          "label": "Answer",
+          "default": "We have a dynamic crew with the power to grow and adapt, ensuring that we can handle a multitude of projects and tasks without compromising on quality or punctuality."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom tasks sec 3",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

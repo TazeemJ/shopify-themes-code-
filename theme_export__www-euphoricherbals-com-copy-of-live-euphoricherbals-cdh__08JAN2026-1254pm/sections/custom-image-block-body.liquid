@@ -1,0 +1,258 @@
+{% style %}
+  #infrared-therapy-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+    color: {{ section.settings.font_color }};
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .therapy-image-wrapper_both {
+      display: flex;
+      justify-content: center;
+  }
+  .therapy-heading {
+    color: {{ section.settings.font_color }};
+    margin-bottom:50px;
+  }
+
+  .therapy-heading h2 {
+      margin: 0;
+      color: #472353;
+      font-size: 52px;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 120%;
+      letter-spacing: -4.16px;
+          margin-bottom: 20px;
+  }
+
+  .therapy-heading p {
+   color: #472353;
+  text-align: center;
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%; /* 43.2px */
+  }
+
+  .benefit-marker {
+    border-radius: 250px 0px 0px 250px;
+    background: linear-gradient(90deg, rgba(102, 68, 98, 0.10) 0%, rgba(102, 68, 98, 0.00) 100%);
+    width: 468px;
+    height: 170px;
+        padding: 50px 0 50px 50px;
+        display: flex;
+      align-items: center;
+        gap: 20px;
+  }
+
+  .benefit-marker img {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  }
+    .therapy-image-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+          justify-content: space-between;
+  }
+  .benefit-marker_text {
+      width: 279px;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 140%;
+      text-align: left;
+      display: flex
+  ;
+      flex-direction: column;
+      gap: 10px;
+  }
+  .therapy-button {
+    background: #3f2751;
+      color: #fff;
+      font-size: 18px;
+      text-transform: uppercase;
+      padding: 12px 110px;
+      border-radius: 30px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 60px;
+  }
+    .marker-dot {
+    display: inline-block;
+    /* width: 14px;
+    height: 14px; */
+    border-radius: 50%;
+    margin-right: -30px;
+      position: relative;
+      z-index: 2;
+  }
+  .therapy-image-wrapper_image img.image_human {
+      width: 100%;
+      height: 1100px;
+  }
+
+  @media (max-width:768px){
+   .therapy-image-wrapper {
+      width: 60%;
+   }
+    .benefit-marker {
+      width: 100%;
+          padding: 20px 0 20px 30px;
+    }
+    .therapy-heading h2 {
+      font-size: 42px;
+     }
+    .therapy-heading p {
+       font-size: 22px;
+    }
+    .marker-dot {
+      margin-right: -10px;
+    }
+    .benefit-marker img {
+      width: 35px;
+      height: 35px;
+    }
+    .benefit-marker_text p{
+      font-size:12px !important;
+      line-height:14px;
+    }
+  }
+{% endstyle %}
+
+<section id="infrared-therapy-{{ section.id }}" class="container">
+  <div class="therapy-heading">
+    <h2>{{ section.settings.title }}</h2>
+    <p>{{ section.settings.subheading }}</p>
+  </div>
+  <div class="therapy-image-wrapper_both">
+    <div class="therapy-image-wrapper">
+      {% for block in section.blocks %}
+        <div
+          class="benefit-marker"
+          style="color: {{ block.settings.text_color }}; background:{{ block.settings.bgcolor }};"
+          {{ block.shopify_attributes }}
+        >
+          {% if block.settings.icon %}
+            <img src="{{ block.settings.icon | image_url: width: 30 }}" alt="{{ block.settings.title }}">
+          {% endif %}
+          <div class="benefit-marker_text">
+            <strong>{{ block.settings.title }}</strong>
+            <p style="margin: 0; font-size: 14px;">{{ block.settings.description }}</p>
+          </div>
+          <span class="marker-dot">
+            <img src="{{ block.settings.dot_color | image_url: width: 30 }}" alt="{{ block.settings.title }}">
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="therapy-image-wrapper_image">
+      <img src="{{ section.settings.background_svg | img_url: 'master' }}" class="image_human">
+    </div>
+  </div>
+
+  {% if section.settings.button_text and section.settings.button_link %}
+    <a href="{{ section.settings.button_link }}" class="therapy-button">
+      {{ section.settings.button_text }}
+    </a>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "custom image block",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Infrared Therapy"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Full-Body Healing at Every Level"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#fffaf0"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "Font Color",
+      "default": "#222222"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_svg",
+      "label": "Background SVG Image"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Therapy Benefit",
+      "settings": [
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#231929"
+          },
+        {
+            "type": "color_background",
+            "id": "bgcolor",
+            "label": "background color",
+            "default": "#231929"
+          },
+          {
+            "type": "image_picker",
+            "id": "dot_color",
+            "label": "Dot image"
+          },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Benefit Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "custom image block",
+      "category": "Health",
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,637 @@
+<style>
+  .nav-parent custom-header .nav-dropdown-list .nav-dropdown-list-item .nav-dd-item-title {
+    font-family: var(--font-body-family) !important;
+  }
+</style>
+<nav class="nav-parent custom-header">
+  <div class="nav nav-1">
+    <div class="">
+      <div class="container-large nav-grid">
+        <div class="nav__trigger nav__closed">
+          <div class="nav__line"></div>
+          <div class="nav__line second__line"></div>
+        </div>
+        <div id="w-node-_1f86679e-5359-cdb8-79c6-db388af79cd9-8af79cd2" class="nav-inner">
+          {%- for link in section.settings.menu.links -%}
+            {% assign has_dropdown = false %}
+
+            {%- for block in section.blocks -%}
+              {% if block.settings.text == link.title %}
+                {% assign has_dropdown = true %}
+                {% break %}
+              {% endif %}
+            {%- endfor -%}
+
+            {%- if has_dropdown -%}
+              <div class="nav-dropdown w-dropdown" data-delay="0">
+                <div class="nav-link nav-link-row w-dropdown-toggle" click_able_link="{{link.url }}" style="font-weight: 700;">
+                  {% if link.url != blank %}
+                    <a href="{{link.url }}" class="click_click_able_link" style="display:none;"> </a>
+                  {% endif %}
+                  <div>{{ link.title }}</div>
+                  <div class="nav-link-arrow w-embed">
+                    <svg width="14" height="9" viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M13 1L7 7L1 1" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                  </div>
+                </div>
+                {%- capture combined_text -%}
+                  {%- for block in section.blocks -%}
+                    {%- if block.settings.text -%}
+                      {{- block.settings.text | strip -}}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endcapture -%}
+
+                {%- assign combined_text = combined_text | strip -%}
+
+                <nav class="nav-dropdown-list w-dropdown-list  {{ combined_text }}  ">
+                  {%- for block in section.blocks -%}
+                    {% if block.settings.text == link.title %}
+                      <a
+                        href="{{ block.settings.link1 }}"
+                        target="_blank"
+                        class="nav-dropdown-list-item w-inline-block"
+                      >
+                        <div class="nav-dd-item-title" style="font-size: 16px; font-family: HarmoniaSansW01 !important; font-weight: 700;">{{ block.settings.linktext1 }}</div>
+                        {% if block.settings.image1 != blank %}
+                          <img
+                            src="{{ block.settings.image1 | img_url: "master" }}"
+                            loading="lazy"
+                            alt=""
+                            class="nav-dropdown-img"
+                          >
+                        {% endif %}
+                      </a>
+                      <a
+                        href="{{ block.settings.link2 }}"
+                        target="_blank"
+                        class="nav-dropdown-list-item w-inline-block"
+                      >
+                        <div class="nav-dd-item-title" style="font-size: 16px; font-family: HarmoniaSansW01 !important;">{{ block.settings.linktext2 }}</div>
+                        {% if block.settings.image2 != blank %}
+                          <img
+                            src="{{ block.settings.image2 | img_url: "master" }}"
+                            loading="lazy"
+                            alt=""
+                            class="nav-dropdown-img"
+                          >
+                        {% endif %}
+                      </a>
+                      {% if block.settings.link3 != blank %}
+                        <a
+                          href="{{ block.settings.link3 }}"
+                          target="_blank"
+                          class="nav-dropdown-list-item w-inline-block"
+                        >
+                          <div class="nav-dd-item-title" style="font-size: 16px; font-family: HarmoniaSansW01 !important;">{{ block.settings.linktext3 }}</div>
+                          {% if block.settings.image3s != blank %}
+                            <img
+                              src="{{ block.settings.image3 | img_url: "master" }}"
+                              loading="lazy"
+                              alt=""
+                              class="nav-dropdown-img"
+                            >
+                          {% endif %}
+                        </a>
+                      {% endif %}
+                    {% endif %}
+                  {%- endfor -%}
+                  <div class="nav-dropdown-list-css w-embed" style="display:none;">
+                    <style>
+                      .w-dropdown-list.w--open {
+                        display: flex;
+                        column-gap: 20px;
+                      }
+
+                      @media (max-width: 991px) {
+                        .w-dropdown-list.w--open {
+                          max-width: 210px;
+                          column-gap: 10px;
+                        }
+                      }
+                    </style>
+                  </div>
+                </nav>
+              </div>
+
+            {%- else -%}
+              <!-- Standard Link -->
+              <a href="{{ link.url }}" class="nav-link" style="font-weight: 700;">{{ link.title | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+
+          <style>
+                        .w-dropdown-list.w--open {
+                          display: flex;
+                          column-gap: 20px;
+                        }
+                    .Before {
+                    padding-top: 10px;
+                    flex-direction: column;
+                    gap: 0px;
+                    max-width: 121%;
+                    width: 121%;
+                    position: absolute;
+                    left: 49px;
+                    top: 37px;
+                    z-index: 3;
+                    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+                    border-radius: 20px;
+                    padding: 14px 0px;
+
+                }
+
+                    .Before  .nav-dropdown-list-item {
+                    grid-row-gap: 15px;
+                    flex-flow: column;
+                    flex: none;
+                    justify-content: flex-start;
+                    align-items: start;
+                    display: flex;
+                    padding: 14px 20px;
+                    width: 100%;
+                }
+                .Before .nav-dropdown-list-item:hover {
+
+                    background: black;
+                    color: white;
+                    
+                  }
+                  @media (max-width: 767px) {
+                    {% comment %} .nav-inner .nav-link {
+                      font-size: 20px;
+                    } {% endcomment %}
+                    .w-dropdown-list.w--open {
+                      align-items: center;
+                      left: 0;
+                      top: 7px;
+                    }
+                    .Before .nav-dropdown-list-item {
+                      align-items: center;
+                    }
+                  }
+                        @media (max-width: 991px) {
+                          .w-dropdown-list.w--open {
+                            max-width: 210px;
+                            column-gap: 10px;
+                          }
+                                          .nav.nav-1 {
+                                        top: 3rem !important;
+                                      padding: 10px 0px 20px;
+                                            background:#fff;
+                                      }
+                                      .nav.nav-1.remove-top {
+                                          top: 0 !important;
+                                        }
+                                      .nav.nav-2 {
+                                        top: 3rem !important;
+                                     mix-blend-mode: normal !important;
+                                      padding: 10px 0px 20px;
+                                      }
+
+                                      .nav.nav-2.remove-top {
+                                          top: 0 !important;
+                                        }
+
+                                 .nav-logo-link {
+                                  filter: invert(100%);
+                                  margin: 10px !important;
+            }
+                        }
+                         @media (min-width: 991px) and (max-width: 1510px) {
+                        .nav-grid .nav-inner {
+                          grid-column-gap: 0.5rem;
+                        }
+                         }
+                            @media (min-width: 1130px) and (max-width: 1220px) {
+                        .nav-grid .nav-inner {
+                                 font-size: 14px;
+                        }
+                            }
+                        @media (min-width: 991px) and (max-width: 1129px) {
+                        .nav-grid .nav-inner {
+                                font-size: 11px;
+                        }
+                         }
+          </style>
+
+          <a
+            id="w-node-_1f86679e-5359-cdb8-79c6-db388af79ce2-8af79cd2"
+            href="{{ section.settings.buttonurl }}"
+            class="menu_button_link"
+          >
+            <div class="cta-inner nav--cta-inner contact-mbl-btn">
+              <div class="text-size-medium">{{ section.settings.book }}</div>
+              <div class="cta-arrow-box nav-arrow-box">
+                <div class="cta-arrow-of nav--cta-arrow-of">
+                  <img
+                    src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Frame.png?v=1761318217"
+                    loading="lazy"
+                    alt=""
+                    class="cta-arrow arr-2"
+                  >
+                  <img
+                    src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Frame.png?v=1761318217"
+                    loading="lazy"
+                    alt=""
+                    class="cta-arrow arr-1"
+                  >
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="wishlistandcard">
+          <a
+            id="w-node-_1f86679e-5359-cdb8-79c6-db388af79ce2-8af79cd2"
+            href="{{ section.settings.buttonurl }}"
+            class="cta is--nav w-inline-block"
+          >
+            <div class="cta-inner nav--cta-inner">
+              <div class="text-size-medium">{{ section.settings.book }}</div>
+              <div class="cta-arrow-box nav-arrow-box">
+                <div class="cta-arrow-of nav--cta-arrow-of">
+                  <img
+                    src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Frame.png?v=1761318217"
+                    loading="lazy"
+                    alt=""
+                    class="cta-arrow arr-2"
+                  >
+                  <img
+                    src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Frame.png?v=1761318217"
+                    loading="lazy"
+                    alt=""
+                    class="cta-arrow arr-1"
+                  >
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="/pages/wishlist" class="wishlist-header-link">
+            <svg class="icon-heart" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+                       2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81
+                       14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55
+                       11.54L12 21.35z"></path>
+            </svg>
+            <span class="wishlist-count-badge">0</span>
+          </a>
+
+          <a
+            href="{{ routes.cart_url }}"
+            class="header__icon header__icon--cart link focus-inset "
+            id="cart-icon-bubble"
+          >
+            {% if cart == empty %}
+              <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
+            {% else %}
+              <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+            {% endif %}
+            <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+            {%- if cart != empty -%}
+              <div class="cart-count-bubble">
+                {%- if cart.item_count < 100 -%}
+                  <span aria-hidden="true">{{ cart.item_count }}</span>
+                {%- endif -%}
+                <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+              </div>
+            {%- endif -%}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav nav-2 pointer-events-off">
+    <div class="">
+      <div class="container-large nav-grid">
+        <a
+          id="w-node-_1f86679e-5359-cdb8-79c6-db388af79ced-8af79cd2"
+          href="/"
+          aria-current="page"
+          class="nav-logo-link pointer-events-on w-inline-block w--current"
+        >
+          {% if section.settings.logo != blank %}
+            <img src="{{ section.settings.logo | img_url: "master" }}" loading="lazy" alt="" class="nav-logo">
+          {% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+      .wishlistandcard {
+        order: 3;
+        position: relative;
+        grid-area: 2 / 3 / 1 / 3;
+        /* justify-self: center; */
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+    }
+
+      a.wishlist-header-icon svg {
+        width: 32px;
+    }
+      .nav-grid {
+      padding: 0.33rem 2rem !important;
+  }
+    @media (min-width: 991px){
+      .contact-mbl-btn{
+        display:none;
+      }
+        {% comment %} .nav-grid {
+      padding: 2rem 2rem !important;
+  } {% endcomment %}
+    }
+    .cta-inner.nav--cta-inner.contact-mbl-btn {
+      color: #000;
+       background: radial-gradient(110.23% 82.81% at 50% 17.19%, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%), radial-gradient(172.39% 156.26% at 105.11% -15.62%, rgba(19, 229, 213, 0.50) 19.66%, rgba(19, 229, 213, 0.06) 71.06%), radial-gradient(93.05% 104.93% at 20.17% -22.66%, #F3CC3C 0%, rgba(243, 204, 60, 0.18) 100%), radial-gradient(135.71% 87.74% at 33.81% 109.38%, rgba(102, 129, 226, 0.81) 0%, rgba(102, 129, 226, 0.00) 95.37%), #EEF9FF;
+        padding-left: 1.5rem !important;
+        border-radius: 10px;
+          margin-top: 35px;
+          border-radius: 11.017px;
+          padding: 10px;
+  background: radial-gradient(76.16% 76.16% at 31.97% 19.67%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.00) 69.79%, rgba(255, 255, 255, 0.00) 100%), #F8BE3B;
+  box-shadow: 0 -1.318px 3.514px 0 rgba(255, 255, 255, 0.25) inset, 2.635px 3.953px 3.953px 0 rgba(255, 255, 255, 0.10) inset, 0 0.878px 0.878px 0 rgba(255, 255, 255, 0.60) inset, -4.392px -5.271px 7.906px 0 rgba(0, 0, 0, 0.25) inset, 1.318px 1.757px 3.514px 0 rgba(255, 255, 255, 0.70) inset, 0 7.467px 10.103px 0 rgba(10, 10, 10, 0.25);
+    filter: drop-shadow(1.757px 16.691px 27.233px rgba(0, 0, 0, 0.50));
+  }
+    .wishlistandcard .cta-inner.nav--cta-inner {
+      padding: 10px !important;
+    }
+    .custom-header .cta
+   {
+      text-transform: uppercase;
+   }
+    .cta-arrow-box {
+      border-radius: 50%;
+      background: radial-gradient(76.16% 76.16% at 31.97% 19.67%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.00) 69.79%, rgba(255, 255, 255, 0.00) 100%), #E2E2E2;
+      filter: drop-shadow(1.757px 14.691px 8.233px rgba(0, 0, 0, 0.5));
+      border: none;
+    }
+    .cta-arrow-of.nav--cta-arrow-of
+   {
+      width: 1rem;
+      height: 1rem;
+  }
+    .contact-mbl-btn .text-size-medium {
+        font-size: 1.9rem !important;
+      font-family: 'Bebas Neue';
+    }
+    .contact-mbl-btn .cta-arrow-box.nav-arrow-box {
+        width: 3rem;
+        height: 3rem;
+        margin-left: 1.5rem !important;
+    }
+    .contact-mbl-btn.cta-inner {
+      animation: pulsee 1.5s infinite;
+    }
+
+    @keyframes pulsee {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 10px rgb(255, 150, 50); /* warm reddish-yellow */
+    }.nav-grid
+    70% {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 15px rgba(255, 150, 50, 0); /* fade out */
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(255, 150, 50, 0); /* fully transparent */
+    }
+  }
+    .custom-header .cta.is--nav.w-inline-block
+   {
+      color: #000;
+      background: #fff;
+      background: radial-gradient(76.16% 76.16% at 31.97% 19.67%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.00) 69.79%, rgba(255, 255, 255, 0.00) 100%), #F8BE3B;
+      box-shadow: 0 -1.318px 3.514px 0 rgba(255, 255, 255, 0.25) inset, 2.635px 3.953px 3.953px 0 rgba(255, 255, 255, 0.10) inset, 0 0.878px 0.878px 0 rgba(255, 255, 255, 0.60) inset, -4.392px -5.271px 7.906px 0 rgba(0, 0, 0, 0.25) inset, 1.318px 1.757px 3.514px 0 rgba(255, 255, 255, 0.70) inset, 0 7.467px 10.103px 0 rgba(10, 10, 10, 0.25);
+      filter: drop-shadow(1.757px 23.691px 19.233px rgba(0, 0, 0, 0.50));
+      border-radius: 12px;
+    }
+    .custom-header .cta.is--nav.w-inline-block .text-size-medium {
+      font-size: 19px;
+      padding: 0 10px 0 20px;
+      font-weight: 700;
+      line-height: normal;
+      letter-spacing: 0.167px;
+      text-shadow: 0.439px 0.439px 0.439px rgba(0, 0, 0, 0.25);
+    }
+  .custom-header .cta-arrow {
+      transition: none;
+  }
+    svg.icon.icon-cart-empty {
+      color: #fff;
+      mix-blend-mode: difference;
+    }
+  .header__icon--cart
+   {
+      display: none !important;
+  }
+</style>
+
+<style>
+
+
+  .w-dropdown {
+    pointer-events: auto; /* Parent pe events enable */
+  }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const navParent = document.querySelector('.nav-parent');
+  const dropdowns = document.querySelectorAll('.w-dropdown');
+
+  function openDropdown(dropdown) {
+    const toggle = dropdown.querySelector('.w-dropdown-toggle');
+    const list = dropdown.querySelector('.nav-dropdown-list');
+
+    list.classList.add('w--open');
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeAll() {
+    dropdowns.forEach(dropdown => {
+      const toggle = dropdown.querySelector('.w-dropdown-toggle');
+      const list = dropdown.querySelector('.nav-dropdown-list');
+
+      list.classList.remove('w--open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  // Hover dropdown → open
+  dropdowns.forEach(dropdown => {
+    dropdown.addEventListener('mouseenter', () => {
+      openDropdown(dropdown);
+    });
+  });
+
+  // ❗ IMPORTANT PART
+  navParent.addEventListener('mouseleave', function (e) {
+    const toElement = e.relatedTarget;
+
+    // Agar mouse abhi bhi nav ke andar hai → kuch mat karo
+    if (toElement && navParent.contains(toElement)) {
+      return;
+    }
+
+    // Mouse poora header chhor chuka hai → close
+    closeAll();
+  });
+
+});
+</script>
+
+
+
+<script>
+  // SIMPLE CLICK REDIRECT
+  (function () {
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.w-dropdown-toggle')) {
+        const toggle = e.target.closest('.w-dropdown-toggle');
+        const link = toggle.querySelector('.click_click_able_link');
+
+        if (link && link.href) {
+          e.preventDefault();
+          window.location.href = link.href;
+        }
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Custom first",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "book",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "buttonurl",
+      "label": "Buttton Url"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_images",
+      "label": "Show Dropdown Images",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_links",
+      "label": "Show Top-Level Links",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "dropdown_images",
+      "label": "Dropdown Images",
+      "info": "Add images corresponding to the dropdown links"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "dropdown_item",
+      "name": "Dropdown Link Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Link Title"
+        },
+        {
+          "type": "text",
+          "id": "linktext1",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link1",
+          "label": "Link URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image1",
+          "label": "Dropdown Item Image"
+        },
+        {
+          "type": "text",
+          "id": "linktext2",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link2",
+          "label": "Link URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image2",
+          "label": "Dropdown Item Image"
+        },
+        {
+          "type": "text",
+          "id": "linktext3",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link3",
+          "label": "Link URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image3",
+          "label": "Dropdown Item Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom header"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+  window.addEventListener('scroll', function () {
+    const navs = document.querySelectorAll('.nav.nav-1, .nav.nav-2');
+
+    // Only apply on screens <= 991px
+    if (window.innerWidth <= 991) {
+      navs.forEach((nav) => {
+        if (window.scrollY > 50) {
+          nav.classList.add('remove-top');
+        } else {
+          nav.classList.remove('remove-top');
+        }
+      });
+    }
+  });
+</script>

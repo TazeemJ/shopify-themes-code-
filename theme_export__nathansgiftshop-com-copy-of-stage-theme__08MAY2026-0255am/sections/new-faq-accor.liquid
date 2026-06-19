@@ -1,0 +1,641 @@
+{% comment %}
+  FAQ Accordion Section with Image
+{% endcomment %}
+
+<div class="faq-accordion-wrapper">
+  <div class="faq-accordion-container">
+
+    {% if section.settings.section_title != blank %}
+      <h2 class="faq-section-title">{{ section.settings.section_title }}</h2>
+    {% endif %}
+
+    <div class="faq-content-layout">
+      
+      <!-- LEFT SIDE - IMAGE -->
+      {% if section.settings.faq_image %}
+        <div class="faq-image-box">
+          <img 
+            src="{{ section.settings.faq_image | image_url: width: 600 }}" 
+            alt="{{ section.settings.section_title }}"
+            class="faq-image"
+            loading="lazy"
+          >
+        </div>
+      {% endif %}
+
+      <!-- RIGHT SIDE - ACCORDION -->
+      <div class="faq-accordion-box">
+        {% for block in section.blocks %}
+          <div class="faq-accordion-item" {{ block.shopify_attributes }}>
+            <button class="faq-accordion-button" onclick="toggleFaqItem(this)">
+              <span class="faq-question">{{ block.settings.question }}</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-accordion-content">
+              <div class="faq-answer">{{ block.settings.answer }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+/* WRAPPER */
+.faq-accordion-wrapper {
+  width: 100%;
+  padding: {{ section.settings.section_padding_top }}px 20px {{ section.settings.section_padding_bottom }}px;
+  background: {{ section.settings.section_bg_color }};
+}
+
+.faq-accordion-container {
+  max-width: {{ section.settings.container_max_width }}px;
+  margin: 0 auto;
+}
+.faq-section-title {
+    text-align: center;
+    font-size: 44px;
+    font-weight: 700;
+    color: #121212;
+    margin-bottom: 50px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+}
+/* LAYOUT */
+.faq-content-layout {
+  display: flex;
+  gap: {{ section.settings.layout_gap }}px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* IMAGE BOX */
+.faq-image-box {
+  {% comment %} flex: 0 0 {{ section.settings.image_width }}px; {% endcomment %}
+  border-radius: {{ section.settings.image_border_radius }}px;
+  overflow: hidden;
+  background: {{ section.settings.image_bg_color }};
+  border: 1px solid white;
+  max-width:450px;
+  height:100%;
+  
+}
+    .faq-image-box {
+          overflow: hidden; /* zoom bahar na nikle */
+      }
+
+      .faq-image-box img {
+          transition: transform 0.4s ease; /* smooth effect */
+      }
+
+    .faq-image-box:hover img {
+          transform: scale(1.1);
+      }
+
+
+.faq-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+    height: 515px;
+}
+
+/* ACCORDION BOX */
+.faq-accordion-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: {{ section.settings.accordion_gap }}px;
+  max-width: 765px;
+}
+
+/* ACCORDION ITEM */
+.faq-accordion-item {
+ 
+  border: {{ section.settings.accordion_border_width }}px solid {{ section.settings.accordion_border_color }};
+  border-radius: {{ section.settings.accordion_border_radius }}px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  width: 100%;
+  height: auto;
+}
+
+.faq-accordion-item:hover {
+  border-color: {{ section.settings.accordion_hover_border }};
+}
+
+/* ACCORDION BUTTON */
+.faq-accordion-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 20px 35px;
+  background: white;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  
+}
+
+.faq-question {
+  font-size: {{ section.settings.question_font_size }}px;
+  font-weight: 400;
+  color: {{ section.settings.question_color }};
+  line-height: 1.4;
+  flex: 1;
+  padding-right: 20px;
+      font-family: var(--font-body-family);
+}
+
+.faq-icon {
+  font-size: {{ section.settings.icon_size }}px;
+  font-weight: 300;
+  color: {{ section.settings.icon_color }};
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  width: 30px;
+  text-align: center;
+}
+
+.faq-accordion-item.active .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* ACCORDION CONTENT */
+.faq-accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+   background: {{ section.settings.accordion_bg_color }};
+}
+
+.faq-accordion-item.active .faq-accordion-content {
+  max-height: 500px;
+  padding: 20px {{ section.settings.accordion_padding }}px {{ section.settings.accordion_padding }}px;
+  margin-top:20px;
+}
+
+.faq-answer {
+  font-size:20px;
+  color: {{ section.settings.answer_color }};
+  line-height: 1.6;
+    font-weight: 200;
+}
+
+/* RESPONSIVE - TABLET */
+@media (max-width: 1024px) {
+  .faq-content-layout {
+    gap: 30px;
+  }
+
+  .faq-image-box {
+    flex: 0 0 300px;
+  }
+
+  .faq-accordion-box {
+    max-width: 100%;
+  }
+}
+
+/* RESPONSIVE - MOBILE */
+@media (max-width: 768px) {
+  .faq-accordion-wrapper {
+    padding: 50px 15px 50px;
+  }
+
+  .faq-content-layout {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .faq-image-box {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+
+  .faq-accordion-box {
+    width: 100%;
+  }
+
+  .faq-section-title {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+
+  .faq-question {
+    font-size: 16px;
+  }
+
+  .faq-answer {
+    font-size: 14px;
+  }
+
+  .faq-accordion-button {
+    padding: 18px;
+  }
+}
+
+/* RESPONSIVE - SMALL MOBILE */
+@media (max-width: 480px) {
+  .faq-accordion-wrapper {
+    padding: 40px 15px 40px;
+  }
+
+  .faq-section-title {
+            font-size: 20px;
+        margin-top: 0px;
+        margin-bottom: 35px;
+  }
+
+  .faq-question {
+    font-size: 15px;
+  }
+
+  .faq-answer {
+    font-size: 13px;
+  }
+
+  .faq-icon {
+    font-size: 24px;
+  }
+
+  .faq-accordion-button {
+    padding: 16px;
+  }
+
+  .faq-image-box {
+    max-width: 100%;
+  }
+  
+.faq-image {
+  
+    height: 100%;
+}
+.faq-answer {
+    font-size: 15px !important;
+    color: #000000;
+    line-height: 1.6;
+    padding-top: 10px;
+    font-weight: 300;
+    padding-top: 0px;
+}
+
+}
+</style>
+
+<script>
+function toggleFaqItem(button) {
+  const item = button.closest('.faq-accordion-item');
+  const allItems = document.querySelectorAll('.faq-accordion-item');
+  
+  // Close all other items if single_open is enabled
+  {% if section.settings.single_open %}
+    allItems.forEach(otherItem => {
+      if (otherItem !== item) {
+        otherItem.classList.remove('active');
+      }
+    });
+  {% endif %}
+  
+  // Toggle current item
+  item.classList.toggle('active');
+}
+
+// Open first item by default if enabled
+document.addEventListener('DOMContentLoaded', () => {
+  {% if section.settings.first_open %}
+    const firstItem = document.querySelector('.faq-accordion-item');
+    if (firstItem) {
+      firstItem.classList.add('active');
+    }
+  {% endif %}
+});
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Questions? We've Got Answers"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "label": "Title Font Size",
+      "min": 24,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 38
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "title_margin_bottom",
+      "label": "Title Bottom Margin",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Top Padding",
+      "min": 40,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Bottom Padding",
+      "min": 40,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Background Color",
+      "default": "#2a2a2a"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Container Max Width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "layout_gap",
+      "label": "Gap Between Image & Accordion",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "faq_image",
+      "label": "FAQ Image"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image Width",
+      "min": 250,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image Border Radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "image_bg_color",
+      "label": "Image Background",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Accordion Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_open",
+      "label": "Open First Item by Default",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "single_open",
+      "label": "Allow Only One Open at a Time",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "accordion_gap",
+      "label": "Gap Between Items",
+      "min": 10,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "accordion_bg_color",
+      "label": "Accordion Background",
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "range",
+      "id": "accordion_border_width",
+      "label": "Border Width",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "accordion_border_color",
+      "label": "Border Color",
+      "default": "#4a4a4a"
+    },
+    {
+      "type": "color",
+      "id": "accordion_hover_border",
+      "label": "Hover Border Color",
+      "default": "#5a5a5a"
+    },
+    {
+      "type": "range",
+      "id": "accordion_border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "accordion_padding",
+      "label": "Item Padding",
+      "min": 15,
+      "max": 35,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Question Settings"
+    },
+    {
+      "type": "range",
+      "id": "question_font_size",
+      "label": "Question Font Size",
+      "min": 14,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 17
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Answer Settings"
+    },
+    {
+      "type": "range",
+      "id": "answer_font_size",
+      "label": "Answer Font Size",
+      "min": 13,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer Color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "header",
+      "content": "Icon Settings"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon Size",
+      "min": 20,
+      "max": 35,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Where is my package?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Once your order ships, you'll receive a tracking number via email. If you don't see it, check your spam folder or contact us at info@ionnature.com."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 15,
+  "presets": [
+    {
+      "name": "FAQ Accordion Home",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where is my package?",
+            "answer": "Once your order ships, you'll receive a tracking number via email. If you don't see it, check your spam folder or contact us at info@ionnature.com."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "Standard delivery takes 5-7 business days. Express shipping is available for 2-3 business days delivery."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is my order shipped discreetly?",
+            "answer": "Yes, all orders are shipped in plain, unmarked packaging with no external branding for your privacy."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your cancellation policy?",
+            "answer": "Orders can be cancelled within 24 hours of placement. After that, we cannot guarantee cancellation as orders may have already shipped."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

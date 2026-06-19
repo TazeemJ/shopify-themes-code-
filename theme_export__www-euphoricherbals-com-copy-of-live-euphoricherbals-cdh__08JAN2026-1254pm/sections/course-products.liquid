@@ -1,0 +1,555 @@
+<!-- sections/herbal-courses-slider.liquid -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+<style>
+#shopify-section-{{ section.id }} .herbal-slider-section {
+  /* background: #f9f4ef; */
+  padding: 80px 5rem;
+}
+#shopify-section-{{ section.id }} .herbal-slider-section .heading {
+  text-align: center;
+  font-size: 52px;
+  font-weight: 700;
+  margin-bottom: 10px;
+      color: #000;
+}
+.herbal-slider-section .subheading {
+  text-align: center;
+  font-size: 18px;
+  max-width:50%;
+  margin: 0 auto 40px;
+      color: #000;
+}
+#shopify-section-{{ section.id }} .herbal-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+#shopify-section-{{ section.id }} .herbal-card img.main-img {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+#shopify-section-{{ section.id }} .herbal-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+      color: #000;
+}
+#shopify-section-{{ section.id }} .course-meta {
+  font-size: 13px;
+  color: #000;
+  display: flex;
+  gap: 30px;
+  margin-bottom: 12px;
+}
+#shopify-section-{{ section.id }} span.flex-sp {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: normal;
+}
+#shopify-section-{{ section.id }} .customer_img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+#shopify-section-{{ section.id }} .author-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+#shopify-section-{{ section.id }} .author-info span {
+    font-size: 14px;
+    color: #000;
+}
+#shopify-section-{{ section.id }} .bullets {
+  font-size: 13px;
+  color: #000;
+  margin-bottom: 16px;
+  height: 90px;
+
+   /* overflow: hidden;
+text-overflow: ellipsis;
+display: -webkit-box;
+-webkit-line-clamp: 3;
+-webkit-box-orient: vertical; */
+}
+#shopify-section-{{ section.id }} .bullets li {
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 34px;
+}
+#shopify-section-{{ section.id }} .bullets li::before {
+  content: "";
+  background: url(https://cdn.shopify.com/s/files/1/1093/4358/files/tick-circle.svg?v=1751365794);
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 26px;
+  height: 26px;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+}
+#shopify-section-{{ section.id }} .author-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+#shopify-section-{{ section.id }} .prod-price .money, #shopify-section-{{ section.id }} .prod-price {
+    font-size: 24px;
+    color: #000;
+    font-weight: 400;
+    line-height: normal;
+}
+#shopify-section-{{ section.id }} .btn-access {
+  background: black;
+  color: white;
+  border-radius: 30px;
+  padding: 16px 30px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#shopify-section-{{ section.id }} .swiper-slide {
+  display: flex;
+  height: auto;
+}
+#shopify-section-{{ section.id }} .herbal-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 520px; /* Adjust this value as needed */
+}
+  
+#shopify-section-{{ section.id }} {
+  position: relative;
+} 
+#shopify-section-{{ section.id }} .absol-img {
+    width: {{ section.settings.absol_img_size }};
+    position: absolute;
+    top: {{ section.settings.absol_pos_top }};
+    left: {{ section.settings.absol_pos_left }};
+    right: {{ section.settings.absol_pos_right }};
+    bottom: {{ section.settings.absol_pos_bottom }};
+    z-index: 0;
+}
+#shopify-section-{{ section.id }} .absol-img2 {
+    width: {{ section.settings.absol_img2_size }};
+    position: absolute;
+    top: {{ section.settings.absol2_pos_top }};
+    left: {{ section.settings.absol2_pos_left }};
+    right: {{ section.settings.absol2_pos_right }};
+    bottom: {{ section.settings.absol2_pos_bottom }};
+}
+@media (max-width: 999px){
+  #shopify-section-{{ section.id }} .absol-img {
+    width: {{ section.settings.mbl_absol_img_size }};
+    position: absolute;
+    top: {{ section.settings.mbl_absol_pos_top }};
+    left: {{ section.settings.mbl_absol_pos_left }};
+    right: {{ section.settings.mbl_absol_pos_right }};
+    bottom: {{ section.settings.mbl_absol_pos_bottom }};
+  }
+  #shopify-section-{{ section.id }} .absol-img2 {
+    width: {{ section.settings.mbl_absol_img2_size }};
+    position: absolute;
+    top: {{ section.settings.mbl_absol2_pos_top }};
+    left: {{ section.settings.mbl_absol2_pos_left }};
+    right: {{ section.settings.mbl_absol2_pos_right }};
+    bottom: {{ section.settings.mbl_absol2_pos_bottom }};
+  }
+  #shopify-section-{{ section.id }} .herbal-slider-section .heading {
+      font-size: 24px;
+  }
+}
+@media (max-width: 768px){
+  #shopify-section-{{ section.id }} .herbal-slider-section {
+    padding: 20px 3rem 60px;
+  }
+  #shopify-section-{{ section.id }} .herbal-slider-section .heading {
+    font-size: 22px;
+  }
+  #shopify-section-{{ section.id }} .herbal-card h3 {
+    font-size: 20px;
+  }
+  #shopify-section-{{ section.id }} .bullets {
+    font-size: 11px;
+   }
+  #shopify-section-{{ section.id }} .btn-access {
+    padding: 10px 20px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  #shopify-section-{{ section.id }} .btn-access svg {
+    width: 22px;
+  }
+  #shopify-section-{{ section.id }} .prod-price .money,#shopify-section-{{ section.id }} .prod-price {
+    font-size: 16px;
+  }
+  #shopify-section-{{ section.id }} span.flex-sp {
+    font-size: 8px;
+  }
+  #shopify-section-{{ section.id }} .course-meta svg {
+    width: 12px;
+  }
+  #shopify-section-{{ section.id }} .bullets li {
+    padding-left: 24px;
+    font-size: 10px;
+  }
+  #shopify-section-{{ section.id }} .bullets li::before {
+    width: 18px;
+    height: 18px;
+  }
+  #shopify-section-{{ section.id }} .customer_img {
+    width: 30px;
+    height: 30px;
+  }
+  #shopify-section-{{ section.id }} .author-info span {
+    font-size: 11px;
+  }
+}
+</style>
+{% if section.settings.absolute_img != blank %}
+<img class="absol-img" src="{{ section.settings.absolute_img | img_url: 'master' }}">
+{% endif %}
+{% if section.settings.absolute_img2 != blank %}
+<img class="absol-img2" src="{{ section.settings.absolute_img2 | img_url: 'master' }}">
+{% endif %}
+
+<div class="herbal-slider-section hdt-container">
+  <div class="heading">{{ section.settings.heading }}</div>
+  <div class="subheading">{{ section.settings.subheading }}</div>
+
+  <div class="swiper herbal-swiper" id="herbalSwiper-{{ section.id }}">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        {% assign product = nil %}
+        {% if block.settings.product != blank and all_products[block.settings.product] %}
+          {% assign product = all_products[block.settings.product] %}
+        {% endif %}
+        {% if product %}
+        <div class="swiper-slide">
+          <div class="herbal-card">
+            <img class="main-img" src="{{ block.settings.image | img_url: 'master' }}">
+            <h3 class="bk-title" >{{ block.settings.title }}</h3>
+            <div class="course-meta">
+              <span class="students-count flex-sp">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                  <path d="M7.47461 2.1637C8.32769 2.16378 9.15738 2.44355 9.83594 2.96057C10.5146 3.47776 11.0051 4.20425 11.2314 5.02698C11.4577 5.84957 11.4074 6.72383 11.0889 7.51526C10.7703 8.30661 10.2007 8.97137 9.46777 9.40784L9.38965 9.45471L9.47559 9.48206C10.8709 9.93798 12.0795 10.8686 12.9072 12.1627L13.0674 12.4264C13.0951 12.4715 13.1141 12.5225 13.1221 12.5748C13.13 12.6271 13.1273 12.6808 13.1143 12.7321C13.1012 12.7832 13.0778 12.8315 13.0459 12.8737C13.014 12.9158 12.9735 12.9507 12.9277 12.9772C12.882 13.0036 12.8317 13.0214 12.7793 13.028C12.7268 13.0345 12.673 13.0306 12.6221 13.0162C12.5712 13.0019 12.5238 12.977 12.4824 12.944C12.4411 12.9109 12.4061 12.8694 12.3809 12.8229V12.8219L12.1768 12.4948C11.113 10.8998 9.38184 9.95874 7.47461 9.95862C5.44011 9.95862 3.60488 11.029 2.56738 12.8219V12.8229C2.54212 12.8694 2.50719 12.9109 2.46582 12.944C2.42452 12.9769 2.37702 13.0019 2.32617 13.0162C2.27544 13.0305 2.22222 13.0344 2.16992 13.028C2.11739 13.0214 2.06635 13.0037 2.02051 12.9772C1.97472 12.9507 1.93426 12.9158 1.90234 12.8737C1.87046 12.8315 1.84702 12.7833 1.83398 12.7321C1.82098 12.6808 1.81923 12.6271 1.82715 12.5748C1.83115 12.5485 1.83756 12.5225 1.84668 12.4977L1.88086 12.4264C2.70878 10.9945 3.98455 9.96777 5.47266 9.48206L5.55859 9.45471L5.48145 9.40784C4.74825 8.97136 4.178 8.30682 3.85938 7.51526C3.54079 6.72377 3.49151 5.84962 3.71777 5.02698C3.94412 4.20425 4.43361 3.47776 5.1123 2.96057C5.79099 2.44341 6.62133 2.1637 7.47461 2.1637ZM8.08008 3.01819C7.47806 2.89844 6.85323 2.95907 6.28613 3.19397C5.71914 3.42888 5.23453 3.82722 4.89355 4.33752C4.5526 4.84786 4.37109 5.44838 4.37109 6.06213C4.37209 6.88477 4.69859 7.67378 5.28027 8.25549C5.8621 8.83732 6.65179 9.16477 7.47461 9.16565C8.08823 9.16558 8.68801 8.98308 9.19824 8.64221C9.70857 8.30122 10.1069 7.81666 10.3418 7.24963C10.5766 6.68271 10.6382 6.05853 10.5186 5.45667C10.3988 4.85464 10.103 4.30086 9.66895 3.86682C9.23503 3.43293 8.6819 3.13799 8.08008 3.01819Z" fill="black" stroke="black" stroke-width="0.0820312"/>
+                </svg>
+                {{ block.settings.students }} Students</span>
+              <span class="modules-count flex-sp">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                     <path d="M12.2861 2.99915H2.66113C2.42907 2.99915 2.20651 3.09133 2.04241 3.25543C1.87832 3.41952 1.78613 3.64208 1.78613 3.87415V11.7491C1.78613 11.9812 1.87832 12.2038 2.04241 12.3679C2.20651 12.532 2.42907 12.6241 2.66113 12.6241H12.2861C12.5182 12.6241 12.7408 12.532 12.9049 12.3679C13.0689 12.2038 13.1611 11.9812 13.1611 11.7491V3.87415C13.1611 3.64208 13.0689 3.41952 12.9049 3.25543C12.7408 3.09133 12.5182 2.99915 12.2861 2.99915ZM12.2861 11.7491H2.66113V3.87415H12.2861V11.7491ZM10.5361 6.06165C10.5361 6.17768 10.49 6.28896 10.408 6.371C10.3259 6.45305 10.2147 6.49915 10.0986 6.49915H4.84863C4.7326 6.49915 4.62132 6.45305 4.53927 6.371C4.45723 6.28896 4.41113 6.17768 4.41113 6.06165C4.41113 5.94561 4.45723 5.83433 4.53927 5.75229C4.62132 5.67024 4.7326 5.62415 4.84863 5.62415H10.0986C10.2147 5.62415 10.3259 5.67024 10.408 5.75229C10.49 5.83433 10.5361 5.94561 10.5361 6.06165ZM10.5361 7.81165C10.5361 7.92768 10.49 8.03896 10.408 8.12101C10.3259 8.20305 10.2147 8.24915 10.0986 8.24915H4.84863C4.7326 8.24915 4.62132 8.20305 4.53927 8.12101C4.45723 8.03896 4.41113 7.92768 4.41113 7.81165C4.41113 7.69561 4.45723 7.58433 4.53927 7.50229C4.62132 7.42024 4.7326 7.37415 4.84863 7.37415H10.0986C10.2147 7.37415 10.3259 7.42024 10.408 7.50229C10.49 7.58433 10.5361 7.69561 10.5361 7.81165ZM10.5361 9.56165C10.5361 9.67768 10.49 9.78896 10.408 9.87101C10.3259 9.95305 10.2147 9.99915 10.0986 9.99915H4.84863C4.7326 9.99915 4.62132 9.95305 4.53927 9.87101C4.45723 9.78896 4.41113 9.67768 4.41113 9.56165C4.41113 9.44561 4.45723 9.33433 4.53927 9.25229C4.62132 9.17024 4.7326 9.12415 4.84863 9.12415H10.0986C10.2147 9.12415 10.3259 9.17024 10.408 9.25229C10.49 9.33433 10.5361 9.44561 10.5361 9.56165Z" fill="black"/>
+                  </svg>
+                  {{ block.settings.modules }} Modules</span>
+              <span class="duration-count flex-sp">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                  <path d="M7.47363 2.16516C8.97068 2.16675 10.4063 2.76186 11.4648 3.82043C12.5234 4.87901 13.1185 6.31459 13.1201 7.81165C13.1201 8.92825 12.7892 10.0199 12.1689 10.9484C11.5485 11.8769 10.6664 12.6011 9.63477 13.0284C8.60301 13.4558 7.46737 13.5676 6.37207 13.3497C5.27676 13.1319 4.27112 12.5935 3.48145 11.8038C2.69177 11.0142 2.15342 10.0085 1.93555 8.91321C1.71768 7.81791 1.82947 6.68226 2.25684 5.65051C2.68422 4.61885 3.40842 3.73673 4.33691 3.11633C5.20737 2.53482 6.22126 2.2077 7.26465 2.16907L7.47363 2.16516ZM9.33105 3.32727C8.44421 2.95994 7.46784 2.86363 6.52637 3.0509C5.58499 3.23821 4.7207 3.7013 4.04199 4.38C3.36328 5.05871 2.9002 5.923 2.71289 6.86438C2.52562 7.80585 2.62193 8.78222 2.98926 9.66907C3.3566 10.5559 3.97922 11.3135 4.77734 11.8468C5.47581 12.3135 6.28152 12.5898 7.11523 12.6515L7.47363 12.6652C8.7604 12.6637 9.99441 12.1522 10.9043 11.2423C11.8142 10.3324 12.3257 9.09842 12.3271 7.81165C12.3271 6.85171 12.0421 5.91351 11.5088 5.11536C10.9755 4.31723 10.2179 3.69461 9.33105 3.32727ZM7.47363 4.35266C7.57879 4.35266 7.67955 4.39452 7.75391 4.46887C7.82826 4.54323 7.87012 4.64399 7.87012 4.74915V7.41516H10.5361C10.6413 7.41516 10.7421 7.45702 10.8164 7.53137C10.8908 7.60573 10.9326 7.70649 10.9326 7.81165C10.9326 7.9168 10.8908 8.01756 10.8164 8.09192C10.7421 8.16627 10.6413 8.20813 10.5361 8.20813H7.47363C7.36848 8.20813 7.26771 8.16627 7.19336 8.09192C7.11901 8.01756 7.07715 7.9168 7.07715 7.81165V4.74915C7.07715 4.64399 7.11901 4.54323 7.19336 4.46887C7.26771 4.39452 7.36848 4.35266 7.47363 4.35266Z" fill="black" stroke="black" stroke-width="0.0820312"/>
+                </svg>
+               {{ block.settings.duration }}</span>
+            </div>
+            <div class="bullets">
+              {% if block.settings.bullets != blank %}
+                <div>{{ block.settings.bullets }}</div>
+              {% endif %}
+            </div>
+            <div class="author-price">
+               <div class="author-info">
+                {% if block.settings.customer_image !=  blank %}
+                  <img class= "customer_img" src="{{ block.settings.customer_image | img_url: 'master' }}">
+                {% endif %}
+                <span>{{ block.settings.customer_name }}</span>
+               </div>
+              
+              {% if block.settings.show_product_price %}
+               {% if block.settings.cs_product_price != blank %}
+               <div class="prod-price custom-price" >{{ block.settings.cs_product_price }}</div>
+               {% else %}
+               <div class="prod-price orig-price" >{{ product.price | money }}</div>
+               {% endif %}
+              {% endif %}
+            </div>
+              <a href="{{ block.settings.btn_url }}" class="btn-access">
+                 {{ block.settings.button_label }}
+                 <svg xmlns="http://www.w3.org/2000/svg" width="33" height="13" viewBox="0 0 33 13" fill="none">
+                    <path d="M1.44238 6.31165H31.9342M32.4424 6.31165H31.9342M31.9342 6.31165C29.4039 8.07515 28.3624 9.28854 26.8522 11.8116M31.9342 6.31165C31.9342 6.31165 29.9143 4.95188 28.885 3.81165C27.9346 2.75888 26.8522 0.811646 26.8522 0.811646" stroke="#fff" stroke-linecap="round"/>
+                 </svg>
+              </a>
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  new Swiper('#herbalSwiper-{{ section.id }}', {
+    slidesPerView: 1.2,
+    spaceBetween: 20,
+    breakpoints: {
+      768: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 },
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Course Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Deepen Your Herbal Knowledge"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Empower yourself with expert-led courses designed to enhance your understanding of herbal remedies and holistic wellness."
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img",
+      "label": "Absolute Image"
+    },
+    {
+      "type": "text",
+      "id": "absol_img_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+    {
+      "type": "header",
+      "content": "Absolute Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img2",
+      "label": "Absolute Image 2"
+    },
+    {
+      "type": "text",
+      "id": "absol_img2_size",
+      "label": "Image Size",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_top",
+      "label": "Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_bottom",
+      "label": "Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_left",
+      "label": "Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "absol2_pos_right",
+      "label": "Image Position (Right)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol_img2_size",
+      "label": "Mobile Image Size ",
+      "default": "200px"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_top",
+      "label": "Mobile Image Position (Top)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_bottom",
+      "label": "Mobile Image Position (Bottom)",
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_left",
+      "label": "Mobile Image Position (Left)",
+      "default": "0"
+    },
+    {
+      "type": "text",
+      "id": "mbl_absol2_pos_right",
+      "label": "Mobile Image Position (Right)",
+    },
+  ],
+  "blocks": [
+    {
+      "type": "course",
+      "name": "Course Slide",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Handmade Business Mastery"
+        },
+        {
+          "type": "richtext",
+          "id": "bullets",
+          "label": "Bullet Points"
+        },
+        {
+          "type": "text",
+          "id": "students",
+          "label": "Student Count",
+          "default": "500"
+        },
+        {
+          "type": "text",
+          "id": "modules",
+          "label": "Modules",
+          "default": "5"
+        },
+        {
+          "type": "text",
+          "id": "duration",
+          "label": "Duration",
+          "default": "1h 30m"
+        },
+        {
+          "type": "image_picker",
+          "id": "customer_image",
+          "label": "Customer Image"
+        },
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Customer Name",
+          "default": "Cindy Collins"
+        },
+        {
+          "type": "text",
+          "id": "cs_product_price",
+          "label": "Custom product Price",
+          "info": "displaying Product price if this is empty"
+        },
+        
+        {
+          "type": "checkbox",
+          "id": "show_product_price",
+          "label": "Show Product Price",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Instant Access →"
+        },
+         {
+          "type": "url",
+          "id": "btn_url",
+          "label": "Button Link",
+        }
+        
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Course Products"
+    }
+  ]
+}
+{% endschema %}

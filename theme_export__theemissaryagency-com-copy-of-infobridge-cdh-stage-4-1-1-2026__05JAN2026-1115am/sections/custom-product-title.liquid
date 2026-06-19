@@ -1,0 +1,874 @@
+<section class="container-large product-title-section">
+  <div class="title-wrapper">
+    <h2 class="title">{{ product.title }}</h2>
+    <div class="description">{{ product.description }}</div>
+  </div>
+  {% for block in section.blocks %}
+    {% case block.type %}
+      {% when 'icon-text' %}
+      <div class="icon-box-wrapper">
+        <div class="icon-box box-1">
+          <div class="content-wrapper wrapper-1">
+            <img class="icon" src="{{ block.settings.icon_1 | img_url: 'master' }}">
+            <p class="text">{{ block.settings.text_1 }}</p>
+          </div> 
+          <div class="content-wrapper wrapper-2">
+            <img class="icon" src="{{ block.settings.icon_2 | img_url: 'master' }}">
+            <p class="text">{{ block.settings.text_2 }}</p>
+          </div>
+        </div>
+        <div class="icon-box box-2">
+          <div class="content-wrapper wrapper-3">
+            <img class="icon" src="{{ block.settings.icon_3 | img_url: 'master' }}">
+            <p class="text">{{ block.settings.text_3 }}</p>
+          </div>
+          <div class="content-wrapper wrapper-4">
+            <img class="icon" src="{{ block.settings.icon_4 | img_url: 'master' }}">
+            <p class="text">{{ block.settings.text_4 }}</p>
+          </div>
+        </div>
+        <div class="icon-box box-3">
+          <div class="content-wrapper wrapper-5">
+            <img class="icon" src="{{ block.settings.icon_5 | img_url: 'master' }}">
+            <p class="text">{{ block.settings.text_5 }}</p>
+          </div>
+          <div class="content-wrapper wrapper-6">
+            <img class="icon" src="{{ block.settings.icon_6 | img_url: 'master' }}">
+            <p class="text">{{ block.settings.text_6 }}</p>
+          </div>
+        </div>
+      </div>
+               {%- when 'product_videos' -%}
+
+<div class="product_video">
+  <div class="video-grid" data-video-set>
+    {% for i in (1..10) %}
+      {% assign video_key = 'video' | append: i %}
+      {% assign label_key = 'label' | append: i %}
+      {% assign thumb_key = 'thumbnail' | append: i %}
+
+      {% assign video = block.settings[video_key] %}
+      {% assign label = block.settings[label_key] %}
+      
+      {% assign thumbnail = block.settings[thumb_key] %} 
+
+      {% if video != blank %}
+        <div class="video-thumb_video">
+          <div
+            class="video-thumb"
+            data-index="{{ forloop.index0 }}"
+            data-group="{{ block.id }}"
+            data-video-url="{{ video }}"
+          >
+           {% if i == 2 %}{% else %}<img src="{{ thumbnail | img_url: width: 300 }}" alt="Thumbnail">{%endif %}
+            <video 
+              src="{{ video }}" 
+              muted 
+              loop
+              playsinline 
+              preload="metadata" 
+              class="inline-video-preview"
+              style="width:100%;height:auto;object-fit:cover; {% if i == 2 %}{% else %}display:none;{% endif %}" 
+            ></video>
+            <div class="play-icon"><svg width="17" height="20" viewBox="0 0 17 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.752558 0.241755L16.9494 9.97377L0.422782 19.1346L0.752558 0.241755Z" fill="white"></path></svg>
+</div>
+          </div>
+          {% if label %}
+            <div class="video-label">{{ label }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- Popup Overlay Added -->
+  <div id="videoPopup" class="video-popup-overlay">
+    <div class="video-popup-content">
+      <span class="video-popup-close" onclick="closeVideoPopup()">&times;</span>
+      <video
+        id="popupVideo"
+        src=""
+        controls
+        autoplay
+        playsinline
+        style="background: #000; width: 100%; max-height: 70vh; border-radius: 16px;"
+      ></video>
+      <div class="video-popup-nav">
+        <button class="prevVideo" onclick="prevVideo()">&#8592; Prev</button>
+        <button class="nextVideo" onclick="nextVideo()">Next &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+ <script>
+let currentVideoIndex = 0;
+let currentGroup = '';
+let allVideos = [];
+
+function openVideoPopup(group, index) {
+  currentGroup = group;
+  currentVideoIndex = index;
+
+  allVideos = Array.from(document.querySelectorAll(`.video-thumb[data-group="${group}"]`));
+  const selected = allVideos[currentVideoIndex];
+  const videoURL = selected.getAttribute("data-video-url");
+
+  const popupVideo = document.getElementById("popupVideo");
+  popupVideo.src = videoURL;
+  document.getElementById("videoPopup").classList.add("active");
+  popupVideo.pause(); // Ensure paused
+
+  // Always show play icon initially
+  const playIcon = document.getElementById("popupPlayIcon");
+  if (playIcon) playIcon.style.display = '';
+}
+
+function closeVideoPopup() {
+  document.getElementById("videoPopup").classList.remove("active");
+  const popupVideo = document.getElementById("popupVideo");
+  popupVideo.pause();
+  popupVideo.src = "";
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") closeVideoPopup();
+});
+
+function nextVideo() {
+  currentVideoIndex = (currentVideoIndex + 1) % allVideos.length;
+  openVideoPopup(currentGroup, currentVideoIndex);
+}
+
+function prevVideo() {
+  currentVideoIndex = (currentVideoIndex - 1 + allVideos.length) % allVideos.length;
+  openVideoPopup(currentGroup, currentVideoIndex);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".video-thumb").forEach((el, i) => {
+    el.addEventListener("click", function () {
+      openVideoPopup(this.dataset.group, parseInt(this.dataset.index));
+    });
+
+    const video = el.querySelector('video');
+    const playIcon = el.querySelector('.play-icon');
+    if (video && playIcon) {
+      playIcon.style.display = '';
+      video.pause(); // Ensure video is paused and play icon is shown
+
+      video.addEventListener('play', function() {
+        playIcon.style.display = 'none';
+      });
+      video.addEventListener('pause', function() {
+        playIcon.style.display = '';
+      });
+      video.addEventListener('error', function() {
+        playIcon.style.display = '';
+      });
+    }
+  });
+
+  // --- Popup Play/Pause Icon Handler ---
+  const popupVideo = document.getElementById("popupVideo");
+  const playIcon = document.getElementById("popupPlayIcon");
+  if (popupVideo && playIcon) {
+    playIcon.style.display = '';
+    popupVideo.addEventListener('play', function() {
+      playIcon.style.display = 'none';
+    });
+    popupVideo.addEventListener('pause', function() {
+      playIcon.style.display = '';
+    });
+    popupVideo.addEventListener('click', function() {
+      if (popupVideo.paused) {
+        popupVideo.play();
+      } else {
+        popupVideo.pause();
+      }
+    });
+    playIcon.addEventListener('click', function(e) {
+      popupVideo.play();
+      e.stopPropagation();
+    });
+  }
+});
+   document.addEventListener("DOMContentLoaded", function () {
+  // Your existing code ...
+
+  // --- Autoplay only the second video ---
+  var allThumbVideos = document.querySelectorAll('.inline-video-preview');
+  if (allThumbVideos.length > 1) {
+    // Pause all videos
+    allThumbVideos.forEach(v => v.pause());
+    // Play the second one
+    allThumbVideos[1].muted = true;
+    allThumbVideos[1].play();
+  }
+});
+
+</script>
+
+</div>
+
+<style>
+.product_video {
+  margin: 25px 0 !important;
+}
+.product_video {
+    width: 100%;
+    overflow: hidden;
+}
+button.nextVideo {
+    position: relative;
+    left: -18%;
+}
+.video-grid {
+    display: grid
+;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    /* margin-bottom: 20px; */
+    max-width: 450px;
+    margin: 50px auto;
+}
+.video-thumb_video {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    align-content: center;
+}
+.video-thumb {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 5px solid transparent;
+    background: conic-gradient(#ff6272, #bc6aff, #ff6272);
+    background-origin: border-box;
+    background-clip: border-box, padding-box;
+    aspect-ratio: 1.1;
+    max-width: 100%;
+}
+video.inline-video-preview {
+    outline: 4px solid #fff;
+    padding: 0px;
+        width: 90px !important;
+    height: 90px !important;
+    object-fit: cover;
+    border: 6px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    aspect-ratio: 1.1;
+}
+  .video-thumb:after {
+    content: "";
+    background: #00000021;
+    width: 95px;
+    height: 95px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: absolute;
+}
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-thumb .play-icon {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #000;
+  z-index: 19;
+}
+
+.video-label {
+color: #2E2A39;
+    text-align: center;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 21px;
+      letter-spacing: -0.4px;
+}
+
+/* Popup styles */
+.video-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 9999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.video-popup-overlay.active {
+  display: flex;
+}
+
+.video-popup-content {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+}
+
+.video-popup-content video {
+  width: 100%;
+  height: auto;
+  max-height:750px;
+}
+
+.video-popup-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.video-popup-nav {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+      position: absolute;
+    top: 45%;
+}
+
+.video-popup-nav button {
+  background: white;
+  border: none;
+  font-weight: bold;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+button.prevVideo {
+    right: -18%;
+    position: absolute;
+}
+@media (max-width: 767px){
+.product_video {
+  margin: 25px 0 !important;
+  width: 100%;
+  overflow: hidden;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  max-width: 450px;
+  margin: 50px auto;
+}
+.video-thumb_video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.video-thumb {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-thumb .play-icon {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #000;
+}
+
+.video-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 9999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.video-popup-overlay.active { display: flex; }
+.video-popup-content {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+}
+.video-popup-content video {
+  width: 100%;
+  height: auto;
+  max-height:750px;
+}
+.video-popup-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+.video-popup-nav {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  position: absolute;
+  top: 45%;
+}
+.video-popup-nav button {
+  background: white;
+  border: none;
+  font-weight: bold;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+button.nextVideo {
+  position: relative;
+  left: -18%;
+}
+button.prevVideo {
+  right: -18%;
+  position: absolute;
+}
+}
+</style>
+
+    {% endcase %}
+    {% endfor %}
+</section>
+
+<style>
+#shopify-section-{{ section.id }} .title-wrapper {
+    padding-top: 115px;
+}  
+#shopify-section-{{ section.id }} h2.title {
+    color: #000;
+    text-align: center;
+    font-size: 46px;
+    font-weight: bold;
+    line-height: normal;
+    letter-spacing: 0.46px;
+    font-family: 'HarmoniaSansW01';
+    margin-top: 50px;
+    margin-bottom: 15px;
+    letter-spacing:0;
+}
+#shopify-section-{{ section.id }} img.icon {
+    width: 30px;
+    position:relative;
+} 
+#shopify-section-{{ section.id }} .content-wrapper p.text {
+    color: #000;
+    font-family: 'HarmoniaSansW01';
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 33px;
+  position:relative;
+      letter-spacing: 0;
+}  
+  
+#shopify-section-{{ section.id }} .description {
+    color: #000;
+    text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 25px;
+    /* letter-spacing: 0.2px; */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}  
+#shopify-section-{{ section.id }} .content-wrapper{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+#shopify-section-{{ section.id }} .icon-box.box-1 {
+    border-right: 1px solid #555555;
+    padding-right: 150px;
+}
+#shopify-section-{{ section.id }} .icon-box.box-2 {
+    border-right: 1px solid #555555;
+    padding-right: 150px;
+}
+#shopify-section-{{ section.id }} .icon-box-wrapper {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+#shopify-section-{{ section.id }} .content-wrapper.wrapper-1, #shopify-section-{{ section.id }} .content-wrapper.wrapper-3, #shopify-section-{{ section.id }} .content-wrapper.wrapper-5 {
+    margin-bottom: 20px;
+}
+#shopify-section-{{ section.id }}:before {
+    content: "";
+    background: url(https://cdn.shopify.com/s/files/1/0622/1198/1382/files/image_24.png?v=1748607702);
+    background-repeat: no-repeat;
+    width: 1200px;
+    height: 1200px;
+    background-size: cover;
+    position: fixed;
+    top: 0px;
+    left: 0;
+    z-index:-1;
+}  
+
+
+/* ---- MOBILE STYLES ---- */
+@media screen and (max-width: 749px) {
+  #shopify-section-{{ section.id }} .title-wrapper {
+      padding-top: 100px;
+  }
+  #shopify-section-{{ section.id }} h2.title {
+        font-size: 24px;
+        line-height: 1.15;
+        padding: 0 8px;
+        margin-top: 25px;
+        letter-spacing: 0;
+  }
+  #shopify-section-{{ section.id }} .icon-box-wrapper {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        max-width: 300px;
+        margin: 0 auto;
+  }
+  #shopify-section-{{ section.id }} .content-wrapper {
+      /* flex-direction: column; */
+      gap: 8px;
+      align-items: flex-start;
+      text-align: left;
+      padding: 0 12px;
+  }
+  #shopify-section-{{ section.id }} img.icon {
+      width: 22px;
+  }
+  #shopify-section-{{ section.id }} .content-wrapper p.text {
+      font-size: 14px;
+      line-height: 1.5;
+  }
+  #shopify-section-{{ section.id }} .description {
+      font-size: 19px;
+      padding: 0 10px;
+      text-align: center;
+  }
+  #shopify-section-{{ section.id }} .icon-box.box-1,
+  #shopify-section-{{ section.id }} .icon-box.box-2 {
+      border-right: none;
+      padding-right: 0;
+      /* border-bottom: 1px solid #e5e5e5; */
+      /* padding-bottom: 18px;
+      margin-bottom: 18px; */
+  }
+  #shopify-section-{{ section.id }} .icon-box.box-2 {
+      /* border-bottom: 1px solid #e5e5e5; */
+  }
+  #shopify-section-{{ section.id }} .content-wrapper.wrapper-1, 
+  #shopify-section-{{ section.id }} .content-wrapper.wrapper-3, 
+  #shopify-section-{{ section.id }} .content-wrapper.wrapper-5 {
+      margin-bottom: 14px;
+  }
+  #shopify-section-{{ section.id }}:before {
+      width: 340px;
+      height: 340px;
+      background-size: contain;
+      top: -40px;
+      left: -20px;
+  }
+  img.testimonial-image {
+      margin-right: 10px !important;
+      width: 100% !important;
+  }
+}
+  
+</style>
+
+
+
+{% schema %}
+{
+  "name": "Product Title Section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "icon-text",
+      "name": "Icon Text Row",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_1",
+          "label": "Icon 1"
+        },
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "Text 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_2",
+          "label": "Icon 2"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "Text 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_3",
+          "label": "Icon 3"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "Text 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_4",
+          "label": "Icon 4"
+        },
+        {
+          "type": "text",
+          "id": "text_4",
+          "label": "Text 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_5",
+          "label": "Icon 5"
+        },
+        {
+          "type": "text",
+          "id": "text_5",
+          "label": "Text 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_6",
+          "label": "Icon 6"
+        },
+        {
+          "type": "text",
+          "id": "text_6",
+          "label": "Text 6"
+        }
+      ]
+    },
+    {
+      "type": "product_videos",
+      "name": "Product Video Thumbnails",
+      "settings": [
+
+        {
+          "type": "text",
+          "id": "video1",
+          "label": "Video URL 1"
+        },
+        {
+          "type": "text",
+          "id": "label1",
+          "label": "Video Label 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail1",
+          "label": "Thumbnail 1"
+        },
+        {
+          "type": "text",
+          "id": "video2",
+          "label": "Video URL 2"
+        },
+        {
+          "type": "text",
+          "id": "label2",
+          "label": "Video Label 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail2",
+          "label": "Thumbnail 2"
+        },        
+        {
+          "type": "text",
+          "id": "video3",
+          "label": "Video URL 3"
+        },
+        {
+          "type": "text",
+          "id": "label3",
+          "label": "Video Label 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail3",
+          "label": "Thumbnail 3"
+        },        
+        {
+          "type": "text",
+          "id": "video4",
+          "label": "Video URL 4"
+        },
+        {
+          "type": "text",
+          "id": "label4",
+          "label": "Video Label 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail4",
+          "label": "Thumbnail 4"
+        },        
+        {
+          "type": "text",
+          "id": "video5",
+          "label": "Video URL 5"
+        },
+        {
+          "type": "text",
+          "id": "label5",
+          "label": "Video Label 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail5",
+          "label": "Thumbnail 5"
+        },        
+        {
+          "type": "text",
+          "id": "video6",
+          "label": "Video URL 6"
+        },
+        {
+          "type": "text",
+          "id": "label6",
+          "label": "Video Label 6"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail6",
+          "label": "Thumbnail 6"
+        },        
+        {
+          "type": "text",
+          "id": "video7",
+          "label": "Video URL 7"
+        },
+        {
+          "type": "text",
+          "id": "label7",
+          "label": "Video Label 7"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail7",
+          "label": "Thumbnail 7"
+        },        
+        {
+          "type": "text",
+          "id": "video8",
+          "label": "Video URL 8"
+        },
+        {
+          "type": "text",
+          "id": "label8",
+          "label": "Video Label 8"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail8",
+          "label": "Thumbnail 8"
+        },        
+        {
+          "type": "text",
+          "id": "video9",
+          "label": "Video URL 9"
+        },
+        {
+          "type": "text",
+          "id": "label9",
+          "label": "Video Label 9"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail9",
+          "label": "Thumbnail 9"
+        },        
+        {
+          "type": "text",
+          "id": "video10",
+          "label": "Video URL 10"
+        },
+        {
+          "type": "text",
+          "id": "label10",
+          "label": "Video Label 10"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail10",
+          "label": "Thumbnail 10"
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Title Section",
+      "blocks": [
+        {
+          "type": "icon-text"
+        },
+        {
+          "type": "product_videos"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

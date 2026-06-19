@@ -1,0 +1,234 @@
+{% comment %}
+  Nathan's Gift Shop - Our Promise Section
+  Add to: sections/our-promise.liquid
+{% endcomment %}
+
+<section class="our-promise" style="background-color: {{ section.settings.bg_color }};">
+  <div class="op-container">
+
+    <!-- TOP ROW: Left Image + Right Text -->
+    <div class="op-top">
+      <div class="op-top-image">
+        {% if section.settings.image_top != blank %}
+          <img src="{{ section.settings.image_top | img_url: 'master' }}" alt="Our Promise Top Image">
+        {% endif %}
+      </div>
+      <div class="op-top-content">
+        <h2 class="op-heading">{{ section.settings.heading }}</h2>
+        <p class="op-description">{{ section.settings.description }}</p>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW: Left Text + Right Image -->
+    <div class="op-bottom">
+      <div class="op-bottom-content">
+        <p class="op-social-text">{{ section.settings.social_text }}</p>
+        <div class="op-social-icons">
+          {% if section.settings.instagram_link != blank %}
+            <a href="{{ section.settings.instagram_link }}" target="_blank" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          {% endif %}
+          {% if section.settings.tiktok_link != blank %}
+            <a href="{{ section.settings.tiktok_link }}" target="_blank" aria-label="TikTok">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="op-bottom-image">
+        {% if section.settings.image_bottom != blank %}
+          <img src="{{ section.settings.image_bottom | img_url: 'master' }}" alt="Our Promise Bottom Image">
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .our-promise {
+    padding: 60px 20px;
+    box-sizing: border-box;
+  }
+
+  .op-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  /* TOP ROW */
+  .op-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+  }
+
+  .op-top-image {
+    flex: 0 0 42%;
+    max-width: 42%;
+  }
+
+  .op-top-image img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+    object-fit: cover;
+  }
+
+  .op-top-content {
+    flex: 1;
+    padding-top: 20px;
+  }
+
+  .op-heading {
+    font-size: clamp(24px, 3vw, 44px);
+    font-weight: 800;
+    color: #000000;
+    text-transform: uppercase;
+    margin: 0 0 20px 0;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+
+  .op-description {
+    font-size: clamp(14px, 1.4vw, 16px);
+    color: #00000;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  /* BOTTOM ROW */
+  .op-bottom {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+  }
+
+  .op-bottom-content {
+    flex: 1;
+    padding-top: 10px;
+  }
+
+  .op-social-text {
+    font-size: clamp(14px, 1.4vw, 16px);
+    color: #2a2a2a;
+    line-height: 1.75;
+    margin: 0 0 24px 0;
+  }
+
+  .op-social-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .op-social-icons a {
+    color: #111111;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .op-social-icons a:hover {
+    opacity: 0.6;
+  }
+
+  .op-bottom-image {
+    flex: 0 0 42%;
+    max-width: 42%;
+  }
+
+  .op-bottom-image img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .op-top,
+    .op-bottom {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .op-top-image,
+    .op-bottom-image {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    .op-top-content {
+      padding-top: 0;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Our Promise",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_top",
+      "label": "Top Left Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "OUR PROMISE"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Promise Description",
+      "default": "We are committed to helping you express your feelings in the best way possible. Every gift you choose from us is selected to bring joy and make your special moments even more memorable."
+    },
+    {
+      "type": "textarea",
+      "id": "social_text",
+      "label": "Social Media Text",
+      "default": "We would love you to visit our social media pages to explore more of our latest and trending products. We are regularly uploading new arrivals, exclusive deals, and customer favorites.\n\nMake sure to follow us so you don't miss out on anything exciting. Looking forward to seeing you there!"
+    },
+    {
+      "type": "url",
+      "id": "instagram_link",
+      "label": "Instagram Link"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_link",
+      "label": "TikTok Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_bottom",
+      "label": "Bottom Right Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our Promise"
+    }
+  ]
+}
+{% endschema %}

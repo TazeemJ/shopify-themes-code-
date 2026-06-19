@@ -1,0 +1,99 @@
+<span class="frame frame-1">
+    <img src="{{ 'frame-4.svg' | asset_url }}" alt="">
+</span>
+<span class="frame frame-2">
+    <img src="{{ 'frame-5.svg' | asset_url }}" alt="">
+</span>
+<span class="frame frame-6">
+    <img src="{{ 'frame-6.svg' | asset_url }}" alt="">
+</span>
+<h1 class="title-avanti">{{ page.title }}</h1>
+<div class="container">
+    <div class="row">
+        <span class="frame frame-3">
+            <img src="{{ 'frame-3.svg' | asset_url }}" alt="">
+        </span>
+        <span class="frame frame-4">
+            <img src="{{ 'frame-1.svg' | asset_url }}" alt="">
+        </span>
+        <span class="frame frame-5">
+            <img src="{{ 'frame-2.svg' | asset_url }}" alt="">
+        </span>
+        <div class="col col-video">
+            <div class="holder-video">
+                <button class="active video-btn">play</button>
+                <video id="video" controls="controls" poster="{{ 'video-img.png' | asset_url }}" >
+                    <source src="https://cdn.shopify.com/videos/c/o/v/8a63f2bb786846099f3f3e6fe2b3cadf.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="desc">                        
+                <h2>NOW AVAILABLE</h2>
+                <p>The King Palm Wrap Company has the best tobacco-free alternative to cigarillos and wraps. <span class="more-desc">Their all natural palm leaf rolls are now available with McLane and Core-Mark. They have a variety of options for you ranging from the natural rolls to the flavor rolls. They also have over a million fans across America that would enjoy the King Palm brand inside your store today.</span><br>
+                <a class="more-btn" href="#" >Read More…</a></p>
+
+                <div class="holder-img">
+                    <figure>
+                        <img src="{{ 'cigar.png' | asset_url }}" alt="">
+                    </figure>
+                    <figure>
+                        <img src="{{ 'cigar-text.png' | asset_url }}" alt="">
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </div>
+    <pre></pre>
+    <div class="holder-slider">
+        <span class="frame frame-7">
+            <img src="{{ 'frame-7.svg' | asset_url }}" alt="">
+        </span>
+        <span class="frame frame-8">
+            <img src="{{ 'frame-8.svg' | asset_url }}" alt="">
+        </span>
+        <div class="separator">
+            <img src="{{ 'separator-line.png' | asset_url }}" alt="">
+        </div>
+        <h3><a href="https://cdn.shopify.com/s/files/1/0883/8414/3656/files/7eleven_show_flyer_6x9in_mailer_friendly_withoud_trim_lines_1-1.pdf?v=1740487146" download="" target="_blank" >Download PDF</a></h3>
+        <div class="wholesale-slider slider custom-slider">
+            <a href="https://cdn.shopify.com/s/files/1/0883/8414/3656/files/7eleven_show_flyer_6x9in_mailer_friendly_withoud_trim_lines_1-1.pdf?v=1740487146">
+               <figure><img src="{{ 'pdf-1.webp' | asset_url }}" alt=""></figure>
+            </a>
+            <a href="https://cdn.shopify.com/s/files/1/0883/8414/3656/files/7eleven_show_flyer_6x9in_mailer_friendly_withoud_trim_lines_1-1.pdf?v=1740487146">
+                <figure><img src="{{ 'pdf-2.webp' | asset_url }}" alt=""></figure>
+            </a>
+            <a href="https://cdn.shopify.com/s/files/1/0883/8414/3656/files/7eleven_show_flyer_6x9in_mailer_friendly_withoud_trim_lines_1-1.pdf?v=1740487146">
+                <figure><img src="{{ 'pdf-3.webp' | asset_url }}" alt=""></figure>
+            </a>
+            <a href="https://cdn.shopify.com/s/files/1/0883/8414/3656/files/7eleven_show_flyer_6x9in_mailer_friendly_withoud_trim_lines_1-1.pdf?v=1740487146">
+                <figure><img src="{{ 'pdf-4.webp' | asset_url }}" alt=""></figure>
+            </a>
+            <a href="https://cdn.shopify.com/s/files/1/0883/8414/3656/files/7eleven_show_flyer_6x9in_mailer_friendly_withoud_trim_lines_1-1.pdf?v=1740487146">
+                <figure><img src="{{ 'pdf-5.webp' | asset_url }}" alt=""></figure>
+            </a>
+        </div>
+    </div>
+</div>
+
+        <script>
+        jQuery(document).ready(function () {
+            var ctrlVideo = document.getElementById("video");
+            jQuery('.video-btn').click(function () {
+                if (jQuery('.video-btn').hasClass("active")) {
+                    ctrlVideo.play();
+                    jQuery('.video-btn').html("Pause");
+                    jQuery('.video-btn').toggleClass("active");
+                } else {
+                    ctrlVideo.pause();
+                    jQuery('.video-btn').html("play");
+                    jQuery('.video-btn').toggleClass("active");
+                }
+            });
+            jQuery('.more-btn').click(function (e) {
+                e.preventDefault();
+                jQuery('.more-desc').slideToggle();
+            });
+        });
+    </script>

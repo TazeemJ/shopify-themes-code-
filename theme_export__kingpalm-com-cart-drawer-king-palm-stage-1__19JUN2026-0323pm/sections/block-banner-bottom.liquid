@@ -1,0 +1,65 @@
+{{ 'block-banner-bottom.min.css' | asset_url | stylesheet_tag}}
+<section class="block-banner-bottom"> 
+  <picture>
+		<source media="(min-width: 990px)" srcset="{{ section.settings.img  | img_url: 'master' }}">
+		<source media="(max-width: 990px)" srcset="{{ section.settings.img_mob | img_url: 'master' }}">
+		<img src="{{ section.settings.img | img_url: 'master' }}" alt="{{ section.settings.img.alt }}">
+	</picture> 
+   <div class="desc">
+    <img class="logo" src="{{ section.settings.img_logo | img_url: 'master' }}" alt="{{  section.settings.img_logo.alt }}">
+    <a class="btn clean-link"  target="_blank" href="{{section.settings.url}}" >{{ section.settings.text_btn }}</a>
+   </div>
+</section>
+
+
+
+<script>
+  document.querySelectorAll('.clean-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const cleanUrl = this.href.split('?')[0]; 
+    window.open(cleanUrl, '_blank');
+  });
+});
+</script>
+
+{% schema %}
+  {
+    "name": "block banner bottom",   
+   "settings": [
+        {
+          "id": "img",
+          "type": "image_picker",
+          "label": "background img"
+        },
+        {
+          "id": "img_mob",
+          "type": "image_picker",
+          "label": "background img mob"
+        },
+         {
+          "id": "img_logo",
+          "type": "image_picker",
+          "label": "logo img"
+        },
+        {
+          "id": "text_btn",
+          "type": "text",
+          "label": "btn text",
+          "default": "Shop"
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": "btn url"
+        }  
+   ],
+  
+    "presets": [
+    {
+      "name": "Block banner bottom"
+    }
+  ]
+}
+
+{% endschema %}

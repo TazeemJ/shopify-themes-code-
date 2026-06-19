@@ -1,0 +1,91 @@
+{{ 'block-gallery.min.css' | asset_url | stylesheet_tag}}
+<section class="block-gallery">
+  <div class="container">
+    <div class="row">
+      <div class="block-gallery-desc">
+        <h2>{{ section.settings.title }}</h2>
+        <p>{{ section.settings.text }}</p>
+        <a href="{{ section.settings.btn_url }}" class="btn">{{ section.settings.btn_text }}</a>
+      </div>      
+    </div>
+  </div>
+  <div class="holder-block-gallery">
+    {% for block in section.blocks %}
+        {% if block.type == 'gallery' %}
+           <div class="block-gallery-box">
+            {% if block.settings.url %}
+               <a href="{{ block.settings.url }}">
+                  <img src="{{ block.settings.img | img_url: 'master' }}" alt="{{  block.settings.img.alt }}">
+                </a>
+              {% else %}
+                 <a class="gallery-popup" data-fslightbox="gallery" href="{{ block.settings.img_link | img_url: 'master' }}">
+                  <img src="{{ block.settings.img | img_url: 'master' }}" alt="{{  block.settings.img.alt }}">
+                </a>
+            {% endif %}
+           
+           </div>
+        {% endif %}      
+    {% endfor %}
+  </div>
+</section>
+
+<script src="{{ 'fslightbox.min.js' | asset_url }}" ></script>
+
+{% schema %}
+  {
+    "name": "block gallery",   
+   "settings": [
+     {
+          "id": "title",
+          "type": "text",
+          "label": "title"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "text"
+        },
+        {
+          "id": "btn_url",
+          "type": "url",
+          "label": "btn url"
+        },
+        {
+          "id": "btn_text",
+          "type": "text",
+          "label": "btn text"
+        }
+   ],
+   "blocks": [
+    {
+      "type": "gallery",
+      "name": "gallery",
+      "settings": [       
+        {
+          "id": "img",
+          "type": "image_picker",
+          "label": "img"
+        },
+        {
+          "id": "img_link",
+          "type": "image_picker",
+          "label": "link img"
+        },
+         {
+          "id": "url",
+          "type": "url",
+          "label": "link url"
+        }      
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  
+    "presets": [
+    {
+      "name": "Block gallery"
+    }
+  ]
+}
+
+{% endschema %}

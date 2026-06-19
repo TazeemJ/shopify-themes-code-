@@ -1,0 +1,83 @@
+{{ 'block-accessory.min.css' | asset_url | stylesheet_tag}}
+<section class="block-accessory">
+  <div class="container">
+    <div class="row">
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+  </div>
+  <div class="holder-img">
+    <div class="desc">
+      <h3>{{ section.settings.title_box }}</h3>
+      <p>{{ section.settings.text_box }}</p>
+      <a class="btn" href="{{section.settings.url}}" >{{ section.settings.text_btn }}</a>
+    </div>
+      <figure>
+        <img
+          src="{{ section.settings.img | img_url: 'master' }}"                      
+          alt="{{  section.settings.img.alt }}">
+      </figure>
+       <figure class="img-mob">
+        <img
+          src="{{ section.settings.img_mob | img_url: 'master' }}"                      
+          alt="{{  section.settings.img_mob.alt }}">
+      </figure>
+  </div>
+</section>
+
+
+
+{% schema %}
+  {
+    "name": "block accessory",   
+   "settings": [
+     {
+          "id": "title",
+          "type": "text",
+          "label": "title"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "text"
+        },
+        {
+          "id": "img",
+          "type": "image_picker",
+          "label": "img"
+        },
+        {
+          "id": "img_mob",
+          "type": "image_picker",
+          "label": "img mob"
+        },
+        {
+          "id": "title_box",
+          "type": "text",
+          "label": "block title"
+        },
+        {
+          "id": "text_box",
+          "type": "text",
+          "label": "block text"
+        },
+        {
+          "id": "text_btn",
+          "type": "text",
+          "label": "btn text"
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": "btn url"
+        }  
+   ],
+  
+    "presets": [
+    {
+      "name": "Block accessory"
+    }
+  ]
+}
+
+{% endschema %}

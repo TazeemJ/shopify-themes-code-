@@ -1,0 +1,59 @@
+{% if section.blocks.size > 0 %}
+<div class="kp-box-img">
+    <div class="container">
+        <div class="row">
+            <div class="kp-box-img-holder">              
+                
+                {% for block in section.blocks %}
+                  {% if block.type == 'home-img' %} 
+                    <a class="kp-box" href="{{block.settings.url}}">                  
+                      <figure>
+                        <img
+                          src="{{ block.settings.img | img_url: '315x315' }}"
+                          {% comment %} src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" {% endcomment %}
+                          alt="{{  block.settings.img.alt }}">
+                      </figure>
+                    </a>
+                  {% endif %}      
+                {% endfor %}                                               
+          
+          </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "home img",
+   
+    "settings": [
+     
+    ],
+    "blocks": [
+    {
+      "type": "home-img",
+      "name": "box img",
+      "settings": [       
+       
+        {
+          "id": "img",
+          "type": "image_picker",
+          "label": "img"
+        },
+         {
+          "id": "url",
+          "type": "url",
+          "label": "url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+      {
+        "name": "Home Image Section"
+      }
+    ]
+}
+
+{% endschema %}

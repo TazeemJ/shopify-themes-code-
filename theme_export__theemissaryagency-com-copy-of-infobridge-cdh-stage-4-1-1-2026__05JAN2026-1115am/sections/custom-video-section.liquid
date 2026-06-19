@@ -1,0 +1,808 @@
+{% comment %}
+  Custom Video Promo — scroll-based slider + fade edges + working prev/next buttons
+  - Mobile: natural horizontal scroll (touch + arrows)
+  - Desktop/tablet: static grid
+  - Shopify-uploaded videos with poster fallback
+  - Fade edges and gradient typography
+{% endcomment %}
+
+{% liquid
+  assign sec = section.settings
+%}
+
+<section
+  id="tona-promo-{{ section.id }}"
+  class="tona-promo"
+  style="
+    --wrap-max: {{ sec.max_width }}px;
+    --pad-t: {{ sec.padding_top }}px;
+    --pad-b: {{ sec.padding_bottom }}px;
+    --mar-t: {{ sec.margin_top }}px;
+    --mar-b: {{ sec.margin_bottom }}px;
+    --bg-color: {{ sec.bg_color }};
+    --overlay: {{ sec.bg_overlay }};
+    --overlay-opacity: {{ sec.bg_overlay_opacity | divided_by: 100.0 }};
+    --h1-size: {{ sec.h1_size }}px;
+    --h2-size: {{ sec.h2_size }}px;
+    --desc-size: {{ sec.desc_size }}px;
+    --h1-size-sm: {{ sec.h1_size_sm }}px;
+    --h2-size-sm: {{ sec.h2_size_sm }}px;
+    --desc-size-sm: {{ sec.desc_size_sm }}px;
+    --h-color: {{ sec.heading_color }};
+    --desc-color: {{ sec.desc_color }};
+    --pill-color: {{ sec.pill_color }};
+    --pill-active: {{ sec.pill_active_color }};
+    --pill-text: {{ sec.pill_text_color }};
+    --grad1-start: {{ sec.grad1_start }};
+    --grad1-end: {{ sec.grad1_end }};
+    --grad2-start: {{ sec.grad2_start }};
+    --grad2-end: {{ sec.grad2_end }};
+    --grad-angle: {{ sec.grad_angle }}deg;
+    --card-bg: {{ sec.card_bg }};
+    --card-radius: {{ sec.card_radius }}px;
+    --card-shadow: 0 10px 30px rgba(0,0,0,.25);
+  "
+>
+  {% if sec.bg_image != blank %}
+    <div class="tona-promo__bg">
+      {{ sec.bg_image | image_url: width: 2800 | image_tag: class: 'tona-promo__bg-img', loading: 'lazy', alt: section.settings.bg_alt }}
+    </div>
+  {% endif %}
+  <div class="tona-promo__overlay"></div>
+
+  <div class="tona-promo__inner">
+    <!-- Headings -->
+    <div class="tona-promo__head">
+      <h2 class="tona-promo__h1">
+        <span class="muted">Your</span>
+        <span class="grad1">{{ sec.h1_new_word }} <span class="grad-icon">:</span> </span>
+        {% if sec.h1_rest_prefix != blank %}
+        <span>{{ sec.h1_rest_prefix }}</span>
+        {% endif %}
+        <div class="prefix-wrapper">
+          <span class="grad2-prefix">{{ sec.grad2-prefix }}</span>
+          <span class="grad2">{{ sec.h1_value }}</span>
+        </div>
+      </h2>
+
+      <h2 class="tona-promo__h2">
+        <span class="muted">Your</span>
+        <span class="grad1">{{ sec.h2_new_word }} <span class="grad-icon">:</span> </span>
+        {% if sec.h2_rest_prefix != blank %}
+        <span>{{ sec.h2_rest_prefix }}</span>
+        {% endif %}
+        <div class="suffix-wrapper">
+        <span class="grad2">{{ sec.h2_value }}</span>
+        <span class="grad2-suffix">{{ sec.grad2_suffix }}</span>
+        </div>
+      </h2>
+
+      {% if sec.description != blank %}
+        <p class="tona-promo__desc">{{ sec.description }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Pills Timeline -->
+    <div class="tona-promo__timeline">
+    
+       </div>
+
+    <!-- Media Cards -->
+    <div class="tona-promo__cards">
+    
+      <div class="cards-list">
+        <div class="line"></div>
+        {% for block in section.blocks %}
+          {% if block.type == 'media' %}
+            {% assign b = block.settings %}
+            <div class="card-col" {{ block.shopify_attributes }}>
+            <button class="pill{% if forloop.first %} is-active{% endif %}" style="  background: {{ block.settings.bgcolor }};    color: {{ block.settings.txtcolor }};">{{ block.settings.svg }}{{ block.settings.label }}</button>
+              <article class="card">
+                <div class="card__media">
+                  {% if b.video != blank %}
+                    {{ b.video | video_tag: playsinline: true, autoplay: true, loop: true, muted: true, controls: false, class: 'card__video' }}
+                  {% elsif b.poster != blank %}
+                    {{ b.poster | image_url: width: 900 | image_tag: class: 'card__img', loading: 'lazy', alt: b.title }}
+                  {% else %}
+                    <div class="card__placeholder">Upload video or image</div>
+                  {% endif %}
+                </div>
+              </article>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Scroll buttons -->
+       <div class="tp-text-nav">
+  <button class="tp-btn prev" aria-label="Previous">
+    <svg class="tp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M15 6L9 12L15 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <span class="dots">• • • •</span>
+
+  <button class="tp-btn next" aria-label="Next">
+    <svg class="tp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M9 6L15 12L9 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  {% if  section.settings.Button_url  != blank %}
+  <div  class="new_button_slider">
+    <a id="" href="{{section.settings.Button_url }}" class="menu_button_link">
+            <div class="cta-inner nav--cta-inner contact-mbl-btn">
+              <div class="text-size-medium"> {{section.settings.Button_text }}</div>
+              <div class="cta-arrow-box nav-arrow-box">
+                <div class="cta-arrow-of nav--cta-arrow-of">
+                  <img src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Frame.png?v=1761318217" loading="lazy" alt="" class="cta-arrow arr-2">
+                  <img src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Frame.png?v=1761318217" loading="lazy" alt="" class="cta-arrow arr-1">
+                </div>
+              </div>
+            </div>
+          </a>
+  </div>
+  {%endif %}
+</section>
+
+<style>
+#tona-promo-{{ section.id }} .card__video { transition: filter 0.3s ease;}
+#tona-promo-{{ section.id }} .card__video.blurred { filter: blur(4px);}
+#tona-promo-{{ section.id }} .card__video.playing { filter: none;}
+#tona-promo-{{ section.id }} .card__video:hover { cursor: pointer;}
+
+
+#tona-promo-{{ section.id }}{
+  position:relative;margin-block:var(--mar-t)var(--mar-b);
+  padding-block:var(--pad-t)var(--pad-b);
+  background:var(--bg-color);overflow:hidden;
+}
+#tona-promo-{{ section.id }} .tona-promo__bg{position:absolute;inset:0;pointer-events:none;}
+#tona-promo-{{ section.id }} .tona-promo__bg-img{width:100%;height:100%;object-fit:fill;}
+#tona-promo-{{ section.id }} .tona-promo__overlay{position:absolute;inset:0;background:var(--overlay);opacity:var(--overlay-opacity);}
+#tona-promo-{{ section.id }} .tona-promo__inner{position:relative;z-index:2;width:min(100%,var(--wrap-max));margin-inline:auto;padding-inline:16px;text-align:center;}
+/* Headings */
+#tona-promo-{{ section.id }} .tona-promo__h1,
+#tona-promo-{{ section.id }} .tona-promo__h2{
+  font-family:'Sergio Trendy';color:var(--h-color);font-weight:500;letter-spacing:.3px;margin:0;
+}
+#tona-promo-{{ section.id }} .tona-promo__h1{font-size:var(--h1-size);}
+#tona-promo-{{ section.id }} .tona-promo__h2{font-size:var(--h2-size);margin:.3em 0 .4em;}
+#tona-promo-{{ section.id }} .tona-promo__desc{color:var(--desc-color);opacity:.95;margin-bottom:28px;}
+#tona-promo-{{ section.id }} .grad1{
+  {% assign gradient_colors = '' %}
+  {% for i in (1..8) %}
+    {% capture color_id %}grad{{ i }}_color{% endcapture %}
+    {% assign color_val = section.settings[color_id] %}
+    {% if color_val != blank %}
+      {% if gradient_colors != '' %}
+        {% assign gradient_colors = gradient_colors | append: ',' %}
+      {% endif %}
+      {% assign gradient_colors = gradient_colors | append: color_val %}
+    {% endif %}
+  {% endfor %}
+  background: linear-gradient({{ section.settings.grad_angle }}deg, {{ gradient_colors }});
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#tona-promo-{{ section.id }} .grad2{
+  {% comment %} background:linear-gradient(var(--grad-angle),var(--grad2-start),var(--grad2-end));-webkit-background-clip:text; {% endcomment %}
+  color:#fff;}
+/* Pills */
+#tona-promo-{{ section.id }} .pills{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+#tona-promo-{{ section.id }} .tona-promo__cards { padding-top: 60px;}
+#tona-promo-{{ section.id }} .pill{
+  padding:8px 44px;border-radius:999px;background:var(--pill-color);
+  border:1px solid rgba(255,255,255,.2);color:var(--pill-text);    display: inline-flex; align-items: flex-end;
+  font-size:14px; font-weight: 600; z-index: 21;    position: relative;    margin-bottom: 40px;
+  box-shadow: 0 2.786px 6.268px 0 #9476CB;
+}
+.tp-text-nav {
+    display: none !important;
+}
+.new_button_slider {
+display:none;
+}
+.new_button_slider a {
+display: block;
+    width: fit-content;
+    margin: auto;
+}
+#tona-promo-{{ section.id }} .line {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    top: 18px;
+    height: 4px;
+    background: white;
+    opacity: 1;
+    margin: 0 auto;
+    width: 90%;
+}
+#tona-promo-{{ section.id }} .pill.is-active{background:var(--pill-active);}
+#tona-promo-{{ section.id }} .cards-list{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;    position: relative;}
+#tona-promo-{{ section.id }} .card{background:var(--card-bg);border-radius:var(--card-radius);box-shadow:var(--card-shadow);padding:10px;border:1px solid rgba(255,255,255,.4);}
+#tona-promo-{{ section.id }} .card__media{aspect-ratio:9/16;}
+#tona-promo-{{ section.id }} .card__video,#tona-promo-{{ section.id }} .card__img{width:100%;height:100%;object-fit:fill;border-radius:20px;}
+#tona-promo-{{ section.id }} h2.tona-promo__h1, #tona-promo-{{ section.id }} h2.tona-promo__h2 { display: flex; justify-content: center; gap: 10px; }
+#tona-promo-{{ section.id }} .prefix-wrapper, .suffix-wrapper { display: flex; align-items: center; }
+#tona-promo-{{ section.id }} span.grad2-prefix, span.grad2-suffix { font-family: 'Ae'; }
+#tona-promo-{{ section.id }} span.grad-icon { font-family: 'Ae'; font-weight: bold; }
+
+
+
+/* Mobile scroll & nav */
+@media(max-width:740px){
+  .new_button_slider {
+display:block;
+} 
+    .tp-text-nav {
+    display: block;
+}
+#tona-promo-{{ section.id }} h2.tona-promo__h1, #tona-promo-{{ section.id }} h2.tona-promo__h2 {gap: 5px; }
+   #tona-promo-{{ section.id }} .line {
+    position: absolute;
+    left: 25%;
+    right: 0;
+    top: 18px;
+    height: 4px;
+    background: white;
+    opacity: 1;
+    margin: 0 auto;
+    width: 1125px;
+}
+  #tona-promo-{{ section.id }} .tona-promo__h1{letter-spacing: normal; font-size:var(--h1-size-sm);display: inline-block !important;}
+  #tona-promo-{{ section.id }} .prefix-wrapper, .suffix-wrapper {display: inline-block !important;}
+  #tona-promo-{{ section.id }} .tona-promo__h2{font-size:var(--h2-size-sm) !important; display: inline-block !important; margin: .3em 0 .9em;}
+  #tona-promo-{{ section.id }} .tona-promo__desc{font-size:var(--desc-size-sm);}
+  #tona-promo-{{ section.id }} .cards-list{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    gap:16px;padding-inline:16px;margin-inline:-16px;
+    -webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(to right,transparent 0,black 24px,black calc(100% - 24px),transparent 100%);
+  }
+  #tona-promo-{{ section.id }} .cards-list::-webkit-scrollbar{display:none;}
+  #tona-promo-{{ section.id }} .card-col{flex:0 0 78%;scroll-snap-align:center;}
+  #tona-promo-{{ section.id }} .tp-text-nav{
+    display:flex;justify-content:center;align-items:center;gap:16px;
+    color:#fff;font-size:13px;margin-top:12px;opacity:.9;
+  }
+  #tona-promo-{{ section.id }} .tp-btn{background:none;border:none;color:inherit;font:inherit;cursor:pointer;}
+  #tona-promo-{{ section.id }} .fade{position:absolute;top:0;bottom:40px;width:24px;pointer-events:none;}
+  #tona-promo-{{ section.id }} .fade--left{left:0;background:linear-gradient(to right,rgba(12,11,18,1),rgba(12,11,18,0));}
+  #tona-promo-{{ section.id }} .fade--right{right:0;background:linear-gradient(to left,rgba(12,11,18,1),rgba(12,11,18,0));}
+
+}
+/* -------------------------------------------------
+   GLASS + GLOW ICON BUTTONS
+---------------------------------------------------*/
+#tona-promo-{{ section.id }} .tp-text-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+
+  padding: 14px 25px;
+  border-radius: 20px;
+
+  /* Glass container */
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(14px);
+}
+
+#tona-promo-{{ section.id }} .tp-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+  padding: 0;
+
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+
+  cursor: pointer;
+  transition: all 0.35s ease;
+
+  box-shadow:
+    0 3px 10px rgba(0,0,0,0.25),
+    inset 0 0 14px rgba(255,255,255,0.08);
+}
+
+/* Icon inside button */
+#tona-promo-{{ section.id }} .tp-icon {
+  width: 20px;
+  height: 20px;
+  stroke: white;
+  pointer-events: none;
+}
+
+/* Glow hover */
+#tona-promo-{{ section.id }} .tp-btn:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.28);
+  box-shadow:
+    0 0 12px rgba(0,200,255,0.85),
+    0 0 26px rgba(0,200,255,0.65),
+    0 7px 18px rgba(0,0,0,0.45),
+    inset 0 0 22px rgba(255,255,255,0.25);
+}
+
+/* Click */
+#tona-promo-{{ section.id }} .tp-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    0 0 10px rgba(0,200,255,0.55),
+    inset 0 0 30px rgba(255,255,255,0.25);
+}
+
+/* Dots */
+#tona-promo-{{ section.id }} .dots {
+  font-size: 20px;
+  letter-spacing: 6px;
+  color: rgba(255,255,255,0.7);
+  user-select: none;
+}
+
+/* Mobile adaptation */
+@media(max-width:740px){
+  #tona-promo-{{ section.id }} .tp-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+}
+/* iOS Button Visibility Fixes - Complete Override */
+
+/* Remove the display:none from mobile */
+@media(max-width:740px){
+  /* IMPORTANT: Override the display:none */
+  #tona-promo-{{ section.id }} .tp-text-nav {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 24px;
+    padding: 16px 40px;
+    border-radius: 24px;
+    
+    /* Ensure visibility */
+    position: relative;
+    z-index: 9999;
+    width: auto;
+    min-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+    
+    /* Glass effect */
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  /* Button styling */
+  #tona-promo-{{ section.id }} .tp-btn {
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px;
+    min-height: 50px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    
+    border-radius: 14px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    outline: none;
+    
+    /* Glass button effect */
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    
+    box-shadow:
+      0 4px 12px rgba(0,0,0,0.3),
+      inset 0 0 16px rgba(255,255,255,0.1);
+  }
+
+  /* SVG Icons - Force visibility */
+  #tona-promo-{{ section.id }} .tp-icon {
+    width: 22px !important;
+    height: 22px !important;
+    display: block !important;
+    stroke: #ffffff !important;
+    stroke-width: 2.5 !important;
+    fill: none !important;
+    pointer-events: none;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  #tona-promo-{{ section.id }} .tp-icon path {
+    stroke: #ffffff !important;
+    stroke-width: 2.5 !important;
+    fill: none !important;
+  }
+
+  /* Active state */
+  #tona-promo-{{ section.id }} .tp-btn:active {
+    transform: scale(0.92);
+    background: rgba(255,255,255,0.28);
+    box-shadow:
+      0 0 16px rgba(100,200,255,0.6),
+      inset 0 0 24px rgba(255,255,255,0.2);
+  }
+
+  /* Dots styling */
+  #tona-promo-{{ section.id }} .dots {
+    font-size: 20px;
+    letter-spacing: 8px;
+    color: rgba(255,255,255,0.75);
+    user-select: none;
+    -webkit-user-select: none;
+    display: inline-block;
+    line-height: 1;
+  }
+
+  /* Container spacing */
+  #tona-promo-{{ section.id }} .tona-promo__cards {
+    padding-bottom: 50px;
+    position: relative;
+  }
+
+  /* Ensure buttons appear above everything */
+  #tona-promo-{{ section.id }} .cards-list {
+    margin-bottom: 0;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* iOS Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+  #tona-promo-{{ section.id }} .tp-text-nav {
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+  }
+  
+  #tona-promo-{{ section.id }} .tp-btn {
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* Force everything to be visible */
+@media screen and (max-width: 740px) {
+  #tona-promo-{{ section.id }} .tp-text-nav *,
+  #tona-promo-{{ section.id }} .tp-btn,
+  #tona-promo-{{ section.id }} .tp-icon,
+  #tona-promo-{{ section.id }} .dots {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  #tona-promo-{{ section.id }} .tp-btn {
+    pointer-events: auto !important;
+  }
+}
+
+/* Very small screens */
+@media screen and (max-width: 400px) {
+  #tona-promo-{{ section.id }} .tp-text-nav {
+    padding: 14px 30px;
+    gap: 16px;
+    min-width: 260px;
+  }
+  
+  #tona-promo-{{ section.id }} .tp-btn {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px;
+    min-height: 46px;
+  }
+  
+  #tona-promo-{{ section.id }} .dots {
+    font-size: 18px;
+    letter-spacing: 6px;
+  }
+}
+
+</style>
+
+{% comment %} <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const section = document.querySelector("#tona-promo-{{ section.id }}");
+  if (!section) return;
+
+  /* ---------- BUTTON SCROLL ---------- */
+  const scroller = section.querySelector(".cards-list");
+  const btnPrev = section.querySelector(".tp-btn.prev");
+  const btnNext = section.querySelector(".tp-btn.next");
+  const scrollAmount = () => scroller.clientWidth * 0.8;
+
+  btnPrev?.addEventListener("click", () => {
+    scroller.scrollBy({ left: -scrollAmount(), behavior: "smooth" });
+  });
+  btnNext?.addEventListener("click", () => {
+    scroller.scrollBy({ left: scrollAmount(), behavior: "smooth" });
+  });
+
+  /* ---------- VIDEO INTERACTIONS ---------- */
+  const videos = section.querySelectorAll(".card__video");
+  const cards = section.querySelectorAll(".card-col");
+  if (!videos.length) return;
+
+  const firstVideo = videos[0];
+  firstVideo.play();
+  firstVideo.classList.add("playing");
+
+  videos.forEach((video, index) => {
+    if (index !== 0) {
+      video.classList.add("blurred");
+      video.pause();
+    }
+  });
+
+  cards.forEach((card, index) => {
+    const video = card.querySelector(".card__video");
+    if (!video) return;
+
+    /* ---------- DESKTOP HOVER LOGIC ---------- */
+    card.addEventListener("mouseenter", () => {
+      if (window.innerWidth <= 740) return; // only desktop/tablet
+      videos.forEach((v, i) => {
+        v.pause();
+        v.classList.add("blurred");
+        v.classList.remove("playing");
+      });
+      video.play();
+      video.classList.remove("blurred");
+      video.classList.add("playing");
+    });
+
+    card.addEventListener("mouseleave", () => {
+      if (window.innerWidth <= 740) return; // only desktop/tablet
+      video.pause();
+      video.classList.add("blurred");
+      video.classList.remove("playing");
+      if (firstVideo) {
+        firstVideo.play();
+        firstVideo.classList.add("playing");
+        firstVideo.classList.remove("blurred");
+      }
+    });
+
+    /* ---------- MOBILE TAP LOGIC ---------- */
+    card.addEventListener("click", () => {
+      if (window.innerWidth > 740) return; // only mobile
+
+      // Pause and blur all videos
+      videos.forEach((v) => {
+        v.pause();
+        v.classList.add("blurred");
+        v.classList.remove("playing");
+      });
+
+      // Play clicked video
+      video.play();
+      video.classList.remove("blurred");
+      video.classList.add("playing");
+
+      // Center the clicked card smoothly
+      const cardRect = card.getBoundingClientRect();
+      const scrollerRect = scroller.getBoundingClientRect();
+      const scrollTo =
+        scroller.scrollLeft +
+        (cardRect.left - scrollerRect.left) -
+        (scrollerRect.width / 2 - cardRect.width / 2);
+      scroller.scrollTo({ left: scrollTo, behavior: "smooth" });
+    });
+  });
+});
+</script> {% endcomment %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const section = document.querySelector("#tona-promo-{{ section.id }}");
+  if (!section) return;
+
+  /* ---------- BUTTON SCROLL ---------- */
+  const scroller = section.querySelector(".cards-list");
+  const btnPrev = section.querySelector(".tp-btn.prev");
+  const btnNext = section.querySelector(".tp-btn.next");
+  const scrollAmount = () => scroller.clientWidth * 0.8;
+
+  /* ---------- VIDEO INTERACTIONS ---------- */
+  const videos = section.querySelectorAll(".card__video");
+  const cards = section.querySelectorAll(".card-col");
+  if (!videos.length) return;
+
+  let activeIndex = 0;
+
+  const firstVideo = videos[0];
+  firstVideo.play();
+  firstVideo.classList.add("playing");
+
+  videos.forEach((video, index) => {
+    if (index !== 0) {
+      video.classList.add("blurred");
+      video.pause();
+    }
+  });
+
+  function setActiveCard(index) {
+    if (!videos.length) return;
+
+    videos.forEach((v) => {
+      v.pause();
+      v.classList.add("blurred");
+      v.classList.remove("playing");
+    });
+
+    const targetVideo = videos[index];
+    if (targetVideo) {
+      targetVideo.play();
+      targetVideo.classList.remove("blurred");
+      targetVideo.classList.add("playing");
+
+      const targetCard = cards[index];
+      const cardRect = targetCard.getBoundingClientRect();
+      const scrollerRect = scroller.getBoundingClientRect();
+      const scrollTo =
+        scroller.scrollLeft +
+        (cardRect.left - scrollerRect.left) -
+        (scrollerRect.width / 2 - cardRect.width / 2);
+      scroller.scrollTo({ left: scrollTo, behavior: "smooth" });
+    }
+  }
+
+  /* ---------- SCROLL BUTTONS ---------- */
+  btnPrev?.addEventListener("click", () => {
+    if (window.innerWidth <= 740) {
+      activeIndex = Math.max(0, activeIndex - 1);
+      setActiveCard(activeIndex);
+    } else {
+      scroller.scrollBy({ left: -scrollAmount(), behavior: "smooth" });
+    }
+  });
+
+  btnNext?.addEventListener("click", () => {
+    if (window.innerWidth <= 740) {
+      activeIndex = Math.min(cards.length - 1, activeIndex + 1);
+      setActiveCard(activeIndex);
+    } else {
+      scroller.scrollBy({ left: scrollAmount(), behavior: "smooth" });
+    }
+  });
+
+  /* ---------- DESKTOP HOVER LOGIC ---------- */
+  cards.forEach((card, index) => {
+    const video = card.querySelector(".card__video");
+    if (!video) return;
+
+    card.addEventListener("mouseenter", () => {
+      if (window.innerWidth <= 740) return;
+      videos.forEach((v) => {
+        v.pause();
+        v.classList.add("blurred");
+        v.classList.remove("playing");
+      });
+      video.play();
+      video.classList.remove("blurred");
+      video.classList.add("playing");
+    });
+
+    card.addEventListener("mouseleave", () => {
+      if (window.innerWidth <= 740) return;
+      video.pause();
+      video.classList.add("blurred");
+      video.classList.remove("playing");
+      if (firstVideo) {
+        firstVideo.play();
+        firstVideo.classList.add("playing");
+        firstVideo.classList.remove("blurred");
+      }
+    });
+
+    /* ---------- MOBILE TAP LOGIC ---------- */
+    card.addEventListener("click", () => {
+      if (window.innerWidth > 740) return;
+      activeIndex = index;
+      setActiveCard(activeIndex);
+    });
+  });
+});
+</script>
+
+
+{% schema %}
+{
+  "name": "Custom video Promo",
+  "settings": [
+    { "type": "range", "id": "max_width", "label": "Max content width", "min": 900, "max": 1600, "step": 10, "unit": "px", "default": 1240 },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#0c0b12" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+    { "type": "color", "id": "bg_overlay", "label": "Overlay color", "default": "#000" },
+    { "type": "range", "id": "bg_overlay_opacity", "label": "Overlay opacity", "min": 0, "max": 100, "step": 1, "default": 25 },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#fff" },
+    { "type": "color", "id": "desc_color", "label": "Description color", "default": "#ddd" },
+    { "type": "text", "id": "h1_new_word", "label": "H1 NEW word", "default": "NEW" },
+    { "type": "text", "id": "h1_rest_prefix", "label": "H1 middle text", "default": "Average Order:" },
+    { "type": "text", "id": "grad2-prefix", "label": "Prefix h1 Value" },
+    { "type": "text", "id": "h1_value", "label": "H1 value", "default": "$350" },
+    { "type": "text", "id": "h2_new_word", "label": "H2 NEW word", "default": "NEW" },
+    { "type": "text", "id": "h2_rest_prefix", "label": "H2 middle text", "default": "Conversion Rate:" },
+    { "type": "text", "id": "h2_value", "label": "H2 value", "default": "5.1%" },
+    { "type": "text", "id": "grad2_suffix", "label": "H2 value suffix" },
+    { "type": "textarea", "id": "description", "label": "Small description", "default": "tona is the fast & easy way to automatically monitor every action of your competitors." },
+    { "type": "range", "id": "h1_size", "label": "H1 size (desktop)", "min": 26, "max": 86, "default": 56 },
+    { "type": "range", "id": "h2_size", "label": "H2 size (desktop)", "min": 22, "max": 72, "default": 44 },
+    { "type": "range", "id": "desc_size", "label": "Desc size (desktop)", "min": 12, "max": 24, "default": 14 },
+    { "type": "range", "id": "h1_size_sm", "label": "H1 size (mobile)", "min": 20, "max": 48, "default": 34 },
+    { "type": "range", "id": "h2_size_sm", "label": "H2 size (mobile)", "min": 18, "max": 40, "default": 28 },
+    { "type": "range", "id": "desc_size_sm", "label": "Desc size (mobile)", "min": 12, "max": 20, "default": 13 },
+    {"type": "color","id": "grad1_color","label": "Gradient Color 1"},
+    {"type": "color","id": "grad2_color","label": "Gradient Color 2"},
+    {"type": "color","id": "grad3_color","label": "Gradient Color 3"},
+    {"type": "color","id": "grad4_color","label": "Gradient Color 4"},
+    {"type": "color","id": "grad5_color","label": "Gradient Color 5"  },
+    {"type": "color",  "id": "grad6_color",  "label": "Gradient Color 6"},  
+    {"type": "color","id": "grad7_color","label": "Gradient Color 7"},
+    {"type": "color","id": "grad8_color","label": "Gradient Color 8"},
+    { "type": "color", "id": "grad2_start", "label": "Gradient 2 start", "default": "#ffb86b" },
+    { "type": "color", "id": "grad2_end", "label": "Gradient 2 end", "default": "#ff5ec3" },
+    { "type": "range", "id": "grad_angle", "label": "Gradient angle", "min": 0, "max": 360, "step": 5, "default": 10 },
+    { "type": "color", "id": "pill_color", "label": "Pill background", "default": "#ffffff1a" },
+    { "type": "color", "id": "pill_active_color", "label": "Active pill background", "default": "#00000066" },
+    { "type": "color", "id": "pill_text_color", "label": "Pill text", "default": "#ffffff" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#17161d" },
+    { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 26,  "step": 2, "default": 16 },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 160,  "step": 5, "default": 60 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 160,  "step": 5, "default": 60 },
+    { "type": "range", "id": "margin_top", "label": "Margin top", "min": 0, "max": 160,  "step": 5, "default": 0 },
+    { "type": "range", "id": "margin_bottom", "label": "Margin bottom", "min": 0, "max": 160, "step": 5,  "default": 0 },
+      { "type": "text", "id": "Button_text", "label": "Button Text", "default": "Book Call" },
+      { "type": "url", "id": "Button_url", "label": "Button Url",  },
+  ],
+  "blocks": [
+   
+    {
+      "type": "media",
+      "name": "Media card",
+      "settings": [
+
+        { "type": "color", "id": "txtcolor", "label": "Text Color" },
+        { "type": "color", "id": "bgcolor", "label": "Background Color" },
+        { "type": "textarea", "id": "svg", "label": "Svg" },
+        { "type": "video", "id": "video", "label": "Upload video" },
+        { "type": "image_picker", "id": "poster", "label": "Poster image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Advertisement" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Custom video Promo", "blocks": [{ "type": "media" }, { "type": "media" }, { "type": "media" }, { "type": "media" } ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,118 @@
+{% assign video_id = section.settings.video.id | default: section.settings.video_url.id %}
+<div class="row">
+    <div class="container">
+        {% if section.settings.title != blank %}
+            <h1 >{{section.settings.title}}</h1>
+        {% endif %}
+        {% if section.settings.text != blank %}
+            <p class="ticss-8596c1e1" style="color:#9a9a9a"><strong>{{section.settings.text}}</strong></p>
+        {% endif %}
+        <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+            <div class="wp-block-embed__wrapper">
+                <iframe title="King Palm Brand Ambassador Program" width="640" height="360" src="https://www.youtube.com/embed/{{ video_id }}?enablejsapi=1&autoplay=1{{ loop }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" data-kmt="1" id="widget2" data-gtm-yt-inspected-9="true" data-gtm-yt-inspected-18="true">
+                </iframe>
+            </div>
+        </figure>
+        <div class="wp-block-button">
+            <a class="wp-block-button__link has-background wp-element-button" href="{{section.settings.btn_url}}"  target="_blank" rel="noreferrer noopener" >{{section.settings.btn}}</a>
+        </div>
+        <hr/>
+        <div class="holder-block">
+            {% for block in section.blocks %}
+                {% if block.type == 'ambassador-item' %}
+                    <div class="block">            
+                        <div class="desc">
+                            {% if block.settings.item_title != blank %}
+                                <h2>{{block.settings.item_title}}</h2>
+                            {% endif %}
+                            {% if block.settings.item_text != blank %}
+                                <p>{{block.settings.item_text}}</p>
+                            {% endif %}
+                            {% if block.settings.btn_url != blank %}
+                                <a class="wp-block-button__link has-background wp-element-button" href="{{block.settings.btn_url}}"  target="_blank" rel="noreferrer noopener" >{{block.settings.btn}}</a>
+                            {% endif %}
+                        </div>
+                        {% if block.settings.img != blank %}
+                            <figure><img src="{{ block.settings.img | img_url: 'master' }}" alt="{{ block.settings.img.alt}}"></figure>
+                        {% endif %}
+                    </div>
+            {% endif %}      
+        {% endfor %}
+        </div> 	
+    </div>
+</div>
+
+
+
+{% schema %}
+    {
+        "name": "Brand Ambassador",
+        
+        "settings": [            
+          {
+            "id": "title",
+            "type": "text",
+            "label": "title"
+          },
+          {
+            "id": "text",
+            "type": "text",
+            "label": "text"
+          },
+          {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "label": "t:sections.video.settings.video_url.label",
+      "info": "t:sections.video.settings.video_url.info"
+    },
+    {
+                "id": "btn",
+                "type": "text",
+                "label": "ambassador btn",
+                "default": "Become a King Palm Ambassador"
+            },
+            {
+                "id": "btn_url",
+                "type": "url",
+                "label": "ambassador btn url"
+            }
+        ],
+        "blocks": [
+        {
+          "type": "ambassador-item",
+          "name": "ambassador item",
+          "settings": [    
+            {
+              "id": "item_title",
+              "type": "text",
+              "label": "ambassador item title"
+            }, 
+            {
+              "id": "item_text",
+              "type": "richtext",
+              "label": "ambassador item text"
+            },  
+            {
+              "id": "img",
+              "type": "image_picker",
+              "label": "ambassador item img"
+            },
+            {
+                "id": "btn",
+                "type": "text",
+                "label": "ambassador btn",
+                "default": "Become a King Palm Ambassador"
+            },
+            {
+                "id": "btn_url",
+                "type": "url",
+                "label": "ambassador btn url"
+            }
+          ]
+        }
+      ]
+    }
+    
+    {% endschema %}

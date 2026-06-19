@@ -1,0 +1,311 @@
+<section class="store-locator">
+  <div class="hdt-container">
+    {% if section.settings.heading != blank %}
+      <h2 class="store-locator-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="store-locator-wrapper block-count-{{ section.blocks.size }}">
+      {% for block in section.blocks %}
+        <div class="store-location-block">
+          {% if block.settings.region_name != blank %}
+          <h3 class="region-title">{{ block.settings.region_name }}</h3>
+          {% endif %}
+          {% if block.settings.store_name != blank %}
+          <p class="store-name">
+            <i class="icon-location"></i>
+            {{ block.settings.store_name }} – {{ block.settings.city }}
+          </p>
+          {% endif %}
+        
+          {% if block.settings.address != blank %}
+           <p class="store-address">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+              <path d="M20 10.0181C20 15.0111 14.461 20.2111 12.601 21.8171C12.4277 21.9474 12.2168 22.0178 12 22.0178C11.7832 22.0178 11.5723 21.9474 11.399 21.8171C9.539 20.2111 4 15.0111 4 10.0181C4 7.89636 4.84285 5.86153 6.34315 4.36124C7.84344 2.86095 9.87827 2.0181 12 2.0181C14.1217 2.0181 16.1566 2.86095 17.6569 4.36124C19.1571 5.86153 20 7.89636 20 10.0181Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 13.0181C13.6569 13.0181 15 11.675 15 10.0181C15 8.36124 13.6569 7.0181 12 7.0181C10.3431 7.0181 9 8.36124 9 10.0181C9 11.675 10.3431 13.0181 12 13.0181Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            {{ block.settings.address }}</p>
+          {% endif %}
+        
+          {% if block.settings.address != blank %}
+          <p class="store-phone">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+              <path d="M13.832 16.5861C14.0385 16.6809 14.2712 16.7026 14.4917 16.6475C14.7122 16.5925 14.9073 16.4639 15.045 16.2831L15.4 15.8181C15.5863 15.5697 15.8279 15.3681 16.1056 15.2292C16.3833 15.0904 16.6895 15.0181 17 15.0181H20C20.5304 15.0181 21.0391 15.2288 21.4142 15.6039C21.7893 15.979 22 16.4877 22 17.0181V20.0181C22 20.5485 21.7893 21.0572 21.4142 21.4323C21.0391 21.8074 20.5304 22.0181 20 22.0181C15.2261 22.0181 10.6477 20.1217 7.27208 16.746C3.89642 13.3704 2 8.79199 2 4.0181C2 3.48766 2.21071 2.97896 2.58579 2.60388C2.96086 2.22881 3.46957 2.0181 4 2.0181H7C7.53043 2.0181 8.03914 2.22881 8.41421 2.60388C8.78929 2.97896 9 3.48766 9 4.0181V7.0181C9 7.32859 8.92771 7.63481 8.78885 7.91252C8.65 8.19024 8.44839 8.4318 8.2 8.6181L7.732 8.9691C7.54842 9.10927 7.41902 9.30868 7.36579 9.53345C7.31256 9.75821 7.33878 9.99447 7.44 10.2021C8.80668 12.978 11.0544 15.2229 13.832 16.5861Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ block.settings.phone }}</span>
+          </p>
+          {% endif %}
+
+          <div class="flex-div">
+          {% if block.settings.address != blank %}
+          <p class="google-check">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+                <path d="M12 6.0181V12.0181L16 14.0181M22 12.0181C22 17.5409 17.5228 22.0181 12 22.0181C6.47715 22.0181 2 17.5409 2 12.0181C2 6.49525 6.47715 2.0181 12 2.0181C17.5228 2.0181 22 6.49525 22 12.0181Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ block.settings.text }}Check latest hours on Google</span>
+          </p>
+          {% endif %}
+          {% if block.settings.map_url != blank %}
+          <a href="{{ block.settings.map_url }}" class="store-direction-btn" target="_blank" rel="noopener">
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <g clip-path="url(#clip0_32344_839)">
+              <path d="M2.24023 9.12844L17.8802 1.72002L10.4718 17.36L8.8255 10.7748L2.24023 9.12844Z" stroke="black" stroke-width="1.64632" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <defs>
+              <clipPath id="clip0_32344_839">
+              <rect width="18.4" height="18.4" fill="white" transform="translate(0.750977 0.800003)"/>
+              </clipPath>
+              </defs>
+              </svg>
+             {{ block.settings.map_btntext }}
+            </span>
+          </a>
+          {% endif %}
+          </div>
+                
+          {% if block.settings.description != blank %}
+          <p class="store-description">{{ block.settings.description }}</p>
+          {% endif %}
+        </div>
+        
+        {% if forloop.index == 1 and section.blocks.size == 2 %}
+          <div class="store-divider"></div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+#shopify-section-{{ section.id }} {
+    background-image: url({{ section.settings.sec_bgimg | img_url: 'master' }});
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom;
+    background-color: #efe4de;
+}
+  
+#shopify-section-{{ section.id }} .store-locator {
+  padding: 90px 20px 160px;
+  color: #fff;
+}
+#shopify-section-{{ section.id }} .store-locator-heading {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 40px;
+}
+#shopify-section-{{ section.id }} .store-locator-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  position: relative;
+}
+@media (min-width:769px){
+ #shopify-section-{{ section.id }} .store-location-block:first-child {
+    padding: 30px 90px 30px 0px !important;
+ }
+}
+#shopify-section-{{ section.id }} .store-location-block {
+  flex: 1 1 45%;
+  /* background: rgba(255, 255, 255, 0.05); */
+  padding: 30px;
+  border-radius: 10px;
+  position: relative;
+  z-index: 2;
+}
+#shopify-section-{{ section.id }} .region-title {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+#shopify-section-{{ section.id }} .store-name,
+#shopify-section-{{ section.id }} .store-address,
+#shopify-section-{{ section.id }} .store-phone,
+#shopify-section-{{ section.id }} .google-check {
+  font-size: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+#shopify-section-{{ section.id }} p.store-description {
+    font-size: 16px;
+}
+#shopify-section-{{ section.id }} .store-name,
+#shopify-section-{{ section.id }} .store-address,
+#shopify-section-{{ section.id }} .store-phone,
+#shopify-section-{{ section.id }} .google-check,
+#shopify-section-{{ section.id }} .store-description {
+  margin-bottom: 15px;
+}
+#shopify-section-{{ section.id }} .store-direction-btn {
+  display: inline-block;
+  margin-bottom: 15px;
+  background: #fff;
+  color: #000;
+  padding: 10px 30px;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+}
+/* Only for 2 blocks: center dashed divider */
+.store-locator-wrapper.block-count-2 .store-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  border-left: 2px dashed #fff;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.store-location-block:last-child {
+    padding-left: 90px !important;
+}
+.store-direction-btn span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#shopify-section-{{ section.id }} .flex-div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    border-bottom: 2px dashed #fff;
+}
+
+@media (max-width: 768px) {
+  .store-locator-wrapper.block-count-2 .store-divider { display: none;}
+  #shopify-section-{{ section.id }} .store-locator {
+    padding: 55px 20px 160px !important;
+  }
+  #shopify-section-{{ section.id }} .hdt-container {
+        padding: 0 !important;
+  }
+  #shopify-section-{{ section.id }} .store-location-block {
+    flex: 1 1 100%;
+  }
+ #shopify-section-{{ section.id }} .store-locator-heading {
+   font-size: 32px !important;
+   margin-bottom: 40px;
+ }
+  #shopify-section-{{ section.id }} .region-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+  #shopify-section-{{ section.id }} .store-name,
+  #shopify-section-{{ section.id }} .store-address,
+  #shopify-section-{{ section.id }} .store-phone,
+  #shopify-section-{{ section.id }} .google-check {
+    font-size: 14px !important;
+  }
+ #shopify-section-{{ section.id }} .flex-div {
+   flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0px !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 20px !important;
+ }
+ #shopify-section-{{ section.id }} .store-location-block:first-child {
+    border-bottom: 2px dashed #fff;
+    padding: 0px 0 20px !important;
+  }
+  #shopify-section-{{ section.id }} .store-location-block:last-child {
+    padding: 40px 0 20px !important;
+  }
+   #shopify-section-{{ section.id }} .google-check svg,  #shopify-section-{{ section.id }} .store-phone svg {
+    width: 20px;
+  }
+}
+</style>
+{% schema %}
+{
+  "name": "Custom Store Locator",
+  "settings": [
+    
+    {
+      "type": "image_picker",
+      "id": "sec_bgimg",
+      "label": "Section Background Image",
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Store Locator"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store Location",
+      "settings": [
+        {
+          "type": "text",
+          "id": "region_name",
+          "label": "Region Title",
+          "default": "Dover Region (Delaware)"
+        },
+        {
+          "type": "text",
+          "id": "store_name",
+          "label": "Store Name",
+          "default": "Euphoric Herbals Apothecary"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City",
+          "default": "Milford"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Full Address",
+          "default": "621 N. Dupont Blvd, Milford, DE 19963"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone Number",
+          "default": "302 491 4443"
+        },
+        {
+          "type": "text",
+          "id": "map_btntext",
+          "label": "map_btntext",
+          "default": "Get Directions"
+        },
+        
+        {
+          "type": "url",
+          "id": "map_url",
+          "label": "Google Maps URL"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Store Description",
+          "default": "A cozy, community-centered space for in-store consultations, herb tastings, fresh smoothies, kombucha and our signature blends."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Custom Store Locator",
+      "blocks": [
+        {
+          "type": "store"
+        },
+        {
+          "type": "store"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

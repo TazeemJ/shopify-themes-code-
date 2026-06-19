@@ -1,0 +1,279 @@
+<div class="follow-cindy-wrapper hdt-container-full">
+  <div class="bg-colorr"></div>
+  <div class="hdt-container follow-cindy-inner-wrapper">
+      <div class="follow-cindy-content">
+        <h2>{{ section.settings.heading }}</h2>
+        <div class="social-icons">
+          {% if section.settings.youtube_url %}
+            <a href="{{ section.settings.youtube_url }}" target="_blank" aria-label="YouTube"><img src="https://cdn.shopify.com/s/files/1/1093/4358/files/youtube1.svg?v=1751035332" alt="YouTube" /></a>
+          {% endif %}
+          {% if section.settings.spotify_url %}
+            <a href="{{ section.settings.spotify_url }}" target="_blank" aria-label="Spotify"><img src="https://cdn.shopify.com/s/files/1/1093/4358/files/spotify1.svg?v=1751035268" alt="Spotify" /></a>
+          {% endif %}
+          {% if section.settings.instagram_url %}
+            <a href="{{ section.settings.instagram_url }}" target="_blank" aria-label="Instagram"><img src="https://cdn.shopify.com/s/files/1/1093/4358/files/insta1.svg?v=1751035462" alt="Instagram" /></a>
+          {% endif %}
+          {% if section.settings.facebook_url %}
+            <a href="{{ section.settings.facebook_url }}" target="_blank" aria-label="Facebook"><img src="https://cdn.shopify.com/s/files/1/1093/4358/files/facebook1.svg?v=1751035462" alt="Facebook" /></a>
+          {% endif %}
+          {% if section.settings.blog_url %}
+            <a href="{{ section.settings.blog_url }}" target="_blank" aria-label="Blog"><img src="https://cdn.shopify.com/s/files/1/1093/4358/files/blog1.svg?v=1751035462" alt="Blog" /></a>
+          {% endif %}
+          {% if section.settings.custom_url %}
+            <a href="{{ section.settings.custom_url }}" target="_blank" aria-label="Link"><img src="https://cdn.shopify.com/s/files/1/1093/4358/files/link1.svg?v=1751035462" alt="Link" /></a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="follow-cindy-profile">
+        {% if section.settings.profile_image != blank %}
+          <div class="profile-img-wrapper">
+            <img src="{{ section.settings.profile_image | img_url: 'medium' }}" alt="Cindy" class="profile-img" />
+            <div class="circle-hole"></div>
+          </div>
+        {% endif %}
+        <div class="waveform">
+          <img src="https://cdn.shopify.com/s/files/1/1093/4358/files/wavee-img.png?v=1751373925" class="wavee-img" />
+        </div>
+      </div>
+  </div>
+</div>
+
+<style>
+@media (min-width: 1400px) {
+  #shopify-section-{{ section.id }} .hdt-container {
+    --container-max-width-padding-lg: 140rem !important;
+    max-width: var(--container-max-width-padding-lg);
+    margin: 0 auto;
+  }
+}
+
+#shopify-section-{{ section.id }} {
+  position: relative;
+  overflow: hidden;
+}
+
+#shopify-section-{{ section.id }} .bg-colorr {
+  background: {{ section.settings.half_bgcolor }};
+  width: 54%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 0 15px 15px 0;
+  z-index: 0;
+}
+
+.follow-cindy-wrapper {
+  position: relative;
+  z-index: 1;
+  /* padding: 5rem 0; */
+}
+
+.follow-cindy-inner-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.follow-cindy-content {
+  padding: 0;
+  flex: 1 1 44%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #1c0b00;
+}
+
+.follow-cindy-content h2 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 136%;
+  margin-bottom: 2rem;
+}
+
+.social-icons {
+  display: flex;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.social-icons img {
+  width: auto;
+  height: 40px;
+}
+
+.follow-cindy-profile {
+  position: relative;
+  flex: 1 1 40%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-left: -7rem;
+}
+
+.profile-img-wrapper {
+  position: relative;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  position: relative;
+}
+
+.circle-hole {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: #f9f0ec;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.waveform img {
+  margin-left: -5px;
+  width: auto;
+  height: 198px;
+}
+  
+@media (max-width: 1399px) {
+ .waveform img {
+   height: 150px;
+ }
+}
+/* Tablet view */
+@media (max-width: 1050px) {
+  #shopify-section-{{ section.id }} .hdt-container {
+    padding: 0 !important;
+  }
+  .follow-cindy-inner-wrapper {
+    flex-direction: column;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+  #shopify-section-{{ section.id }} .bg-colorr {
+    display:none;
+  }
+  #shopify-section-{{ section.id }} .follow-cindy-content{
+    background: {{ section.settings.half_bgcolor }};
+    padding: 7rem 3rem;
+    width: 100%;
+    align-items: center;
+  }
+  .follow-cindy-profile {
+    margin-left: 0;
+    justify-content: flex-start;
+    padding: 0 3rem;
+            margin: 0 auto;
+  }
+  .profile-img-wrapper {
+    width: 200px;
+    height: auto;
+  }
+  .waveform img {
+    height: 140px;
+  }
+  .social-icons {
+    gap: 4rem;
+  }
+}
+
+/* Mobile view */
+@media (max-width: 520px) {
+  .follow-cindy-content{
+    padding: 6rem 3rem;
+    align-items: flex-start !important;
+  }
+  .follow-cindy-content h2 {
+      font-size: 22px;
+  }
+  .social-icons {
+    gap: 2rem;
+    justify-content: space-between;
+        width: 100%;
+  }
+  .social-icons img {
+    width: auto;
+    height: 30px;
+  }
+  
+}
+@media (max-width: 415px) {
+    .follow-cindy-content h2 {
+        font-size: 18px;
+    }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Social Follow",
+  "settings": [
+    {
+      "type": "color",
+      "id": "half_bgcolor",
+      "label": "Background color",
+      "default": "#C3A69B"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Follow Cindy — meets herbalist"
+    },
+    {
+      "type": "image_picker",
+      "id": "profile_image",
+      "label": "Profile Image"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "url",
+      "id": "spotify_url",
+      "label": "Spotify URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "blog_url",
+      "label": "Blog or Article URL"
+    },
+    {
+      "type": "url",
+      "id": "custom_url",
+      "label": "Custom Link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Follow"
+    }
+  ]
+}
+{% endschema %}

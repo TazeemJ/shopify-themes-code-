@@ -1,0 +1,237 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="gradient color-{{ section.settings.color_scheme }}{% if cart == empty %} is-empty{% endif %}"
+  id="main-cart-footer"
+  data-id="{{ section.id }}"
+>
+  <div class="page-width">
+    <div class="cart__footer isolate section-{{ section.id }}-padding">
+      {%- if settings.show_cart_note -%}
+        <cart-note class="cart__note field">
+          <label for="Cart-note">{{ 'sections.cart.note' | t }}</label>
+          <textarea
+            class="text-area field__input"
+            name="note"
+            form="cart"
+            id="Cart-note"
+            placeholder="{{ 'sections.cart.note' | t }}"
+          >{{ cart.note }}</textarea>
+        </cart-note>
+      {%- endif -%}
+      <div class="holder-freebies-cart-btn">
+        <a href="/pages/freebies" class="freebies-cart-btn disabled">CLAIM YOUR FREE GIFTS</a>
+        <small>$25+ orders are eligible for a free item.</small>
+      </div>
+      <div class="cart__blocks">
+        {% for block in section.blocks %}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+            {%- when 'subtotal' -%}
+              <div class="js-contents" {{ block.shopify_attributes }}>
+                <div>
+                  {%- if cart.cart_level_discount_applications.size > 0 -%}
+                    <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+                      {%- for discount in cart.cart_level_discount_applications -%}
+                        <li class="discounts__discount discounts__discount--position">
+                          {%- render 'icon-discount' -%}
+                          {{ discount.title }}
+                          (-{{ discount.total_allocated_amount | money }})
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+
+                <div class="totals">
+                  <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
+                  <p data-total-value2="{{ cart.total_price }}" class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
+                </div>
+
+                <small class="tax-note caption-large rte">
+                  {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                    {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                  {%- elsif cart.taxes_included -%}
+                    {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
+                  {%- elsif shop.shipping_policy.body != blank -%}
+                    {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+                  {%- else -%}
+                    {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+                  {%- endif -%}
+                </small>
+              </div>
+            {%- else -%}
+              <div class="cart__ctas" {{ block.shopify_attributes }}>
+                <button
+                  type="submit"
+                  id="checkout"
+                  class="cart__checkout-button button"
+                  name="checkout"
+                  {% if cart == empty %}
+                    disabled
+                  {% endif %}
+                  form="cart"
+                >
+                  {{ 'sections.cart.checkout' | t }}
+                </button>
+              </div>
+
+              {%- if additional_checkout_buttons -%}
+                <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
+                  {{ content_for_additional_checkout_buttons }}
+                </div>
+              {%- endif -%}
+          {%- endcase -%}
+        {% endfor %}
+
+        <div id="cart-errors"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+@media screen and (max-width: 749px) {
+  .cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 20px;
+  }
+  .cart-item__totals {
+    margin-left: auto;
+    margin-right: -40px;
+    align-self: center;
+    order: 1;
+  }
+  .cart-item__quantity {
+    width: 70%;
+  }
+      }
+      @media screen and (max-width: 450px) {
+      .cart-item__details {
+        width: 100%;
+      }
+      }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", function () { 
+    function cartProgressBar() {
+      const bar = document.querySelector(".holder-progress-cart");
+      if (bar) { 
+            const freeShippingThreshold = 28.50;
+            const cartTotalElement = document.querySelector("[data-total-value2]");
+           
+            const cartTotal =  parseFloat(cartTotalElement.getAttribute("data-total-value2")) / 100;
+            const progressBar = document.querySelector(".progress-cart span");
+            const remainingAmount = Math.max((freeShippingThreshold - cartTotal).toFixed(2), 0);
+            const progressPercentage = Math.min((cartTotal / freeShippingThreshold) * 100, 100);
+            progressBar.style.width = progressPercentage + "%";
+            document.querySelector(".progress-text span").innerHTML = '$' + remainingAmount;
+            if (remainingAmount > 0) {
+              document.querySelector(".progress-text").classList.remove("hidden");
+              document.querySelector(".progress-congrats").classList.add("hidden");
+            } else {
+              document.querySelector(".progress-text").classList.add("hidden");
+              document.querySelector(".progress-congrats").classList.remove("hidden");
+            }
+      }
+    }
+    
+    subscribe(PUB_SUB_EVENTS.cartUpdate, (event) => {   
+      setTimeout(cartProgressBar, 500);    
+    });
+
+  
+    cartProgressBar();
+
+    function cartFreebiesBtn() {
+      const btn = document.querySelector(".holder-freebies-cart-btn .freebies-cart-btn");
+      if (btn) {
+            const sumBtn = 25;
+            const cartTotalElement = document.querySelector("[data-total-value2]");
+            const cartTotal =  parseFloat(cartTotalElement.getAttribute("data-total-value2")) / 100;
+            if (cartTotal  < sumBtn) {
+              document.querySelector(".holder-freebies-cart-btn .freebies-cart-btn").classList.add("disabled");
+              
+            }else {
+              document.querySelector(".holder-freebies-cart-btn .freebies-cart-btn").classList.remove("disabled");
+            }
+      }
+    }
+    subscribe(PUB_SUB_EVENTS.cartUpdate, (event) => {  
+      setTimeout(cartFreebiesBtn, 500);    
+    });
+    
+    cartFreebiesBtn(); 
+});
+            
+          
+         
+</script>
+{% schema %}
+{
+  "name": "t:sections.main-cart-footer.name",
+  "class": "cart__footer-wrapper",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subtotal",
+      "name": "t:sections.main-cart-footer.blocks.subtotal.name",
+      "limit": 1
+    },
+    {
+      "type": "buttons",
+      "name": "t:sections.main-cart-footer.blocks.buttons.name",
+      "limit": 1
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

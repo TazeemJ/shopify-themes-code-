@@ -1,0 +1,272 @@
+{% comment %}
+  Customer Feedback Grid Section
+  File: sections/customer-feedback-grid.liquid
+{% endcomment %}
+
+<style>
+.cf-grid-section {
+  background: #F8F6F0;
+  padding: 60px 20px 70px;
+}
+
+.cf-grid-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cf-grid-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.cf-grid-label {
+  font-size: 18px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #3C3B40;
+  font-weight: 500;
+}
+
+.cf-grid-title {
+  font-size: 33px;
+  color: #3C3B40;
+  margin: 15px 0;
+  line-height: 1.3;
+}
+
+.cf-grid-stars-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+}
+
+.cf-grid-stars {
+  color: #FFAA00;
+  font-size: 18px;
+}
+
+.cf-grid-review-count {
+  font-size: 16px;
+  color: #3C3B40;
+}
+
+/* GRID */
+.cf-grid-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* CARD */
+.cf-grid-card {
+  background: #fff;
+  border: 1px solid #D7DAE4;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cf-grid-reviewer-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #3C3B40;
+}
+
+.cf-grid-review-date {
+  font-size: 12px;
+  color: #6D7588;
+  margin-bottom: 10px;
+}
+
+.cf-grid-review-title {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.cf-grid-review-text {
+  font-size: 14px;
+  line-height: 1.6;
+  flex-grow: 1;
+  margin-bottom: 15px;
+}
+
+.cf-grid-review-footer {
+  font-size: 13px;
+  color: #6D7588;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+/* BUTTON */
+.cf-grid-btn-container {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.cf-grid-btn {
+  background: #3C3B40;
+  color: white;
+  padding: 15px 45px;
+  text-decoration: none;
+  letter-spacing: 2px;
+  font-size: 14px;
+  display: inline-block;
+  transition: 0.3s ease;
+}
+
+.cf-grid-btn:hover {
+  background: #2f2e33;
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .cf-grid-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:768px){
+  .cf-grid-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-grid-title {
+    font-size: 24px;
+  }
+}
+</style>
+
+<section class="cf-grid-section">
+  <div class="cf-grid-container">
+
+    <!-- HEADER -->
+    <div class="cf-grid-header">
+      <div class="cf-grid-label">{{ section.settings.label }}</div>
+      <h2 class="cf-grid-title">{{ section.settings.title }}</h2>
+      <div class="cf-grid-stars-wrapper">
+        <div class="cf-grid-stars">★★★★★</div>
+        <span class="cf-grid-review-count">{{ section.settings.review_count }}</span>
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="cf-grid-wrapper">
+      {% for block in section.blocks %}
+        <div class="cf-grid-card">
+          <div class="cf-grid-reviewer-name">{{ block.settings.reviewer_name }}</div>
+          <div class="cf-grid-review-date">{{ block.settings.review_date }}</div>
+
+          <div class="cf-grid-review-title">{{ block.settings.review_title }}</div>
+          <div class="cf-grid-review-text">{{ block.settings.review_text }}</div>
+
+          <div class="cf-grid-review-footer">
+            {{ block.settings.footer_name }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- BUTTON -->
+    <div class="cf-grid-btn-container">
+      <a href="{{ section.settings.button_link }}" class="cf-grid-btn">
+        {{ section.settings.button_text }}
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Feedback Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "CUSTOMER FEEDBACK"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Why Customers Love Our Products"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review Count",
+      "default": "33,946 reviews"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "READ ALL REVIEWS"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer Name",
+          "default": "Wendi G."
+        },
+        {
+          "type": "text",
+          "id": "review_date",
+          "label": "Review Date",
+          "default": "06/10/23"
+        },
+        {
+          "type": "text",
+          "id": "review_title",
+          "label": "Review Title",
+          "default": "Amazing Product"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "This was an amazing experience from ordering to delivery."
+        },
+        {
+          "type": "text",
+          "id": "footer_name",
+          "label": "Footer Name",
+          "default": "Product Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Feedback Grid",
+      "blocks": [
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

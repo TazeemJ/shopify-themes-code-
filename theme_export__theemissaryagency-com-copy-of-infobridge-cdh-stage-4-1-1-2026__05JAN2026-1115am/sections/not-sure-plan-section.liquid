@@ -1,0 +1,399 @@
+<section class="not-sure-plan-section" style="background-color: {{ section.settings.outer_bg_color }}; 
+  padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="not-sure-plan-container">
+
+    <div class="not-sure-plan-card">
+      <h2 class="not-sure-plan-heading">{{ section.settings.heading }}</h2>
+      
+      <div class="not-sure-plan-subtext">
+        <p class="subtext-line-1">{{ section.settings.subtext_line_1 }}</p>
+        <p class="subtext-line-2">{{ section.settings.subtext_line_2 }}</p>
+      </div>
+      
+      <a href="{{ section.settings.button_link }}" class="not-sure-plan-btn">
+        {{ section.settings.button_text }}
+      </a>
+      
+      <p class="not-sure-plan-note">{{ section.settings.note_text }}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+
+  .not-sure-plan-section {
+    width: 100%;
+  }
+
+  .not-sure-plan-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    {% comment %} padding: 0 20px; {% endcomment %}
+    position: relative;
+    box-shadow: 0 4px 38.3px 0 rgba(146, 26, 29, 0.58);
+     border-radius: {{ section.settings.card_border_radius }}px;
+  }
+
+  .not-sure-plan-card {
+    background-color: {{ section.settings.card_bg_color }};
+  
+  {% if section.settings.card_bg_image != blank %}
+    background-image: url({{ section.settings.card_bg_image | image_url }});
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  {% endif %}
+
+  border-radius: {{ section.settings.card_border_radius }}px;
+  padding: 50px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  overflow: hidden; /* 🔥 important for rounded image */
+  
+  border: 1px solid rgba(139, 0, 0, 0.3);
+  box-shadow: 
+    0 0 40px 5px rgba(139, 30, 0, 0.25),
+    0 0 80px 10px rgba(139, 30, 0, 0.15),
+    inset 0 0 60px rgba(0, 0, 0, 0.6);
+    {% comment %} background-color: {{ section.settings.card_bg_color }};
+    border-radius: {{ section.settings.card_border_radius }}px;
+    padding: 50px 40px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(139, 0, 0, 0.3);
+    box-shadow: 
+      0 0 40px 5px rgba(139, 30, 0, 0.25),
+      0 0 80px 10px rgba(139, 30, 0, 0.15),
+      inset 0 0 60px rgba(0, 0, 0, 0.5); {% endcomment %}
+  }
+
+.not-sure-plan-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+
+  .not-sure-plan-heading {
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: 500;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 20px 0;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    font-family: 'Sergio Trendy' !important;
+  }
+
+  .not-sure-plan-subtext {
+    margin-bottom: 25px;
+  }
+
+  .not-sure-plan-subtext p {
+    font-size: {{ section.settings.subtext_size }}px;
+    color: {{ section.settings.subtext_color }};
+    margin: 0;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .subtext-line-1 {
+    margin-bottom: 2px !important;
+  }
+
+  /* Button with yellow glow shadow */
+  .not-sure-plan-btn {
+    display: inline-block;
+    color: {{ section.settings.button_text_color }};
+    padding: 14px 28px;
+    border-radius: {{ section.settings.button_border_radius }}px;
+    font-size: {{ section.settings.button_font_size }}px;
+    font-family: "Sergio Trendy";
+    font-weight: 400;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+    border: none;
+    cursor: pointer;
+    {% comment %} border-radius: 11.523px; {% endcomment %}
+    background: linear-gradient(0deg, #F3CC3C 0%, #F3CC3C 100%), 
+    radial-gradient(110.23% 82.81% at 50% 17.19%, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%), 
+    radial-gradient(172.39% 156.26% at 105.11% -15.62%, rgba(19, 229, 213, 0.50) 19.66%, rgba(19, 229, 213, 0.06) 71.06%), 
+    radial-gradient(93.05% 104.93% at 20.17% -22.66%, #F3CC3C 0%, rgba(243, 204, 60, 0.18) 100%), radial-gradient(135.71% 87.74% at 33.81% 109.38%, 
+  rgba(102, 129, 226, 0.81) 0%, rgba(102, 129, 226, 0.00) 95.37%), #EEF9FF;
+    box-shadow: 0 0 7.202px 0 rgba(255, 255, 255, 0.80) inset, -14.404px -14.404px 43.211px 0 rgba(255, 231, 106, 0.30), 0 14.404px 43.211px 0 
+    rgba(23, 193, 180, 0.20), 0 7.202px 43.211px 0 rgba(128, 128, 128, 0.81);
+  }
+
+  .not-sure-plan-btn:hover {
+    transform: translateY(-2px);
+    border-radius: 11.523px;
+    background: linear-gradient(0deg, #F3CC3C 0%, #F3CC3C 100%), 
+    radial-gradient(110.23% 82.81% at 50% 17.19%, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%), 
+    radial-gradient(172.39% 156.26% at 105.11% -15.62%, rgba(19, 229, 213, 0.50) 19.66%, rgba(19, 229, 213, 0.06) 71.06%), 
+    radial-gradient(93.05% 104.93% at 20.17% -22.66%, #F3CC3C 0%, rgba(243, 204, 60, 0.18) 100%), radial-gradient(135.71% 87.74% at 33.81% 109.38%, 
+  rgba(102, 129, 226, 0.81) 0%, rgba(102, 129, 226, 0.00) 95.37%), #EEF9FF;
+    box-shadow: 0 0 7.202px 0 rgba(255, 255, 255, 0.80) inset, -14.404px -14.404px 43.211px 0 rgba(255, 231, 106, 0.30), 0 14.404px 43.211px 0 
+    rgba(23, 193, 180, 0.20), 0 7.202px 43.211px 0 rgba(128, 128, 128, 0.81);
+  }
+
+  .not-sure-plan-note {
+    font-size: {{ section.settings.note_size }}px;
+    color: {{ section.settings.note_color }};
+    margin: 0;
+    font-weight: 400;
+    {% comment %} font-family: Inter; {% endcomment %}
+  }
+
+  /* Mobile Responsive */
+  @media screen and (max-width: 768px) {
+      .not-sure-plan-container {
+    box-shadow: none;
+  }
+    .not-sure-plan-card {
+      padding: 40px 25px;
+      margin: 0 10px;
+    }
+
+    .not-sure-plan-heading {
+      font-size: 24px;
+    }
+
+    .not-sure-plan-subtext p {
+      font-size: 16px;
+    }
+
+    .glow-effect {
+      width: 150px;
+      height: 100px;
+      filter: blur(50px);
+    }
+
+
+
+    .not-sure-plan-btn {
+      transform: translateY(-2px);
+    border-radius: 11.523px;
+    background: linear-gradient(0deg, #F3CC3C 0%, #F3CC3C 100%), radial-gradient(110.23% 82.81% at 50% 17.19%, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%), radial-gradient(172.39% 156.26% at 105.11% -15.62%, rgba(19, 229, 213, 0.50) 19.66%, rgba(19, 229, 213, 0.06) 71.06%), radial-gradient(93.05% 104.93% at 20.17% -22.66%, #F3CC3C 0%, rgba(243, 204, 60, 0.18) 100%), radial-gradient(135.71% 87.74% at 33.81% 109.38%, rgba(102, 129, 226, 0.81) 0%, rgba(102, 129, 226, 0.00) 95.37%), #EEF9FF;
+    box-shadow: 0 0 7.202px 0 rgba(255, 255, 255, 0.80) inset, -14.404px -14.404px 43.211px 0 rgba(255, 231, 106, 0.30), 0 14.404px 43.211px 0 rgba(23, 193, 180, 0.20), 0 7.202px 43.211px 0 rgba(128, 128, 128, 0.81);
+    }
+    .not-sure-plan-note {
+      font-size: 16px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .not-sure-plan-heading {
+      font-size: calc({{ section.settings.heading_size }}px * 0.6);
+    }
+
+    .not-sure-plan-btn {
+      padding: 12px 24px;
+      font-size: 16px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Not Sure Plan CTA",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Not Sure Which Plan Is Right"
+    },
+    {
+      "type": "text",
+      "id": "subtext_line_1",
+      "label": "Subtext Line 1",
+      "default": "Every Shopify brand is different."
+    },
+    {
+      "type": "text",
+      "id": "subtext_line_2",
+      "label": "Subtext Line 2",
+      "default": "We'll help you choose — or customize — the right plan based on your goals."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Book a Free Shopify Growth Call"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "note_text",
+      "label": "Note Text",
+      "default": "No pressure. No sales fluff. Just clarity"
+    },
+    {
+  "type": "image_picker",
+  "id": "card_bg_image",
+  "label": "Card Background Image"
+}
+,
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "outer_bg_color",
+      "label": "Outer Background Color",
+      "default": "#0a0a0a"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#0f0f0f"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#a0a0a0"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "Note Text Color",
+      "default": "#888888"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#EAC751"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button Hover Color",
+      "default": "#d4b445"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "glow_color",
+      "label": "Side Glow Effect Color",
+      "default": "#8B0000"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading Size",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "subtext_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtext Size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "note_size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Note Text Size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Button Font Size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Card Border Radius",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button Border Radius",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Padding Top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section Padding Bottom",
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "Not Sure Plan CTA"
+    }
+  ]
+}
+{% endschema %}

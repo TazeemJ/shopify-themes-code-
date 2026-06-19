@@ -1,0 +1,701 @@
+<section id="shopify-section-{{ section.id }}" class="alpha-brew-section">
+  <div class="container">
+    <h2 class="alpha-title">{{ section.settings.section_title }}</h2>
+
+    <div class="alpha-slider {% if section.settings.mobile_slider %}mobile-slider{% else %}mobile-grid{% endif %}">
+      {% for block in section.blocks %}
+        <div class="alpha-slide">
+          <div class="alpha-video-wrapper">
+            {% if block.settings.video != blank %}
+              {% assign video_src = block.settings.video.sources[0].url %}
+              
+              <!-- Poster Image -->
+              {% if block.settings.poster != blank %}
+                <img 
+                  src="{{ block.settings.poster | image_url: width: 600 }}"
+                  alt="Video poster"
+                  class="alpha-poster"
+                  loading="lazy"
+                >
+              {% endif %}
+              
+              <video
+                playsinline
+                preload="none"
+                muted
+                loop
+                data-src="{{ video_src }}"
+                class="alpha-video"
+                {% if block.settings.poster != blank %}
+                  poster="{{ block.settings.poster | image_url: width: 600 }}"
+                {% endif %}
+              >
+              </video>
+
+              <!-- Play Icon -->
+              <div class="play-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="47" height="47" viewBox="0 0 47 47" fill="none">
+                <g filter="url(#filter0_d_61227_1380_{{ block.id }}">
+                    <circle cx="23.2264" cy="20.0233" r="19.2223" fill="white" stroke="white" stroke-width="1.60186"/>
+                    <path d="M31.2383 20.023L19.2243 26.9592V13.0867L31.2383 20.023Z" fill="#7E2F35"/>
+                </g>
+                <defs>
+                    <filter id="filter0_d_61227_1380_{{ block.id }}" x="-0.000598907" y="0" width="46.4543" height="46.4543" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                    <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                    <feOffset dy="3.20372"/>
+                    <feGaussianBlur stdDeviation="1.60186"/>
+                    <feComposite in2="hardAlpha" operator="out"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0.478431 0 0 0 0 0.176471 0 0 0 0 0.2 0 0 0 0.6 0"/>
+                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_61227_1380"/>
+                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_61227_1380" result="shape"/>
+                    </filter>
+                </defs>
+                </svg>
+              </div>
+
+              <!-- Loading Spinner -->
+              <div class="video-loader">
+                <svg class="spinner" viewBox="0 0 50 50">
+                  <circle cx="25" cy="25" r="20" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"></circle>
+                </svg>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Mobile Slider Progress Bar with Navigation -->
+    <div class="mobile-slider-controls">
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <div class="slider-nav-buttons">
+        <button class="nav-btn prev-btn" aria-label="Previous">
+          <span class="arrow-icon prev-arrow"></span>
+        </button>
+        <button class="nav-btn next-btn" aria-label="Next">
+          <span class="arrow-icon next-arrow"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#shopify-section-{{ section.id }} {
+  background: {{ section.settings.bg }};
+  padding: 0px 0 50px;
+  text-align: center;
+}
+#shopify-section-{{ section.id }} a.product-links {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  align-items: center;
+  background: #fff;
+  padding: 10px 10px;
+  text-decoration:none;
+} 
+#shopify-section-{{ section.id }} img.link-product-img {
+  width: 15%;
+}
+#shopify-section-{{ section.id }} p.link-product-title {
+  font-size: 14px;
+  text-transform: uppercase;
+}
+#shopify-section-{{ section.id }} .container {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+#shopify-section-{{ section.id }} .alpha-title {
+  margin-bottom: 25px;
+  color: #fff;
+  font-size: 64px;
+  font-weight: 800;
+  font-family:'Sergio Trendy';
+  max-width: 80%;
+  margin: 0px auto 70px;
+  position: relative;
+}
+
+#shopify-section-{{ section.id }} .alpha-subheading {
+  font-size: 18px;
+  color: #ccc;
+  margin-bottom: 40px;
+}
+
+/* Video layout */
+#shopify-section-{{ section.id }} .alpha-slider {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+#shopify-section-{{ section.id }} .alpha-slide {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#shopify-section-{{ section.id }} .alpha-video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 13;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 10px 10px;
+  background: transparent;
+  border: 0.5px solid rgba(255, 255, 255, 0.40);
+}
+
+/* Poster Image */
+#shopify-section-{{ section.id }} .alpha-poster {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  object-fit: cover;
+  border-radius: 12px;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+#shopify-section-{{ section.id }} .alpha-poster.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#shopify-section-{{ section.id }} .alpha-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+#shopify-section-{{ section.id }} .play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.19);
+  cursor: pointer;
+  z-index: 3;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+#shopify-section-{{ section.id }} .play-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Loading Spinner */
+#shopify-section-{{ section.id }} .video-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#shopify-section-{{ section.id }} .video-loader.active {
+  opacity: 1;
+}
+#shopify-section-{{ section.id }} .spinner {
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+#shopify-section-{{ section.id }} .spinner circle {
+  stroke-dasharray: 90, 150;
+  stroke-dashoffset: 0;
+  animation: dash 1.5s ease-in-out infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+@keyframes dash {
+  0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
+  100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
+}
+
+/* Badge + overlay */
+#shopify-section-{{ section.id }} .alpha-badge {
+  position: absolute;
+  top: 7%;
+  left: 0;
+  right: 0;
+  width: max-content;
+  margin: 0 auto;
+  color: #fff;
+  font-size: 18px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  background: #A78B47;
+}
+#shopify-section-{{ section.id }} .alpha-overlay-text {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+}
+img.alpha-fallback {
+  width: 100%;
+}
+
+/* Mobile Slider Controls - Progress Bar + Navigation */
+#shopify-section-{{ section.id }} .mobile-slider-controls {
+  display: none;
+  margin-top: 20px;
+  padding: 0 16px;
+}
+
+#shopify-section-{{ section.id }} .progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+#shopify-section-{{ section.id }} .progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* Navigation Buttons with Glass Effect */
+#shopify-section-{{ section.id }} .slider-nav-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+#shopify-section-{{ section.id }} .nav-btn {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  
+  /* Glassmorphism effect */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+#shopify-section-{{ section.id }} .nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+}
+
+#shopify-section-{{ section.id }} .nav-btn:active {
+  transform: scale(0.95);
+}
+
+#shopify-section-{{ section.id }} .nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#shopify-section-{{ section.id }} .nav-btn:disabled:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: none;
+}
+
+/* Arrow Icons (CSS only) */
+#shopify-section-{{ section.id }} .arrow-icon {
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+  display: block;
+}
+
+#shopify-section-{{ section.id }} .prev-arrow {
+  transform: rotate(-135deg);
+  margin-left: 4px;
+}
+
+#shopify-section-{{ section.id }} .next-arrow {
+  transform: rotate(45deg);
+  margin-right: 4px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  #shopify-section-{{ section.id }} {
+    padding: 0px 0 30px;
+  }
+  #shopify-section-{{ section.id }} .alpha-title {
+            font-size: 36px;
+        max-width: 100%;
+        padding-bottom: 0px;
+        margin-bottom: 19px;
+  }
+  #shopify-section-{{ section.id }} .alpha-slider.mobile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 16px;
+  }
+  #shopify-section-{{ section.id }} .alpha-slider.mobile-slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding: 0 5%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  #shopify-section-{{ section.id }} .alpha-slider.mobile-slider::-webkit-scrollbar {
+    display: none;
+  }
+  #shopify-section-{{ section.id }} .alpha-slider.mobile-slider .alpha-slide {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+  #shopify-section-{{ section.id }} .alpha-slider.mobile-slider .alpha-slide:active {
+    transform: scale(1);
+  }
+
+  /* Show controls only on mobile when slider is enabled */
+  #shopify-section-{{ section.id }} .mobile-slider + .mobile-slider-controls {
+    display: block;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const section = document.querySelector('#shopify-section-{{ section.id }}');
+  if (!section) return;
+
+  const videoWrappers = section.querySelectorAll('.alpha-video-wrapper');
+  if (!videoWrappers.length) return;
+
+  // Track video states
+  const videoStates = new Map();
+
+  // Mobile slider progress bar and navigation
+  const slider = section.querySelector('.alpha-slider.mobile-slider');
+  const progressFill = section.querySelector('.progress-fill');
+  const prevBtn = section.querySelector('.prev-btn');
+  const nextBtn = section.querySelector('.next-btn');
+  
+  if (slider && progressFill) {
+    let currentSlide = 0;
+    const slides = slider.querySelectorAll('.alpha-slide');
+    const totalSlides = slides.length;
+
+    const updateProgress = () => {
+      const scrollLeft = slider.scrollLeft;
+      const scrollWidth = slider.scrollWidth - slider.clientWidth;
+      const progress = scrollWidth > 0 ? (scrollLeft / scrollWidth) * 100 : 0;
+      progressFill.style.width = progress + '%';
+      
+      // Update button states
+      currentSlide = Math.round(scrollLeft / slides[0].offsetWidth);
+      if (prevBtn) prevBtn.disabled = currentSlide === 0;
+      if (nextBtn) nextBtn.disabled = currentSlide >= totalSlides - 1;
+    };
+
+    const scrollToSlide = (index) => {
+      const slideWidth = slides[0].offsetWidth + 12; // width + gap
+      slider.scrollTo({
+        left: index * slideWidth,
+        behavior: 'smooth'
+      });
+    };
+
+    // Navigation button handlers
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (currentSlide > 0) {
+          scrollToSlide(currentSlide - 1);
+        }
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (currentSlide < totalSlides - 1) {
+          scrollToSlide(currentSlide + 1);
+        }
+      });
+    }
+
+    // Update progress on scroll
+    slider.addEventListener('scroll', updateProgress, { passive: true });
+
+    // Initial update
+    setTimeout(updateProgress, 100);
+    
+    // Update on resize
+    window.addEventListener('resize', updateProgress);
+  }
+
+  // Preload observer - starts loading videos when they enter viewport
+  const preloadObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const wrapper = entry.target;
+        const video = wrapper.querySelector('.alpha-video');
+        if (video && !videoStates.get(video)?.loading) {
+          preloadVideo(video);
+        }
+      }
+    });
+  }, {
+    rootMargin: '200px 0px',
+    threshold: 0
+  });
+
+  // Function to preload video
+  function preloadVideo(video) {
+    const src = video.getAttribute('data-src');
+    if (!src) return;
+
+    const state = videoStates.get(video) || {};
+    state.loading = true;
+    videoStates.set(video, state);
+
+    const source = document.createElement('source');
+    source.src = src;
+    source.type = 'video/mp4';
+    video.appendChild(source);
+    
+    video.preload = 'auto';
+    video.load();
+
+    video.addEventListener('loadedmetadata', () => {
+      state.metadata = true;
+      videoStates.set(video, state);
+    });
+
+    video.addEventListener('canplay', () => {
+      state.canplay = true;
+      videoStates.set(video, state);
+    });
+
+    video.addEventListener('canplaythrough', () => {
+      state.ready = true;
+      videoStates.set(video, state);
+    });
+
+    video.addEventListener('error', (e) => {
+      console.warn('Video preload error:', e);
+      state.error = true;
+      videoStates.set(video, state);
+    });
+  }
+
+  // Initialize each video wrapper
+  videoWrappers.forEach((wrapper, index) => {
+    const video = wrapper.querySelector('.alpha-video');
+    const poster = wrapper.querySelector('.alpha-poster');
+    const playBtn = wrapper.querySelector('.play-btn');
+    const loader = wrapper.querySelector('.video-loader');
+    
+    if (!video || !playBtn) return;
+
+    videoStates.set(video, { loading: false, ready: false });
+    preloadObserver.observe(wrapper);
+
+    playBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+
+      videoWrappers.forEach((otherWrapper, otherIndex) => {
+        if (otherIndex !== index) {
+          const otherVideo = otherWrapper.querySelector('.alpha-video');
+          const otherPoster = otherWrapper.querySelector('.alpha-poster');
+          const otherPlayBtn = otherWrapper.querySelector('.play-btn');
+          const otherLoader = otherWrapper.querySelector('.video-loader');
+          
+          if (otherVideo && !otherVideo.paused) {
+            otherVideo.pause();
+            otherVideo.removeAttribute('controls');
+          }
+          if (otherPoster) otherPoster.classList.remove('hidden');
+          if (otherPlayBtn) otherPlayBtn.classList.remove('hidden');
+          if (otherLoader) otherLoader.classList.remove('active');
+        }
+      });
+
+      const state = videoStates.get(video) || {};
+      
+      if (state.ready || video.readyState >= 3) {
+        playVideoImmediately(video, poster, playBtn, loader);
+        return;
+      }
+
+      if (state.canplay || video.readyState >= 2) {
+        playVideoImmediately(video, poster, playBtn, loader);
+        return;
+      }
+
+      if (loader) loader.classList.add('active');
+
+      if (!state.loading) {
+        preloadVideo(video);
+      }
+
+      const playWhenReady = () => {
+        return new Promise((resolve) => {
+          const checkInterval = setInterval(() => {
+            if (video.readyState >= 2) {
+              clearInterval(checkInterval);
+              resolve();
+            }
+          }, 100);
+
+          video.addEventListener('canplay', () => {
+            clearInterval(checkInterval);
+            resolve();
+          }, { once: true });
+
+          setTimeout(() => {
+            clearInterval(checkInterval);
+            resolve();
+          }, 10000);
+        });
+      };
+
+      await playWhenReady();
+      playVideoImmediately(video, poster, playBtn, loader);
+    });
+
+    video.addEventListener('click', (e) => {
+      const rect = video.getBoundingClientRect();
+      const y = e.clientY - rect.top;
+      if (y > rect.height - 60) return;
+
+      if (!video.paused) {
+        video.pause();
+        video.removeAttribute('controls');
+        playBtn.classList.remove('hidden');
+      }
+    });
+
+    video.addEventListener('ended', () => {
+      video.removeAttribute('controls');
+      if (poster) poster.classList.remove('hidden');
+      playBtn.classList.remove('hidden');
+    });
+  });
+
+  function playVideoImmediately(video, poster, playBtn, loader) {
+    if (loader) loader.classList.remove('active');
+    if (poster) poster.classList.add('hidden');
+    playBtn.classList.add('hidden');
+    video.setAttribute('controls', 'controls');
+    
+    const playPromise = video.play();
+    
+    if (playPromise !== undefined) {
+      playPromise.catch(err => {
+        console.warn('Play failed:', err);
+        if (poster) poster.classList.remove('hidden');
+        playBtn.classList.remove('hidden');
+        video.removeAttribute('controls');
+      });
+    }
+  }
+
+  const firstVideos = section.querySelectorAll('.alpha-video');
+  firstVideos.forEach((video, i) => {
+    if (i < 2) {
+      setTimeout(() => {
+        if (!videoStates.get(video)?.loading) {
+          preloadVideo(video);
+        }
+      }, i * 500);
+    }
+  });
+});
+</script>
+{% schema %}
+{
+  "name": "Video Grid",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "4 Reasons Why Guys Love Alpha Brew"
+    },
+    {
+      "type": "text",
+      "id": "section_subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_slider",
+      "label": "Enable Slider on Mobile",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_block",
+      "name": "Video Block",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (Upload from Shopify Files)"
+        },
+        { 
+           "type": "image_picker",
+          "id": "poster",
+          "label": "Video Poster Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Grid",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

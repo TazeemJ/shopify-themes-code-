@@ -1,0 +1,203 @@
+<style>
+#shopify-section-{{ section.id }} {
+ background: {{ section.settings.sec_bgcolor }};
+}
+.benefits-wrapper {
+    max-width: 75%;
+    margin: 0 auto;
+}
+.infrared-benefits-section {
+  padding: 60px 20px;
+  text-align: center;
+}
+.infrared-benefits-heading {
+      font-family: 'Literaturnaya';
+  font-size: 40px;
+  margin-bottom: 10px;
+      letter-spacing: -4.2px;
+  color: {{ section.settings.heading_txtcolor }};
+}
+.infrared-benefits-subheading {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: {{ section.settings.heading_txtcolor }};
+}
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 12px;
+  padding: 45px 50px 45px 45px;
+  margin-bottom: 20px;
+  gap: 20px;
+  text-align: left;
+}
+.benefit-item img {
+  width: 240px;
+  height: auto;
+  border-radius: 8px;
+}
+.benefit-content h3 {
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.benefit-content p {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+.benefit-content strong {
+  font-weight: bold;
+  display: block;
+  font-size: 18px;
+  color: #2c2c2c;
+}
+.benefit-content .contt-div {
+    padding-left: 33px;
+}
+@media screen and (max-width: 768px) {
+  .benefit-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .benefit-content {
+    text-align: center;
+  }
+  .infrared-benefits-heading {
+      letter-spacing: -1.2px;
+      font-size: 26px;
+  }
+  .benefits-wrapper {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .benefit-item {
+    padding: 30px;
+  }
+  .benefit-item img {
+    width: 100%;
+  }
+  .benefit-content .contt-div {
+    padding-left: 0px;
+    text-align: left;
+        font-size: 14px;
+  }
+  .benefit-content h3 {
+    text-align: left;
+     font-size: 21px;
+  }
+}
+</style>
+
+<section class="infrared-benefits-section hdt-container">
+  {% if section.settings.heading != blank %}
+    <h2 class="infrared-benefits-heading">{{ section.settings.heading }}</h2>
+  {% endif %}
+  {% if section.settings.subheading != blank %}
+    <p class="infrared-benefits-subheading">{{ section.settings.subheading }}</p>
+  {% endif %}
+
+  <div class="benefits-wrapper">
+    {% for block in section.blocks %}
+      <div class="benefit-item" style="background:{{ section.settings.block_bgcolor }};">
+        {% if block.settings.image %}
+          <img src="{{ block.settings.image | image_url: width: 300 }}" alt="Benefit Image">
+        {% endif %}
+        <div class="benefit-content">
+          <h3  style="color:{{ block.settings.content_txtcolor }};">{{ forloop.index }}. {{ block.settings.title }}</h3>
+          {% if block.settings.description != blank %}
+          <p class="contt-div" style="color:{{ block.settings.content_txtcolor }};">{{ block.settings.description }}</p>
+          {% endif %}
+          {% if block.settings.bold_text != blank %}
+            <strong class="contt-div"  style="color:{{ block.settings.content_txtcolor }};">{{ block.settings.bold_text }}</strong>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Multiple Textblocks",
+  "tag": "section",
+  "class": "infrared-benefits multiple-textblocks",
+  "settings": [
+    {
+      "type": "color",
+      "id": "sec_bgcolor",
+      "label": "Section Background Color",
+      "default": "#fff7db"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Infrared therapy is changing lives from the inside out."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Here’s what science—and over 500,000 happy customers—say about this powerful, natural technology:"
+    },
+    {
+      "type": "color",
+      "id": "heading_txtcolor",
+      "label": "Text Color",
+      "default": "#472353"
+    },
+    {
+      "type": "color",
+      "id": "block_bgcolor",
+      "label": "Block Background Color",
+      "default": "#f4e9d7"
+    }
+    
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Relieves Pain at the Root"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Far infrared heat penetrates 6–8 inches into the body to soothe inflammation, ease chronic pain, and support faster recovery."
+        },
+        {
+          "type": "text",
+          "id": "bold_text",
+          "label": "Highlighted Bold Text",
+          "default": "Unlike surface heat, it works from the inside out—helping you move through your day with less discomfort and more freedom."
+        },
+        {
+          "type": "color",
+          "id": "content_txtcolor",
+          "label": "Text Color",
+          "default": "#472353"
+        }
+        
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multiple Textblocks",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

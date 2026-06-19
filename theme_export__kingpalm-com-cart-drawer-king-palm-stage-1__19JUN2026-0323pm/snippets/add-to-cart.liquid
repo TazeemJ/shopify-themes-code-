@@ -1,0 +1,57 @@
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var buttons = document.querySelectorAll('.add-to-cart');
+    buttons.forEach(function(button) {
+      button.addEventListener('click', function() {
+        var variantId = this.getAttribute('data-variant-id');
+        addToCart(variantId, this); 
+      });
+    });
+  });
+
+  function addToCart(variantId, button) {
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        items: [{
+          id: variantId,
+          quantity: 1
+        }]
+      })
+    })
+    .then(response => response.json())
+    .then(data => {      
+      button.classList.add('view-cart');
+    //   button.textContent = 'in the basket';
+      updateCartCount(); 
+    })
+    .catch((error) => {
+      console.error('error:', error);
+    });
+  }
+
+  function updateCartCount() {
+    fetch('/cart.js', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      var cartItemCount = data.item_count;
+      var cartCountElement = document.querySelector('.cart-count-bubble');
+      if (cartCountElement) {
+        cartCountElement.textContent = cartItemCount;
+      }
+    })
+    .catch((error) => {
+      console.error('error:', error);
+    });
+  }
+</script>

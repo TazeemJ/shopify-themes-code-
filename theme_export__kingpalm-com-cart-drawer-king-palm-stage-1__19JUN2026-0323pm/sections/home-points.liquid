@@ -1,0 +1,80 @@
+<div class="kp-points hidden">
+	<h2><span>2x</span><div><span>{{section.settings.points_title_1}} </span>{{section.settings.points_title_2}}</div></h2>	
+	<picture>
+		<source media="(min-width: 767px)" srcset="{{ section.settings.points_img | img_url: 'master' }}">
+		<source media="(max-width: 767px)" srcset="{{ section.settings.points_img_mob | img_url: 'master' }}">
+		<img src="{{ section.settings.points_img | img_url: 'master' }}" alt="{{section.settings.points_img.alt }}">
+	</picture>
+	<div class="desc">
+		<p>{{section.settings.points_text_1}}</p>
+		<div class="green-text">{{section.settings.points_text_2}}</div>
+		<a href="{{section.settings.points_btn_url}}" class="btn">{{section.settings.points_btn}}</a>
+		<div class="yellow-text">{{section.settings.points_text_3}}</div>
+        <div class="bottom-text">
+            {{section.settings.points_text_4}}
+        </div>
+	</div>
+</div>
+
+
+
+{% schema %}
+    {
+      "name": "home points",
+     "class": "kp-points-warap",
+      "settings": [ 
+          {
+            "id": "points_title_1",
+            "type": "text",
+            "label": "points title 1"
+          },
+          {
+            "id": "points_title_2",
+            "type": "text",
+            "label": "points title 2"
+          },
+          {
+            "id": "points_text_1",
+            "type": "text",
+            "label": "points text 1"
+          },
+          {
+            "id": "points_text_2",
+            "type": "text",
+            "label": "points text 2"
+          },
+          {
+            "id": "points_text_3",
+            "type": "text",
+            "label": "points text 3"
+          },
+          {
+            "id": "points_text_4",
+            "type": "richtext",
+            "label": "points text 4"
+          },
+          {
+            "id": "points_btn",
+            "type": "text",
+            "label": "points btn text"
+          },
+          {
+            "id": "points_btn_url",
+            "type": "url",
+            "label": "points btn url"
+          },
+          {
+            "id": "points_img",
+            "type": "image_picker",
+            "label": "points img"
+          },
+          {
+            "id": "points_img_mob",
+            "type": "image_picker",
+            "label": "points img mob"
+          }
+         
+      ]
+  }
+  
+  {% endschema %}

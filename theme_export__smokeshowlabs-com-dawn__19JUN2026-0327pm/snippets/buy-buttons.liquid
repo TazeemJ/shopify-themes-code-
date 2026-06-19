@@ -1,0 +1,313 @@
+{% comment %}
+  Renders product buy-buttons.
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} passing the block information.
+  - product_form_id: {String} product form id.
+  - section_id: {String} id of section to which this snippet belongs.
+  - show_pickup_availability: {Boolean} for the pickup availability. If true the pickup availability is rendered, false - not rendered (optional).
+
+  Usage:
+  {% render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true %}
+{% endcomment %}
+<div {{ block.shopify_attributes }}>
+  {%- if product != blank -%}
+    {%- liquid
+      assign gift_card_recipient_feature_active = false
+      if block.settings.show_gift_card_recipient and product.gift_card?
+        assign gift_card_recipient_feature_active = true
+      endif
+
+      assign show_dynamic_checkout = false
+      if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+        assign show_dynamic_checkout = true
+      endif
+    -%}
+
+    <product-form
+      class="product-form"
+      data-hide-errors="{{ gift_card_recipient_feature_active }}"
+      data-section-id="{{ section.id }}"
+    >
+      <div class="product-form__error-message-wrapper" role="alert" hidden>
+        <span class="svg-wrapper">
+          {{- 'icon-error.svg' | inline_asset_content -}}
+        </span>
+        <span class="product-form__error-message"></span>
+      </div>
+
+      {%- form 'product',
+        product,
+        id: product_form_id,
+        class: 'form',
+        novalidate: 'novalidate',
+        data-type: 'add-to-cart-form'
+      -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ product.selected_or_first_available_variant.id }}"
+          {% if product.selected_or_first_available_variant.available == false
+            or quantity_rule_soldout
+            or product.selected_or_first_available_variant == null
+          %}
+            disabled
+          {% endif %}
+          class="product-variant-id"
+        >
+
+        {%- if gift_card_recipient_feature_active -%}
+          {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+        {%- endif -%}
+
+        <div class="product-form__buttons">
+          {%- liquid
+            assign check_against_inventory = true
+            if product.selected_or_first_available_variant.inventory_management != 'shopify' or product.selected_or_first_available_variant.inventory_policy == 'continue'
+              assign check_against_inventory = false
+            endif
+            if product.selected_or_first_available_variant.quantity_rule.min > product.selected_or_first_available_variant.inventory_quantity and check_against_inventory
+              assign quantity_rule_soldout = true
+            endif
+          -%}
+          <button
+            id="ProductSubmitButton-{{ section_id }}"
+            type="submit"
+            name="add"
+            class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+            {% if product.selected_or_first_available_variant.available == false
+              or quantity_rule_soldout
+              or product.selected_or_first_available_variant == null
+            %}
+              disabled
+            {% endif %}
+          >
+            {%- if product.selected_or_first_available_variant == null -%}
+              <span class="btn-label">{{ 'products.product.unavailable' | t }}</span>
+            {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
+              <span class="btn-label">{{ 'products.product.sold_out' | t }}</span>
+            {%- else -%}
+              <span class="btn-label">{{ 'products.product.add_to_cart' | t }}</span>
+              <span class="btn-divider">—</span>
+              <span
+                class="btn-price"
+                data-section-id="{{ section.id }}"
+                data-initial-price="{{ product.selected_or_first_available_variant.price | money }}"
+              >
+                {{ product.selected_or_first_available_variant.price | money }}
+              </span>
+            {%- endif -%}
+            {%- render 'loading-spinner' -%}
+          </button>
+          {%- if show_dynamic_checkout -%}
+            {{ form | payment_button }}
+          {%- endif -%}
+        </div>
+      {%- endform -%}
+    </product-form>
+  {%- else -%}
+    <div class="product-form product-form-two">
+      <div class="product-form__buttons form">
+        <button
+          type="submit"
+          name="add"
+          class="product-form__submit button button--full-width button--primary"
+          disabled
+        >
+          {{ 'products.product.sold_out' | t }}
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if show_pickup_availability -%}
+    {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
+
+    {%- assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities
+      | where: 'pick_up_enabled', true
+    -%}
+
+    <pickup-availability
+      class="product__pickup-availabilities quick-add-hidden"
+      {% if product.selected_or_first_available_variant.available and pick_up_availabilities.size > 0 %}
+        available
+      {% endif %}
+      data-root-url="{{ routes.root_url }}"
+      data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+      data-has-only-default-variant="{{ product.has_only_default_variant }}"
+      data-product-page-color-scheme="gradient color-{{ section.settings.color_scheme }}"
+    >
+      <template>
+        <pickup-availability-preview class="pickup-availability-preview">
+          <span class="svg-wrapper">
+            {{- 'icon-unavailable.svg' | inline_asset_content -}}
+          </span>
+          <div class="pickup-availability-info">
+            <p class="caption-large">{{ 'products.product.pickup_availability.unavailable' | t }}</p>
+            <button class="pickup-availability-button link link--text underlined-link">
+              {{ 'products.product.pickup_availability.refresh' | t }}
+            </button>
+          </div>
+        </pickup-availability-preview>
+      </template>
+    </pickup-availability>
+
+    <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+</div>
+
+<style>
+  /* ── Button layout ── */
+  .product-form__buttons .product-form__submit {
+    text-transform: uppercase !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Label part */
+  .product-form__submit .btn-label {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  /* Divider "—" */
+  .product-form__submit .btn-divider {
+    opacity: 0.6;
+    font-weight: 300;
+    font-size: 1.1em;
+    line-height: 1;
+  }
+
+  /* Price part */
+  .product-form__submit .btn-price {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+</style>
+
+<script>
+  (function () {
+    // ── Saare variants ka data Liquid se JS mein ──
+    var variantData = {{ product.variants | json }};
+    var sectionId   = {{ section.id | json }};
+
+    // ── Money format ──
+    function formatMoney(cents) {
+      return '$' + (cents / 100).toFixed(2);
+    }
+
+    // ── Button price update karo ──
+    function updateButtonPrice(variant) {
+      if (!variant) return;
+
+      // Sirf is section ka button target karo (multiple products on page safe)
+      var btn = document.getElementById('ProductSubmitButton-' + sectionId);
+      if (!btn) return;
+
+      var priceEl   = btn.querySelector('.btn-price');
+      var dividerEl = btn.querySelector('.btn-divider');
+      var labelEl   = btn.querySelector('.btn-label');
+
+      if (!priceEl) return;
+
+      if (variant.available) {
+        priceEl.textContent        = formatMoney(variant.price);
+        priceEl.style.display      = '';
+        if (dividerEl) dividerEl.style.display = '';
+        if (labelEl)   labelEl.textContent = 'Add to Cart';
+        btn.disabled = false;
+      } else {
+        priceEl.style.display      = 'none';
+        if (dividerEl) dividerEl.style.display = 'none';
+        if (labelEl)   labelEl.textContent = 'Sold Out';
+        btn.disabled = true;
+      }
+    }
+
+    // ── Method 1: Hidden input #id ko MutationObserver se watch karo ──
+    // Dawn theme variant-selects aur variant-radios dono yahi input update karte hain
+    function watchVariantInput() {
+      var form = document.getElementById({{ product_form_id | json }});
+      if (!form) {
+        // fallback — section ke andar dhundo
+        form = document.querySelector('[data-section-id="{{ section.id }}"] form');
+      }
+      if (!form) return;
+
+      var variantInput = form.querySelector('input.product-variant-id, input[name="id"]');
+      if (!variantInput) return;
+
+      var observer = new MutationObserver(function () {
+        var id = parseInt(variantInput.value, 10);
+        var matched = variantData.find(function (v) { return v.id === id; });
+        if (matched) updateButtonPrice(matched);
+      });
+
+      observer.observe(variantInput, { attributes: true, attributeFilter: ['value'] });
+
+      // value property change (JS assignment) — Dawn yahi karta hai
+      var originalDescriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+      Object.defineProperty(variantInput, 'value', {
+        set: function (val) {
+          originalDescriptor.set.call(this, val);
+          var id = parseInt(val, 10);
+          var matched = variantData.find(function (v) { return v.id === id; });
+          if (matched) updateButtonPrice(matched);
+        },
+        get: function () {
+          return originalDescriptor.get.call(this);
+        }
+      });
+    }
+
+    // ── Method 2: Radio change fallback ──
+    document.addEventListener('change', function (e) {
+      var el = e.target;
+      if (!el || el.type !== 'radio') return;
+      if (!el.closest('.product-form__input--pill, variant-radios, variant-selects')) return;
+
+      var form = el.closest('form');
+      if (!form) return;
+
+      // Sab checked options collect karo
+      var selectedOptions = [];
+      [1, 2, 3].forEach(function (i) {
+        var checked = form.querySelector(
+          'fieldset:nth-of-type(' + i + ') input[type="radio"]:checked, ' +
+          '.product-form__input:nth-of-type(' + i + ') input[type="radio"]:checked'
+        );
+        if (checked) selectedOptions.push(checked.value);
+      });
+
+      // Agar sirf ek option hai toh direct
+      if (selectedOptions.length === 0) {
+        selectedOptions = [el.value];
+      }
+
+      var matched = variantData.find(function (v) {
+        return selectedOptions.every(function (opt, i) {
+          return v.options[i] === opt;
+        });
+      });
+
+      if (matched) updateButtonPrice(matched);
+    });
+
+    // ── Method 3: Shopify custom events ──
+    ['variant:change', 'variantChange'].forEach(function (evtName) {
+      document.addEventListener(evtName, function (e) {
+        if (e.detail && e.detail.variant) updateButtonPrice(e.detail.variant);
+      });
+    });
+
+    // ── DOM ready hone ke baad init ──
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', watchVariantInput);
+    } else {
+      watchVariantInput();
+    }
+
+  })();
+</script>

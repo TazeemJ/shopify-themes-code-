@@ -1,0 +1,431 @@
+{%- if section.settings.section_topimg != blank -%}
+  <img class="sec-top-img" src="{{ section.settings.section_topimg | img_url: 'master' }}">
+{%- endif -%}
+
+<section class="infrared-benefits-section page-width hdt-container">
+  <div class="infrared-layout">
+    <!-- Left: Circular Core + Benefits -->
+    <div class="infrared-core-area">
+      <div class="infrared-core">{{ section.settings.core_label }}</div>
+      <!--
+        <svg class="infrared-lines" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid meet">
+          <path d="M250,160 L250,90" />
+          <path d="M250,160 L360,130" />
+          <path d="M250,160 L370,250" />
+          <path d="M250,160 L250,350" />
+          <path d="M250,160 L130,300" />
+          <path d="M250,160 L120,160" />
+        </svg>
+      -->
+      <div class="infrared-benefits">
+        {% for block in section.blocks %}
+          <div
+            class="infrared-box box-{{ forloop.index }}"
+            style="background: {{block.settings.bg_gradient_color }};top:{{ block.settings.ab_top }};bottom:{{ block.settings.ab_bottom }};left:{{ block.settings.ab_left }};right:{{ block.settings.ab_right }};"
+          >
+            {% if block.settings.bk_icon != blank %}
+              <img src="{{ block.settings.bk_icon | img_url: 'master'}}" width="auto" height="100px">
+            {% endif %}
+            <h6 class="benefit-title">{{ block.settings.title }}</h6>
+            {% if block.settings.points != blank %}
+              <div class="benefit-list">{{ block.settings.points }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Right: Description -->
+    <div class="infrared-description">
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="rte">{{ section.settings.description }}</div>
+    </div>
+  </div>
+</section>
+{%- if section.settings.section_btmimg != blank -%}
+  <img class="sec-btm-img" src="{{ section.settings.section_btmimg | img_url: 'master' }}">
+{%- endif -%}
+
+<style>
+  #shopify-section-{{ section.id }} .sec-top-img,
+  #shopify-section-{{ section.id }} .sec-btm-img {
+    width: 100%;
+    margin-bottom: -2px;
+  }
+  {% if section.settings.sec_bgimg != blank %}
+  #shopify-section-{{ section.id }} .infrared-benefits-section {
+      background-image: url({{ section.settings.sec_bgimg | img_url: 'master' }});
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-position: bottom;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+  }
+  {% else %}
+  #shopify-section-{{ section.id }} {
+      background-color: {{ section.settings.sec_bgcolor }};
+      width: 100%;
+      height: 100%;
+  }
+  {% endif %}
+
+  .infrared-benefits-section {
+    padding:15rem 5rem;
+  }
+  .infrared-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    align-items: center;
+  }
+  .infrared-core-area {
+    position: relative;
+    flex: 1 1 400px;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .infrared-core {
+    /* background: radial-gradient(circle, #f9caca, #ec5959); */
+    background-image: url(https://cdn.shopify.com/s/files/1/0682/2104/2983/files/Group_2147225295.png?v=1747129066);
+        background-repeat: no-repeat;
+      background-size: cover;
+    color: white;
+    font-size: 2.6rem;
+    font-weight: bold;
+    text-align: center;
+    width: 400px;
+    height: 400px;
+    line-height: 180px;
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+        display: flex;
+      align-items: center;
+      justify-content: center;
+        font-family: var(--font-heading-family);
+  }
+  .infrared-benefits {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+  }
+  .infrared-box {
+    background: #fdf6f1;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    width: 210px;
+    position: absolute;
+    /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); */
+  }
+  .infrared-box, .infrared-description {
+      color: {{ section.settings.text_color }} !important;
+  }
+  .benefit-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .benefit-list {
+    /* padding-left: 1rem; */
+    list-style: disc;
+  }
+  .benefit-list ol {
+      list-style: decimal;
+  }
+  .benefit-list {
+      font-size: 12px;
+  }
+  .infrared-box img {
+      margin-bottom: 10px;
+  }
+  .infrared-core-area {
+    position: relative;
+    width: 500px;
+    height: 600px;
+    margin: auto;
+  }
+
+  .infrared-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    stroke: #d4b19e;
+    stroke-width: 2;
+    fill: none;
+    z-index: 0;
+  }
+  .infrared-benefits {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 3;
+  }
+
+
+  /* Precise positions around the circle */
+  /* .box-1 { top: 0; left: 24%; transform: translateX(-50%); }
+  .box-2 { top: -20px; right: 25%; }
+  .box-3 { bottom: 40%; left: 0px; }
+  .box-4 { bottom: 0; left: 20%; transform: translateX(-50%); }
+  .box-5 { bottom: -35px; right: 4%; }
+  .box-6 { top: 100px; left: -20px; } */
+
+
+  .box-1 {  }
+  .box-2 {  }
+  .box-3 {  }
+  .box-4 {  }
+  .box-5 {  }
+  .box-6 {  }
+
+  @media (max-width: 900px) {
+    .infrared-core-area {
+      width: 100%;
+      height: auto;
+    }
+    .infrared-core {
+      position: static;
+      margin: 0 auto 2rem;
+    }
+    .infrared-lines {
+      display: none;
+    }
+    .infrared-benefits {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+  }
+
+  .infrared-description {
+    flex: 1 1 400px;
+    min-width: 300px;
+  }
+  .infrared-description h2 {
+        font-weight: 800;
+      /* font-family: "Boston"; */
+      font-size: 42px;
+    margin-bottom: 1rem;
+    letter-spacing: -3.36px;
+  }
+  .infrared-description .rte {
+    font-size: 1.8rem;
+    line-height: 1.6;
+  }
+.infrared-description .rte h5 {
+    letter-spacing: -2.56px;
+}
+  /* Mobile Responsive */
+  @media (max-width: 900px) {
+    .infrared-core-area {
+       flex-direction: column;
+      margin-bottom: 2rem;
+    }
+    .infrared-benefits-section {
+      padding: 2rem 3rem 6rem;
+    }
+    .infrared-layout {
+      flex-direction: column;
+      align-items: center;
+    }
+    .infrared-box {
+      width: 100%;
+      position: static;
+      max-width: 300px;
+      margin: 0.5rem auto;
+      transform: none !important;
+    }
+    .infrared-benefits {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .infrared-core {
+      width: 100%;
+      height: 450px;
+      line-height: 140px;
+      font-size: 1.8rem;
+    }
+    .infrared-description h2 {
+       font-size: 32px;
+    }
+    .infrared-description .rte h5 {
+    letter-spacing: -1.56px;
+    }
+    .benefit-title {
+      font-size: 13px;
+    }
+    .benefit-list {
+       font-size: 11px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Infrared Benefits Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "section_topimg",
+      "label": "Section Background Top-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_btmimg",
+      "label": "Section Background bottom-image"
+    },
+    {
+      "type": "image_picker",
+      "id": "sec_bgimg",
+      "label": "Section Background image"
+    },
+    {
+      "type": "color",
+      "id": "sec_bgcolor",
+      "label": "Section Background Color"
+    },
+    {
+      "type": "text",
+      "id": "core_label",
+      "label": "Center Label",
+      "default": "Infrared"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "What is Infrared Therapy?"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Right Description Content",
+      "default": "<p>Infrared therapy uses safe, invisible light to penetrate deep into your body—Far Infrared is a safe, invisible wavelength of light that delivers deep, therapeutic heat—penetrating 6–8 cm into the body to stimulate circulation, calm the nervous system, and support healing at a cellular level.</p><p>It reaches muscles, joints, and even internal organs to support faster healing, reduce pain, calm the nervous system, and improve circulation at the source.</p><p>Unlike traditional heat, <strong>INFRARED works from the inside out</strong>, gently activating your body’s own healing intelligence.</p><p><strong>Keep scrolling to learn how it works—and what it can do for your health.</strong></p>"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#472353"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit Box",
+      "settings": [
+        {
+          "type": "color_background",
+          "id": "bg_gradient_color",
+          "label": "Background color"
+        },
+        {
+          "type": "image_picker",
+          "id": "bk_icon",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Benefit Title"
+        },
+        {
+          "type": "richtext",
+          "id": "points",
+          "label": "Content"
+        },
+        {
+          "type": "header",
+          "content": "Set Position",
+        },
+        {
+          "type": "text",
+          "id": "ab_top",
+          "label": "Top"
+        },
+        {
+          "type": "text",
+          "id": "ab_bottom",
+          "label": "Bottom"
+        },
+        {
+          "type": "text",
+          "id": "ab_left",
+          "label": "Left"
+        },
+        {
+          "type": "text",
+          "id": "ab_right",
+          "label": "Right"
+        }
+
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Infrared Benefits Layout",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Relieves Pain",
+
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Restores Nervous System Balance",
+
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Reduces Inflammation",
+
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Improves Circulation",
+
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Boosts Cellular Health",
+
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Sample Benefit",
+
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

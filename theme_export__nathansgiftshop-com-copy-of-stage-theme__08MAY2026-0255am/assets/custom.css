@@ -1,0 +1,345 @@
+            /* @font-face {
+           
+            src: url('https://cdn.shopify.com/s/files/1/0770/1220/5784/files/Editorial_New.woff2?v=1769201278') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+            }
+
+            @font-face {
+            font-family: 'Legacy Sans ITC';
+            src: url('https://cdn.shopify.com/s/files/1/0770/1220/5784/files/Legacy_Sans_ITC_Medium.woff2?v=1769201277') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+            }
+
+            body {
+            font-family: 'Legacy Sans ITC', sans-serif !important;
+            }
+
+            h1, h2, h3, h4, h5, h6,
+            .h1, .h2, .h3, .h4, .h5, .h6,
+            strong, b {
+            font-family: 'Editorial New', serif !important;
+            } */
+
+
+
+body .slideshow__text {
+    display:none !important;
+}
+.image-with-text .image-with-text__grid  p {
+   font-weight: 500;
+    font-size: 18px;
+}
+.content-for-layout  p  ,.content-for-layout   li {
+    font-weight: 500;
+    font-size: 18px;
+}
+
+nav.header__inline-menu {
+    width: fit-content;
+    margin: auto !important;
+}
+@media screen and (min-width: 990px) {
+    .header--middle-left {
+        grid-template-columns: auto 1fr auto !important;
+    }
+   .header  .list-menu {
+            margin: auto;
+    /* width: 100%; */
+    /* display: flex; */
+    justify-content: center;
+    }
+      .product__media-wrappe {
+        max-width: 52%;
+        width: calc(55% - var(--grid-desktop-horizontal-spacing) / 2);
+    }
+}
+
+@media  (min-width: 890px) {
+ .custom_product .product__media-wrapper  {
+         max-width: 52% !important;
+    }
+ .custom_product .product__info-wrapper {
+               max-width: 48% !important;
+    }
+ }
+.header .list-menu__item  {
+    font-size: 15px;
+    color: #3c3b40;
+    line-height: 24px;
+    font-weight: 500;
+    text-transform: uppercase;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+.announcement-bar__message  strong  , .announcement-bar__message  span{
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 100;
+}
+
+.custom_product .product__title h1{ 
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 130%;
+    text-transform: uppercase;
+}
+.custom_product .short-des{ 
+     font-size: 20px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #000000;
+}
+.custom_product .price-item {
+    font-size: 38px;
+    font-weight: 400;
+}
+.custom_product .product-form__input{
+width: 100%;
+    max-width: 100%;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+}
+.custom_product .product-form__input.product-form__quantity{
+    grid-template-columns: 1fr ;
+    margin-top:10px;
+}
+.custom_product .form__label {
+        font-size: 20px;
+    color: #242021;
+    line-height: 100%;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+.custom_product .product-form__input--pill input[type=radio]+label {
+position: relative;
+    width: 100%;
+    border-radius: 10px;
+    padding: 18px;
+    background: #ffffff;
+    background-color: white;
+    border: 1px solid #2A004B;
+        font-size: 20px;
+    font-weight: 400;
+ line-height:26px;
+}
+.product-form__input--pill input[type=radio]:checked+label {
+    padding: 18px;
+    background: linear-gradient(90deg, #ff7316d4, #ff4302f7);
+    color: white !important;
+    font-size: 20px;
+    font-weight: 4;
+    border: 3px solid #ff6f14;
+}
+.custom_product .product-form__buttons {
+width:100%;
+max-width:100%;
+
+}
+.custom_product  .product-form__submit {
+        background: linear-gradient(90deg, #FF7316 0%, #FF4302 100%);
+
+    padding: 22px 10px;
+    font-size: 24px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    border-radius: 12px;
+}
+.custom_product  variant-selects {
+    margin-top:30px;
+}
+.custom_product  .product-form__submit span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+ }
+.custom_product  .button:after {
+    content:unset;
+
+ }
+ .custom_product  .accordion__title  {
+       font-size: 20px;
+ }
+  .custom_product  .accordion summary  {
+   padding: 32px  0px;
+ }  .custom_product  .accordion__content  {
+   font-weight:500;
+ }
+ body .custom_product  .price-item   {
+    font-size: 40px;
+    color: #242021;
+ }
+ body .custom_product  .price-item.price-item--regular {
+    font-size: 28px ;
+    color: #000000B2;
+ }
+ body .custom_product .price__badge-sale  ,body .custom_product  .price__badge-sold-out  {
+    background: linear-gradient(90deg, #FF7316 0%, #FF4302 100%);
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 9px;
+    padding: 12px;
+    text-transform: uppercase;
+    margin:0px !important;
+ }
+  body .custom_product .price {
+    display: flex;
+    align-items: center;
+
+  }
+    body .custom_product .product__media {
+       padding-top: 132%;
+  }
+     body .custom_product .button_coa_download {
+      background: #2A004B;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    font-size: 20px;
+    padding: 18px 73px;
+    font-weight: 400;
+  }
+   body .cart__checkout-button{
+          background: linear-gradient(90deg, #ff7316, #ff4302);
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: 200;
+    border-radius: 10px;
+    border: none;
+  }
+  body .cart__checkout-button:after {
+        content:unset;
+}
+     body .cart-count-bubble{
+        background-color: #e16f37;
+     }
+     .custom_socail_icon {
+            display: flex;
+    margin-top: 30px;
+     }
+      .custom_socail_icon .svg-wrapper ,     .custom_socail_icon  .icon  {
+            width: 30px !important;
+    height: 30px !important;
+     } 
+      .custom_socail_icon .svg-wrapper svg path{
+             fill: #AB8D49;
+     } 
+
+
+     
+@media  (max-width: 690px) {
+ .custom_product .product__title h1 {
+          font-size: 22px;
+        font-weight: 800;
+}
+.custom_product .short-des {
+    font-size: 15px;
+}
+.custom_product  .product-form__input--pill input[type=radio]:checked+label {
+    font-size: 14px;
+        padding: 10px 18px;
+}
+.custom_product .product-form__input--pill input[type=radio]+label {
+           padding: 10px 18px;
+        font-size: 17px;
+        line-height: 19px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+}
+body .custom_product .button_coa_download {
+    font-size: 16px;
+    padding: 18px 73px;
+}
+.custom_product .product-form__submit {
+    padding: 17px 10px;
+    font-size: 17px;
+}
+.custom_product .accordion__title {
+    font-size: 17px;
+}
+.custom_product .accordion summary {
+    padding: 19px 0;
+}
+.image-with-text .image-with-text__grid p, .content-for-layout p, .content-for-layout li {
+    font-size: 15px;
+}
+ }
+ #ContactForm .field__label {
+    font-weight:300;
+  }
+ .shopify-policy__container p:empty {
+  display: none;
+}
+.shopify-policy__container {
+    max-width: 115ch;
+}
+#CartDrawer-CartItems .product-option  ,#CartDrawer-CartItems .tax-note{
+    font-weight: 500;
+    color: black;
+}
+/* #main-collection-filters > * {
+        font-family: 'Editorial New' !important; 
+}
+#main-collection-filters  .select__select  {
+        font-family: 'Editorial New' !important; 
+        color:black;
+} */
+
+@media  (max-width: 540px) { 
+body .custom_product .price-item.price-item--regular {
+    font-size: 13px;
+}
+body .custom_product .price-item {
+    font-size: 17px;
+}
+body .custom_product .price__badge-sale, body .custom_product .price__badge-sold-out {
+    background: linear-gradient(90deg,#ff7316,#ff4302);
+    font-size: 10px;
+    font-weight: 400;
+    border-radius: 9px;
+    padding: 7px;
+    text-transform: uppercase;
+    margin: 0!important;
+}
+.custom_product  .price__container {
+margin-bottom:0px;
+
+}
+}
+.hover-color li{
+  transition: background 0.3s ease, color 0.3s ease;
+  padding:5px;
+}
+
+.hover-color li a{
+  transition: color 0.3s ease;
+}
+
+.hover-color li:hover{
+  background: #E16F37;
+  text-decoration:none;
+}
+
+.hover-color li:hover a{
+  color: white;
+  text-decoration:none;
+}
+.hover-color{
+    padding:0px !important;
+}
+
+
+  .custom_header  header-menu .header__submenu.list-menu li {
+    padding-left: 21px;
+    padding-bottom: 10px;
+
+}
+  .custom_header  header-menu .header__submenu.list-menu li a {
+      font-size: 16px;
+}

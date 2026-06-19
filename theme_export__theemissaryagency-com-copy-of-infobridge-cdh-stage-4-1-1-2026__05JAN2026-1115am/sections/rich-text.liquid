@@ -1,0 +1,508 @@
+{{ 'section-rich-text.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="isolate{% unless section.settings.full_width %} page-width{% endunless %}">
+  <div class="{% if section.settings.page_width %}page-width container-large{% endif %} rich-text content-container color-{{ section.settings.color_scheme }} gradient{% if section.settings.full_width %} rich-text--full-width content-container--full-width{% endif %} section-{{ section.id }}-padding">
+    <div class="rich-text__wrapper rich-text__wrapper--{{ section.settings.desktop_content_position }}{% if section.settings.full_width %} page-width{% endif %}">
+      <div class="rich-text__blocks {{ section.settings.content_alignment }}">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'heading' -%}
+              <h2
+                class="rich-text__heading rte inline-richtext {{ block.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {{ block.shopify_attributes }}
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: {{ forloop.index }};"
+                {% endif %}
+              >
+                {{ block.settings.heading }}
+              </h2>
+
+              <style>
+                  #shopify-section-{{ section.id }} h2.rich-text__heading {
+                    text-align: center;
+                    font-family: 'Sergio Trendy' !important;
+                    font-size: 57.764px;
+                    font-style: normal;
+                    /* font-weight: 400; */
+                    line-height: 80.169px;
+                    {% assign gradient_colors = '' %}
+                    {% for i in (1..8) %}
+                      {% capture color_id %}grad{{ i }}_color{% endcapture %}
+                      {% assign color_val = block.settings[color_id] %}
+                      {% if color_val != blank %}
+                        {% if gradient_colors != '' %}
+                          {% assign gradient_colors = gradient_colors | append: ',' %}
+                        {% endif %}
+                        {% assign gradient_colors = gradient_colors | append: color_val %}
+                      {% endif %}
+                    {% endfor %}
+                    background: linear-gradient({{ block.settings.grad_angle }}deg, {{ gradient_colors }});
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                } 
+              </style>
+            {%- when 'caption' -%}
+              <p
+                class="rich-text__caption {{ block.settings.text_style }} {{ block.settings.text_style }}--{{ block.settings.text_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {{ block.shopify_attributes }}
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: {{ forloop.index }};"
+                {% endif %}
+              >
+                {{ block.settings.caption | escape }}
+              </p>
+            {%- when 'text' -%}
+              <div
+                class="rich-text__text rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {{ block.shopify_attributes }}
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: {{ forloop.index }};"
+                {% endif %}
+              >
+                {{ block.settings.text }}
+              </div>
+            {%- when 'button' -%}
+              <div
+                class="rich-text__buttons{% if block.settings.button_label != blank and block.settings.button_label_2 != blank %} rich-text__buttons--multiple{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {{ block.shopify_attributes }}
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: {{ forloop.index }};"
+                {% endif %}
+              >
+                {%- if block.settings.button_label != blank -%}
+                  <a class="cta-gc__btn"
+         href="{{ block.settings.button_link }}"
+         {% if block.settings.button_label %}target="_blank" rel="noopener"{% endif %}>
+        <span class="cta-arr">{{ block.settings.button_label }}</span>
+<div class="cta-arrow-box nav-arrow-box">
+                <div class="cta-arrow-of nav--cta-arrow-of">
+                  <img
+                    src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Frame.png?v=1761318217"
+                    loading="lazy"
+                    alt=""
+                    class="cta-arrow arr-2"
+                  >
+                </div>
+</div>
+      </a>
+                {%- endif -%}
+                {%- if block.settings.button_label_2 != blank -%}
+                  <a
+                    {% if block.settings.button_link_2 == blank %}
+                      role="link" aria-disabled="true"
+                    {% else %}
+                      href="{{ block.settings.button_link_2 }}"
+                    {% endif %}
+                    class="button{% if block.settings.button_style_secondary_2 %} button--secondary{% else %} button--primary{% endif %}"
+                  >
+                    {{- block.settings.button_label_2 | escape -}}
+                  </a>
+                {%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+{% if section.settings.btm_border %}
+#shopify-section-{{ section.id }}.section {
+    position: relative;
+}
+#shopify-section-{{ section.id }}.section:after {
+    content: "";
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #FFF 50%, rgba(255, 255, 255, 0.00) 100%);
+    width: 60%;
+    height: 2px;
+    display: block;
+    bottom: 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+}
+{% endif %}
+#shopify-section-{{ section.id }} .cta-arrow-box.nav-arrow-box {
+    width: 2.3rem;
+    height: 2.3rem;
+}
+  #shopify-section-{{ section.id }} .rich-text__blocks.left {
+      padding-top: 185px;
+  } 
+  #shopify-section-{{ section.id }} .rich-text__text.rte p {
+      color: #FFF;
+      text-align: center;
+      {% comment %} font-family: Inter; {% endcomment %}
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 30px; /* 150% */
+      max-width: 950px;
+      margin: 0 auto;
+  }  
+  #shopify-section-{{ section.id }} .rich-text__wrapper.rich-text__wrapper--left.page-width {
+      padding: 0 !important;
+  }  
+
+  #shopify-section-{{ section.id }} a.button.button--primary {
+    display: inline-flex;
+    align-items: center;
+    font-size: 20px;
+    font-family: Outfit;
+    gap: 10px;
+    color: white;
+    padding: 0px;
+    font-weight: 700;
+    text-decoration: none;
+    position: relative;
+    isolation: isolate;
+    border-radius: 11.2px;
+    background: radial-gradient(238.39% 44.19% at 96.59% 31.25%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.00) 100%), radial-gradient(182.56% 55.34% at 5.68% 100%, rgba(246, 251, 34, 0.51) 0%, rgba(255, 158, 69, 0.00) 100%), radial-gradient(137.51% 118.3% at 32.95% 0%, rgba(255, 137, 137, 0.92) 21.25%, rgba(255, 169, 106, 0.57) 88.62%), radial-gradient(178.09% 220.16% at 94.89% -132.81%, #FF7A00 67.59%, rgba(255, 199, 0, 0.38) 100%), #FFF500;
+    box-shadow: 0 0 12px 0 rgba(255, 255, 255, 0.60) inset, -14px -14px 20px 0 rgba(211, 70, 155, 0.40), 0 14px 20px 0 rgba(232, 205, 110, 0.20), 0 7px 20px 0 rgba(174, 113, 41, 0.80), 1px 3px 0px 0 rgba(174, 113, 41, 0.80);
+  }
+  #shopify-section-{{ section.id }} .button:after { box-shadow: none; }
+
+#shopify-section-{{ section.id }} .cta-gc__btn{
+     display: inline-flex;
+    align-items: center;
+    font-size: 26px;
+    font-family: "Bebas Neue";
+    gap: 10px;
+    color: #000;
+    padding: 15px 10px 15px 25px;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    isolation: isolate;
+     border-radius: 17px;
+    background: radial-gradient(76.16% 76.16% at 31.97% 19.67%, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.00) 69.79%, rgba(255, 255, 255, 0.00) 100%), #F8BE3B;
+    box-shadow: 0 -2.033px 5.422px 0 rgba(255, 255, 255, 0.25) inset, 4.067px 6.1px 6.1px 0 rgba(255, 255, 255, 0.10) inset, 0 1.356px 1.356px 0 rgba(255, 255, 255, 0.60) inset, -6.778px -8.133px 12.2px 0 rgba(0, 0, 0, 0.25) inset, 2.033px 2.711px 5.422px 0 rgba(255, 255, 255, 0.70) inset, 0 11.522px 15.589px 0 rgba(10, 10, 10, 0.25);
+    filter: drop-shadow(1.757px 16.691px 27.233px rgba(0, 0, 0, 0.50));
+    text-shadow: 0.678px 0.678px 0.678px rgba(0, 0, 0, 0.25);
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: 0.258px;
+  }
+
+#shopify-section-{{ section.id }}  .cta-gc__btn .arrow{display:inline-block;}
+#shopify-section-{{ section.id }}  .cta-gc__btn:hover{transform: translateY(-1px);}
+
+.custom-fonts {font-family: Inter;}
+
+
+  @media (max-width:767px){
+  #shopify-section-{{ section.id }} .rich-text__wrapper.rich-text__wrapper--left.page-width {
+      margin: 0 !important;
+      width: 100% !important;
+      }
+  #shopify-section-{{ section.id }} .rich-text__blocks.left {
+          padding-top: 50px !important;
+      }
+  #shopify-section-{{ section.id }} h2.rich-text__heading {
+          font-size: 36px !important;
+                  line-height: normal;
+      }
+  #shopify-section-{{ section.id }} .rich-text__text.rte p {
+          font-size: 14px !important;
+      }
+      #shopify-section-{{ section.id }} h2.rich-text__heading.rte {
+    max-width: 100%  !important;
+  }
+  #shopify-section-{{ section.id }} .cta-gc__btn{
+    font-size: 20px;
+    padding: 10px 10px 10px 20px;
+  }
+  }  
+</style>
+{% schema %}
+{
+  "name": "t:sections.rich-text.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+     {
+      "type": "checkbox",
+      "id": "page_width",
+      "label": "Page-Width",
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.rich-text.settings.desktop_content_position.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.rich-text.settings.desktop_content_position.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.rich-text.settings.desktop_content_position.options__3.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.rich-text.settings.desktop_content_position.label",
+      "info": "t:sections.rich-text.settings.desktop_content_position.info"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.rich-text.settings.content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.rich-text.settings.content_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.rich-text.settings.content_alignment.options__3.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.rich-text.settings.content_alignment.label"
+    },
+
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": true,
+      "label": "t:sections.rich-text.settings.full_width.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "btm_border",
+      "default": false,
+      "label": "Show Border Bottom"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "t:sections.rich-text.blocks.heading.name",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "t:sections.rich-text.blocks.heading.settings.heading.default",
+          "label": "t:sections.rich-text.blocks.heading.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.heading_size.options__2.label"
+            },
+            {
+              "value": "h0",
+              "label": "t:sections.all.heading_size.options__3.label"
+            },
+            {
+              "value": "hxl",
+              "label": "t:sections.all.heading_size.options__4.label"
+            },
+            {
+              "value": "hxxl",
+              "label": "t:sections.all.heading_size.options__5.label"
+            }
+          ],
+          "default": "h1",
+          "label": "t:sections.all.heading_size.label"
+        },        
+          { "type": "range", "id": "grad_angle", "label": "Gradient angle", "min": 0, "max": 360, "step": 5, "default": 10 },
+          {"type": "color","id": "grad1_color","label": "Gradient Color 1"},
+          {"type": "color","id": "grad2_color","label": "Gradient Color 2"},
+          {"type": "color","id": "grad3_color","label": "Gradient Color 3"},
+          {"type": "color","id": "grad4_color","label": "Gradient Color 4"},
+          {"type": "color","id": "grad5_color","label": "Gradient Color 5"  },
+          {"type": "color",  "id": "grad6_color",  "label": "Gradient Color 6"},  
+          {"type": "color","id": "grad7_color","label": "Gradient Color 7"},
+          {"type": "color","id": "grad8_color","label": "Gradient Color 8"},
+      ]
+    },
+    {
+      "type": "caption",
+      "name": "t:sections.rich-text.blocks.caption.name",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "caption",
+          "default": "t:sections.rich-text.blocks.caption.settings.text.default",
+          "label": "t:sections.rich-text.blocks.caption.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "subtitle",
+              "label": "t:sections.rich-text.blocks.caption.settings.text_style.options__1.label"
+            },
+            {
+              "value": "caption-with-letter-spacing",
+              "label": "t:sections.rich-text.blocks.caption.settings.text_style.options__2.label"
+            }
+          ],
+          "default": "caption-with-letter-spacing",
+          "label": "t:sections.rich-text.blocks.caption.settings.text_style.label"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "t:sections.rich-text.blocks.caption.settings.caption_size.options__1.label"
+            },
+            {
+              "value": "medium",
+              "label": "t:sections.rich-text.blocks.caption.settings.caption_size.options__2.label"
+            },
+            {
+              "value": "large",
+              "label": "t:sections.rich-text.blocks.caption.settings.caption_size.options__3.label"
+            }
+          ],
+          "default": "medium",
+          "label": "t:sections.rich-text.blocks.caption.settings.caption_size.label"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.rich-text.blocks.text.name",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "t:sections.rich-text.blocks.text.settings.text.default",
+          "label": "t:sections.rich-text.blocks.text.settings.text.label"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.rich-text.blocks.buttons.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "button_label",
+          "default": "t:sections.rich-text.blocks.buttons.settings.button_label_1.default",
+          "label": "t:sections.rich-text.blocks.buttons.settings.button_label_1.label",
+          "info": "t:sections.rich-text.blocks.buttons.settings.button_label_1.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.rich-text.blocks.buttons.settings.button_link_1.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary",
+          "default": false,
+          "label": "t:sections.rich-text.blocks.buttons.settings.button_style_secondary_1.label"
+        },
+        {
+          "type": "text",
+          "id": "button_label_2",
+          "label": "t:sections.rich-text.blocks.buttons.settings.button_label_2.label",
+          "info": "t:sections.rich-text.blocks.buttons.settings.button_label_2.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link_2",
+          "label": "t:sections.rich-text.blocks.buttons.settings.button_link_2.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary_2",
+          "default": false,
+          "label": "t:sections.rich-text.blocks.buttons.settings.button_style_secondary_2.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rich-text.presets.name",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

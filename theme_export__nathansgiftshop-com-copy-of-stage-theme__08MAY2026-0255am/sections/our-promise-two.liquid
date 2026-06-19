@@ -1,0 +1,160 @@
+{% comment %}
+  Nathan's Gift Shop - Social + Image Section
+  Add to: sections/social-image.liquid
+{% endcomment %}
+
+<section class="social-image-sec" style="background-color: {{ section.settings.bg_color }};">
+  <div class="si-container">
+
+    <!-- Left Text + Social Icons -->
+    <div class="si-content">
+      <p class="si-text">{{ section.settings.social_text }}</p>
+      <div class="si-icons">
+        {% if section.settings.instagram_link != blank %}
+          <a href="{{ section.settings.instagram_link }}" target="_blank" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        {% endif %}
+        {% if section.settings.tiktok_link != blank %}
+          <a href="{{ section.settings.tiktok_link }}" target="_blank" aria-label="TikTok">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right Image -->
+    <div class="si-image">
+      {% if section.settings.image != blank %}
+        <img src="{{ section.settings.image | img_url: 'master' }}" alt="Social Image">
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .social-image-sec {
+    padding-left:20px;
+    padding-right:20px;
+    padding-top:20px;
+    padding-bottom:50px;
+    box-sizing: border-box;
+  }
+
+  .si-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 70px;
+  }
+
+  /* Left */
+  .si-content {
+    flex: 1;
+  }
+
+  .si-text {
+    font-size: 16px;
+    color: #000000;
+    line-height: 1.85;
+    margin: 0 0 28px 0;
+    white-space: pre-line;
+  }
+
+  .si-icons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .si-icons a {
+    color: #111111;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .si-icons a:hover {
+    opacity: 0.55;
+  }
+
+  /* Right */
+  .si-image {
+    flex: 0 0 46%;
+    max-width: 46%;
+  }
+
+  .si-image img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    .si-container {
+      flex-direction: column;
+      gap: 28px;
+    }
+    .si-text {
+    font-size: 16px;
+    color: #000000;
+    line-height: 1.85;
+    margin: 0 0 28px 0;
+    white-space: pre-line;
+  }
+
+    .si-image {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Social + Image",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "social_text",
+      "label": "Social Media Text",
+      "default": "We would love you to visit our social media pages to explore more of our latest and trending products. We are regularly uploading new arrivals, exclusive deals, and customer favorites.\n\nMake sure to follow us so you don't miss out on anything exciting. Looking forward to seeing you there!"
+    },
+    {
+      "type": "url",
+      "id": "instagram_link",
+      "label": "Instagram Link"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_link",
+      "label": "TikTok Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Right Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social + Image"
+    }
+  ]
+}
+{% endschema %}

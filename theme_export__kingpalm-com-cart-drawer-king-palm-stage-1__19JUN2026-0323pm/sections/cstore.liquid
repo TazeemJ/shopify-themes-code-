@@ -1,0 +1,144 @@
+
+
+<div class="holder-map">
+    <figure class="logo-map"><img src="{{ 'logo-map.svg' | asset_url }}" alt="logo"></figure>
+    <div class="row-map">
+        <span class="map-bg-left"><img src="{{ 'map-bg-left.png' | asset_url }}" alt=""></span>
+        <span class="map-bg-bottom"><img src="{{ 'map-bg-bottom.png' | asset_url }}" alt=""></span>
+        <span class="map-bg-right"><img src="{{ 'map-bg-right.png' | asset_url }}" alt=""></span>
+        <h2><img src="{{ section.settings.cstore_img_title | img_url: 'master' }}" alt="{{ section.settings.cstore_img_title.alt }}"> 
+        {{ section.settings.cstore_title }}</h2>
+        <figure><img src="{{ section.settings.cstore_img | img_url: 'master' }}" alt="{{ section.settings.cstore_img.alt }}"></figure>
+        <div class="desc">
+            {{ section.settings.cstore_list }}
+        </div>
+    </div>
+</div>
+
+<div class="wholesale-product">
+    <div class="container container-slider">
+        <div class="wholesale-slider">
+
+        {% for block in section.blocks %}
+            {% if block.type == 'states-product' %}
+                <div class="slider-items">
+                    <a href="{{ block.settings.item_url}}" tabindex="0">                        
+                        <figure class="post-thumbnail img">
+                           <img src="{{ block.settings.item_img | img_url: 'master' }}" alt="{{ block.settings.item_img.alt}}">
+                        </figure>    
+                    </a> 
+                    <div class="items-content">
+                        <a href="{{ block.settings.item_url}}" tabindex="0">
+                            <h2>{{ block.settings.item_title }}</h2> 
+                        </a>
+                        <p>{{ block.settings.item_text }} #<br>{{ block.settings.item_number }}</p>
+                        <img src="{{ block.settings.item_barcode | img_url: 'master' }}" alt="{{ block.settings.item_barcode | img_url: 'master' }}">
+                    </div>
+                </div>
+            {% endif %}      
+        {% endfor %}
+        </div>
+    </div>
+    <a href="#wholesale-form" class="arrow-down custom-arrow"><span>CONTINUE</span></a>
+</div>
+
+
+
+
+
+
+
+               
+                
+           
+
+
+            <div class="holder-form" id="wholesale-form">
+                <h1><span>Request King Palm Wraps</span></h1>
+                <p><em>Fill out the form to request any of  our products.</em></p>
+                <div class="holder-content">
+                  <div style="margin:0 auto;" class="pxFormGenerator" id="o3S0HIp0kyY2I2yemxG7Bg"></div>
+                </div>
+                <script>
+                    jQuery(function ($) {
+                        window.addEventListener("load", (event) => {
+                            const url = window.location.href;
+                            $('.url_field input').val(url);
+                        });
+                    });
+                </script>
+            </div>
+            
+
+{% schema %}
+{
+  "name": "States available",
+  "settings": [
+    {
+        "id": "cstore_img",
+        "type": "image_picker",
+        "label": "img"
+    },
+    {
+        "id": "cstore_img_title",
+        "type": "image_picker",
+        "label": "img title"
+    },
+
+    {
+        "id": "cstore_title",
+        "type": "text",
+        "label": "title"
+    },
+    {
+        "id": "cstore_list",
+        "type": "richtext",
+        "label": "text"
+    }
+  ],
+  "blocks": [
+        {
+          "type": "states-product",
+          "name": "item",
+          "settings": [   
+            {
+              "id": "item_title",
+              "type": "text",
+              "label": "item title"
+            },   
+            {
+              "id": "item_text",
+              "type": "text",
+              "label": "item text",
+              "default": "Mclane Item"
+            },
+            {
+              "id": "item_number",
+              "type": "text",
+              "label": "item number"
+            },          
+            {
+              "id": "item_img",
+              "type": "image_picker",
+              "label": "item img"
+            },
+            {
+              "id": "item_barcode",
+              "type": "image_picker",
+              "label": "barcode"
+            },           
+            {
+                "id": "item_url",
+                "type": "url",
+                "label": "item url"
+            }
+          ]
+        }
+      ],
+  "presets": [
+    {
+      "name" : "States available"
+    }
+  ]
+}
+{% endschema %}

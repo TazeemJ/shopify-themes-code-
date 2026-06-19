@@ -1,0 +1,140 @@
+/* ── Card-Style Variant Pills ── */
+
+/* Container */
+.product-form__input--pill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* Hide radio input */
+.product-form__input--pill input[type='radio'] {
+  clip: rect(0, 0, 0, 0);
+  overflow: hidden;
+  position: absolute;
+  height: 1px;
+  width: 1px;
+}
+
+/* Each card label */
+.product-form__input--pill input[type='radio'] + label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 130px;
+  min-height: 90px;
+  padding: 20px 16px 16px;
+  border-radius: 10px;
+    box-shadow: 0 10px 12px #00000014;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+/* Variant name (grams text) */
+.product-form__input--pill input[type='radio'] + label .variant-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #18453B;
+  display: block;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+/* Price inside card */
+.product-form__input--pill input[type='radio'] + label .variant-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #18453B;
+  display: block;
+}
+
+/* Hover state */
+.product-form__input--pill input[type='radio'] + label:hover {
+  border-color: #18453B;
+  box-shadow: 0px 4px 12px rgba(24,69,59,0.15);
+}
+
+/* Selected / checked state — dark green card */
+.product-form__input--pill input[type='radio']:checked + label {
+  background: #18453B;
+  border-color: #18453B;
+  box-shadow: 0px 4px 14px rgba(24,69,59,0.35);
+  color: #EBEDE0;
+}
+
+.product-form__input--pill input[type='radio']:checked + label .variant-name,
+.product-form__input--pill input[type='radio']:checked + label .variant-price {
+  color: #EBEDE0;
+}
+
+/* Badge (TOP SELLER / BEST VALUE) — data attribute driven */
+.product-form__input--pill input[type='radio'] + label[data-badge]::before {
+  content: attr(data-badge);
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  border: 1.5px solid #18453B;
+  color: #18453B;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+/* Badge color when card is selected */
+.product-form__input--pill input[type='radio']:checked + label[data-badge]::before {
+  background: transparent;
+  border-color: #EBEDE0;
+  color: #EBEDE0;
+}
+
+/* Disabled state */
+.product-form__input--pill input[type='radio']:disabled + label,
+.product-form__input--pill input[type='radio'].disabled + label {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Focus visible */
+.product-form__input--pill input[type='radio']:focus-visible + label {
+  outline: 2px solid #18453B;
+  outline-offset: 3px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .product-form__input--pill {
+    gap: 10px;
+  }
+  .product-form__input--pill input[type='radio'] + label {
+    min-width: 100px;
+    min-height: 78px;
+    padding: 18px 12px 14px;
+  }
+  .product-form__input--pill input[type='radio'] + label .variant-name {
+    font-size: 13px;
+  }
+  .product-form__input--pill input[type='radio'] + label .variant-price {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-form__input--pill input[type='radio'] + label {
+    min-width: calc(50% - 6px);
+    flex: 1 1 calc(50% - 6px);
+  }
+}

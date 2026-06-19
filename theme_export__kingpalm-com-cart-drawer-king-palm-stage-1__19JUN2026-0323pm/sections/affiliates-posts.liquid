@@ -1,0 +1,93 @@
+{% if section.blocks.size > 0 %}
+    <div class="affiliate-join">
+		<div class="container">
+			<div class="row">
+				<div class="affiliate-join-content">
+                    {% if section.settings.title != blank %}
+                        <h2 class="affiliate-join__title">{{section.settings.title}}</h2>
+                    {% endif %}
+					<div class="affiliate-join-blocks">
+                        {% for block in section.blocks %}
+                            {% if block.type == 'affiliate-item' %}
+                        <div class="affiliate-join-blocks__item">
+                            {% if block.settings.img != blank %}
+                                <div class="affiliate-join-blocks__image-wrapper">
+                                    <img src="{{ block.settings.img | img_url: 'master' }}" class="affiliate-join-blocks__img entered lazyloaded" width="590" height="520" alt="{{ block.settings.img.alt}}">
+                                </div>
+                            {% endif %}
+                           
+                            <div class="affiliate-join-blocks__text-wrapper">
+                                {% if block.settings.item_title != blank %}
+                                    <h2 class="affiliate-join-blocks__title">{{ block.settings.item_title}}</h2>
+                                {% endif %}
+                                {% if block.settings.item_text != blank %}
+                                    <div class="affiliate-join-blocks__text affiliate-text-block">
+                                        <p>{{block.settings.item_text}}</p>
+                                    </div>
+                                {% endif %}
+                                {% if block.settings.btn_url != blank %}
+                                    <a href="{{block.settings.btn_url}}" class="affiliate-join-blocks__btn" >{{block.settings.btn}}</a>
+                                {% endif %}
+                            </div>
+						</div>
+                    {% endif %}      
+                {% endfor %} 	
+                        
+                        
+                    </div>											
+				</div>
+			</div>
+		</div>
+	</div>
+{% endif %} 
+
+{% schema %}
+    {
+        "name": "affiliate posts",
+        
+        "settings": [            
+          {
+            "id": "title",
+            "type": "text",
+            "label": "affiliate title"
+          }         
+        ],
+        "blocks": [
+        {
+          "type": "affiliate-item",
+          "name": "affiliate item",
+          "settings": [    
+            {
+              "id": "item_title",
+              "type": "text",
+              "label": "affiliate item title"
+            }, 
+            {
+              "id": "item_text",
+              "type": "textarea",
+              "label": "affiliate item text"
+            },  
+            {
+              "id": "img",
+              "type": "image_picker",
+              "label": "affiliate slider img"
+            },
+            {
+                "id": "btn",
+                "type": "text",
+                "label": "affiliate btn",
+                "default": "Join Now"
+            },
+            {
+                "id": "btn_url",
+                "type": "url",
+                "label": "affiliate btn url"
+            }
+          ]
+        }
+      ]
+    }
+    
+    {% endschema %}
+
+

@@ -1,0 +1,332 @@
+{% if section.settings.top_image %}
+  <img src="{{ section.settings.top_image | img_url: 'master' }}" class="top_image">
+{% endif %}
+
+<section class="comparison-chart-wrapper" style="background-color: {{ section.settings.bg_color }}">
+  <div class="title-wrapper">
+    <img src="{{ section.settings.img_logo | img_url: 'master' }}" class="title-logo">
+   <h2 class="chart-title">{{ section.settings.title }}</h2>
+  </div>  
+  <div class="comparison-chart-container">
+   
+    <div class="comparison-table">
+      <div class="comparison-table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th  class="feature-2">
+              <div class="orignal">
+              {% if section.settings.col1_image %}
+                  <img src="{{ section.settings.col1_image | img_url: 'master' }}" alt="Yes" width="200" height="80">
+                {% endif %}
+              {{ section.settings.col1_title }}</div>
+              </th>
+            <th>
+              <div class="compare">
+              {% if section.settings.col2_image %}
+                  <img src="{{ section.settings.col2_image | img_url: 'master' }}" alt="Yes" width="200" height="80">
+                {% endif %}
+              {{ section.settings.col2_title }}</div></th>
+            <th>
+              <div class="compare">
+              {% if section.settings.col3_image %}
+                  <img src="{{ section.settings.col3_image | img_url: 'master' }}" alt="Yes" width="200" height="80">
+                {% endif %}
+              {{ section.settings.col3_title }}</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for block in section.blocks %}
+            <tr>
+              <td class="feature">{{ block.settings.feature }}</td>
+              <td class="feature-2">
+                {% if block.settings.col1_text %}
+                  <p class="col-text">{{ block.settings.col1_text }}</p>
+                {% endif %}
+              </td>
+              <td class="feature-3">
+                {% if block.settings.col2_text %}
+                  <p class="col-text">{{ block.settings.col2_text }}</p>
+                {% endif %}
+              </td>
+              <td class="feature-4">
+                {% if block.settings.col3_text %}
+                  <p class="col-text">{{ block.settings.col3_text }}</p>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+      </div>
+  </div>
+</section>
+{% if section.settings.bottomimage != blank -%}
+    <img class="sec-bottom-img" src="{{ section.settings.bottomimage | img_url: 'master'  }}">
+  {%- endif %}
+
+<style>
+.title-wrapper {
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+}  
+img.title-logo {
+    width: 200px;
+    height: 111px;
+}  
+img.top_image {
+    width: 100%;
+}  
+.comparison-chart-wrapper {
+  padding:20px 20px 80px 20px;
+  color: #fff;
+}
+.comparison-chart-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background:transparent;
+  padding: 40px;
+  border-radius: 20px;
+}
+.chart-title {
+  text-align: center;
+  font-size: 70px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  font-family: "JeanLuc-Bold";
+}
+.comparison-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+.comparison-table tbody th,
+.comparison-table tbody td {
+    padding: 10px 10px;
+    border-bottom:1.5px solid #ffffff;
+    /* font-weight: bold; */
+    font-size: 24px;
+      font-family: "JeanLuc-Bold";
+}
+/* .comparison-table thead th {
+  font-weight: bold;
+} */
+  .comparison-table tbody td.feature {
+    padding: 10px 50px 10px 40px;
+  }
+  .comparison-table thead th .compare,.comparison-table thead th .orignal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  font-size: 24px;
+  text-transform: uppercase;
+  font-family: "JeanLuc-Bold";
+  text-align: center;
+}
+
+ .comparison-table thead th .orignal img {
+   margin-bottom: 20px;
+ }
+  .comparison-table thead th .compare img {
+   width: 54px;
+ }
+.comparison-table td:first-child,
+.comparison-table th:first-child {
+  text-align: left;
+}
+.comparison-table img {
+  display: inline-block;
+  vertical-align: middle;
+}
+th.feature-2 {
+    border-radius: 18px 18px 0px 0px;
+    background: #F7DA85;
+    box-shadow: rgb(242 193 0) 18px 15px 0px;
+}
+td.feature-2 p.col-text {
+    color: #000;
+}
+td.feature-2 {
+    background: #F7DA85;
+    box-shadow: rgb(242 193 0) 18px 15px 0px;
+}
+tr:last-child td.feature-2 {
+    border-radius: 0px 0px 18px 18px;
+}
+/* @media (max-width: 1000px) {  
+.comparison-table-scroll {
+  width: 100%;
+  overflow-x: scroll !important;
+  -webkit-overflow-scrolling: auto; 
+  scrollbar-width: thin;
+  scrollbar-color: #000 transparent;
+}
+
+} */
+  @media (max-width: 1000px) {
+  .comparison-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #000 transparent;
+  }
+
+  .comparison-table-scroll table {
+    min-width: 900px; /* or 1200px if you want full desktop size */
+  }
+
+  .comparison-table table {
+    width: auto; /* prevents shrinking to fit screen */
+  }
+    .comparison-table thead th .compare,.comparison-table thead th .orignal {
+  font-size: 20px;
+    }
+     .comparison-table thead th .orignal img {
+   margin-bottom: 52px;
+    width: 100px;
+ }
+      .comparison-table-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.comparison-table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.comparison-table-scroll::-webkit-scrollbar-thumb {
+  background-color: #000;
+  border-radius: 3px;
+}
+    tbody td img {
+        width: 20px;
+    }
+    .comparison-table tbody th,
+.comparison-table tbody td {
+    font-size: 20px;
+}
+
+  .chart-title {
+    font-size: 24px
+  }
+}
+
+
+</style>
+
+{% schema %}
+{
+  "name": "Comparison Chart",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "img_logo",
+      "label": "Logo Img",
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Main Title",
+    },
+     {
+      "type": "image_picker",
+      "id": "top_image",
+      "label": "Top Image"
+    },
+      {
+      "type": "image_picker",
+      "id": "bottom_image",
+      "label": "Bottom Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "col1_image",
+      "label": "Image 1"
+    },
+    {
+      "type": "text",
+      "id": "col1_title",
+      "label": "Column 1 Title",
+      "default": "Lunar Lifts"
+    },
+    {
+      "type": "image_picker",
+      "id": "col2_image",
+      "label": "Image 2"
+    },
+    {
+      "type": "text",
+      "id": "col2_title",
+      "label": "Column 2 Title",
+      "default": "Regular Boba Tea"
+    },
+    {
+      "type": "image_picker",
+      "id": "col3_image",
+      "label": "Image 3"
+    },
+    {
+      "type": "text",
+      "id": "col3_title",
+      "label": "Column 3 Title",
+      "default": "Other Supplements"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#7CAF35"
+    },
+    {
+      "type": "image_picker",
+      "id": "tick_img",
+      "label": "Checkmark Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "cross_img",
+      "label": "Cross Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_row",
+      "name": "Feature Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature",
+          "label": "Feature Text",
+          "default": "Low calories per serving (125–131)"
+        },
+        {
+          "type": "text",
+          "id": "col1_text",
+          "label": "Column 1 Text",
+        },
+        {
+          "type": "text",
+          "id": "col2_text",
+          "label": "Column 2 Text",
+        },
+        {
+          "type": "text",
+          "id": "col3_text",
+          "label": "Column 3 Text",
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Comparison Chart",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

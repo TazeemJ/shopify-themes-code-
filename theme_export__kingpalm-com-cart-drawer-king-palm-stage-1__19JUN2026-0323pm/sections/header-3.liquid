@@ -1,0 +1,576 @@
+<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- if settings.predictive_search_enabled -%}
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- endif -%}
+
+
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+  <symbol id="icon-search" viewbox="0 0 18 19" fill="none">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.03 11.68A5.784 5.784 0 112.85 3.5a5.784 5.784 0 018.18 8.18zm.26 1.12a6.78 6.78 0 11.72-.7l5.4 5.4a.5.5 0 11-.71.7l-5.41-5.4z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="icon-reset" class="icon icon-close"  fill="none" viewBox="0 0 18 18" stroke="currentColor">
+    <circle r="8.5" cy="9" cx="9" stroke-opacity="0.2"/>
+    <path d="M6.82972 6.82915L1.17193 1.17097" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"/>
+    <path d="M1.22896 6.88502L6.77288 1.11523" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"/>
+  </symbol>
+
+  <symbol id="icon-close" class="icon icon-close" fill="none" viewBox="0 0 18 17">
+    <path d="M.865 15.978a.5.5 0 00.707.707l7.433-7.431 7.579 7.282a.501.501 0 00.846-.37.5.5 0 00-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 10-.707-.708L8.991 7.853 1.413.573a.5.5 0 10-.693.72l7.563 7.268-7.418 7.417z" fill="currentColor">
+  </symbol>
+</svg>
+<header id="masthead" class="header kp-header kp-header-new">
+
+  
+
+  <div class="mobile-menu" style="transform: translate(-100%, 64px);">
+
+  <ul class="mobile-menu-new">
+     {% for link in section.settings.menu_left.links  %}  
+      <li class="{% if link.links != blank %}menu-item-has-children {% endif %} {% if link.active or link.child_active%} current-menu-parent{% endif %}">
+        <span class="menu-item-has-children-icon">
+          <a  href="{{ link.url }}">
+            {{ link.title }}         
+          </a>
+         {% if link.links != blank %}
+            <svg width="22" height="11" viewBox="0 0 22 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 0.402343L11.1152 10.2871L1.23047 0.402343" stroke="black"/>
+            </svg>
+          {% endif %}
+        </span>
+        {% if link.links != blank %}
+          <ul class="sub-menu">
+            {%- for child_link in link.links -%}                            
+              <li class="{% if child_link.links != blank %}menu-item-has-children{% endif %}">
+                <span class="menu-item-has-children-icon">
+                  <a href="{{ child_link.url }}">
+                    {{ child_link.title }}                 
+                  </a>
+                  {% if child_link.links != blank %}
+                    <svg width="22" height="11" viewBox="0 0 22 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 0.402343L11.1152 10.2871L1.23047 0.402343" stroke="black"/>
+                    </svg>
+                  {% endif %}
+                </span>
+                {%- if child_link.links != blank -%}
+                  <ul class="sub-menu">
+                    {%- for grandchild_link in child_link.links -%}
+                      <li class="{% if grandchild_link.links != blank%} menu-item-has-children {% endif %}">
+                        <span class="menu-item-has-children-icon">
+                          <a href="{{ grandchild_link.url }}">
+                            {{ grandchild_link.title }}
+                          </a>
+                          {% if grandchild_link.links != blank %}
+                            <svg width="22" height="11" viewBox="0 0 22 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M21 0.402343L11.1152 10.2871L1.23047 0.402343" stroke="black"/>
+                            </svg>
+                          {% endif %}
+                        </span>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>                    
+        {%- endif -%}
+      </li>
+    {%  endfor %}
+  </ul>
+  <div class="holder-menu-contacts">
+    <a href="/apps/advanced-wishlist" class="wish-list" aria-label="Wish list" data-kmt="1">
+      <svg width="20" height="18" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.25 4.5177C15.25 5.4102 15.1075 6.2352 14.86 7.0002H0.64C0.3925 6.2352 0.25 5.4102 0.25 4.5177C0.25 2.2002 2.1175 0.325195 4.42 0.325195C5.7775 0.325195 6.9925 0.985195 7.75 1.9977C8.5075 0.985195 9.7225 0.325195 11.08 0.325195C13.3825 0.325195 15.25 2.2002 15.25 4.5177Z" fill="black"></path>
+        <path d="M14.86 7C13.675 10.75 10.0225 12.9925 8.21501 13.6075C7.96001 13.6975 7.54002 13.6975 7.28502 13.6075C5.47752 12.9925 1.82501 10.75 0.640015 7H14.86Z" fill="black"></path>
+      </svg>
+      Favorites
+    </a>
+    {% if customer.id == null %}
+    <a href="{{ routes.account_register_url }}">
+      <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7.99992 10.2758C7.05056 10.2758 6.12254 9.99427 5.33318 9.46684C4.54382 8.93941 3.92859 8.18975 3.56529 7.31266C3.20199 6.43558 3.10694 5.47046 3.29215 4.53935C3.47736 3.60824 3.93451 2.75296 4.6058 2.08167C5.27709 1.41038 6.13237 0.953223 7.06348 0.768014C7.99459 0.582805 8.95971 0.677861 9.8368 1.04116C10.7139 1.40446 11.4635 2.01969 11.991 2.80905C12.5184 3.5984 12.7999 4.52643 12.7999 5.47578C12.7999 6.74882 12.2942 7.96972 11.394 8.86989C10.4939 9.77007 9.27295 10.2758 7.99992 10.2758ZM5.59992 11.8758C5.71971 11.8754 5.83883 11.8937 5.95292 11.9303C7.27887 12.391 8.72146 12.391 10.0474 11.9303C10.1613 11.8937 10.2803 11.8754 10.3999 11.8758C11.1379 11.8758 11.8687 12.0216 12.5501 12.305C13.2316 12.5884 13.8503 13.0036 14.3707 13.5269C14.8911 14.0502 15.303 14.6712 15.5826 15.3542C15.8622 16.0372 16.004 16.7688 15.9999 17.5068C15.9929 18.8198 14.9134 19.8758 13.5999 19.8758H2.39992C1.08642 19.8758 0.00691605 18.8198 -8.39233e-05 17.5068C-0.00416946 16.7688 0.137662 16.0372 0.417259 15.3542C0.696856 14.6712 1.1087 14.0502 1.62912 13.5269C2.14953 13.0036 2.76825 12.5884 3.44971 12.305C4.13116 12.0216 4.8619 11.8758 5.59992 11.8758Z" fill="black"/>
+      </svg>
+      Login
+    </a>
+    {% endif %}
+    <a href="#">
+      <svg width="23" height="21" viewBox="0 0 23 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.7913 10.0729C22.3336 8.79813 20.988 7.97998 19.611 8.04976C19.4174 4.73705 16.8507 1.82862 13.5687 1.01614C9.54219 0.0196239 5.41345 2.0724 3.9114 5.81774C3.6317 6.51464 3.42596 7.30139 3.40803 8.04976C1.70472 7.96341 0.191459 9.19455 0.0511604 10.8592C-0.150099 13.25 0.119741 15.8165 3.1355 16.0188C3.44971 17.6543 4.81819 19.0598 6.45158 19.5291C6.62998 19.5801 7.17235 19.7254 7.3243 19.7254H8.25036C8.37721 20.2212 8.75553 20.646 9.36334 20.7232C9.8461 20.7847 11.0563 20.7729 11.5548 20.7288C13.0111 20.5993 13.2801 18.5274 11.9013 18.0367C11.4844 17.8885 9.93933 17.8932 9.46196 17.9521C8.78915 18.035 8.39559 18.4532 8.25843 18.9412H7.41395C7.27499 18.9412 6.8774 18.8326 6.72052 18.7886C5.39687 18.4166 4.3054 17.3241 3.95981 16.0263C4.38654 15.98 4.75051 15.8099 4.79757 15.3019C5.19292 11.011 3.37531 6.0951 7.79899 3.24118C12.0886 0.473617 17.9279 3.30399 18.2264 8.287C18.3644 10.5914 18.1193 13.0258 18.2246 15.3437C18.2708 15.68 18.4671 15.9447 18.827 15.977C20.6115 16.1392 22.3246 15.6189 22.8473 13.7873C23.0616 13.0363 23.0566 10.8082 22.7926 10.0724L22.7913 10.0729Z" fill="black"/>
+      </svg>
+      Customer Support
+    </a>
+    <a href="tel:8444524448">
+      <svg width="18" height="19" viewBox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.35203 0.497956C3.88191 0.447726 4.38551 0.646463 4.7862 0.980604C5.7321 1.769 6.64734 2.89591 7.52097 3.77385C7.89539 4.37661 7.86036 5.18685 7.41369 5.74375C6.87724 6.41203 5.962 6.23076 5.59853 7.27468C5.17594 8.48676 6.55099 10.2732 7.37646 11.0922C8.38805 12.0968 10.582 13.7697 11.887 12.3873C12.2526 12.0007 12.2483 11.4962 12.684 11.1075C13.3759 10.4872 14.3152 10.5833 14.994 11.1599C15.9399 11.9636 16.8223 13.0599 17.7244 13.9226C18.0966 14.5231 18.0857 15.2547 17.7288 15.8553C17.5054 16.231 16.0253 17.6964 15.6421 17.9934C14.4926 18.8801 12.6555 18.404 11.425 17.9213C7.12904 16.2397 1.64854 10.7668 0.308524 6.32686C-0.0177219 5.24144 -0.258575 3.72143 0.520913 2.77361C0.921605 2.28659 1.93757 1.27325 2.42584 0.875775C2.69297 0.659566 3.00827 0.530715 3.35203 0.497956Z" fill="black"/>
+      </svg>
+      844 - 452 - 4448
+    </a>
+  </div>   
+</div>
+
+  <div class="header-main">
+    <div class="container">
+      <div class="row">
+        <div class="header-menu">
+          <div class="header-menu-left">
+            <button class="burger" aria-label="Mobile menu trigger">
+              <span></span>
+              </button>
+          </div>
+           
+          <nav id="site-navigation-left" class="main-navigation">
+            <ul class="nav">        
+              {% for link in section.settings.menu_left.links  %}  
+                <li class="{% if link.links != blank %}menu-item-has-children {% endif %} {% if link.active or link.child_active%} current-menu-parent{% endif %}">
+                  <a  href="{{ link.url }}">
+                    {{ link.title }}
+                  </a>
+
+                  {% if link.links != blank %}
+
+                        {%- assign link_title = link.title | strip | downcase -%}
+                       {%- assign has_figure = false -%}
+                        {% assign checkbox = false  %}
+                        {% assign checkbox2 =  true %}
+                        {% for i in (1..6) %}
+                          
+                          {%- assign name_key = 'menu_name_' | append: i -%}
+                          {%- assign img_key  = 'menu_img_'  | append: i -%}
+                          {% assign checkbox_key = 'left_col_menu_' | append: i %}
+
+                          {% assign aling_nav = section.settings[checkbox_key] %}
+                          {%- assign menu_name = section.settings[name_key] | default: '' -%}
+                          {%- assign menu_img  = section.settings[img_key]  | default: '' -%}
+                          {%- assign menu_name_clean = menu_name | strip | downcase -%}
+
+                          {% if link_title == menu_name_clean and menu_img != '' %}
+                            {% assign checkbox = aling_nav %}
+                            {%- assign has_figure = true -%}
+                          {% endif %}
+                        {% endfor %} 
+                        
+                        
+                                         
+                   <div class="wrap-sub-menu {% unless has_figure %}no-img{% endunless %}">
+                    <div class="container">
+                      <div class="row">
+                        <div class="title-menu">{{ link.title }}</div>
+                        <ul class="sub-menu">                              
+                                <div class="col-left">
+                                  {% if  checkbox == false %}
+                                    
+                                      {%- for child_link in link.links -%}
+                                        {% if child_link.links == blank %}
+                                          <li class="menu-item title-sub-menu">
+                                            <a href="{{ child_link.url }}">{{ child_link.title }}</a>
+                                          </li>
+                                        {% endif %}
+                                      {%- endfor -%}
+                                    
+                                  {% endif %}
+                                </div>
+                              
+                          
+                              <div class="col-right">
+                               
+                                  {%- for child_link in link.links -%}
+                                    {%- if checkbox == true or child_link.links != blank -%}
+                                      <li class="{% if child_link.links != blank %}menu-item-has-children{% endif %} title-sub-menu">
+                                        <a href="{{ child_link.url }}">{{ child_link.title }}</a>
+                                        {%- if child_link.links != blank -%}
+                                          <ul class="sub-menu">
+                                            {%- for grandchild_link in child_link.links -%}
+                                              <li>
+                                                <a href="{{ grandchild_link.url }}">{{ grandchild_link.title }}</a>
+                                              </li>
+                                            {%- endfor -%}
+                                          </ul>
+                                        {%- endif -%}
+                                      </li>
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                
+                              </div>
+                            
+
+                          
+                        </ul>
+                        {%- assign link_title = link.title | strip | downcase -%}
+                       
+
+                        {% for i in (1..6) %}
+                          {%- assign name_key = 'menu_name_' | append: i -%}
+                          {%- assign img_key  = 'menu_img_'  | append: i -%}
+
+                          {%- assign menu_name = section.settings[name_key] | default: '' -%}
+                          {%- assign menu_img  = section.settings[img_key]  | default: '' -%}
+                          {%- assign menu_name_clean = menu_name | strip | downcase -%}
+
+                          {% if link_title == menu_name_clean and menu_img != '' %}
+                            <figure>
+                              <img src="{{ menu_img | img_url: 'master' }}" alt="{{ menu_name | escape }}">
+                            </figure>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </div>
+                  {%- endif -%}
+                </li>
+              {%  endfor %}
+            </ul>
+          </nav> 
+          <div class="header-logo">
+            <a class="custom-logo-link" href="/pages/home">            
+              <img width="222" height="83"  src="{{ section.settings.logo | img_url: 'master' }}" alt="{{section.settings.logo.alt }}">
+            </a>
+          </div>                
+          <div class="header-control">
+            <a href="#" class="btn-search">
+              <svg width="19" height="19" viewBox="0 0 19 19" fill="none" class="modal__toggle-open icon icon-search" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14.5813 13.5846C15.4093 14.3757 16.2185 15.1558 17.0314 15.9323C17.3453 16.2298 17.6553 16.531 17.9654 16.8285C18.2943 17.1478 18.4178 17.5204 18.2712 17.9495C18.1208 18.3822 17.789 18.6335 17.3175 18.7C16.941 18.7525 16.6225 18.6211 16.3578 18.3671C15.2348 17.2894 14.1118 16.2118 12.9889 15.1341C12.9359 15.0833 12.8944 15.0217 12.8453 14.9673C10.6885 16.1748 8.43755 16.4753 6.07395 15.7713C4.13905 15.1957 2.63637 14.0621 1.57705 12.4213C-0.469986 9.25568 0.14384 5.13762 3.10145 2.62636C6.19647 -0.00347105 10.7484 0.0204983 13.7794 2.47548C15.52 3.88455 16.4949 5.69108 16.6547 7.86958C16.8146 10.0408 16.0716 11.9264 14.5813 13.5846ZM14.3911 8.41202C14.3917 5.32413 11.779 2.81324 8.55308 2.80965C5.29296 2.8059 2.66602 5.29697 2.66155 8.39929C2.65725 11.4655 5.30416 13.9838 8.52632 13.9801C11.7409 13.98 14.3869 11.4638 14.3911 8.41202Z" fill="black"/>
+                </svg>
+                <svg class="modal__toggle-close icon icon-close" aria-hidden="true" focusable="false">
+                  <use href="#icon-close">
+               </svg>
+            </a>
+            {% render 'header-search-2', input_id: 'Search-In-Modal' %} 
+
+            <ul class="nav mobile-logout">
+              <li class="force-to-my-account">
+
+                {% if customer.id == null %}             
+                  <a class="login" href="{{ routes.account_url }}">
+                    <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8.37105 8.94264C7.48105 8.93866 6.6123 8.68804 5.87466 8.22248C5.13701 7.75691 4.56361 7.09732 4.22695 6.32709C3.8903 5.55687 3.80551 4.71062 3.98332 3.89535C4.16112 3.08008 4.59354 2.33241 5.22587 1.74688C5.85821 1.16136 6.66207 0.764284 7.5358 0.605866C8.40953 0.447448 9.31389 0.534804 10.1345 0.856888C10.9551 1.17897 11.6552 1.72131 12.1461 2.41534C12.637 3.10936 12.8968 3.92389 12.8925 4.75592C12.8868 5.87165 12.4072 6.93955 11.5593 7.72471C10.7113 8.50988 9.56451 8.94798 8.37105 8.94264ZM6.11391 10.3349C6.22622 10.335 6.33781 10.3516 6.4446 10.3841C7.6856 10.7934 9.038 10.7995 10.2831 10.4013C10.3901 10.3697 10.5017 10.3541 10.6138 10.355C11.3057 10.3581 11.9901 10.489 12.6277 10.7402C13.2653 10.9914 13.8435 11.3579 14.329 11.8187C14.8145 12.2795 15.1978 12.8255 15.4569 13.4253C15.716 14.0251 15.8456 14.6668 15.8385 15.3136C15.826 16.4643 14.8093 17.3853 13.5779 17.3798L3.07808 17.3328C1.8467 17.3273 0.839419 16.3973 0.838746 15.2465C0.838225 14.5997 0.974471 13.9592 1.23965 13.3617C1.50483 12.7643 1.89372 12.2218 2.38395 11.7653C2.87417 11.3089 3.45608 10.9475 4.0962 10.702C4.73632 10.4565 5.42203 10.3318 6.11391 10.3349Z" fill="black"></path>
+                    </svg>
+                  </a>   
+                {% else %}
+                  <a class="login" href="{{ routes.account_url }}">
+                    <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8.37105 8.94264C7.48105 8.93866 6.6123 8.68804 5.87466 8.22248C5.13701 7.75691 4.56361 7.09732 4.22695 6.32709C3.8903 5.55687 3.80551 4.71062 3.98332 3.89535C4.16112 3.08008 4.59354 2.33241 5.22587 1.74688C5.85821 1.16136 6.66207 0.764284 7.5358 0.605866C8.40953 0.447448 9.31389 0.534804 10.1345 0.856888C10.9551 1.17897 11.6552 1.72131 12.1461 2.41534C12.637 3.10936 12.8968 3.92389 12.8925 4.75592C12.8868 5.87165 12.4072 6.93955 11.5593 7.72471C10.7113 8.50988 9.56451 8.94798 8.37105 8.94264ZM6.11391 10.3349C6.22622 10.335 6.33781 10.3516 6.4446 10.3841C7.6856 10.7934 9.038 10.7995 10.2831 10.4013C10.3901 10.3697 10.5017 10.3541 10.6138 10.355C11.3057 10.3581 11.9901 10.489 12.6277 10.7402C13.2653 10.9914 13.8435 11.3579 14.329 11.8187C14.8145 12.2795 15.1978 12.8255 15.4569 13.4253C15.716 14.0251 15.8456 14.6668 15.8385 15.3136C15.826 16.4643 14.8093 17.3853 13.5779 17.3798L3.07808 17.3328C1.8467 17.3273 0.839419 16.3973 0.838746 15.2465C0.838225 14.5997 0.974471 13.9592 1.23965 13.3617C1.50483 12.7643 1.89372 12.2218 2.38395 11.7653C2.87417 11.3089 3.45608 10.9475 4.0962 10.702C4.73632 10.4565 5.42203 10.3318 6.11391 10.3349Z" fill="black"></path>
+                    </svg>
+                  </a>  
+                  <ul class="sub-menu">
+                    {%- for linkUser in section.settings.menu_user.links -%}
+                      <li>
+                        <a href="{{ linkUser.url }}">
+                          {{ linkUser.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>   
+                {% endif %}                
+              </li>
+              <li class="wish-list-icon-wrapper">
+                <a href="/apps/advanced-wishlist" class="wish-list" aria-label="Wish list" data-kmt="1">
+                  <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15.25 4.5177C15.25 5.4102 15.1075 6.2352 14.86 7.0002H0.64C0.3925 6.2352 0.25 5.4102 0.25 4.5177C0.25 2.2002 2.1175 0.325195 4.42 0.325195C5.7775 0.325195 6.9925 0.985195 7.75 1.9977C8.5075 0.985195 9.7225 0.325195 11.08 0.325195C13.3825 0.325195 15.25 2.2002 15.25 4.5177Z" fill="black"></path>
+                    <path d="M14.86 7C13.675 10.75 10.0225 12.9925 8.21501 13.6075C7.96001 13.6975 7.54002 13.6975 7.28502 13.6075C5.47752 12.9925 1.82501 10.75 0.640015 7H14.86Z" fill="black"></path>
+                  </svg>
+                  <span class="wishlist-count hidden">0</span>
+                </a>
+              </li>
+            </ul>
+           
+       
+            <div class="block-minicart  {% if template == 'cart' %}hidden {% endif %}">
+              <a class="cart wsCartOpen" href="#" id="cart-icon-bubble" >
+                <svg width="20" height="19" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_134_4336)">
+                    <path d="M9.4401 18.334C7.84683 18.3268 6.25355 18.3197 4.66028 18.3126C3.46533 18.3073 2.9493 17.9559 2.65592 16.9076C1.79616 13.6708 0.976236 10.4342 0.116479 7.19747C-0.0791087 6.49858 0.201124 6.2243 0.937919 6.24596C1.89379 6.26861 2.86967 6.27297 3.82573 6.25888C4.48305 6.24345 4.78075 6.44684 4.81729 7.08991C4.87178 8.11881 5.38696 8.63544 6.22333 8.65755C7.07972 8.66138 7.62008 8.14947 7.685 7.13947C7.72802 6.51512 7.96842 6.24067 8.64538 6.28043C9.0436 6.30058 9.44183 6.32073 9.84033 6.28578C10.8167 6.1983 11.4732 6.34819 11.4473 7.50531C11.4238 8.20322 12.0389 8.66519 12.8554 8.66885C13.692 8.65422 14.2916 8.23442 14.2758 7.42612C14.2609 6.4525 14.74 6.23421 15.6957 6.29359C16.5518 6.35253 17.4283 6.31971 18.2847 6.32354C18.9419 6.32648 19.1795 6.60308 18.9971 7.20844C18.0839 10.5291 17.2105 13.85 16.2774 17.1706C16.0542 17.9778 15.4148 18.3791 14.4987 18.375C12.8258 18.3491 11.133 18.3415 9.4401 18.334Z" fill="black"></path>
+                    <path d="M13.8065 5.69736C13.8042 6.15657 13.8217 6.61587 13.7995 7.07499C13.7768 7.60759 13.5952 8.066 12.918 8.08134C12.2208 8.09659 12.0242 7.59975 12.0069 7.08534C11.9713 6.25859 11.9955 5.43209 11.9798 4.60542C11.9473 3.17251 10.9367 2.1577 9.58227 2.18838C8.24781 2.20078 7.28677 3.1884 7.23989 4.56586C7.21574 5.39235 7.23143 6.21902 7.20728 7.04551C7.18464 7.57811 6.98313 8.03643 6.28598 8.05168C5.60884 8.04865 5.37211 7.60674 5.37483 7.07405C5.38057 5.95358 5.24698 4.81411 5.51162 3.69479C5.99994 1.6764 7.85852 0.435626 10.1281 0.611096C12.0792 0.748404 13.7039 2.3905 13.8136 4.31972C13.8311 4.77902 13.8089 5.23815 13.8065 5.69736Z" fill="black"></path>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_134_4336">
+                      <rect width="19" height="17.7625" fill="white" transform="matrix(0.99999 0.00447232 -0.00511718 0.999987 0.0908203 0.529297)"></rect>
+                    </clipPath>
+                  </defs>
+                </svg>
+                <span class="evm_wiser_count count cart-count-bubble">{{ cart.item_count }}</span>
+              </a>
+            </div>
+          
+          </div> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+
+{% javascript %}
+  class StickyHeader extends HTMLElement {
+    constructor() {
+      super();
+    }
+
+    connectedCallback() {
+      this.header = document.querySelector('.section-header');
+      this.headerIsAlwaysSticky = this.getAttribute('data-sticky-type') === 'always' || this.getAttribute('data-sticky-type') === 'reduce-logo-size';
+      this.headerBounds = {};
+
+      this.setHeaderHeight();
+
+      window.matchMedia('(max-width: 990px)').addEventListener('change', this.setHeaderHeight.bind(this));
+
+      if (this.headerIsAlwaysSticky) {
+        this.header.classList.add('shopify-section-header-sticky');
+      };
+
+      this.currentScrollTop = 0;
+      this.preventReveal = false;
+      this.predictiveSearch = this.querySelector('predictive-search');
+
+      this.onScrollHandler = this.onScroll.bind(this);
+      this.hideHeaderOnScrollUp = () => this.preventReveal = true;
+
+      this.addEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.addEventListener('scroll', this.onScrollHandler, false);
+
+      this.createObserver();
+    }
+
+    setHeaderHeight() {
+      document.documentElement.style.setProperty('--header-height', `${this.header.offsetHeight}px`);
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.removeEventListener('scroll', this.onScrollHandler);
+    }
+
+    createObserver() {
+      let observer = new IntersectionObserver((entries, observer) => {
+        this.headerBounds = entries[0].intersectionRect;
+        observer.disconnect();
+      });
+
+      observer.observe(this.header);
+    }
+
+    onScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      if (this.predictiveSearch && this.predictiveSearch.isOpen) return;
+
+      if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        this.header.classList.add('scrolled-past-header');
+        if (this.preventHide) return;
+        requestAnimationFrame(this.hide.bind(this));
+      } else if (scrollTop < this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        this.header.classList.add('scrolled-past-header');
+        if (!this.preventReveal) {
+          requestAnimationFrame(this.reveal.bind(this));
+        } else {
+          window.clearTimeout(this.isScrolling);
+
+          this.isScrolling = setTimeout(() => {
+            this.preventReveal = false;
+          }, 66);
+
+          requestAnimationFrame(this.hide.bind(this));
+        }
+      } else if (scrollTop <= this.headerBounds.top) {
+        this.header.classList.remove('scrolled-past-header');
+        requestAnimationFrame(this.reset.bind(this));
+      }
+
+      this.currentScrollTop = scrollTop;
+    }
+
+    hide() {
+      if (this.headerIsAlwaysSticky) return;
+      this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
+      this.closeMenuDisclosure();
+      this.closeSearchModal();
+    }
+
+    reveal() {
+      if (this.headerIsAlwaysSticky) return;
+      this.header.classList.add('shopify-section-header-sticky', 'animate');
+      this.header.classList.remove('shopify-section-header-hidden');
+    }
+
+    reset() {
+      if (this.headerIsAlwaysSticky) return;
+      this.header.classList.remove('shopify-section-header-hidden', 'shopify-section-header-sticky', 'animate');
+    }
+
+    closeMenuDisclosure() {
+      this.disclosures = this.disclosures || this.header.querySelectorAll('header-menu');
+      this.disclosures.forEach(disclosure => disclosure.close());
+    }
+
+    closeSearchModal() {
+      this.searchModal = this.searchModal || this.header.querySelector('details-modal');
+      this.searchModal.close(false);
+    }
+  }
+
+  customElements.define('sticky-header', StickyHeader);
+{% endjavascript %}
+
+{%- if request.page_type == 'index' -%}
+  {% assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" %}
+ {%- comment -%}
+  === SEOasis commenting out to avoid duplicate schema ===
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ request.origin | append: page.url | json }}
+    }
+  </script>
+  {%- endcomment -%}
+{%- endif -%}
+
+
+{% schema %}
+  {
+    "name": "Header",
+    "class": "section-header",
+    "settings": [       
+        {
+          "type": "link_list",
+          "id": "menu_left",
+          "label": "Menu left"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_mob",
+          "label": "Menu mob"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_user",
+          "label": "Menu user"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+         {
+          "id": "menu_name_1",
+          "type": "text",
+          "label": "menu name 1"
+        },
+        {
+          "type": "checkbox",
+          "id": "left_col_menu_1",
+          "label": "left col menu",
+          "default": false
+        },
+         {
+          "type": "image_picker",
+          "id": "menu_img_1",
+          "label": "menu img 1"
+        },
+         {
+          "id": "menu_name_2",
+          "type": "text",
+          "label": "menu name 2"
+        },
+        {
+          "type": "checkbox",
+          "id": "left_col_menu_2",
+          "label": "left col menu",
+          "default": false
+        },
+         {
+          "type": "image_picker",
+          "id": "menu_img_2",
+          "label": "menu img 2"
+        },
+        {
+          "id": "menu_name_3",
+          "type": "text",
+          "label": "menu name 3"
+        },
+        {
+          "type": "checkbox",
+          "id": "left_col_menu_3",
+          "label": "left col menu",
+          "default": false
+        },
+         {
+          "type": "image_picker",
+          "id": "menu_img_3",
+          "label": "menu img 3"
+        },
+        {
+          "id": "menu_name_4",
+          "type": "text",
+          "label": "menu name 4"
+        },
+        {
+          "type": "checkbox",
+          "id": "left_col_menu_4",
+          "label": "left col menu",
+          "default": false
+        },
+         {
+          "type": "image_picker",
+          "id": "menu_img_4",
+          "label": "menu img 4"
+        },
+        {
+          "id": "menu_name_5",
+          "type": "text",
+          "label": "menu name 5"
+        },
+        {
+          "type": "checkbox",
+          "id": "left_col_menu_5",
+          "label": "left col menu",
+          "default": false
+        },
+         {
+          "type": "image_picker",
+          "id": "menu_img_5",
+          "label": "menu img 5"
+        },
+        {
+          "id": "menu_name_6",
+          "type": "text",
+          "label": "menu name 6"
+        },
+        {
+          "type": "checkbox",
+          "id": "left_col_menu_6",
+          "label": "left col menu",
+          "default": false
+        },
+         {
+          "type": "image_picker",
+          "id": "menu_img_6",
+          "label": "menu img 6"
+        }
+    ],
+    "blocks": [
+      {
+        "type": "menu-img",
+        "name": "Menu img",
+        "settings": [
+          {
+            "id": "for_url",
+            "type": "text",
+            "label": "Menu item URL for image"
+          },
+          {
+            "id": "item_img",
+            "type": "image_picker", 
+            "label": "Image"
+          }
+        ]
+      }
+    ]
+  }    
+{% endschema %}

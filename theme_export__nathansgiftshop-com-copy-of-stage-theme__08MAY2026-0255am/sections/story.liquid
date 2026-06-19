@@ -1,0 +1,415 @@
+
+{% comment %}
+  Product Vibe Slider – Conflict Free
+{% endcomment %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<!-- Stories Section -->
+<div class="stories-section">
+  <div class="page-width">
+    <div class="stories-container">
+    
+    
+    <!-- Heading -->
+    <h2 class="stories-heading">
+      {% if section.settings.Stories_Heading != blank %}
+        {{ section.settings.Stories_Heading }}
+      {% else %}
+      {% endif %}
+    </h2>
+    
+    <!-- Subheading -->
+    <p class="stories-subheading">
+      {% if section.settings.Stories_SubHeading != blank %}
+        {{ section.settings.Stories_SubHeading }}
+      {% else %}
+        {% comment %} See How Real Users Achieved Real Success With Our Platform. {% endcomment %}
+      {% endif %}
+    </p>
+    
+    <!-- Video Slider -->
+    <div class="stories-slider-wrapper swiper">
+      <div class="stories-slider swiper-wrapper" id="storiesSlider">
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            <div class="story-card swiper-slide" {{ block.shopify_attributes }}>
+              <div class="story-video-wrapper">
+                {% if block.settings.slider_videos != blank %}
+                  {{ block.settings.slider_videos | video_tag: 
+                    image_size: "1024x",
+                    autoplay: false,
+                    loop: false,
+                    controls: false
+                  }}
+                  <div class="play-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none">
+                      <path d="M25 46.875C19.1984 46.875 13.6344 44.5703 9.53204 40.468C5.42968 36.3656 3.125 30.8016 3.125 25C3.125 19.1984 5.42968 13.6344 9.53204 9.53204C13.6344 5.42968 19.1984 3.125 25 3.125C30.8016 3.125 36.3656 5.42968 40.468 9.53204C44.5703 13.6344 46.875 19.1984 46.875 25C46.875 30.8016 44.5703 36.3656 40.468 40.468C36.3656 44.5703 30.8016 46.875 25 46.875ZM25 50C31.6304 50 37.9893 47.3661 42.6777 42.6777C47.3661 37.9893 50 31.6304 50 25C50 18.3696 47.3661 12.0107 42.6777 7.32233C37.9893 2.63392 31.6304 0 25 0C18.3696 0 12.0107 2.63392 7.32233 7.32233C2.63392 12.0107 0 18.3696 0 25C0 31.6304 2.63392 37.9893 7.32233 42.6777C12.0107 47.3661 18.3696 50 25 50Z" fill="white"/>
+                      <path d="M19.5969 15.7984C19.8524 15.6668 20.1394 15.6082 20.4261 15.6292C20.7128 15.6501 20.9881 15.7497 21.2219 15.9171L32.1594 23.7296C32.3619 23.8741 32.527 24.065 32.6409 24.2862C32.7548 24.5074 32.8143 24.7527 32.8143 25.0015C32.8143 25.2503 32.7548 25.4955 32.6409 25.7168C32.527 25.938 32.3619 26.1288 32.1594 26.2734L21.2219 34.0859C20.9882 34.2531 20.713 34.3526 20.4264 34.3736C20.1399 34.3945 19.8531 34.3361 19.5976 34.2046C19.3421 34.0732 19.1278 33.8738 18.9783 33.6285C18.8288 33.3831 18.7498 33.1013 18.75 32.814V17.189C18.7497 16.9017 18.8286 16.62 18.978 16.3746C19.1274 16.1293 19.3415 15.9299 19.5969 15.7984Z" fill="white"/>
+                      </svg>
+                  </div>
+                {% else %}
+                  <div class="story-placeholder">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                      <circle cx="40" cy="40" r="40" fill="white" opacity="0.9"/>
+                      <path d="M32 26L52 40L32 54V26Z" fill="#333"/>
+                    </svg>
+                    <p>Add Video</p>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <!-- Preview Placeholders -->
+        
+        {% endif %}
+      </div>
+      
+      <!-- Navigation Dots -->
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<style>
+.stories-section {
+  padding:0px 20px 80px 20px;
+  background-color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-width {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.swiper-pagination-bullet-active {
+background:#ff4603 !important;
+}
+
+.stories-container {
+  text-align: center;
+}
+
+.stories-heading {
+  font-size: 54px;
+  font-weight: 900;
+  color: #1a1a1a;
+  margin: 0 0 16px 0;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.stories-subheading {
+  font-size: 20px;
+  color: #000000;
+  margin: 0 0 60px 0;
+  font-weight: 400;
+}
+
+.stories-slider-wrapper {
+  position: relative;
+    
+      margin:Auto;
+}
+
+{% comment %} .stories-slider {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 20px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+} {% endcomment %}
+{% comment %} 
+.stories-slider::-webkit-scrollbar {
+  display: none;
+} {% endcomment %}
+
+.story-card {
+    {% comment %} flex: 0 0 245px;
+    min-width: 245px; {% endcomment %}
+  height: 440px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+}
+
+.story-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.story-video-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.story-video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+.story-card:hover .play-button {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.story-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg,rgb(245, 48, 26) 0%,rgb(188, 236, 243) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.story-placeholder p {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d0d0d0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+  background: #333;
+  width: 10px;
+  height:10px;
+  border-radius: 50px;
+}
+
+.swiper-pagination-bullet-active {
+    background: #1f1f1f;
+    width: 28px;
+    border-radius: 5px;
+}
+@media (max-width: 768px) {
+  .stories-heading {
+    font-size: 32px;
+  }
+  
+  .stories-subheading {
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+{% comment %}   
+  .story-card {
+    flex: 0 0 280px;
+    min-width: 280px;
+    height: 480px;
+  } {% endcomment %}
+  
+  .stories-section {
+    padding: 60px 20px;
+  }
+}
+
+@media (max-width: 588px) {
+    .stories-section {
+        padding: 33px 20px;
+    }
+    .stories-section  .page-width {
+        padding: 0 0px;
+    }
+    .stories-heading {
+        font-size: 22px;
+}
+    .stories-subheading {
+        font-size: 14px;
+        margin-bottom: 7px;
+    }
+    .story-card {
+    {% comment %} flex: 0 0 178px; {% endcomment %}
+    {% comment %} min-width: 169px; {% endcomment %}
+    height: fit-content;
+    }
+    .play-button {
+  
+    width: 32px;
+    }
+    .stories-section .slider-dots {
+        margin-top: 12px;
+    }
+}
+</style>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const swiper = new Swiper('.stories-slider-wrapper', {
+      slidesPerView: 2.4,
+      spaceBetween: 20,
+      loop: false,
+      autoplay: false,
+      pagination: {
+        el: '.slider-dots',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.ts-next',
+        prevEl: '.ts-prev',
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        768: {
+          slidesPerView: 1,
+          spaceBetween: 25,
+        },
+        1024: {
+          slidesPerView: 5,
+          spaceBetween: 25,
+        },
+      },
+    });
+  });
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  {% comment %} const slider = document.getElementById('storiesSlider');
+  const dotsContainer = document.getElementById('sliderDots');
+  
+  if (!slider) return;
+  
+  const cards = slider.querySelectorAll('.story-card');
+  const cardCount = cards.length;
+  
+  // Create dots
+  for (let i = 0; i < cardCount; i++) {
+    const dot = document.createElement('div');
+    dot.classList.add('slider-dot');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => scrollToCard(i));
+    dotsContainer.appendChild(dot);
+  }
+  
+  function scrollToCard(index) {
+    const cardWidth = cards[0].offsetWidth + 20; // card width + gap
+    slider.scrollTo({
+      left: cardWidth * index,
+      behavior: 'smooth'
+    });
+  }
+  
+  // Update active dot on scroll
+  slider.addEventListener('scroll', function() {
+    const scrollPos = slider.scrollLeft;
+    const cardWidth = cards[0].offsetWidth + 20;
+    const activeIndex = Math.round(scrollPos / cardWidth);
+    
+    document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === activeIndex);
+    });
+  }); {% endcomment %}
+  
+  const playButtons = document.querySelectorAll('.play-button');
+
+playButtons.forEach((button) => {
+  const wrapper = button.parentElement;
+  const video = wrapper.querySelector('video');
+
+  wrapper.addEventListener('click', function() {
+    console.log("click")
+    if (video.paused) {
+      video.play();
+      button.style.display = 'none'; // Icon hat jayega
+    } else {
+      video.pause();
+      button.style.display = 'flex'; // Icon wapas aa jayega (flex center alignment ke liye best hai)
+    }
+  });
+
+  // Native controls handling
+  video.addEventListener('play', () => {
+    button.style.display = 'none';
+  });
+
+  video.addEventListener('pause', () => {
+    button.style.display = 'flex';
+  });
+
+  // Video khatam hone par icon wapas dikhane ke liye
+  video.addEventListener('ended', () => {
+    button.style.display = 'flex';
+  });
+});
+});
+</script>
+
+{% schema %}
+{
+  "name": "Stories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "Stories_Heading",
+      "label": "Section Heading",
+      "default": "REAL STORIES. REAL RESULTS."
+    },
+    {
+      "type": "text",
+      "id": "Stories_SubHeading",
+      "label": "Section SubHeading",
+      "default": "See How Real Users Achieved Real Success With Our Platform."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slider",
+      "name": "Video Slide",
+      "settings": [
+        {
+          "type": "video",
+          "id": "slider_videos",
+          "label": "Choose Video Here"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stories"
+    }
+  ]
+}
+{% endschema %}

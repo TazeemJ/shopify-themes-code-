@@ -1,0 +1,109 @@
+{%- capture schema_json -%}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kingpalm.com#organization",
+      "name": "King Palm",
+      "url": "https://kingpalm.com",
+      "logo": "https://shop.kingpalm.com/cdn/shop/files/kp-header-logo-black.webp?v=1721635835",
+      "sameAs": [
+        "https://www.instagram.com/kingpalm",
+        "https://www.youtube.com/@kingpalm",
+        "https://www.tiktok.com/@kingpalm",
+        "https://www.facebook.com/kingpalmwraps",
+        "https://www.linkedin.com/company/good-tree-international"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Los Angeles",
+        "addressRegion": "CA",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "support@kingpalm.com",
+        "availableLanguage": "English"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kingpalm.com#website",
+      "url": "https://kingpalm.com",
+      "name": "King Palm",
+      "publisher": { "@id": "https://kingpalm.com#organization" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://kingpalm.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ canonical_url }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kingpalm.com" }
+        {%- if template.name == 'collection' -%}
+        ,{ "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": "{{ shop.url }}{{ collection.url }}" }
+        {%- elsif template.name == 'product' -%}
+        ,{ "@type": "ListItem", "position": 2, "name": "Products", "item": "{{ shop.url }}/collections/all" }
+        ,{ "@type": "ListItem", "position": 3, "name": {{ product.title | json }}, "item": "{{ shop.url }}{{ product.url }}" }
+        {%- elsif template.name == 'article' -%}
+        ,{ "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": "{{ shop.url }}{{ blog.url }}" }
+        ,{ "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": "{{ shop.url }}{{ article.url }}" }
+        {%- elsif template.name == 'blog' -%}
+        ,{ "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": "{{ shop.url }}{{ blog.url }}" }
+        {%- endif -%}
+      ]
+    }
+    {%- if template.name == 'article' -%}
+    ,{
+      "@type": "BlogPosting",
+      "@id": "{{ canonical_url }}#blogposting",
+      "headline": {{ article.title | json }},
+      "image": {% if article.image %}"{{ article.image | image_url: width: 1200 }}"{% else %}[]{% endif %},
+      "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' }}",
+      "dateModified": "{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' }}",
+      "author": { "@type": "Person", "name": {{ article.author | json }} },
+      "publisher": { "@id": "https://kingpalm.com#organization" },
+      "mainEntityOfPage": { "@id": "{{ canonical_url }}#webpage" }
+    }
+    {%- elsif template.name == 'product' -%}
+    ,{
+      "@type": "Product",
+      "@id": "{{ canonical_url }}#product",
+      "name": {{ product.title | json }},
+      "description": {{ product.description | strip_html | truncate: 500 | json }},
+      "image": [{% for img in product.images limit: 5 %}{% unless forloop.first %},{% endunless %}"{{ img | image_url: width: 1200 }}"{% endfor %}],
+      "sku": {{ product.selected_or_first_available_variant.sku | json }},
+      "brand": { "@type": "Brand", "name": "King Palm" }
+      {%- if product.selected_or_first_available_variant.barcode != blank -%}
+      ,"gtin": "{{ product.selected_or_first_available_variant.barcode }}"
+      {%- endif -%}
+      ,"offers": {
+        "@type": "Offer",
+        "price": "{{ product.selected_or_first_available_variant.price | money_without_currency }}",
+        "priceCurrency": "{{ cart.currency.iso_code }}",
+        "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+        "url": "{{ shop.url }}{{ product.url }}",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": { "@type": "Organization", "name": "King Palm" }
+      }
+      ,"url": "{{ shop.url }}{{ product.url }}"
+    }
+    {%- endif -%}
+    ,{
+      "@type": "{% if template.name == 'collection' %}CollectionPage{% elsif template.name == 'product' %}ItemPage{% else %}WebPage{% endif %}",
+      "@id": "{{ canonical_url }}#webpage",
+      "url": "{{ canonical_url }}",
+      "name": {{ page_title | json }},
+      "description": {{ page_description | json }},
+      "isPartOf": { "@id": "https://kingpalm.com#website" },
+      "breadcrumb": { "@id": "{{ canonical_url }}#breadcrumb" }
+    }
+  ]
+}
+{%- endcapture -%}
+<script type="application/ld+json">{{ schema_json }}</script>

@@ -1,0 +1,114 @@
+{% comment %}
+  Renders a header search modal. Should be used with 'header.liquid'
+
+  Accepts:
+  - input_id: {String} Id for the search input element (required)
+
+  Usage:
+  {% render 'header-search', input_id: 'My-Id'%}
+{% endcomment %}
+
+<details-modal class="header__search small-hide">
+  <details>
+    <summary
+      class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle"
+      aria-haspopup="dialog"
+      aria-label="{{ 'general.search.search' | t }}"
+    >
+      <span>
+        <span class="svg-wrapper">
+          {% comment %} {{- 'icon-search.svg' | inline_asset_content -}} {% endcomment %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 23 23" class="icon icon-search" fill="none">
+            <path d="M2.43927 2.42661C5.45727 -0.595389 10.3403 -0.625389 13.4253 2.24161V2.23161L13.6393 2.44461C16.4453 5.25461 16.7163 9.71561 14.3793 12.8226C14.3043 12.9211 14.2702 13.0447 14.2842 13.1677C14.2981 13.2907 14.3591 13.4035 14.4543 13.4826C16.8423 15.4556 20.1003 18.2136 22.2673 20.3826C22.7973 20.9126 22.7773 21.7426 22.2873 22.2346C21.7413 22.7806 20.9123 22.8076 20.3783 22.2746C18.2113 20.1046 15.4413 16.8546 13.4653 14.4686C13.3862 14.3739 13.2737 14.3134 13.1511 14.2996C13.0285 14.2858 12.9054 14.3199 12.8073 14.3946C9.67927 16.7506 5.26127 16.4436 2.45727 13.6376C-0.609732 10.5666 -0.688733 5.55761 2.43927 2.42661ZM12.4023 3.68261C9.81427 1.09161 6.12227 1.05561 3.59527 3.58561C1.06627 6.11561 1.08427 9.83061 3.67227 12.4216C6.26027 15.0116 9.97027 15.0286 12.4983 12.4986L12.5203 12.4766C15.0253 9.94661 14.9833 6.26661 12.4023 3.68261Z" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
+          </svg>
+        </span>
+        <span class="svg-wrapper header__icon-close">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </span>
+      </span>
+    </summary>
+    <div
+      class="search-modal modal__content gradient"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ 'general.search.search' | t }}"
+    >
+      <div class="modal-overlay"></div>
+      <div
+        class="search-modal__content{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} search-modal__content-top{% else %} search-modal__content-bottom{% endif %}"
+        tabindex="-1"
+      >
+        {%- if settings.predictive_search_enabled -%}
+          <predictive-search class="search-modal__form" data-loading-text="{{ 'accessibility.loading' | t }}">
+        {%- else -%}
+          <search-form class="search-modal__form">
+        {%- endif -%}
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search search-modal__form">
+          <div class="field">
+            <input
+              class="search__input field__input"
+              id="{{ input_id }}"
+              type="search"
+              name="q"
+              value="{{ search.terms | escape }}"
+              placeholder="{{ 'general.search.search' | t }}"
+              {%- if settings.predictive_search_enabled -%}
+                role="combobox"
+                aria-expanded="false"
+                aria-owns="predictive-search-results"
+                aria-controls="predictive-search-results"
+                aria-haspopup="listbox"
+                aria-autocomplete="list"
+                autocorrect="off"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              {%- endif -%}
+            >
+            <label class="field__label" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
+            <input type="hidden" name="options[prefix]" value="last">
+            <button
+              type="reset"
+              class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+              aria-label="{{ 'general.search.reset' | t }}"
+            >
+              <span class="svg-wrapper">
+                {{- 'icon-reset.svg' | inline_asset_content -}}
+              </span>
+            </button>
+            <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
+              <span class="svg-wrapper">
+                {% comment %} {{- 'icon-search.svg' | inline_asset_content -}} {% endcomment %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 23 23" class="icon icon-search" fill="none">
+                  <path d="M2.43927 2.42661C5.45727 -0.595389 10.3403 -0.625389 13.4253 2.24161V2.23161L13.6393 2.44461C16.4453 5.25461 16.7163 9.71561 14.3793 12.8226C14.3043 12.9211 14.2702 13.0447 14.2842 13.1677C14.2981 13.2907 14.3591 13.4035 14.4543 13.4826C16.8423 15.4556 20.1003 18.2136 22.2673 20.3826C22.7973 20.9126 22.7773 21.7426 22.2873 22.2346C21.7413 22.7806 20.9123 22.8076 20.3783 22.2746C18.2113 20.1046 15.4413 16.8546 13.4653 14.4686C13.3862 14.3739 13.2737 14.3134 13.1511 14.2996C13.0285 14.2858 12.9054 14.3199 12.8073 14.3946C9.67927 16.7506 5.26127 16.4436 2.45727 13.6376C-0.609732 10.5666 -0.688733 5.55761 2.43927 2.42661ZM12.4023 3.68261C9.81427 1.09161 6.12227 1.05561 3.59527 3.58561C1.06627 6.11561 1.08427 9.83061 3.67227 12.4216C6.26027 15.0116 9.97027 15.0286 12.4983 12.4986L12.5203 12.4766C15.0253 9.94661 14.9833 6.26661 12.4023 3.68261Z" fill="currentColor" stroke="currentColor" stroke-width="0.25"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          {%- if settings.predictive_search_enabled -%}
+            <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+              {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+            </div>
+
+            <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+          {%- endif -%}
+        </form>
+        {%- if settings.predictive_search_enabled -%}
+          </predictive-search>
+        {%- else -%}
+          </search-form>
+        {%- endif -%}
+        <button
+          type="button"
+          class="search-modal__close-button modal__close-button link link--text focus-inset"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          <span class="svg-wrapper">
+            {{- 'icon-close.svg' | inline_asset_content -}}
+          </span>
+        </button>
+      </div>
+    </div>
+  </details>
+</details-modal>

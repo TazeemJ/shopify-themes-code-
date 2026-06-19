@@ -1,0 +1,155 @@
+<section class="join-save-hero"
+  style="background-image:url({{ section.settings.bg_image | img_url: '2000x' }});">
+
+  <div class="join-save-overlay"
+       style="background:rgba(0,0,0,{{ section.settings.overlay_opacity | divided_by: 100.0 }});">
+  </div>
+
+  <div class="join-save-container">
+    <div class="join-save-content">
+      <h1 class="main-heading">{{ section.settings.heading }}</h1>
+
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link }}" class="join-save-btn">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+.join-save-hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+    padding-top: 160px;
+    padding-bottom: 159px;
+}
+
+.join-save-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.join-save-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1260px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 40px;
+}
+
+.join-save-content {
+  max-width: 513px;
+  color: #fff;
+  text-align: left;
+}
+
+.join-save-content h1 {
+    color:#FFFFFF;
+    margin-bottom: 30px;
+}
+
+.join-save-btn {
+  display: inline-block;
+  padding: 14px 34px;
+  border: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.join-save-btn:hover {
+  background: #F35C2C;
+  color: #fff;
+  border-color:#F35C2C;
+}
+
+@media (max-width: 992px) {
+  .join-save-container {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .join-save-content {
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .join-save-content h1 {
+    font-size: 28px;
+  }
+  .join-save-hero {
+   padding-top: 93px;
+  padding-bottom: 93px;
+  }
+  .join-save-btn {
+    padding: 6px 25px;
+    font-size: 14px;
+}
+}
+@media (max-width: 768px) {
+ .join-save-hero {
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+    .join-save-content h1 {
+        font-size: 24px;
+    }
+}
+</style>
+
+
+{% schema %}
+{
+  "name": "Join",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "JOIN US TODAY AND SAVE 20% OFF YOUR ENTIRE PURCHASE"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Join Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Join"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,266 @@
+<style>
+  .marquee-section-{{ section.id }} {
+    background: radial-gradient(75% 56.22% at 50% 85.15%, {{ section.settings.gradient_start }} 50%, {{ section.settings.gradient_end }} 100%);
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .marquee-wrapper-{{ section.id }} {
+    display: flex;
+    width: max-content; /* ← KEY FIX: prevents collapsing gap */
+    gap: 0; /* remove gap between the two strips */
+  }
+
+  .marquee-content-{{ section.id }} {
+    display: flex;
+    flex-shrink: 0;
+    animation: marquee-scroll-{{ section.id }} {{ section.settings.animation_speed }}s linear infinite;
+    will-change: transform;
+    gap: 0;
+  }
+
+  .marquee-block-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 17px;
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  .marquee-icon-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .marquee-icon-{{ section.id }} img {
+    width: {{ section.settings.icon_size }}px;
+    height: {{ section.settings.icon_size }}px;
+    object-fit: contain;
+  }
+
+  .marquee-icon-{{ section.id }} svg {
+    width: {{ section.settings.icon_size }}px;
+    height: {{ section.settings.icon_size }}px;
+    fill: {{ section.settings.text_color }};
+  }
+
+  .marquee-text-{{ section.id }} {
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    line-height: 1;
+    font-size: {{ section.settings.text_size }}px;
+    color: {{ section.settings.text_color }};
+    font-family: var(--font-heading-family);
+  }
+
+  @keyframes marquee-scroll-{{ section.id }} {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  @media (max-width: 640px) {
+    .marquee-text-{{ section.id }} {
+      font-size: {{ section.settings.text_size | times: 0.9 }}px;
+    }
+    .marquee-icon-{{ section.id }} img,
+    .marquee-icon-{{ section.id }} svg {
+      width: {{ section.settings.icon_size | times: 0.9 }}px;
+      height: {{ section.settings.icon_size | times: 0.9 }}px;
+    }
+  }
+</style>
+
+<div class="marquee-section-{{ section.id }}">
+  <div class="marquee-wrapper-{{ section.id }}">
+
+    {% comment %} Strip 1 — animates, sets the pace {% endcomment %}
+    <div class="marquee-content-{{ section.id }}" aria-hidden="false">
+      {% for block in section.blocks %}
+        <div class="marquee-block-{{ section.id }}" {{ block.shopify_attributes }}>
+          <div class="marquee-icon-{{ section.id }}">
+            {% if block.settings.icon_image != blank %}
+              {{ block.settings.icon_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: block.settings.text }}
+            {% endif %}
+          </div>
+          <span class="marquee-text-{{ section.id }}">{{ block.settings.text }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% comment %} Strip 2 — exact duplicate, visually seamless {% endcomment %}
+    <div class="marquee-content-{{ section.id }}" aria-hidden="true">
+      {% for block in section.blocks %}
+        <div class="marquee-block-{{ section.id }}">
+          <div class="marquee-icon-{{ section.id }}">
+            {% if block.settings.icon_image != blank %}
+              {{ block.settings.icon_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: block.settings.text }}
+            {% endif %}
+          </div>
+          <span class="marquee-text-{{ section.id }}">{{ block.settings.text }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% comment %} Strip 3 — safety net for very wide screens {% endcomment %}
+    <div class="marquee-content-{{ section.id }}" aria-hidden="true">
+      {% for block in section.blocks %}
+        <div class="marquee-block-{{ section.id }}">
+          <div class="marquee-icon-{{ section.id }}">
+            {% if block.settings.icon_image != blank %}
+              {{ block.settings.icon_image | image_url: width: 100 | image_tag: loading: 'lazy', alt: block.settings.text }}
+            {% endif %}
+          </div>
+          <span class="marquee-text-{{ section.id }}">{{ block.settings.text }}</span>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Infinite Marquee",
+  "tag": "section",
+  "class": "section-infinite-marquee",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+    "type": "color",
+    "id": "gradient_start",
+    "label": "Gradient Start Color",
+    "default": "#2A532B"
+    },
+    {
+    "type": "color",
+    "id": "gradient_end",
+    "label": "Gradient End Color",
+    "default": "#1A451F"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#EBEDE0"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Text Size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 10,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon Size",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "range",
+      "id": "animation_speed",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "label": "Animation Speed",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "marquee_item",
+      "name": "Marquee Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon Image",
+          "info": "If no image is uploaded, a default placeholder icon will be shown"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "FREE SHIPPING ON ORDERS OVER $89"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Infinite Marquee",
+      "blocks": [
+        {
+          "type": "marquee_item",
+          "settings": {
+            "text": "Trusted by 200k+ People"
+          }
+        },
+        {
+          "type": "marquee_item",
+          "settings": {
+            "text": "Ships to All 50 States"
+          }
+        },
+        {
+          "type": "marquee_item",
+          "settings": {
+            "text": "3rd Party Lab-Tested"
+          }
+        },
+        {
+          "type": "marquee_item",
+          "settings": {
+            "text": "100% Federally Legal Products"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

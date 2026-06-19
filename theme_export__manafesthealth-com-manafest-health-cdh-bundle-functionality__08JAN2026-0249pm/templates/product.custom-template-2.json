@@ -1,0 +1,1349 @@
+{
+  "sections": {
+    "zp-product-header-content": {
+      "type": "product-header-content-zipifypages",
+      "settings": {}
+    },
+    "main-product": {
+      "type": "main-product",
+      "blocks": {
+        "group_product_rjwCiM": {
+          "type": "_group-product",
+          "settings": {},
+          "blocks": {
+            "product_title_JjxmKw": {
+              "type": "_product-title",
+              "settings": {
+                "hdt_pr_title_size": "h5",
+                "custom_title": "Red, White & Blue Sea Moss Gel Bundle"
+              },
+              "blocks": {}
+            },
+            "rating_star_V3BJza": {
+              "type": "_rating-star",
+              "name": "Rating star",
+              "settings": {
+                "rating": 5,
+                "pr_rating": "#ffb137",
+                "rating_text": "Excellent 4.8 | 278+ trusted reviews",
+                "txtcolor": "#000000"
+              },
+              "blocks": {}
+            },
+            "stamped_reviews_star_rating_badge_x7CHNy": {
+              "type": "shopify://apps/stamped-reviews/blocks/star-rating-badge/a103faaf-2125-4b0e-89fa-de5149736723",
+              "disabled": true,
+              "settings": {
+                "use_metafields": false,
+                "sku_tagtype": "sku",
+                "is_featured_product": false,
+                "featured_product_handle": ""
+              }
+            },
+            "product_description_rPprrw": {
+              "type": "_product-description",
+              "name": "t:sections.main-product.blocks.description.name",
+              "settings": {
+                "des": "2",
+                "short_des": "<p>Our Red, White & Blue Bundle brings together three of our top-selling sea moss gels — each with its own unique superpower:</p><ul><li><strong>Red</strong> – Burdock, Bladderwrack & Elderberry Sea Moss Gel: packed with antioxidants and minerals for strong immune support.</li><li><strong>White</strong> – Original Sea Moss Gel: the classic favorite for daily balance, energy, and overall wellness.</li><li><strong>Blue</strong> – Blue Spirulina Sea Moss Gel: a refreshing blend that gently detoxes while fueling your body with sea moss nutrients.</li></ul><p>Whether you’re looking to boost immunity, stay balanced, or detox naturally, this bundle has you covered.</p>",
+                "readm": false,
+                "length": 30,
+                "readm_txt": "Read more",
+                "readl_txt": "Read less"
+              },
+              "blocks": {}
+            },
+            "product_badges_3qxfaW": {
+              "type": "_product-badges",
+              "settings": {
+                "special": "",
+                "min": 4,
+                "max": 80,
+                "content": "Selling fast! [count] people have this in their carts.",
+                "icon_svg": "flash",
+                "ani": "none"
+              },
+              "blocks": {}
+            },
+            "product_price_VhBaXe": {
+              "type": "_product-price",
+              "disabled": true,
+              "settings": {},
+              "blocks": {}
+            },
+            "quantity_selector_6zJAfX": {
+              "type": "_quantity-selector",
+              "disabled": true,
+              "settings": {},
+              "blocks": {}
+            },
+            "product_variant_picker_miQjw4": {
+              "type": "_product-variant-picker",
+              "name": "t:sections.main-product.blocks.variant_picker.name",
+              "settings": {
+                "color_picker_type": "block",
+                "color_size": "medium",
+                "picker_type": "block",
+                "size_chart_source": "page",
+                "size_chart_page": "",
+                "title": "Variant picker"
+              },
+              "blocks": {}
+            },
+            "tab_gifts_dDVePW": {
+              "type": "tab-gifts",
+              "name": "_tab_gifts",
+              "settings": {
+                "metaobject": [
+                  "free-15-97-1",
+                  "free-unlocked-24-97",
+                  "free-unloacked"
+                ]
+              },
+              "blocks": {}
+            },
+            "subscription_custom_nNWaya": {
+              "type": "_subscription-custom",
+              "name": "_custom-subscription",
+              "settings": {},
+              "blocks": {}
+            },
+            "seal_subscriptions_subscription_widget_EQPUgd": {
+              "type": "shopify://apps/seal-subscriptions/blocks/subscription-widget/13b25004-a140-4ab7-b5fe-29918f759699",
+              "disabled": true,
+              "settings": {
+                "product": "{{closest.product}}"
+              }
+            },
+            "recharge_subscriptions_subscription_widget_BDXn97": {
+              "type": "shopify://apps/recharge-subscriptions/blocks/subscription-widget/371eed76-0b44-4869-9813-730372ea378e",
+              "disabled": true,
+              "settings": {
+                "product": "{{closest.product}}"
+              }
+            },
+            "product_buy_button_9gRLMx": {
+              "type": "_product-buy-button",
+              "settings": {
+                "show_dynamic_checkout": false,
+                "show_gift_card_recipient": true,
+                "show_wishlist": true,
+                "show_compare": true,
+                "show_price_variant": false
+              },
+              "blocks": {}
+            },
+            "collapsible_row_ar6mc3": {
+              "type": "_collapsible_row",
+              "name": "Collapsible row",
+              "settings": {
+                "image": "shopify://shop_images/image_4.png",
+                "heading": "Product Description",
+                "open": false,
+                "content": "<p><strong>Original Gold</strong></p><p>Our Original Gold packs 90+ essential minerals to support gut health, immunity, energy, and glowing skin. Smooth and ocean-free, it’s the everyday wellness base that fits seamlessly into your routine.</p><p><strong>Burdock + Bladderwrack + Elderberry</strong></p><p>Our #1 Seller is the ultimate mineral and immunity powerhouse with all 102 essential minerals plus burdock, bladderwrack, and elderberry for triple immunity and energy support. This is your go-to gel for staying strong, vibrant, and resilient.</p><p><strong>Blue Spirulina</strong></p><p>Bright, refreshing, and packed with antioxidants, our Blue Spirulina Gel is designed to help detox, reduce inflammation, and support digestion. With its natural lime-aid flavor and vibrant blue hue, it makes daily wellness fun and delicious.</p>",
+                "page": "",
+                "padding": ""
+              },
+              "blocks": {}
+            },
+            "collapsible_row_bRKGrJ": {
+              "type": "_collapsible_row",
+              "name": "Collapsible row",
+              "settings": {
+                "image": "shopify://shop_images/image_5.png",
+                "heading": "How to Use",
+                "open": false,
+                "content": "",
+                "page": "",
+                "padding": ""
+              },
+              "blocks": {}
+            },
+            "collapsible_row_bBhyGU": {
+              "type": "_collapsible_row",
+              "name": "Collapsible row",
+              "settings": {
+                "image": "shopify://shop_images/image_6.png",
+                "heading": "Benefits",
+                "open": false,
+                "content": "<ul><li>Pure, powerfulsea moss crafted for real results.</li><li>90+ essential minerals, tailored blends,total-body wellness</li></ul>",
+                "page": "",
+                "padding": ""
+              },
+              "blocks": {}
+            },
+            "collapsible_row_pVR78b": {
+              "type": "_collapsible_row",
+              "name": "Collapsible row",
+              "settings": {
+                "image": "shopify://shop_images/image_7.png",
+                "heading": "Ingredients",
+                "open": false,
+                "content": "<p><strong>Original Gold</strong></p><p>Wildcrafted St. Lucia Sea Moss, Purified Water, Organic Lime Juice</p><p><strong>Burdock + Bladderwrack + Elderberry</strong></p><p>Wildcrafted St. Lucia Sea Moss, Purified Water, Elderberry Extract Powder, Organic Lime Juice, Monk Fruit Extract, Organic Burdock Root Powder, Organic Bladderwrack Powder</p><p><strong>Blue Spirulina</strong></p><p>Wildcrafted St. Lucia Sea Moss, Purified Water, Organic Lime Juice, Blue Spirulina Powder, Monk Fruit Extract </p><p><strong>Honey & Aloe</strong></p><p>Wildcrafted St. Lucia Sea Moss, Purified Water, Aloe Vera Juice, Honey, Organic Lime Juice </p>",
+                "page": "",
+                "padding": ""
+              },
+              "blocks": {}
+            },
+            "testimonial_block_ieWGMm": {
+              "type": "_testimonial_block",
+              "name": "Testimonial cards 2",
+              "settings": {
+                "author_img_1": "shopify://shop_images/images.png",
+                "author_name_1": "Terresa P.",
+                "review_title_1": "Love it.",
+                "review_text_1": "I have been loving taking sea moss. I have noticed a boost of energy and love adding it to my smoothies or taking by itself.",
+                "author_img_2": "shopify://shop_images/image_3.png",
+                "author_name_2": "Kevin C.",
+                "review_title_2": "Love!",
+                "review_text_2": "Amazing! This is by far the best sea moss I have ever tried and I have been using sea moss since Dr Sebi enlightened me in 2013. I am grateful for your existence."
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_title_JjxmKw",
+            "rating_star_V3BJza",
+            "stamped_reviews_star_rating_badge_x7CHNy",
+            "product_description_rPprrw",
+            "product_badges_3qxfaW",
+            "product_price_VhBaXe",
+            "quantity_selector_6zJAfX",
+            "product_variant_picker_miQjw4",
+            "tab_gifts_dDVePW",
+            "subscription_custom_nNWaya",
+            "seal_subscriptions_subscription_widget_EQPUgd",
+            "recharge_subscriptions_subscription_widget_BDXn97",
+            "product_buy_button_9gRLMx",
+            "collapsible_row_ar6mc3",
+            "collapsible_row_bRKGrJ",
+            "collapsible_row_bBhyGU",
+            "collapsible_row_pVR78b",
+            "testimonial_block_ieWGMm"
+          ]
+        },
+        "main-product": {
+          "type": "_product-medias",
+          "static": true,
+          "settings": {
+            "display_by_block": true,
+            "color_scheme": "scheme-1",
+            "desktop_media_layout": "stacked",
+            "media_size": "medium",
+            "mobile_media_layout": "fraction",
+            "enable_thumb_efect": true,
+            "show_first_media": true,
+            "use_select_varaint_change_media": true,
+            "enable_media_autoplay": false,
+            "enable_video_looping": false,
+            "image_ratio": "adapt_image",
+            "image_size": true,
+            "image_zoom": "no",
+            "image_zoom_type": "external",
+            "zoom_level": 2,
+            "max_zoom_lightbox": 3,
+            "navUI": true,
+            "nav_des": "default",
+            "nav_shape": "rounded"
+          },
+          "blocks": {
+            "product-testimonial-cards": {
+              "type": "_testimonial_media",
+              "static": true,
+              "settings": {},
+              "blocks": {}
+            }
+          },
+          "block_order": []
+        }
+      },
+      "block_order": [
+        "group_product_rjwCiM"
+      ],
+      "custom_css": [],
+      "settings": {
+        "sticky_atc": false,
+        "product_list_fbt": [],
+        "fbt_color_scheme": "",
+        "color_scheme": "",
+        "full_width": false,
+        "padding_top": 50,
+        "padding_bottom": 100,
+        "padding_rate": 50
+      }
+    },
+    "slideshow_Yc3Kdr": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_item_QYkrEK": {
+          "type": "_slide-item",
+          "settings": {
+            "image": "shopify://shop_images/Group_2147225667_1.png",
+            "image_mb": "shopify://shop_images/mobile-slider-2.png",
+            "url": "",
+            "banner_target": false,
+            "color_scheme": "",
+            "content_position": "center-end",
+            "alignment": "left",
+            "content_position_mb": "start",
+            "alignment_mb": "left",
+            "background_content": false,
+            "bg_opacity": 0,
+            "box_square": false,
+            "content_rounded": false,
+            "use_border_content": false,
+            "border_opacity": 0,
+            "border_style": "none",
+            "border_pd_dk": 0,
+            "padding_vertical": 30,
+            "padding_horizontal": 30,
+            "min_width_content": 350,
+            "border_pd": 0
+          },
+          "blocks": {
+            "heading_JgJRRf": {
+              "type": "heading",
+              "settings": {
+                "heading": "<p>Benefits & Features</p>",
+                "hidden_br_mobile": true,
+                "hidden_on_mobile": false,
+                "line_height": "",
+                "heading_size": "h4",
+                "text_color": "hdt-s-text",
+                "font_size_heading_lg": 50,
+                "font_size_heading_md": 30,
+                "font_size_heading": 24,
+                "font_weight_heading": 600,
+                "letter_spacing_heading": 0
+              },
+              "blocks": {}
+            },
+            "spacer_rVtAka": {
+              "type": "spacer",
+              "settings": {
+                "direction": false,
+                "space_lg": 20,
+                "space_md": 20,
+                "space": 20
+              },
+              "blocks": {}
+            },
+            "icon_block_GRWQir": {
+              "type": "_icon_block",
+              "name": "Icon column",
+              "settings": {
+                "icon": "check",
+                "svg_upload": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M12.0003 15.9998L14.667 18.6665L20.0003 13.3332M29.3337 15.9998C29.3337 23.3636 23.3641 29.3332 16.0003 29.3332C8.63653 29.3332 2.66699 23.3636 2.66699 15.9998C2.66699 8.63604 8.63653 2.6665 16.0003 2.6665C23.3641 2.6665 29.3337 8.63604 29.3337 15.9998Z\" stroke=\"#1B3E5A\" stroke-width=\"2.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+                "width_lg": 10,
+                "width_md": 30,
+                "width": 30
+              },
+              "blocks": {
+                "text_bw4KLi": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Boost Immunity</strong> – Rich in antioxidants & minerals</p>",
+                    "hidden_br_mobile": false,
+                    "hidden_on_mobile": false,
+                    "text_size": "xl",
+                    "text_color": "hdt-s-text",
+                    "font_size_text_lg": 16,
+                    "font_size_text_md": 14,
+                    "font_size_text": 14,
+                    "font_weight_text": 400,
+                    "letter_spacing_text": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_bw4KLi"
+              ]
+            },
+            "spacer_UmYK4B": {
+              "type": "spacer",
+              "name": "Spacer",
+              "settings": {
+                "direction": false,
+                "space_lg": 20,
+                "space_md": 20,
+                "space": 20
+              },
+              "blocks": {}
+            },
+            "icon_block_wiNAYY": {
+              "type": "_icon_block",
+              "name": "Icon column",
+              "settings": {
+                "icon": "check",
+                "svg_upload": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M12.0003 15.9998L14.667 18.6665L20.0003 13.3332M29.3337 15.9998C29.3337 23.3636 23.3641 29.3332 16.0003 29.3332C8.63653 29.3332 2.66699 23.3636 2.66699 15.9998C2.66699 8.63604 8.63653 2.6665 16.0003 2.6665C23.3641 2.6665 29.3337 8.63604 29.3337 15.9998Z\" stroke=\"#1B3E5A\" stroke-width=\"2.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+                "width_lg": 10,
+                "width_md": 30,
+                "width": 30
+              },
+              "blocks": {
+                "text_7tVyjy": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Aids Digestion</strong> – Gut-friendly Prebiotic & anti-inflammatory</p>",
+                    "hidden_br_mobile": false,
+                    "hidden_on_mobile": false,
+                    "text_size": "xl",
+                    "text_color": "hdt-s-text",
+                    "font_size_text_lg": 16,
+                    "font_size_text_md": 14,
+                    "font_size_text": 14,
+                    "font_weight_text": 400,
+                    "letter_spacing_text": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_7tVyjy"
+              ]
+            },
+            "spacer_tqJ7Mf": {
+              "type": "spacer",
+              "name": "Spacer",
+              "settings": {
+                "direction": false,
+                "space_lg": 20,
+                "space_md": 20,
+                "space": 10
+              },
+              "blocks": {}
+            },
+            "icon_block_jMYjyd": {
+              "type": "_icon_block",
+              "name": "Icon column",
+              "settings": {
+                "icon": "check",
+                "svg_upload": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M12.0003 15.9998L14.667 18.6665L20.0003 13.3332M29.3337 15.9998C29.3337 23.3636 23.3641 29.3332 16.0003 29.3332C8.63653 29.3332 2.66699 23.3636 2.66699 15.9998C2.66699 8.63604 8.63653 2.6665 16.0003 2.6665C23.3641 2.6665 29.3337 8.63604 29.3337 15.9998Z\" stroke=\"#1B3E5A\" stroke-width=\"2.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+                "width_lg": 10,
+                "width_md": 30,
+                "width": 30
+              },
+              "blocks": {
+                "text_RQhBVJ": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Natural Energy</strong> – Supports Metabolism & Curbs Cravings</p>",
+                    "hidden_br_mobile": false,
+                    "hidden_on_mobile": false,
+                    "text_size": "xl",
+                    "text_color": "hdt-s-text",
+                    "font_size_text_lg": 16,
+                    "font_size_text_md": 14,
+                    "font_size_text": 14,
+                    "font_weight_text": 400,
+                    "letter_spacing_text": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_RQhBVJ"
+              ]
+            },
+            "spacer_wzGfmW": {
+              "type": "spacer",
+              "name": "Spacer",
+              "settings": {
+                "direction": false,
+                "space_lg": 20,
+                "space_md": 20,
+                "space": 20
+              },
+              "blocks": {}
+            },
+            "icon_block_6ykzAP": {
+              "type": "_icon_block",
+              "name": "Icon column",
+              "settings": {
+                "icon": "check",
+                "svg_upload": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M12.0003 15.9998L14.667 18.6665L20.0003 13.3332M29.3337 15.9998C29.3337 23.3636 23.3641 29.3332 16.0003 29.3332C8.63653 29.3332 2.66699 23.3636 2.66699 15.9998C2.66699 8.63604 8.63653 2.6665 16.0003 2.6665C23.3641 2.6665 29.3337 8.63604 29.3337 15.9998Z\" stroke=\"#1B3E5A\" stroke-width=\"2.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+                "width_lg": 10,
+                "width_md": 30,
+                "width": 30
+              },
+              "blocks": {
+                "text_JV3Tmp": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Uplifted Wellbeing</strong> – Mood Elevating Essential Minerals</p>",
+                    "hidden_br_mobile": false,
+                    "hidden_on_mobile": false,
+                    "text_size": "xl",
+                    "text_color": "hdt-s-text",
+                    "font_size_text_lg": 16,
+                    "font_size_text_md": 14,
+                    "font_size_text": 14,
+                    "font_weight_text": 400,
+                    "letter_spacing_text": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_JV3Tmp"
+              ]
+            },
+            "spacer_HpR3zm": {
+              "type": "spacer",
+              "name": "Spacer",
+              "settings": {
+                "direction": false,
+                "space_lg": 20,
+                "space_md": 20,
+                "space": 20
+              },
+              "blocks": {}
+            },
+            "icon_block_ECGUdJ": {
+              "type": "_icon_block",
+              "name": "Icon column",
+              "settings": {
+                "icon": "check",
+                "svg_upload": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M12.0003 15.9998L14.667 18.6665L20.0003 13.3332M29.3337 15.9998C29.3337 23.3636 23.3641 29.3332 16.0003 29.3332C8.63653 29.3332 2.66699 23.3636 2.66699 15.9998C2.66699 8.63604 8.63653 2.6665 16.0003 2.6665C23.3641 2.6665 29.3337 8.63604 29.3337 15.9998Z\" stroke=\"#1B3E5A\" stroke-width=\"2.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+                "width_lg": 10,
+                "width_md": 30,
+                "width": 30
+              },
+              "blocks": {
+                "text_qUd4VP": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Hydrates Skin</strong> – Promotes healthy, glowing skin</p>",
+                    "hidden_br_mobile": false,
+                    "hidden_on_mobile": false,
+                    "text_size": "xl",
+                    "text_color": "hdt-s-text",
+                    "font_size_text_lg": 16,
+                    "font_size_text_md": 14,
+                    "font_size_text": 14,
+                    "font_weight_text": 400,
+                    "letter_spacing_text": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_qUd4VP"
+              ]
+            },
+            "spacer_BkhDw9": {
+              "type": "spacer",
+              "name": "Spacer",
+              "settings": {
+                "direction": false,
+                "space_lg": 20,
+                "space_md": 20,
+                "space": 20
+              },
+              "blocks": {}
+            },
+            "icon_block_YrPCwq": {
+              "type": "_icon_block",
+              "name": "Icon column",
+              "settings": {
+                "icon": "check",
+                "svg_upload": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M12.0003 15.9998L14.667 18.6665L20.0003 13.3332M29.3337 15.9998C29.3337 23.3636 23.3641 29.3332 16.0003 29.3332C8.63653 29.3332 2.66699 23.3636 2.66699 15.9998C2.66699 8.63604 8.63653 2.6665 16.0003 2.6665C23.3641 2.6665 29.3337 8.63604 29.3337 15.9998Z\" stroke=\"#1B3E5A\" stroke-width=\"2.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n</svg>",
+                "width_lg": 10,
+                "width_md": 30,
+                "width": 30
+              },
+              "blocks": {
+                "text_rnJPqH": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Gently Detoxifies </strong>– Helps flush out toxins naturally</p>",
+                    "hidden_br_mobile": false,
+                    "hidden_on_mobile": false,
+                    "text_size": "xl",
+                    "text_color": "hdt-s-text",
+                    "font_size_text_lg": 16,
+                    "font_size_text_md": 14,
+                    "font_size_text": 14,
+                    "font_weight_text": 400,
+                    "letter_spacing_text": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_rnJPqH"
+              ]
+            }
+          },
+          "block_order": [
+            "heading_JgJRRf",
+            "spacer_rVtAka",
+            "icon_block_GRWQir",
+            "spacer_UmYK4B",
+            "icon_block_wiNAYY",
+            "spacer_tqJ7Mf",
+            "icon_block_jMYjyd",
+            "spacer_wzGfmW",
+            "icon_block_6ykzAP",
+            "spacer_HpR3zm",
+            "icon_block_ECGUdJ",
+            "spacer_BkhDw9",
+            "icon_block_YrPCwq"
+          ]
+        }
+      },
+      "block_order": [
+        "slide_item_QYkrEK"
+      ],
+      "custom_css": [
+        ".hdt-text-warry.hdt-text-xl strong {font-weight: 700;}",
+        ".hdt-grid.hdt-h-full.hdt-pe-none {width: 75%;}",
+        "@media (max-width: 768px) {.hdt-grid.hdt-h-full.hdt-pe-none {width: 100%; }}"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "image_height": "adapt_image",
+        "fixed_height": 860,
+        "image_height_mb": "adapt_image",
+        "fixed_height_mb": 300,
+        "is_fade": false,
+        "loop": false,
+        "auto_play": 0,
+        "pause_hover": false,
+        "navUI": false,
+        "nav_des": "default",
+        "nav_rounded_full": false,
+        "dotUI": false,
+        "dot_vertical": false,
+        "dot_style": "default",
+        "dot_align": "center",
+        "dot_space": 30,
+        "color_scheme": "",
+        "full_width": false,
+        "rounded": "hdt-radius",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_rate": 75
+      }
+    },
+    "why_manafest_wins_3X8wGC": {
+      "type": "why-manafest-wins",
+      "blocks": {
+        "left_bullet_ipALEd": {
+          "type": "left_bullet",
+          "settings": {
+            "text": "No Preservatives"
+          }
+        },
+        "left_bullet_dRHUQd": {
+          "type": "left_bullet",
+          "settings": {
+            "text": "Wildcrafted St. Lucia Sea Moss"
+          }
+        },
+        "left_bullet_9Rg7cX": {
+          "type": "left_bullet",
+          "settings": {
+            "text": "FDA California Facility"
+          }
+        },
+        "left_bullet_azBENV": {
+          "type": "left_bullet",
+          "settings": {
+            "text": "Reverse Osmosis Purified Water"
+          }
+        },
+        "left_bullet_qnGqyX": {
+          "type": "left_bullet",
+          "settings": {
+            "text": "No Binder or Fillers"
+          }
+        },
+        "left_bullet_RqVVJ8": {
+          "type": "left_bullet",
+          "settings": {
+            "text": "Made in Small Batches"
+          }
+        },
+        "left_bullet_XGWiwB": {
+          "type": "left_bullet",
+          "settings": {
+            "text": "Made and Shipped Fast"
+          }
+        },
+        "left_bullet_xnqEgQ": {
+          "type": "left_bullet",
+          "settings": {
+            "text": "No Artificial Ingredients"
+          }
+        },
+        "right_bullet_Xkw9hp": {
+          "type": "right_bullet",
+          "settings": {
+            "text": "Made with Harmful Preservatives"
+          }
+        },
+        "right_bullet_Qc86xP": {
+          "type": "right_bullet",
+          "settings": {
+            "text": "Unknown Source of Sea Moss"
+          }
+        },
+        "right_bullet_PeMQYD": {
+          "type": "right_bullet",
+          "settings": {
+            "text": "Made at Unknown or International Locations"
+          }
+        },
+        "right_bullet_xtFCfN": {
+          "type": "right_bullet",
+          "settings": {
+            "text": "Standard (Maybe Filtered) Water"
+          }
+        },
+        "right_bullet_fknRik": {
+          "type": "right_bullet",
+          "settings": {
+            "text": "Contains Gums and Fillers"
+          }
+        },
+        "right_bullet_VJHMjG": {
+          "type": "right_bullet",
+          "settings": {
+            "text": "Made for Lowest Cost not Quality"
+          }
+        },
+        "right_bullet_Xtfptc": {
+          "type": "right_bullet",
+          "settings": {
+            "text": "Sits on Shelves for Months"
+          }
+        },
+        "right_bullet_DJxTr8": {
+          "type": "right_bullet",
+          "settings": {
+            "text": "Artificial Sweeteners and Flavors"
+          }
+        }
+      },
+      "block_order": [
+        "left_bullet_ipALEd",
+        "left_bullet_dRHUQd",
+        "left_bullet_9Rg7cX",
+        "left_bullet_azBENV",
+        "left_bullet_qnGqyX",
+        "left_bullet_RqVVJ8",
+        "left_bullet_XGWiwB",
+        "left_bullet_xnqEgQ",
+        "right_bullet_Xkw9hp",
+        "right_bullet_Qc86xP",
+        "right_bullet_PeMQYD",
+        "right_bullet_xtFCfN",
+        "right_bullet_fknRik",
+        "right_bullet_VJHMjG",
+        "right_bullet_Xtfptc",
+        "right_bullet_DJxTr8"
+      ],
+      "name": "Why Manafest Wins",
+      "settings": {
+        "heading": "Why Manafest Wins",
+        "subheading": "Not all sea moss is created equal. Here’s how Manafest stands out from the rest, from purity to performance.",
+        "left_title": "MANAFEST SEA MOSS",
+        "right_title": "COMPETITORS"
+      }
+    },
+    "custom_testimonial_hpraaz": {
+      "type": "custom-testimonial",
+      "blocks": {
+        "review_rMy4CF": {
+          "type": "review",
+          "settings": {
+            "title": "Absolutely life changing!",
+            "text": "I absolutely love this product. It has so many health benefits and once I started using it everyday the results were undeniable. I am on the subscription plan and won’t be without it!",
+            "name": "Jennifer B.",
+            "image": "shopify://shop_images/image_3.png",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        "review_xVRxmT": {
+          "type": "review",
+          "settings": {
+            "title": "Best Sea Moss Gel",
+            "text": "I've been loving the Blue Spirulina Sea Moss Gel! I'm eating it from the spoon and putting it in smoothies. I've already noticed a difference in my energy, mental clarity, and even my menstrual cycle was functioning more smoothly. Very happy with the product!",
+            "name": "Ellen V.",
+            "image": "shopify://shop_images/images_2.png",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        "review_9iL6cK": {
+          "type": "review",
+          "settings": {
+            "title": "I love this sea moss!!",
+            "text": "I've been using this product for over a year and I love it!! I've noticed better energy and even a shift with my hormones!!",
+            "name": "Kassi L.",
+            "image": "shopify://shop_images/images_3.png",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        "review_EN9RKG": {
+          "type": "review",
+          "settings": {
+            "title": "Consistent Quality",
+            "text": "This is my favourite band of sea moss. I like the fact of the addition of bladderwrack and burdock root to enhance nutrition in most flavours. And I also like the gels are barely sweetened always fresh and it tastes great.",
+            "name": "Tina T.",
+            "image": "shopify://shop_images/9k.png",
+            "rating": 5,
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "review_rMy4CF",
+        "review_xVRxmT",
+        "review_9iL6cK",
+        "review_EN9RKG"
+      ],
+      "name": "Custom Testimonial",
+      "settings": {
+        "heading": "Customer Reviews"
+      }
+    },
+    "apps_LbDViY": {
+      "type": "apps",
+      "blocks": {
+        "stamped_reviews_main_widget_PP7MVm": {
+          "type": "shopify://apps/stamped-reviews/blocks/main-widget/a103faaf-2125-4b0e-89fa-de5149736723",
+          "settings": {
+            "animation": true,
+            "tags_exclude": "",
+            "tags_include": "",
+            "search": "",
+            "linkify": true,
+            "use_metafields": false,
+            "sku_tagtype": "sku"
+          }
+        }
+      },
+      "block_order": [
+        "stamped_reviews_main_widget_PP7MVm"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "custom_faq_4d6TbE": {
+      "type": "custom_faq",
+      "blocks": {
+        "faq_BzNhmR": {
+          "type": "faq",
+          "settings": {
+            "question": "What does the Gold Sea Moss Gel taste like?",
+            "answer": "Our Sea Moss Gel has a mild, slightly oceanic flavor with a smooth texture."
+          }
+        },
+        "faq_wCwAkj": {
+          "type": "faq",
+          "settings": {
+            "question": "How long will one jar last?",
+            "answer": "Our Sea Moss Gel has a mild, slightly oceanic flavor with a smooth texture."
+          }
+        },
+        "faq_qdw6QV": {
+          "type": "faq",
+          "settings": {
+            "question": "Is it safe for pregnant or nursing women?",
+            "answer": "Our Sea Moss Gel has a mild, slightly oceanic flavor with a smooth texture."
+          }
+        },
+        "faq_WrQM9d": {
+          "type": "faq",
+          "settings": {
+            "question": "Where is this made and shipped from?",
+            "answer": "Our Sea Moss Gel has a mild, slightly oceanic flavor with a smooth texture."
+          }
+        },
+        "faq_fFeJ3m": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Sea Moss Keto and Vegan friendly?",
+            "answer": "Our Sea Moss Gel has a mild, slightly oceanic flavor with a smooth texture."
+          }
+        },
+        "faq_EaVVCq": {
+          "type": "faq",
+          "settings": {
+            "question": "Is it raw or cooked?",
+            "answer": "Our Sea Moss Gel has a mild, slightly oceanic flavor with a smooth texture."
+          }
+        },
+        "faq_6kDKNq": {
+          "type": "faq",
+          "settings": {
+            "question": "How do you know if Sea Moss is going?",
+            "answer": "Our Sea Moss Gel has a mild, slightly oceanic flavor with a smooth texture."
+          }
+        },
+        "faq_w9GHNk": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "Our Sea Moss Gel has a mild, slightly oceanic flavor with a smooth texture."
+          }
+        }
+      },
+      "block_order": [
+        "faq_BzNhmR",
+        "faq_wCwAkj",
+        "faq_qdw6QV",
+        "faq_WrQM9d",
+        "faq_fFeJ3m",
+        "faq_EaVVCq",
+        "faq_6kDKNq",
+        "faq_w9GHNk"
+      ],
+      "name": "FAQ Section",
+      "settings": {}
+    },
+    "hero_image_JVebr6": {
+      "type": "hero-image",
+      "blocks": {
+        "heading_Ha9NqY": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Ready to Transform Your Wellness Routine?</p>",
+            "hidden_br_mobile": false,
+            "hidden_on_mobile": false,
+            "line_height": "",
+            "heading_size": "h_custom",
+            "text_color": "hdt-s-text",
+            "font_size_heading_lg": 42,
+            "font_size_heading_md": 28,
+            "font_size_heading": 24,
+            "font_weight_heading": 800,
+            "letter_spacing_heading": 0
+          },
+          "blocks": {}
+        },
+        "text_WiAp8f": {
+          "type": "text",
+          "name": "Text",
+          "settings": {
+            "text": "<p>Experience the benefits of wildcrafted sea moss one spoonful at a time.<strong> Feel the difference or your money back.</strong></p>",
+            "hidden_br_mobile": false,
+            "hidden_on_mobile": false,
+            "text_size": "custom",
+            "text_color": "hdt-s-text",
+            "font_size_text_lg": 20,
+            "font_size_text_md": 14,
+            "font_size_text": 14,
+            "font_weight_text": 400,
+            "letter_spacing_text": 0
+          },
+          "blocks": {}
+        },
+        "button_4QVaPq": {
+          "type": "button",
+          "name": "Button",
+          "settings": {
+            "label": "SHOP NOW",
+            "link": "#",
+            "open_in_new_tab": false,
+            "full_width": false,
+            "style_class": "solid",
+            "font_size": "m",
+            "font_weight": "semibold",
+            "font_size_btn": 14,
+            "padding_btn": 30,
+            "min_width_btn": 100,
+            "min_width_dt_btn": 100,
+            "min_height_btn": 40,
+            "icon": "none",
+            "icon_position": "after",
+            "icon_height": 14,
+            "icon_spacing": 5
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_Ha9NqY",
+        "text_WiAp8f",
+        "button_4QVaPq"
+      ],
+      "custom_css": [
+        ".hdt-hero-image__content.hdt-hero-image__content-bg--false {max-width: 50%;}",
+        "@media (max-width: 768px) {.hdt-hero-image__content.hdt-hero-image__content-bg--false {max-width: 100%; }}"
+      ],
+      "name": "t:sections.hero-image.name",
+      "settings": {
+        "image": "shopify://shop_images/Group_1597879798_7.png",
+        "image_mb": "shopify://shop_images/hero-1.png",
+        "link_img": "",
+        "target": false,
+        "image_height": "adapt_image",
+        "fixed_height": 650,
+        "image_height_mb": "adapt_image",
+        "fixed_height_mb": 300,
+        "image_behavior": "none",
+        "use_overlay": false,
+        "use_bg_content": false,
+        "content_position": "center-end",
+        "content_align": "left",
+        "content_position_mb": "start-center",
+        "content_align_mb": "left",
+        "full_width": true,
+        "boxed_fullwidth": false,
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_rate": 75
+      }
+    },
+    "marquee_Dg4Wri": {
+      "type": "marquee",
+      "blocks": {
+        "item_JYUXjY": {
+          "type": "item",
+          "settings": {
+            "text": "<p>FREE SHIPPING ON ORDERS OVER $49</p>",
+            "icon_svg": "none",
+            "custom_svg": "<svg width=\"22\" height=\"23\" viewbox=\"0 0 22 23\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M10.5896 22.1228C10.5896 22.1228 9.89365 18.2898 6.86682 15.2616V15.2658C6.48153 14.8841 6.07374 14.5258 5.64565 14.1929C2.89694 12.0668 0 11.5388 0 11.5388C0 11.5388 3.83294 10.8413 6.86259 7.81311C7.43008 7.24378 7.94379 6.62326 8.39718 5.95947C10.1393 3.41405 10.5854 0.946289 10.5854 0.946289C10.5854 0.946289 11.2871 4.78347 14.3125 7.81029C14.712 8.20841 15.1228 8.55994 15.5351 8.88041C18.2824 11.0065 21.1765 11.5345 21.1765 11.5345C21.1765 11.5345 17.3435 12.2348 14.3167 15.2616C13.7505 15.8314 13.2382 16.4524 12.7864 17.1166C11.0442 19.655 10.5882 22.1228 10.5882 22.1228H10.5896Z\" fill=\"white\"></path>\n</svg>",
+            "icon_width": 20,
+            "icon_width_mb": 20
+          }
+        }
+      },
+      "block_order": [
+        "item_JYUXjY"
+      ],
+      "name": "t:sections.marquee.name",
+      "settings": {
+        "space_item": 20,
+        "speed": 0.3,
+        "direction": "rtl",
+        "marquee_pause_when_hover": false,
+        "text_fs": "h_custom",
+        "font_size_heading_lg": 24,
+        "font_size_heading_md": 10,
+        "font_size_heading": 24,
+        "font_weight_heading": 500,
+        "letter_spacing_heading": 0,
+        "text_uppercase": false,
+        "adding_border": true,
+        "border_bottom": false,
+        "icon_position_between": true,
+        "color_scheme": "scheme-dff5ead2-7a86-4aac-94cd-1e7ea9a47f7e",
+        "padding_top": 25,
+        "padding_bottom": 25,
+        "padding_rate": 75
+      }
+    },
+    "hero_image_mbXnhg": {
+      "type": "hero-image",
+      "blocks": {
+        "heading_kieRLt": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>How to Use Sea Moss</p>",
+            "hidden_br_mobile": false,
+            "hidden_on_mobile": false,
+            "line_height": "",
+            "heading_size": "h2",
+            "text_color": "hdt-s-text",
+            "font_size_heading_lg": 50,
+            "font_size_heading_md": 30,
+            "font_size_heading": 24,
+            "font_weight_heading": 600,
+            "letter_spacing_heading": 0
+          },
+          "blocks": {}
+        },
+        "spacer_8DnVzQ": {
+          "type": "spacer",
+          "settings": {
+            "direction": false,
+            "space_lg": 10,
+            "space_md": 10,
+            "space": 10
+          },
+          "blocks": {}
+        },
+        "icon_block_8FXrPU": {
+          "type": "_icon_block",
+          "name": "Icon column",
+          "settings": {
+            "icon": "car",
+            "svg_upload": "<svg width=\"50\" height=\"50\" viewBox=\"0 0 63 63\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M63 30.7158C63 11.9632 55.5708 0.0340042 36.8182 0.0340042C18.0656 0.0340042 0 7.46324 0 26.2158C0 44.9684 13.5656 62.2158 32.3182 62.2158C51.0708 62.2158 63 49.4684 63 30.7158Z\" fill=\"#1B3E5A\"/>\n<g clip-path=\"url(#clip0_35455_724)\">\n<path d=\"M44.4102 30.7393L44.4291 30.7328C44.4949 30.7096 44.4725 30.7175 44.4102 30.7393Z\" fill=\"white\"/>\n<path d=\"M45.1755 31.0916C45.1501 31.019 45.1106 30.9521 45.0593 30.8948C45.008 30.8374 44.9459 30.7907 44.8766 30.7574C44.8072 30.7241 44.732 30.7047 44.6552 30.7005C44.5783 30.6962 44.5014 30.7071 44.4288 30.7326C43.4222 31.0856 44.1828 30.8188 44.4099 30.7392C43.1317 31.1868 41.7061 31.617 40.0524 32.0541C36.8648 32.8965 33.7825 33.4652 30.8985 33.9755C30.7038 34.01 28.9354 34.3362 28.7171 34.361C28.6368 34.3551 28.556 34.3658 28.4799 34.3925C28.4039 34.4192 28.3341 34.4612 28.275 34.516C26.3832 36.2735 24.8829 37.4382 22.8128 38.1913C20.6398 38.9816 18.4021 39.0253 16.3418 38.3177C15.31 37.9633 14.3395 37.4303 13.535 36.7765C13.1345 36.451 13.1676 36.3776 13.1918 36.3238C13.2176 36.2669 13.2668 36.2458 13.3036 36.2381C13.3307 36.2324 13.4003 36.2247 13.4566 36.2755C15.2066 37.8625 17.9573 38.6334 20.4648 38.2399C21.8946 38.0154 23.3165 37.4528 24.8116 36.5199C25.7175 35.9547 26.5996 35.2553 27.4332 34.4412C27.6301 34.249 27.8009 34.0145 28.0246 33.853C28.2614 33.6822 28.5601 33.6779 28.838 33.6208C29.2411 33.5378 29.6593 33.4489 30.1161 33.349C31.8679 32.9664 33.5909 32.5524 35.2376 32.1188C35.386 32.0775 35.5121 31.9795 35.5888 31.8459C35.6655 31.7124 35.6865 31.554 35.6473 31.405C35.608 31.2561 35.5117 31.1286 35.3792 31.0501C35.2467 30.9716 35.0886 30.9485 34.9391 30.9857C33.3084 31.415 31.6017 31.8251 29.866 32.2043C29.4139 32.3032 28.4704 32.4973 28.4021 32.5086C28.1545 32.5497 27.8738 32.5961 27.6052 32.7339C27.5591 32.7575 27.5149 32.7834 27.4718 32.8105C27.1453 31.8702 26.5385 30.6632 25.42 29.6328C24.8686 29.1251 24.3774 28.3926 24.0112 27.8112C23.9702 27.7461 23.9168 27.6897 23.854 27.6452C23.7912 27.6007 23.7203 27.5691 23.6453 27.552C23.5702 27.535 23.4926 27.5329 23.4167 27.5459C23.3409 27.5588 23.2684 27.5866 23.2033 27.6277C23.1382 27.6686 23.0818 27.7221 23.0373 27.7849C22.9928 27.8477 22.9612 27.9186 22.9441 27.9936C22.9271 28.0686 22.925 28.1463 22.938 28.2221C22.951 28.298 22.9787 28.3705 23.0198 28.4356C23.4498 29.1184 23.977 29.897 24.6261 30.4947C25.7843 31.5615 26.2963 32.8604 26.5182 33.6946C25.7733 34.4102 24.9912 35.0266 24.1912 35.5258C22.8323 36.3737 21.5539 36.8828 20.2828 37.0824C18.1376 37.4192 15.7978 36.7808 14.2959 35.4534C14.1981 34.499 14.2532 32.5258 15.9233 30.7166C17.1024 29.4391 17.6288 28.1505 18.0517 27.1152C18.5917 25.7932 18.8948 25.1493 19.875 24.9574C20.4402 24.8478 21.0016 25.2743 21.7505 26.3868C21.7935 26.4506 21.8486 26.5054 21.9127 26.5479C21.9768 26.5905 22.0487 26.62 22.1242 26.6347C22.1997 26.6495 22.2774 26.6492 22.3528 26.634C22.4282 26.6187 22.4998 26.5887 22.5637 26.5457C22.6275 26.5028 22.6823 26.4477 22.7248 26.3835C22.7673 26.3194 22.7968 26.2476 22.8116 26.1721C22.8263 26.0966 22.8261 26.0189 22.8108 25.9435C22.7955 25.8681 22.7655 25.7964 22.7226 25.7326C22.0231 24.6934 21.042 23.5358 19.6501 23.8075C18.0056 24.1293 17.5011 25.3645 16.967 26.672C16.5596 27.6696 16.0977 28.8001 15.0623 29.922C13.3301 31.7984 13.0611 33.8358 13.0987 35.0849C13.0868 35.0871 13.0749 35.0889 13.063 35.0914C12.6418 35.1796 12.2996 35.4531 12.124 35.8413C11.6946 36.7912 12.4947 37.4412 12.7957 37.6859C13.7059 38.4256 14.8003 39.0273 15.961 39.4259C17.0515 39.8007 18.1967 39.9915 19.3498 39.9906C20.6333 39.9906 21.9344 39.7577 23.2131 39.2925C25.6289 38.4138 27.3018 37.011 28.9196 35.5161C29.0133 35.5034 29.1396 35.4834 29.3047 35.4553C29.6198 35.4015 30.91 35.1635 31.1025 35.1294C34.0107 34.6149 37.1205 34.0409 40.3515 33.1871C42.0435 32.7398 43.504 32.2987 44.8164 31.8384C44.889 31.813 44.9559 31.7735 45.0133 31.7222C45.0706 31.6709 45.1173 31.6088 45.1507 31.5394C45.184 31.4701 45.2034 31.3948 45.2076 31.318C45.2119 31.2411 45.201 31.1642 45.1755 31.0916Z\" fill=\"white\"/>\n<path d=\"M51.9746 26.6717C51.8365 25.7896 51.1222 25.0867 50.2373 24.9626C49.4327 24.8501 48.8492 25.2396 48.3853 25.6359C47.3853 26.4898 46.1478 27.1058 44.9595 27.6444C43.3776 28.3612 41.5861 29.0241 39.3212 29.7305C38.6431 29.9416 37.9626 30.1451 37.2799 30.3411C37.206 30.3624 37.137 30.398 37.0768 30.446C37.0167 30.494 36.9666 30.5533 36.9293 30.6207C36.8921 30.688 36.8685 30.762 36.8599 30.8385C36.8513 30.9149 36.8578 30.9923 36.8791 31.0662C36.9004 31.1402 36.9361 31.2092 36.9841 31.2693C37.032 31.3295 37.0914 31.3796 37.1587 31.4168C37.226 31.454 37.3001 31.4776 37.3765 31.4862C37.453 31.4949 37.5304 31.4883 37.6043 31.467C38.2951 31.2686 38.9838 31.0626 39.6701 30.8491C41.982 30.128 43.8164 29.4487 45.4431 28.7116C46.7099 28.1374 48.0355 27.4755 49.1463 26.5268C49.5427 26.1881 49.7856 26.0819 50.0747 26.123C50.4468 26.1752 50.759 26.4821 50.8169 26.8527C50.905 27.4154 50.428 27.7827 49.6898 28.279C48.8498 28.8439 47.8963 29.3464 46.6895 29.8603C46.5465 29.9212 46.4336 30.0364 46.3755 30.1805C46.3175 30.3246 46.3191 30.4859 46.3799 30.6289C46.4101 30.6997 46.4538 30.7639 46.5088 30.8178C46.5637 30.8716 46.6287 30.9142 46.7001 30.9429C46.7715 30.9717 46.8478 30.9861 46.9248 30.9853C47.0017 30.9845 47.0777 30.9686 47.1485 30.9384C48.4253 30.3948 49.4406 29.8587 50.3438 29.2513C51.0767 28.7585 52.1845 28.0137 51.9746 26.6717ZM24.2163 32.1836C24.1394 32.1836 24.0632 32.1987 23.9921 32.2282C23.921 32.2576 23.8564 32.3007 23.802 32.3552C23.7476 32.4096 23.7045 32.4741 23.675 32.5452C23.6456 32.6163 23.6305 32.6925 23.6305 32.7694V32.8126C23.6305 33.1363 23.8927 33.3985 24.2163 33.3985C24.5399 33.3985 24.8022 33.1362 24.8022 32.8126V32.7694C24.8022 32.6925 24.787 32.6163 24.7576 32.5452C24.7282 32.4741 24.685 32.4096 24.6306 32.3552C24.5762 32.3007 24.5116 32.2576 24.4405 32.2282C24.3694 32.1987 24.2933 32.1836 24.2163 32.1836ZM22.9144 31.0254C22.8374 31.0254 22.7613 31.0405 22.6902 31.07C22.6191 31.0994 22.5545 31.1426 22.5001 31.197C22.4457 31.2514 22.4025 31.3159 22.3731 31.387C22.3437 31.4581 22.3285 31.5343 22.3285 31.6112V31.6544C22.3285 31.978 22.5908 32.2402 22.9144 32.2402C23.238 32.2402 23.5002 31.978 23.5002 31.6544V31.6112C23.5002 31.5343 23.4851 31.4581 23.4557 31.387C23.4262 31.3159 23.3831 31.2514 23.3287 31.197C23.2743 31.1426 23.2097 31.0994 23.1386 31.07C23.0675 31.0405 22.9913 31.0254 22.9144 31.0254ZM21.2999 32.4611C21.223 32.4611 21.1468 32.4762 21.0757 32.5057C21.0046 32.5351 20.9401 32.5782 20.8856 32.6326C20.8312 32.6871 20.7881 32.7516 20.7587 32.8227C20.7292 32.8938 20.7141 32.97 20.7141 33.0469V33.0901C20.7141 33.167 20.7292 33.2432 20.7587 33.3143C20.7881 33.3854 20.8312 33.4499 20.8856 33.5043C20.9401 33.5587 21.0046 33.6019 21.0757 33.6313C21.1468 33.6608 21.223 33.6759 21.2999 33.6759C21.3769 33.6759 21.4531 33.6608 21.5241 33.6313C21.5952 33.6019 21.6598 33.5587 21.7142 33.5043C21.7686 33.4499 21.8118 33.3854 21.8412 33.3143C21.8707 33.2432 21.8858 33.167 21.8858 33.0901V33.0469C21.8858 32.97 21.8707 32.8938 21.8412 32.8227C21.8118 32.7516 21.7686 32.6871 21.7142 32.6326C21.6598 32.5782 21.5952 32.5351 21.5241 32.5057C21.4531 32.4762 21.3769 32.4611 21.2999 32.4611ZM26.8722 38.564C26.7953 38.564 26.7191 38.5791 26.648 38.6086C26.577 38.638 26.5124 38.6812 26.458 38.7356C26.4036 38.79 26.3604 38.8546 26.331 38.9257C26.3015 38.9967 26.2864 39.0729 26.2864 39.1499V39.1931C26.2864 39.5167 26.5487 39.7789 26.8722 39.7789C27.1958 39.7789 27.4581 39.5167 27.4581 39.1931V39.1499C27.4581 38.9945 27.3963 38.8455 27.2865 38.7356C27.1766 38.6258 27.0276 38.564 26.8722 38.564ZM25.5511 40.7874C25.4741 40.7873 25.398 40.8025 25.3269 40.8319C25.2558 40.8614 25.1912 40.9045 25.1368 40.9589C25.0824 41.0133 25.0392 41.0779 25.0098 41.149C24.9804 41.2201 24.9652 41.2963 24.9652 41.3732V41.4163C24.9652 41.74 25.2275 42.0022 25.5511 42.0022C25.8747 42.0022 26.1369 41.7399 26.1369 41.4163V41.3732C26.1369 41.2178 26.0752 41.0688 25.9653 40.959C25.8555 40.8491 25.7065 40.7874 25.5511 40.7874ZM18.6082 22.2238L17.7722 21.3879C17.718 21.3325 17.6534 21.2884 17.5821 21.2582C17.5107 21.228 17.4341 21.2122 17.3566 21.2118C17.2792 21.2114 17.2024 21.2264 17.1307 21.2558C17.0591 21.2853 16.994 21.3286 16.9392 21.3834C16.8844 21.4382 16.841 21.5033 16.8116 21.575C16.7821 21.6466 16.7672 21.7234 16.7676 21.8009C16.768 21.8783 16.7838 21.955 16.814 22.0263C16.8442 22.0976 16.8883 22.1623 16.9436 22.2165L17.7795 23.0524C17.8338 23.1069 17.8984 23.15 17.9695 23.1795C18.0406 23.2089 18.1168 23.224 18.1938 23.2239C18.3097 23.224 18.423 23.1897 18.5194 23.1253C18.6158 23.061 18.6909 22.9695 18.7353 22.8624C18.7796 22.7553 18.7912 22.6375 18.7686 22.5238C18.746 22.4101 18.6901 22.3057 18.6082 22.2238ZM23.5284 21.3879C23.4185 21.278 23.2695 21.2163 23.1141 21.2163C22.9588 21.2163 22.8097 21.278 22.6998 21.3879L21.8639 22.2238C21.8082 22.2779 21.7638 22.3426 21.7333 22.414C21.7028 22.4854 21.6868 22.5622 21.6863 22.6398C21.6857 22.7175 21.7006 22.7945 21.7301 22.8663C21.7595 22.9382 21.803 23.0034 21.8579 23.0584C21.9128 23.1133 21.978 23.1567 22.0499 23.1862C22.1217 23.2156 22.1987 23.2305 22.2764 23.23C22.354 23.2294 22.4308 23.2134 22.5022 23.1829C22.5737 23.1525 22.6383 23.1081 22.6924 23.0524L23.5284 22.2165C23.5828 22.1621 23.626 22.0975 23.6554 22.0264C23.6849 21.9553 23.7 21.8791 23.7001 21.8022C23.7001 21.7252 23.6849 21.649 23.6555 21.5779C23.626 21.5069 23.5829 21.4423 23.5284 21.3879ZM20.3526 20.0659C20.2757 20.0659 20.1995 20.0811 20.1284 20.1105C20.0573 20.1399 19.9927 20.1831 19.9383 20.2375C19.8839 20.2919 19.8408 20.3565 19.8113 20.4276C19.7819 20.4986 19.7667 20.5748 19.7667 20.6518V21.9858C19.7692 22.1395 19.8321 22.286 19.9417 22.3939C20.0513 22.5017 20.1989 22.5621 20.3526 22.5621C20.5063 22.5621 20.6539 22.5017 20.7635 22.3939C20.8731 22.286 20.9359 22.1395 20.9385 21.9858V20.6518C20.9385 20.5748 20.9233 20.4986 20.8939 20.4276C20.8644 20.3565 20.8213 20.2919 20.7669 20.2375C20.7125 20.1831 20.6479 20.1399 20.5768 20.1105C20.5057 20.0811 20.4295 20.0659 20.3526 20.0659Z\" fill=\"white\"/>\n</g>\n<defs>\n<clipPath id=\"clip0_35455_724\">\n<rect width=\"40\" height=\"40\" fill=\"white\" transform=\"translate(12 11.0342)\"/>\n</clipPath>\n</defs>\n</svg>",
+            "width_lg": 40,
+            "width_md": 30,
+            "width": 30
+          },
+          "blocks": {
+            "text_CYm7bT": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Take 1–2 tbsp per day to boost energy, support immunity & improve digestion. </p>",
+                "hidden_br_mobile": false,
+                "hidden_on_mobile": false,
+                "text_size": "base",
+                "text_color": "hdt-s-text",
+                "font_size_text_lg": 16,
+                "font_size_text_md": 14,
+                "font_size_text": 14,
+                "font_weight_text": 400,
+                "letter_spacing_text": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_CYm7bT"
+          ]
+        },
+        "spacer_ipDQdf": {
+          "type": "spacer",
+          "name": "Spacer",
+          "settings": {
+            "direction": false,
+            "space_lg": 20,
+            "space_md": 20,
+            "space": 20
+          },
+          "blocks": {}
+        },
+        "icon_block_BV6kRB": {
+          "type": "_icon_block",
+          "name": "Icon column",
+          "settings": {
+            "icon": "car",
+            "svg_upload": "<svg width=\"50\" height=\"50\" viewBox=\"0 0 63 63\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M63 30.7158C63 11.9632 55.5708 0.0340042 36.8182 0.0340042C18.0656 0.0340042 0 7.46324 0 26.2158C0 44.9684 13.5656 62.2158 32.3182 62.2158C51.0708 62.2158 63 49.4684 63 30.7158Z\" fill=\"#1B3E5A\"/>\n<g clip-path=\"url(#clip0_35455_733)\">\n<path d=\"M42.2093 50.4473H24.0273V26.9102C24.0273 24.9666 25.6029 23.3911 27.5464 23.3911M27.5464 23.3911H43.9688M27.5464 23.3911V18.7114H43.9688V23.3911M43.9688 23.3911C45.9124 23.3911 47.4879 24.9666 47.4879 26.9102V50.4473H43.3823M32.2385 21.0512H45.7284M25.7869 21.0512H31.0784\" stroke=\"white\" stroke-width=\"1.17303\" stroke-miterlimit=\"10\"/>\n<path d=\"M24.0273 42.786V43.9175C24.0273 45.861 25.6029 47.4366 27.5464 47.4366H43.9688C45.9124 47.4366 47.4879 45.861 47.4879 43.9175V42.7444M37.3198 32.9222C39.8116 33.5404 42.6536 34.0662 47.4879 34.0662M24.0273 30.9705C29.395 30.9705 32.3065 31.6187 35.0096 32.3219\" stroke=\"white\" stroke-width=\"1.17303\" stroke-miterlimit=\"10\"/>\n<path d=\"M37.1555 23.3912L33.0698 40.3983L35.3985 40.9962L39.5888 23.3912M40.7026 18.7115L41.7803 14.1835L47.4978 15.557L48.0641 13.1998L41.6826 11.6668C40.7895 11.4522 39.8916 12.0022 39.6771 12.8953L38.2798 18.7115M41.7804 14.1835L40.3785 11.8953M43.4921 14.5947L44.0583 12.2376M41.3705 15.8895L39.0894 15.3415M42.8674 37.9942C44.2417 39.3685 44.2417 41.5966 42.8674 42.971C41.4931 44.3453 39.2649 44.3453 37.8906 42.971L42.8674 37.9942ZM31.066 38.0524H29.8688C28.5864 38.0524 27.5469 37.0128 27.5469 35.7305V34.5333H28.7441C30.0264 34.5333 31.066 35.5728 31.066 36.8552V38.0524Z\" stroke=\"white\" stroke-width=\"1.17303\" stroke-miterlimit=\"10\"/>\n<path d=\"M27.5471 43.9176C28.1949 43.9176 28.7201 43.3924 28.7201 42.7446C28.7201 42.0967 28.1949 41.5715 27.5471 41.5715C26.8992 41.5715 26.374 42.0967 26.374 42.7446C26.374 43.3924 26.8992 43.9176 27.5471 43.9176Z\" stroke=\"white\" stroke-width=\"1.17303\" stroke-miterlimit=\"10\"/>\n<path d=\"M28.1328 25.7356H26.9598M32.8508 25.7356H29.3059M24.0355 31.0142H21.7078C19.7495 31.0142 18.1621 32.6017 18.1621 34.5599V40.3535C18.1621 42.3117 19.7496 43.8991 21.7078 43.8991H24.0355\" stroke=\"white\" stroke-width=\"1.17303\" stroke-miterlimit=\"10\"/>\n<path d=\"M24.036 28.6682H21.7373C18.4673 28.6682 15.8164 31.3191 15.8164 34.5891V40.3427C15.8164 43.6127 18.4673 46.2636 21.7373 46.2636H24.036\" stroke=\"white\" stroke-width=\"1.17303\" stroke-miterlimit=\"10\"/>\n</g>\n<defs>\n<clipPath id=\"clip0_35455_733\">\n<rect width=\"40\" height=\"40\" fill=\"white\" transform=\"translate(12 11.0339)\"/>\n</clipPath>\n</defs>\n</svg>",
+            "width_lg": 40,
+            "width_md": 30,
+            "width": 30
+          },
+          "blocks": {
+            "text_Y4fMRt": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Mix into smoothies, tea, juice, or enjoy straight from the jar.</p>",
+                "hidden_br_mobile": false,
+                "hidden_on_mobile": false,
+                "text_size": "sm",
+                "text_color": "hdt-s-text",
+                "font_size_text_lg": 16,
+                "font_size_text_md": 14,
+                "font_size_text": 14,
+                "font_weight_text": 400,
+                "letter_spacing_text": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_Y4fMRt"
+          ]
+        }
+      },
+      "block_order": [
+        "heading_kieRLt",
+        "spacer_8DnVzQ",
+        "icon_block_8FXrPU",
+        "spacer_ipDQdf",
+        "icon_block_BV6kRB"
+      ],
+      "disabled": true,
+      "name": "t:sections.hero-image.name",
+      "settings": {
+        "image": "shopify://shop_images/Group_2147225677_116759f0-a9ac-498e-97f0-7dc74922dafd.png",
+        "image_mb": "shopify://shop_images/hero-1.png",
+        "link_img": "",
+        "target": false,
+        "image_height": "adapt_image",
+        "fixed_height": 800,
+        "image_height_mb": "adapt_image",
+        "fixed_height_mb": 300,
+        "image_behavior": "none",
+        "use_overlay": false,
+        "use_bg_content": false,
+        "content_position": "center-end",
+        "content_align": "left",
+        "content_position_mb": "start-center",
+        "content_align_mb": "center",
+        "full_width": true,
+        "boxed_fullwidth": false,
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_rate": 75
+      }
+    },
+    "tabs": {
+      "type": "main-product-tabs",
+      "blocks": {
+        "tab_des_tKqkJj": {
+          "type": "tab_des",
+          "settings": {
+            "title": "Description"
+          }
+        },
+        "tab_add_HXf3yk": {
+          "type": "tab_add",
+          "settings": {
+            "title": "Additional Information"
+          }
+        },
+        "tab_html_fjtD4a": {
+          "type": "tab_html",
+          "settings": {
+            "title": "Return Policies",
+            "content": "",
+            "page": "privacy-policy-1"
+          }
+        },
+        "tab_html_GUBKNW": {
+          "type": "tab_html",
+          "settings": {
+            "title": "Custom tab",
+            "content": "",
+            "page": "wash-care"
+          }
+        }
+      },
+      "block_order": [
+        "tab_des_tKqkJj",
+        "tab_add_HXf3yk",
+        "tab_html_fjtD4a",
+        "tab_html_GUBKNW"
+      ],
+      "disabled": true,
+      "settings": {
+        "tabs_design": "tab",
+        "enable_first_tab": false,
+        "color_scheme": "scheme-c9476b69-abc7-454f-a946-2d5a9f5f3a37",
+        "full_width": false,
+        "padding_top": 0,
+        "padding_bottom": 80,
+        "padding_rate": 50
+      }
+    },
+    "sidebar": {
+      "type": "sidebar-product",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "space": 50
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "sec_heading": "People Also Bought",
+        "heading_tag": "h3",
+        "heading_size": "h3",
+        "text_color": "hdt-s-text",
+        "heading_align": "center",
+        "sec_subheading": "",
+        "subheading_size": "lg",
+        "heading_reverse": false,
+        "heading_gap": 18,
+        "sec_heading_spacing": 50,
+        "limit": 10,
+        "product_des": "1",
+        "image_ratio": "custom-pr",
+        "image_size": true,
+        "show_vendor": false,
+        "col_dk": "4",
+        "col_tb": "3",
+        "col_mb": "2",
+        "navUI": true,
+        "btn_vi": "hover",
+        "nav_des": "default",
+        "nav_shape": "rounded",
+        "nav_size": "small",
+        "nav_pos": "middle_in",
+        "nav_icon": "chrvon",
+        "dotUI": false,
+        "color_scheme": "scheme-2",
+        "full_width": false,
+        "padding_top": 0,
+        "padding_bottom": 72,
+        "padding_rate": 75
+      }
+    },
+    "recently-products": {
+      "type": "recently-products",
+      "disabled": true,
+      "settings": {
+        "sec_heading": "Recently Viewed",
+        "heading_tag": "h3",
+        "heading_size": "h3",
+        "text_color": "hdt-s-text",
+        "heading_align": "center",
+        "sec_subheading": "",
+        "subheading_size": "lg",
+        "heading_reverse": false,
+        "heading_gap": 18,
+        "sec_heading_spacing": 50,
+        "limit": 10,
+        "product_des": "1",
+        "image_ratio": "custom-pr",
+        "image_size": true,
+        "show_vendor": false,
+        "col_dk": "4",
+        "col_tb": "3",
+        "col_mb": "2",
+        "navUI": true,
+        "btn_vi": "hover",
+        "nav_des": "default",
+        "nav_shape": "rounded",
+        "nav_size": "small",
+        "nav_pos": "middle_in",
+        "nav_icon": "chrvon",
+        "dotUI": false,
+        "color_scheme": "scheme-2",
+        "full_width": false,
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_rate": 75
+      }
+    },
+    "breadcrumb": {
+      "type": "brc-nav-product",
+      "disabled": true,
+      "settings": {
+        "back_next_pr": true,
+        "color_scheme": "scheme-c9476b69-abc7-454f-a946-2d5a9f5f3a37",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "padding_rate": 75
+      }
+    },
+    "zp-product-footer-content": {
+      "type": "product-footer-content-zipifypages",
+      "settings": {}
+    }
+  },
+  "order": [
+    "zp-product-header-content",
+    "main-product",
+    "slideshow_Yc3Kdr",
+    "why_manafest_wins_3X8wGC",
+    "custom_testimonial_hpraaz",
+    "apps_LbDViY",
+    "custom_faq_4d6TbE",
+    "hero_image_JVebr6",
+    "marquee_Dg4Wri",
+    "hero_image_mbXnhg",
+    "tabs",
+    "sidebar",
+    "related-products",
+    "recently-products",
+    "breadcrumb",
+    "zp-product-footer-content"
+  ]
+}

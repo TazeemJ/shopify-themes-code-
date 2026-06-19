@@ -1,0 +1,65 @@
+          <div class="review-card">
+          <div class="review-header">
+           <div class="review-header-wrapper"> 
+                <img src="{{ block.settings.icon | img_url: 'master' }}"  class="review-avatar">
+                <span class="review-name">
+                {{- block.settings.customer_name }}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <path d="M7.94077 20.2275L6.29346 17.4531L3.17226 16.7595L3.47571 13.5516L1.35156 11.124L3.47571 8.69641L3.17226 5.48851L6.29346 4.79491L7.94077 2.02051L10.8886 3.27766L13.8364 2.02051L15.4837 4.79491L18.6049 5.48851L18.3014 8.69641L20.4256 11.124L18.3014 13.5516L18.6049 16.7595L15.4837 17.4531L13.8364 20.2275L10.8886 18.9704L7.94077 20.2275ZM9.97822 14.2019L14.8768 9.30331L13.663 8.04616L9.97822 11.7309L8.11417 9.91021L6.90037 11.124L9.97822 14.2019Z" fill="#406BDA"/>
+                  </svg>
+                </span>
+            </div>
+            <div class="review-info">
+               <div class="review-title">{{ block.settings.review_title }}</div>     
+              <div class="review-stars">
+                <svg xmlns="http://www.w3.org/2000/svg" width="132" height="28" viewBox="0 0 132 28" fill="none">
+                    <path d="M6.56374 23.8265L8.3416 16.1406L2.37891 10.9711L10.2562 10.2873L13.3196 3.03906L16.383 10.2873L24.2604 10.9711L18.2977 16.1406L20.0755 23.8265L13.3196 19.751L6.56374 23.8265Z" fill="#FF7F48"/>
+                    <path d="M32.8215 23.8265L34.5994 16.1406L28.6367 10.9711L36.514 10.2873L39.5774 3.03906L42.6409 10.2873L50.5182 10.9711L44.5555 16.1406L46.3333 23.8265L39.5774 19.751L32.8215 23.8265Z" fill="#FF7F48"/>
+                    <path d="M59.0794 23.8265L60.8572 16.1406L54.8945 10.9711L62.7719 10.2873L65.8353 3.03906L68.8987 10.2873L76.776 10.9711L70.8133 16.1406L72.5912 23.8265L65.8353 19.751L59.0794 23.8265Z" fill="#FF7F48"/>
+                    <path d="M85.3372 23.8265L87.115 16.1406L81.1523 10.9711L89.0297 10.2873L92.0931 3.03906L95.1565 10.2873L103.034 10.9711L97.0711 16.1406L98.849 23.8265L92.0931 19.751L85.3372 23.8265Z" fill="#FF7F48"/>
+                    <path d="M111.594 23.8265L113.372 16.1406L107.41 10.9711L115.287 10.2873L118.35 3.03906L121.414 10.2873L129.291 10.9711L123.328 16.1406L125.106 23.8265L118.35 19.751L111.594 23.8265Z" fill="#FF7F48"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="review-body">
+            <p>{{ block.settings.review_text }}</p>
+          </div>
+          </div>
+{% schema %}
+{
+  "name": "Testimonials Slide",
+  "class": "swiper-slide",
+  "settings": [
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Customer Name",
+          "default": "John Doe"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Customer Avatar"
+        },
+        {
+          "type": "text",
+          "id": "review_title",
+          "label": "Review Title",
+          "default": "Amazing Product!"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "I absolutely love this product. It exceeded my expectations and I highly recommend it!"
+        }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials Slide",
+      "category": "Testimonials",
+    }
+  ]
+}
+{% endschema %}

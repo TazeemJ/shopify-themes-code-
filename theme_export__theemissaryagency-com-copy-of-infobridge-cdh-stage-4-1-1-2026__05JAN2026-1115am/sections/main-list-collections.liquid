@@ -1,0 +1,248 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-collection-list.css' | asset_url | stylesheet_tag }}
+
+<div class="page-width container-large">
+  <h1 class="title title--primary inline-richtext{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    {{ section.settings.title }}
+  </h1>
+  {%- liquid
+    case section.settings.sort
+      when 'products_high', 'products_low'
+        assign collections = collections | sort: 'all_products_count'
+      when 'date', 'date_reversed'
+        assign collections = collections | sort: 'published_at'
+    endcase
+
+    if section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed' or section.settings.sort == 'alphabetical_reversed'
+      assign collections = collections | reverse
+    endif
+
+    assign moduloResult = 28 | modulo: section.settings.columns_desktop
+    assign paginate_by = 30
+    if moduloResult == 0
+      assign paginate_by = 28
+    endif
+  -%}
+  {%- paginate collections by paginate_by -%}
+    <ul
+      class="collection-list grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
+      role="list"
+    >
+      {%- for collection in collections -%}
+        <li
+          class="collection-list__item grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+            style="--animation-order: {{ forloop.index }};"
+          {% endif %}
+        >
+          {% render 'card-collection',
+            card_collection: collection,
+            media_aspect_ratio: section.settings.image_ratio,
+            columns: 3
+          %}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+
+<style>
+#shopify-section-{{ section.id }} {
+  padding-top: 50px;
+  padding-bottom: 100px;
+}
+
+  
+{% if  section.settings.pro_bgimg != blank %}
+#shopify-section-{{ section.id }} li.collection-list__item.grid__item {
+    background-image: url({{ section.settings.pro_bgimg | img_url: 'master' }});
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: #f7f7f7;
+    border-radius: 30px;
+    padding: 20px;
+}
+@media screen and (max-width: 750px) {
+ #shopify-section-{{ section.id }} li.collection-list__item.grid__item {
+    padding: 12px;
+ }
+}
+{% endif %}
+{% if section.settings.hide_heading_icon %}
+#shopify-section-{{ section.id }} .card__heading .icon-wrap {
+    display: none !important;
+}
+{% endif %}
+{% if section.settings.show_icobtn %}
+#shopify-section-{{ section.id }} img.p-ico-img {
+    width: 45px;
+}
+#shopify-section-{{ section.id }} .card__information {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+{% endif %}
+
+#shopify-section-{{ section.id }} .card__heading {
+    font-family: sans-serif !important;
+    font-size: 22px !important;
+    margin-top: 16px;
+}
+#shopify-section-{{ section.id }} span.collection-tag {
+    border: 1px solid #999;
+    padding: 6px 10px;
+    font-size: 14px;
+    border-radius: 20px;
+}
+
+@media screen and (min-width: 751px) {
+  #shopify-section-{{ section.id }} .card__information {
+        padding-bottom: 0.5rem !important
+  }
+  #shopify-section-{{ section.id }} .grid {;
+    column-gap: var(--grid-mobile-horizontal-spacing);
+    --grid-mobile-horizontal-spacing: 20px !important;
+        row-gap: 20px !important;
+  }
+}
+@media screen and (max-width: 750px) {
+ #shopify-section-{{ section.id }} span.collection-tag {
+    font-size: 8px !important;
+    padding: 6px 6px;
+ }
+  #shopify-section-{{ section.id }} .card__heading {
+    font-size: 14px !important;
+    margin-top: 16px;
+  }
+  #shopify-section-{{ section.id }}  {
+    padding-top: 0px;
+    padding-bottom: 60px;
+  }
+  #shopify-section-{{ section.id }} .grid {;
+    column-gap: var(--grid-mobile-horizontal-spacing);
+    --grid-mobile-horizontal-spacing: 20px !important;
+        row-gap: 20px !important;
+  }
+  #shopify-section-{{ section.id }} img.p-ico-img {
+    width: 35px !important;
+ }
+}
+</style>
+
+
+{% schema %}
+{
+  "name": "t:sections.main-list-collections.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "t:sections.main-list-collections.settings.title.label",
+      "default": "t:sections.main-list-collections.settings.title.default"
+    },
+    {
+      "type": "select",
+      "id": "sort",
+      "options": [
+        {
+          "value": "alphabetical",
+          "label": "t:sections.main-list-collections.settings.sort.options__1.label"
+        },
+        {
+          "value": "alphabetical_reversed",
+          "label": "t:sections.main-list-collections.settings.sort.options__2.label"
+        },
+        {
+          "value": "date_reversed",
+          "label": "t:sections.main-list-collections.settings.sort.options__3.label"
+        },
+        {
+          "value": "date",
+          "label": "t:sections.main-list-collections.settings.sort.options__4.label"
+        },
+        {
+          "value": "products_high",
+          "label": "t:sections.main-list-collections.settings.sort.options__5.label"
+        },
+        {
+          "value": "products_low",
+          "label": "t:sections.main-list-collections.settings.sort.options__6.label"
+        }
+      ],
+      "default": "alphabetical",
+      "label": "t:sections.main-list-collections.settings.sort.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.main-list-collections.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.main-list-collections.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.main-list-collections.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.main-list-collections.settings.image_ratio.label",
+      "info": "t:sections.main-list-collections.settings.image_ratio.info"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.main-list-collections.settings.columns_desktop.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-list-collections.settings.header_mobile.content"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.main-list-collections.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.main-list-collections.settings.columns_mobile.options__2.label"
+        }
+      ],
+      "default": "2",
+      "label": "t:sections.main-list-collections.settings.columns_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_heading_icon",
+      "label": "Hide Heading Icon",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icobtn",
+      "default": false,
+      "label": "Show Icon Button",
+    },
+    {
+      "id": "pro_bgimg",
+      "type": "image_picker",
+      "label": "Product Background Image"
+    },
+  ]
+}
+{% endschema %}

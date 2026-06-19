@@ -1,0 +1,26 @@
+{% comment %}
+  Shopify Wishlist
+  Usage:
+    - Markup: {%- render 'button-wishlist', product: product -%}
+    - Place this snippet inside your existing product card snippet
+
+  Parameters:
+    - product: <Shopify product> (required)
+{% endcomment %}
+{%- if product.handle != blank -%}
+  <button type="button" aria-label="Add to bookmark" class="bookmark_button" button-wishlist data-product-handle="{{ product.handle }}">
+    <style scoped>
+      .card-icons .icon {
+        fill: transparent;
+        stroke: #fff;
+        transition: fill 0.3s ease;
+      }
+
+      .card-icons .active .icon {
+        fill: white;
+        stroke: #fff;
+      }
+    </style>
+    {%- render 'icon-bookmark' -%}
+  </button>
+{%- endif -%}

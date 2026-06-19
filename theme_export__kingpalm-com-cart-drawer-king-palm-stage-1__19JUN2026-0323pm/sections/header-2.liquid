@@ -1,0 +1,111 @@
+<header id="masthead" class="header header-wholesale">
+        <div class="header-main">
+            <div class="container">
+                <div class="row">
+                    <div class="header-menu">
+                        <nav class="nav">
+                            <ul>
+                                {% for link in section.settings.menu_left.links  %} 
+                                    <li class="menu-item-has-children">
+                                        <a  href="{{ link.url }}">
+                                            {{ link.title }}
+                                        </a>
+                                        <ul class="sub-menu">
+                                            {% for child_link in link.links %}
+                                                <li>
+                                                    <a href="{{ child_link.url }}">
+                                                        {{ child_link.title }}
+                                                    </a>
+                                                </li>
+                                            {%  endfor %}
+                                        </ul>
+                                    </li>
+                                {%  endfor %}
+                                </li>
+                            </ul>
+                        </nav>
+                        <div class="header-logo">
+                            <a href="/" class="custom-logo-link">
+                                <img src="{{ section.settings.logo | img_url: 'master' }}" alt="{{section.settings.logo.alt }}">
+                            </a>                        
+                        </div>
+                        <ul class="nav">
+                            {% for link in section.settings.menu_right.links  %} 
+                                <li class="menu-link">
+                                    <a  href="{{ link.url }}">
+                                        {{ link.title }}
+                                    </a>
+                                </li>
+                            {%  endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-bottom">
+            <div class="container">
+                <div class="row">
+                    <button class="burger" aria-label="Toggle mobile menu">
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mobile-menu mobile-menu-wholesale">
+            <ul>
+                {% for link in section.settings.menu_left.links  %} 
+                    <li class="menu-item-has-children">
+                        <a  href="{{ link.url }}">
+                            {{ link.title }}
+                        </a>
+                        <ul class="sub-menu">
+                            {% for child_link in link.links %}
+                                <li>
+                                    <a href="{{ child_link.url }}">
+                                        {{ child_link.title }}
+                                    </a>
+                                </li>
+                            {%  endfor %}
+                        </ul>
+                    </li>
+                {%  endfor %}
+{% for link in section.settings.menu_right.links  %} 
+    <li class="menu-link">
+        <a  href="{{ link.url }}">
+            {{ link.title }}
+        </a>
+    </li>
+{%  endfor %}
+            </ul>
+        </div>
+        
+    </header>
+
+
+    {% schema %}
+        {
+          "name": "Header",
+          "class": "section-header",
+          "settings": [ 
+            
+              {
+                "type": "link_list",
+                "id": "menu_left",
+                "label": "Menu left"
+              },
+              {
+                "type": "link_list",
+                "id": "menu_right",
+                "label": "Menu right"
+              },                         
+              {
+                "type": "image_picker",
+                "id": "logo",
+                "label": "Logo"
+              }
+          ]
+          
+        }    
+      {% endschema %}

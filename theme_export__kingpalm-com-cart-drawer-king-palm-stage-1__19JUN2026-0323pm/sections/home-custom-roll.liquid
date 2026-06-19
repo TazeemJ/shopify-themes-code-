@@ -1,0 +1,100 @@
+{% if section.settings.custom_roll_img != blank %}
+<div class="kp-custom-roll">
+    <div class="container">
+        <div class="row">
+            <div class="kp-custom-roll-content">
+                <div class="kp-custom-roll-top-block">
+                    <h2 class="kp-custom-roll-top-block__title">{{section.settings.collectionse_title}}</h2>
+                    <picture class="kp-custom-roll-top-block__picture">
+                        <source media="(max-width: 575px)" class="kp-custom-roll-top-block__source" width="671" height="305" srcset="{{ section.settings.custom_roll_img_mob | img_url: '690x313' }}">
+                        <img  src="{{ section.settings.custom_roll_img | img_url: '1305x595' }}" class=" kp-custom-roll-top-block__img entered " width="1305" height="595" alt="{{section.settings.custom_roll_img.alt }}">
+                    </picture>
+                </div>
+                <div class="kp-custom-roll-capsules">
+                    <div class="kp-custom-roll-capsules__item">
+                        <img  src="{{ 'green-capsule.webp' | asset_url  }}" class=" kp-custom-roll-capsules__img" width="154" height="154"  alt="Green Capsule">
+                    </div>
+                    <div class="kp-custom-roll-capsules__item">
+                        <img   src="{{ 'yellow-capsule.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="154" height="154" alt="Yellow Capsule" data-lazy-src="yellow-capsule.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-capsules__item">
+                        <img  src="{{ 'orange-capsule.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="154" height="154" alt="Orange Capsule" data-lazy-src="orange-capsule.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-capsules__item">
+                        <img   src="{{ 'blue-capsule.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="154" height="154" alt="Blue Capsule" data-lazy-src="blue-capsule.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-capsules__item">
+                        <img   src="{{ 'red-capsule.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="154" height="154" alt="Red Capsule" data-lazy-src="red-capsule.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-capsules__item">
+                        <img   src="{{ 'purple-capsule.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="154" height="154" alt="Purple Capsule" data-lazy-src="purple-capsule.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-capsules__item">
+                        <img   src="{{ 'pink-capsule.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="154" height="154" alt="Pink Capsule" data-lazy-src="pink-capsule.webp" data-ll-status="loaded">
+                    </div>
+                </div>
+                <div class="kp-custom-roll-flavors">
+                    <div class="kp-custom-roll-flavors__item">
+                        <img src="{{ 'pine-drip.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="156" height="91" alt="Pine Drip" data-lazy-src="pine-drip.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-flavors__item">
+                        <img  src="{{ 'berry-terps.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="156" height="91" alt="Berry Terps" data-lazy-src="berry-terps.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-flavors__item">
+                        <img   src="{{ 'magic-mint.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="156" height="91" alt="Magic Mint" data-lazy-src="magic-mint.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-flavors__item">
+                        <img   src="{{ 'banana-cream.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="156" height="91" alt="Banana Cream" data-lazy-src="banana-cream.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-flavors__item">
+                        <img   src="{{ 'watermelon-wave.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="156" height="91" alt="Watermelon Wave" data-lazy-src="watermelon-wave.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-flavors__item">
+                        <img  src="{{ 'fruit-passion.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="156" height="91" alt="Fruit Passion" data-lazy-src="fruit-passion.webp" data-ll-status="loaded">
+                    </div>
+                    <div class="kp-custom-roll-flavors__item">
+                        <img   src="{{ 'red-velvet.webp' | asset_url }}" class=" kp-custom-roll-capsules__img entered " width="156" height="91" alt="Red Velvet" data-lazy-src="red-velvet.webp" data-ll-status="loaded">
+                    </div>
+                </div>
+                <a href="{{section.settings.custom_roll_url}}" class="button" data-kmt="1">{{section.settings.custom_roll_btn}}</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "home custom roll",
+   
+    "settings": [   
+        {
+          "id": "collectionse_title",
+          "type": "text",
+          "label": "collections title"
+        },
+        {
+          "id": "custom_roll_btn",
+          "type": "text",
+          "label": "custom roll btn",
+          "default": "Unlock Flavors"
+        },
+        {
+          "id": "custom_roll_url",
+          "type": "url",
+          "label": "custom roll btn url"
+        },
+        {
+          "id": "custom_roll_img",
+          "type": "image_picker",
+          "label": "custom roll img"
+        },
+        {
+          "id": "custom_roll_img_mob",
+          "type": "image_picker",
+          "label": "custom roll img mob"
+        }
+    ]
+}
+
+{% endschema %}

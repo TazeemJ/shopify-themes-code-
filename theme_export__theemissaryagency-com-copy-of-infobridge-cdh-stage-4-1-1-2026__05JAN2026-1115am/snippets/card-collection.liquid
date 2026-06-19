@@ -1,0 +1,232 @@
+{% comment %}
+  Renders a collection card
+
+  Accepts:
+  - card_collection: {Object} Collection Liquid object
+  - media_aspect_ratio: {String} Size of the product image card. Values are "square" and "portrait". Default is "square" (optional)
+  - columns: {Number}
+  - extend_height: {Boolean} Card height extends to available container space. Default: false (optional)
+  - wrapper_class: {String} Wrapper class for card (optional)
+  - placeholder_image: {String} Placeholder image when collection is empty (optional)
+
+  Usage:
+  {% render 'card-collection' %}
+{% endcomment %}
+
+{%- liquid
+  assign ratio = 1
+  if card_collection.featured_image and media_aspect_ratio == 'portrait'
+    assign ratio = 0.8
+  elsif card_collection.featured_image and media_aspect_ratio == 'adapt'
+    assign ratio = card_collection.featured_image.aspect_ratio
+  endif
+  if ratio == 0 or ratio == null
+    assign ratio = 1
+  endif
+  assign card_color_scheme = settings.card_color_scheme
+  assign card_style = settings.card_style
+  if wrapper_class == null or wrapper_class == 'none'
+    assign card_color_scheme = settings.collection_card_color_scheme
+    assign card_style = settings.collection_card_style
+  endif
+-%}
+<a href="{{card_collection.url }}" class="card_link"></a>
+<div class="card-wrapper animate-arrow {% if wrapper_class and wrapper_class != 'none' %}{{ wrapper_class }}{% else %}collection-card-wrapper{% endif %}">
+  <div
+    class="
+      card
+      card--{{ card_style }}
+      {% if card_collection.featured_image %} card--media{% else %} card--text{% endif %}
+      {% if card_style == 'card' %} color-{{ card_color_scheme }} gradient{% endif %}
+      {% if extend_height %} card--extend-height{% endif %}
+      {% if card_collection.featured_image == nil and card_style == 'card' %} ratio{% endif %}
+    "
+    style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
+  >
+    <div
+      class="card__inner {% if card_style == 'standard' %}color-{{ card_color_scheme }} gradient{% endif %}{% if card_collection.featured_image or card_style == 'standard' %} ratio{% endif %}"
+      style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
+    >
+      {%- if card_collection.featured_image -%}
+        
+        <div class="card__media aa">
+          <div class="media media--transparent media--hover-effect">
+            <img
+              srcset="
+                {%- if card_collection.featured_image.width >= 165 -%}{{ card_collection.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
+                {%- if card_collection.featured_image.width >= 330 -%}{{ card_collection.featured_image | image_url: width: 330 }} 330w,{%- endif -%}
+                {%- if card_collection.featured_image.width >= 535 -%}{{ card_collection.featured_image | image_url: width: 535 }} 535w,{%- endif -%}
+                {%- if card_collection.featured_image.width >= 750 -%}{{ card_collection.featured_image | image_url: width: 750 }} 750w,{%- endif -%}
+                {%- if card_collection.featured_image.width >= 1000 -%}{{ card_collection.featured_image | image_url: width: 1000 }} 1000w,{%- endif -%}
+                {%- if card_collection.featured_image.width >= 1500 -%}{{ card_collection.featured_image | image_url: width: 1500 }} 1500w,{%- endif -%}
+                {%- if card_collection.featured_image.width >= 3000 -%}{{ card_collection.featured_image | image_url: width: 3000 }} 3000w,{%- endif -%}
+                {{ card_collection.featured_image | image_url }} {{ card_collection.featured_image.width }}w
+              "
+              src="{{ card_collection.featured_image | image_url: width: 1500 }}"
+              sizes="
+                (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: columns }}px,
+                (min-width: 750px) {% if columns > 1 %}calc((100vw - 10rem) / 2){% else %}calc(100vw - 10rem){% endif %},
+                calc(100vw - 3rem)
+              "
+              alt="{{ card_collection.featured_image.alt | escape }}"
+              height="{{ card_collection.featured_image.height }}"
+              width="{{ card_collection.featured_image.width }}"
+              loading="lazy"
+              class="motion-reduce"
+            >
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if card_collection == blank and card_collection.featured_image == blank -%}
+        <div class="card__media">
+          {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      {%- else -%}
+        {%- if card_collection.featured_image == blank -%}
+        <div class="card__content media-ab-content">
+          <div class="card__information">
+           <div class="card__info-inner">
+            {% if card_collection.metafields.custom.collection_tag.value != blank %}
+            <span class="collection-tag">{{ card_collection.metafields.custom.collection_tag.value }}</span>
+            {% endif %}
+            <h3 class="card__heading">
+              <a
+                {% if card_collection == blank %}
+                  role="link" aria-disabled="true"
+                {% else %}
+                  href="{{ card_collection.url }}"
+                {% endif %}
+                class="full-unstyled-link"
+              >
+                {%- if card_collection.title != blank -%}
+                  {{- card_collection.title | escape -}}
+                {%- else -%}
+                  {{ 'onboarding.collection_title' | t }}
+                {%- endif -%}
+                {%- if card_collection.description == blank -%}
+                  <span class="icon-wrap">
+                    {{- 'icon-arrow.svg' | inline_asset_content -}}
+                  </span>
+                {%- endif %}
+              </a>
+            </h3>
+            {%- if card_collection.description != blank -%}
+              <p class="card__caption">
+                {{- card_collection.description | strip_html | truncatewords: 12 -}}
+                <span class="icon-wrap">
+                  {{- 'icon-arrow.svg' | inline_asset_content -}}
+                </span>
+              </p>
+            {%- endif -%}
+           </div>
+              {% if section.settings.show_icobtn %}
+            <div class="pro-icon-btn">
+               <a class="ic-btn_a" href="{{card_collection.url }}">
+                  <img class="p-ico-img" src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Group_2147228353.png?v=1762443059">
+                  <!-- <svg xmlns="http://www.w3.org/2000/svg" width="33" height="27" viewBox="0 0 33 27" fill="none">
+                    <path d="M23.2281 13.3991C18.9556 13.3991 18.5786 16.038 18.5786 17.9229C18.5786 13.6503 16.3166 13.3991 13.6777 13.3991C18.5786 13.3991 18.5786 10.5088 18.5786 8.74951C18.5786 12.7707 20.9662 13.3991 23.2281 13.3991Z" fill="black" stroke="black" stroke-width="0.7375"/>
+                    <path d="M0.421875 13.0281L0.421875 13.7656H13.6968V13.0281H0.421875Z" fill="black"/>
+                    <path d="M7.75 10.1942C8.49801 7.40252 10.2175 4.96925 12.5992 3.33193C14.9808 1.6946 17.8684 0.960641 20.7429 1.262C23.6173 1.56337 26.29 2.8803 28.2802 4.976C30.2705 7.07168 31.4479 9.80868 31.6006 12.6948C31.7533 15.581 30.8714 18.4269 29.1135 20.721C27.3556 23.0151 24.8369 24.6068 22.0103 25.2098C19.1837 25.8129 16.2347 25.3878 13.6935 24.0111C11.1523 22.6343 9.18572 20.3961 8.14718 17.6989" stroke="black" stroke-width="1.10625" stroke-linecap="round"/>
+                  </svg> -->
+              </a> 
+            </div>
+            {% endif %}
+         </div>
+        </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+    {%- if card_collection != blank and card_style == 'card' or card_collection.featured_image -%}
+      <div class="card__content aa">
+        <div class="card__information">
+         <div class="card__info-inner">
+          {% if card_collection.metafields.custom.collection_tag.value != blank %}
+            <span class="collection-tag">{{ card_collection.metafields.custom.collection_tag.value }}</span>
+          {% endif %}
+          <h3 class="card__heading">
+            <a
+              {% if card_collection == blank %}
+                role="link" aria-disabled="true"
+              {% else %}
+                href="{{ card_collection.url }}"
+              {% endif %}
+              class="full-unstyled-link"
+            >
+              {%- if card_collection.title != blank -%}
+                {{- card_collection.title | escape -}}
+              {%- else -%}
+                {{ 'onboarding.collection_title' | t }}
+              {%- endif -%}
+              {%- if card_collection.featured_image or card_collection.description == blank -%}
+                <span class="icon-wrap">
+                  {{- 'icon-arrow.svg' | inline_asset_content -}}
+                </span>
+              {%- endif %}
+            </a>
+          </h3>
+          {%- if card_collection.featured_image == null and card_collection.description != blank -%}
+            <p class="card__caption">
+              {{- card_collection.description | strip_html | truncatewords: 12 -}}
+              <span class="icon-wrap">
+                {{- 'icon-arrow.svg' | inline_asset_content -}}
+              </span>
+            </p>
+          {%- endif -%}
+        </div>
+          {% if section.settings.show_icobtn %}
+            <div class="pro-icon-btn">
+               <a class="ic-btn_a" href="{{card_collection.url }}">
+                  <img class="p-ico-img" src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Group_2147228353.png?v=1762443059">
+                  <!-- <svg xmlns="http://www.w3.org/2000/svg" width="33" height="27" viewBox="0 0 33 27" fill="none">
+                    <path d="M23.2281 13.3991C18.9556 13.3991 18.5786 16.038 18.5786 17.9229C18.5786 13.6503 16.3166 13.3991 13.6777 13.3991C18.5786 13.3991 18.5786 10.5088 18.5786 8.74951C18.5786 12.7707 20.9662 13.3991 23.2281 13.3991Z" fill="black" stroke="black" stroke-width="0.7375"/>
+                    <path d="M0.421875 13.0281L0.421875 13.7656H13.6968V13.0281H0.421875Z" fill="black"/>
+                    <path d="M7.75 10.1942C8.49801 7.40252 10.2175 4.96925 12.5992 3.33193C14.9808 1.6946 17.8684 0.960641 20.7429 1.262C23.6173 1.56337 26.29 2.8803 28.2802 4.976C30.2705 7.07168 31.4479 9.80868 31.6006 12.6948C31.7533 15.581 30.8714 18.4269 29.1135 20.721C27.3556 23.0151 24.8369 24.6068 22.0103 25.2098C19.1837 25.8129 16.2347 25.3878 13.6935 24.0111C11.1523 22.6343 9.18572 20.3961 8.14718 17.6989" stroke="black" stroke-width="1.10625" stroke-linecap="round"/>
+                  </svg> -->
+              </a> 
+            </div>
+            {% endif %}
+       </div>
+      </div>
+    {%- endif -%}
+    {%- if card_collection == blank -%}
+      <div class="card__content bb">
+        <div class="card__information">
+          <div class="card__info-inner">
+          {% if card_collection.metafields.custom.collection_tag.value != blank %}
+            <span class="collection-tag">{{ card_collection.metafields.custom.collection_tag.value }}</span>
+          {% endif %}
+          <h3 class="card__heading card__heading--placeholder">
+            <a role="link" aria-disabled="true" class="full-unstyled-link">
+              {{ 'onboarding.collection_title' | t }}
+              <span class="icon-wrap">
+                {{- 'icon-arrow.svg' | inline_asset_content -}}
+              </span>
+            </a>
+          </h3>
+         </div>
+          {% if section.settings.show_icobtn %}
+            <div class="pro-icon-btn">
+               <a class="ic-btn_a" href="{{card_collection.url }}">
+                  <img class="p-ico-img" src="https://cdn.shopify.com/s/files/1/0622/1198/1382/files/Group_2147228353.png?v=1762443059">
+                  <!-- <svg xmlns="http://www.w3.org/2000/svg" width="33" height="27" viewBox="0 0 33 27" fill="none">
+                    <path d="M23.2281 13.3991C18.9556 13.3991 18.5786 16.038 18.5786 17.9229C18.5786 13.6503 16.3166 13.3991 13.6777 13.3991C18.5786 13.3991 18.5786 10.5088 18.5786 8.74951C18.5786 12.7707 20.9662 13.3991 23.2281 13.3991Z" fill="black" stroke="black" stroke-width="0.7375"/>
+                    <path d="M0.421875 13.0281L0.421875 13.7656H13.6968V13.0281H0.421875Z" fill="black"/>
+                    <path d="M7.75 10.1942C8.49801 7.40252 10.2175 4.96925 12.5992 3.33193C14.9808 1.6946 17.8684 0.960641 20.7429 1.262C23.6173 1.56337 26.29 2.8803 28.2802 4.976C30.2705 7.07168 31.4479 9.80868 31.6006 12.6948C31.7533 15.581 30.8714 18.4269 29.1135 20.721C27.3556 23.0151 24.8369 24.6068 22.0103 25.2098C19.1837 25.8129 16.2347 25.3878 13.6935 24.0111C11.1523 22.6343 9.18572 20.3961 8.14718 17.6989" stroke="black" stroke-width="1.10625" stroke-linecap="round"/>
+                  </svg> -->
+              </a> 
+            </div>
+            {% endif %}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+<style>
+  a.card_link {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    cursor: pointer;
+    z-index: 9;
+}
+</style>

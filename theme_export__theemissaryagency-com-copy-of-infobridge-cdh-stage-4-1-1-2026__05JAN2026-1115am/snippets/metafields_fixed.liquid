@@ -1,0 +1,59 @@
+{% assign metafield_data = card_product-metafield | json %}
+ 
+{% comment %}
+  Recursive function to render HTML from metafield JSON structure
+{% endcomment %}
+ 
+{% assign result = '' %}
+ 
+{% assign unordered_list_start = '<ul>' %}
+{% assign unordered_list_end = '</ul>' %}
+{% assign ordered_list_start = '<ol>' %}
+{% assign ordered_list_end = '</ol>' %}
+ 
+{% capture render_html %}
+  {% for child in metafield_data.children %}
+    {% assign current_node = child %}
+    
+    {% if current_node.type == 'list' %}
+      {% if current_node.listType == 'unordered' %}
+        {{ unordered_list_start }}
+      {% else %}
+        {{ ordered_list_start }}
+      {% endif %}
+      
+      {% for item in current_node.children %}
+        <li>
+          {% for node in item.children %}
+            {% if node.type == 'text' %}
+              {% if node.bold %}
+                <strong>{{ node.value }}</strong>
+              {% else %}
+                {{ node.value }}
+              {% endif %}
+            {% elsif node.type == 'link' %}
+              <a href="{{ node.url }}">
+                {% for link_child in node.children %}
+                  {% if link_child.type == 'text' %}
+                    {% if link_child.bold %}
+                      <strong>{{ link_child.value }}</strong>
+                    {% else %}
+                      {{ link_child.value }}
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+              </a>
+            {% endif %}
+          {% endfor %}
+        </li>
+      {% endfor %}
+      
+      {% if current_node.listType == 'unordered' %}
+        {{ unordered_list_end }}
+      {% else %}
+        {{ ordered_list_end }}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{{ render_html }}

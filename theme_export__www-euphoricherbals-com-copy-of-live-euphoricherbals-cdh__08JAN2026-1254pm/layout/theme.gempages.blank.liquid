@@ -1,0 +1,184 @@
+{% include 'shogun-content-handler' %}
+<!doctype html>
+  {%- liquid
+    assign iso_code  = request.locale.iso_code
+    assign config_rtl  = settings.right_to_left | default: 'enable-with-list'
+    assign is_rtl = false
+    assign dir = 'ltr'
+    if config_rtl == 'enable-with-list'
+      assign iso_code_ck = iso_code | split: '-' | first | append: ';' | prepend: ';'
+      assign lis_rtl = ';ae;ar;arc;bqi;ckb;dv;fa;glk;ha;he;kwh;ks;ku;mzn;nqo;pnb;ps;sd;ug;ur;yi;'
+      if lis_rtl contains iso_code_ck
+        assign is_rtl = true
+        assign dir = 'rtl'
+      endif
+    elsif config_rtl == 'enable'
+      assign is_rtl = true
+      assign dir = 'rtl'
+    endif
+  -%}
+<html class="no-js hdt-pr-img__effect-{{ settings.effect_secondary_image }} hdt-badge__shape-{{ settings.badge_shape }} dir--{{ dir }}{% if request.design_mode %} shopify-design-mode{% endif %}{% if settings.minimal_products %} hdt-minimal-products{% endif %}{% if settings.hidden_badges %} hdt-hidden-pr-badges{% endif %}{% if settings.hidden_quickview %} hdt-hidden-products-quickview{% endif %}{% if settings.hidden_wishlist %} hdt-hidden-products-wishlist{% endif %}{% if settings.hidden_compare %} hdt-hidden-products-compare{% endif %}{% if settings.uppercase_title %} hdt-pr-uppercase_title{% endif %}" lang="{{ request.locale.iso_code }}" dir="{{ dir }}">
+  <head>
+    {%- unless template == 'product.only_config' and request.design_mode == false -%}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">
+    {%- endif -%}
+    {%- if settings.library_font == "shopify" -%}
+      {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+        <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {%- endunless -%}
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ 'general.meta.tag' | t }} "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t }} {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+
+    {%- liquid
+      render 'social-meta-tags'
+      render 'css-variables', is_rtl: is_rtl
+      echo 'theme.css' | asset_url | stylesheet_tag
+      if request.page_type == "policy"
+      echo 'hdt-policy.css' | asset_url | stylesheet_tag
+      endif
+      render 'js-head'
+    -%}
+    {{ content_for_header }}
+    {%- endunless -%}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    {{ 'shahzaib.css' | asset_url | stylesheet_tag }}
+
+  <!--Gem_Page_Header_Script-->
+{% render 'gem-app-header-scripts' %}
+<!--End_Gem_Page_Header_Script-->
+
+ <script>
+document.addEventListener('DOMContentLoaded', function() {
+  function getQueryParam(param) {
+    var urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+  }
+
+  var campaignId = getQueryParam('_j');
+  if (campaignId) {
+    fetch('{{ 'Affiliate_info.json' | file_url }}')
+      .then(response => response.json())
+      .then(data => {
+        // Normalize keys to lowercase
+        var normalizedData = {};
+        for (var key in data) {
+          normalizedData[key.toLowerCase()] = data[key];
+        }
+
+        // Use the lowercase version of campaignId
+        var affiliateInfo = normalizedData[campaignId.toLowerCase()];
+        if (affiliateInfo) {
+          var affiliateBox = document.createElement('div');
+          affiliateBox.style = "position: fixed; top: 55px; left: 0; right: 0; background-color: #472353; color: #F9F5F0; padding: 13px 13px; text-align: center; z-index: 50;";
+          var displayContent = '';
+          var phoneDisplay = affiliateInfo.phone ? `<a href='tel:${affiliateInfo.phone}' style='color: #F9F5F0; text-decoration: none;'>${affiliateInfo.phone}</a>` : 'No Phone Provided';
+          var emailDisplay = affiliateInfo.email ? `<a href='mailto:${affiliateInfo.email}' style='color: #F9F5F0; text-decoration: none;'>${affiliateInfo.email}</a>` : 'No Email Provided';
+          
+          if (affiliateInfo.company) {
+            displayContent = `${affiliateInfo.company}&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;${phoneDisplay}&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;${emailDisplay}`;
+          } else {
+            displayContent = `${affiliateInfo.name}&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;${phoneDisplay}&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;${emailDisplay}`;
+          }
+
+          affiliateBox.innerHTML = displayContent;
+          document.body.appendChild(affiliateBox);
+        }
+      })
+      .catch(error => console.error('Error loading affiliate data:', error));
+  }
+});
+</script>   
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.location.pathname === '/pages/contact') {
+    function getQueryParam(param) {
+      var urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    var campaignId = getQueryParam('_j');
+    if (campaignId) {
+      fetch('{{ 'Affiliate_info.json' | file_url }}')
+        .then(response => response.json())
+        .then(data => {
+          var affiliateInfo = data[campaignId];
+          if (affiliateInfo) {
+            if (affiliateInfo.email) {
+              var emailElement = document.querySelector('a[href^="mailto:"]');
+              if (emailElement) {
+                emailElement.href = `mailto:${affiliateInfo.email}`;
+                emailElement.innerHTML = `<img src="https://cdn.shopify.com/s/files/1/0682/2104/2983/files/2.png?v=1698006689" alt="Email Icon" style="display: block; margin: 0 auto 5px;width:70px; height:70px">
+                ${affiliateInfo.email}`;
+              }
+            }
+            if (affiliateInfo.phone) {
+              var phoneElement = document.querySelector('a[href^="tel:"]');
+              if (phoneElement) {
+                phoneElement.href = `tel:${affiliateInfo.phone}`;
+                phoneElement.innerHTML = `<img src="https://cdn.shopify.com/s/files/1/0682/2104/2983/files/1_6b923575-ed56-42bb-91f7-0c314097f1e3.png?v=1698006689" alt="Phone Icon" style="display: block; margin: 0 auto 5px; width:70px; height:70px">
+                ${affiliateInfo.phone}`;
+              }
+            }
+          }
+        })
+        .catch(error => console.error('Error loading affiliate data:', error));
+    }
+  }
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function appendUTMParamsToLinks() {
+    var queryParams = window.location.search;
+    if (queryParams) {
+      var links = document.querySelectorAll('a');
+      links.forEach(function(link) {
+        var currentHref = link.href;
+        if (currentHref && !currentHref.includes('#') && !currentHref.includes('mailto:')) {
+          var newHref = new URL(currentHref, window.location.origin);
+          var existingSearchParams = new URLSearchParams(newHref.search);
+          var newSearchParams = new URLSearchParams(queryParams);
+          for (const [key, value] of newSearchParams) {
+            if (!existingSearchParams.has(key)) {
+              existingSearchParams.set(key, value);
+            }
+          }
+          newHref.search = existingSearchParams.toString();
+          link.href = newHref.toString();
+        }
+      });
+    }
+  }
+  appendUTMParamsToLinks();
+});
+</script>
+ 
+
+  {% render 'shogun-head' %}
+</head>
+  <body class="hdt-page-type-{{ request.page_type }}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %} template-{{ template.name }} template-{{ template.suffix }}"><main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {%- if request.page_type == "policy" -%}
+        {%- section 'main-heading' -%}
+      {%- endif -%}
+      {{ content_for_layout }}
+    </main></body>
+</html>

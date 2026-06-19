@@ -1,0 +1,292 @@
+<section 
+  class="euphoric-apothecary htd-container"
+
+>
+  {% if section.settings.background_image_top %}
+  <div class="apothecary-bg-top">
+    <img src="{{ section.settings.background_image_top | img_url: 'master' }}" alt="Top Background" />
+  </div>
+{% endif %}
+  <div class="apothecary-wrapper"  style=" background: linear-gradient(
+        rgba(255, 255, 255, {{ 1.0 | minus: section.settings.background_opacity | divided_by: 100 }}),
+        rgba(255, 255, 255, {{ 1.0 | minus: section.settings.background_opacity | divided_by: 100 }})
+      ),">
+    <div class="apothecary-left">
+      <div class="apothecary-leaves"></div>
+     <div class="apothecary-images-row">
+  {% if section.settings.image1 %}
+    <div class="image-left">
+      <img src="{{ section.settings.image1 | img_url: 'master' }}" alt="Left Image">
+    </div>
+  {% endif %}
+
+  {% if section.settings.image2 %}
+    <div class="image-right">
+      <img src="{{ section.settings.image2 | img_url: 'master' }}" alt="Right Image">
+    </div>
+  {% endif %}
+</div>
+      {% if section.settings.background_image_bottom %}
+  <div class="apothecary-bg-bottom">
+    <img src="{{ section.settings.background_image_bottom | img_url: 'master' }}" alt="Bottom Background" />
+  </div>
+{% endif %}
+    </div>
+
+    <div class="apothecary-right">
+      <h2>{{ section.settings.heading }}</h2>
+      <p class="desc">{{ section.settings.description }}</p>
+
+      <div class="location">
+        <h4>Delaware Location:</h4>
+        <p>{{ section.settings.delaware_address }}</p>
+        <p>Phone: {{ section.settings.delaware_phone }}</p>
+      </div>
+
+      <div class="location">
+        <h4>Maryland Location:</h4>
+        <p>{{ section.settings.maryland_address }}</p>
+        <p>Phone: {{ section.settings.maryland_phone }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.euphoric-apothecary {
+  padding: 60px 20px;
+  
+}
+.apothecary-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.apothecary-left {
+  flex: 1;
+  position: relative;
+  min-width: 300px;
+}
+.apothecary-leaves {
+  background: url('https://cdn.shopify.com/s/files/1/leaf-placeholder.png') no-repeat;
+  background-size: contain;
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: 100px;
+  height: 200px;
+  z-index: 0;
+}
+  .apothecary-images-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.image-left img {
+width: 211.838px;
+height: 388px;
+flex-shrink: 0;
+  border-radius: 200px 200px 100px 10px;
+background: url(<path-to-image>) lightgray 381.5px 2.984px / -276.202% 100% no-repeat;
+/* margin:30px; */
+  margin-top:40px;
+}
+
+.image-right img {
+  width: 325px;
+height: 536.062px;
+  flex-shrink: 0;
+aspect-ratio: 315.63/536.06;
+  /* border-radius: 200px 200px 140px 10px;
+border: 1px solid #B39183;
+background: url(<path-to-image>) lightgray 50% / cover no-repeat;
+  /* object-fit: cover; */
+  /* border-radius: 50% 50% 0 0; */ */
+}
+
+@media screen and (max-width: 768px) {
+  .apothecary-images-row {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* .apothecary-images {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.rounded-image {
+  border-radius: 100px;
+  width: 180px;
+  height: auto;
+  margin-bottom: 20px;
+}
+.full-image {
+  width: 260px;
+  height: auto;
+  border-radius: 30% 30% 0 0;
+} */
+.apothecary-right {
+  flex: 1;
+  padding: 20px;
+  min-width: 300px;
+}
+.apothecary-right h2 {
+  color: #000;
+font-family: "Libre Baskerville";
+font-size: 36px;
+font-style: normal;
+font-weight: 700;
+line-height: 140%; /* 50.4px */
+letter-spacing: 0.36px;
+}
+.apothecary-right .desc {
+  color: #000;
+
+font-family: "Libre Baskerville";
+font-size: 18px;
+font-style: normal;
+font-weight: 400;
+line-height: 140%; /* 25.2px */
+  padding:10px;
+}
+.location {
+    display: flex;
+padding: 20px 0px;
+flex-direction: column;
+align-items: flex-start;
+gap: 20px;
+align-self: stretch;
+  /* margin-bottom: 20px; */
+}
+.location h4 {
+  /* font-weight: bold;
+  margin-bottom: 5px; */
+
+  color: #000;
+
+font-family: "Libre Baskerville";
+font-size: 24px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+  /* display: flex;
+padding: 20px 0px;
+flex-direction: column;
+align-items: flex-start;
+gap: 20px;
+align-self: stretch; */
+}
+.location p {
+  margin: 0;
+  font-size: 15px;
+  color: #333;
+}
+@media screen and (max-width: 768px) {
+  .apothecary-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+  .apothecary-left, .apothecary-right {
+    padding: 20px 0;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Euphoric Apothecary",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image1",
+      "label": "Rounded Image (Person)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2",
+      "label": "Store Image (Shelves)"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Visit Our Euphoric Herbals Apothecary",
+      "label": "Main Heading"
+    },
+    {
+  "type": "color",
+  "id": "background_color",
+  "label": "Background Color",
+  "default": "#fff"
+},
+    {
+  "type": "image_picker",
+  "id": "background_image_top",
+  "label": "Top Background Image"
+},
+{
+  "type": "image_picker",
+  "id": "background_image_bottom",
+  "label": "Bottom Background Image"
+},
+{
+  "type": "image_picker",
+  "id": "background_image",
+  "label": "Background Image"
+},
+{
+  "type": "range",
+  "id": "background_opacity",
+  "label": "Background Overlay Opacity (if image)",
+  "min": 0,
+  "max": 100,
+  "step": 5,
+  "unit": "%",
+  "default": 80
+},
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Highlight the physical store locations to encourage in-person visits.",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "delaware_address",
+      "label": "Delaware Address",
+      "default": "621 N. Dupont Blvd, Milford, DE 19963"
+    },
+    {
+      "type": "text",
+      "id": "delaware_phone",
+      "label": "Delaware Phone",
+      "default": "(302) 491-4443"
+    },
+    {
+      "type": "text",
+      "id": "maryland_address",
+      "label": "Maryland Address",
+      "default": "143 Mitchells Chance Rd, Edgewater, MD 21037"
+    },
+    {
+      "type": "text",
+      "id": "maryland_phone",
+      "label": "Maryland Phone",
+      "default": "(443) 458-5395"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Euphoric Apothecary Section"
+    }
+  ]
+}
+{% endschema %}

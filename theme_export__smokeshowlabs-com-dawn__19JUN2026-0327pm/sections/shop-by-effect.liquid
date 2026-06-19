@@ -1,0 +1,337 @@
+{% comment %}
+  Section: Shop by Effect
+{% endcomment %}
+
+<section class="shop-by-effect" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; background-color: {{ section.settings.bg_color }};">
+  <div class="page-width">
+
+    {% if section.settings.heading_bold != blank or section.settings.heading_light != blank %}
+      <div class="shop-by-effect__header">
+        {% if section.settings.heading_bold != blank %}
+          <h2 class="shop-by-effect__heading-bold" style="font-size: {{ section.settings.heading_bold_size }}px; color: {{ section.settings.heading_color }};">{{ section.settings.heading_bold }}</h2>
+        {% endif %}
+        {% if section.settings.heading_light != blank %}
+          <h2 class="shop-by-effect__heading-light" style="font-size: {{ section.settings.heading_light_size }}px; color: {{ section.settings.heading_color }};">{{ section.settings.heading_light }}</h2>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="shop-by-effect__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'card' %}
+          <div class="shop-by-effect__card" {{ block.shopify_attributes }}>
+            <a class="shop-by-effect__card-link" href="{{ block.settings.card_link }}" {% if block.settings.card_link_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %} aria-label="{{ block.settings.card_label }}">
+              <div class="shop-by-effect__card-image-wrap">
+                {% if block.settings.card_image != blank %}
+                  <img class="shop-by-effect__card-image" src="{{ block.settings.card_image | image_url: width: 800 }}" alt="{{ block.settings.card_label | escape }}" width="800" height="560" loading="lazy">
+                {% else %}
+                  {{ 'image' | placeholder_svg_tag: 'shop-by-effect__card-placeholder' }}
+                {% endif %}
+              </div>
+              <div class="shop-by-effect__card-footer">
+                <h5 class="shop-by-effect__card-label" style="color: {{ section.settings.card_text_color }};">{{ block.settings.card_label }}</h5>
+                <span class="shop-by-effect__card-arrow" style="color: {{ section.settings.card_text_color }};" aria-hidden="true">&rarr;</span>
+              </div>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% stylesheet %}
+  .shop-by-effect {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .shop-by-effect__header {
+    text-align: center;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.15;
+  }
+
+  .shop-by-effect__heading-bold {
+    display: block;
+    font-weight: 800;
+    text-transform: uppercase;
+    /* letter-spacing: 0.04em; */
+    line-height: 1;
+    margin: 0;
+  }
+
+  .shop-by-effect__heading-light {
+    display: block;
+    font-weight: 600;
+    text-transform: uppercase;
+    /* letter-spacing: 0.06em; */
+    line-height: 1;
+    margin: 0;
+  }
+
+  .shop-by-effect__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .shop-by-effect__card {
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .shop-by-effect__card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .shop-by-effect__card-image-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .shop-by-effect__card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .shop-by-effect__card-link:hover .shop-by-effect__card-image {
+    transform: scale(1.04);
+  }
+
+  .shop-by-effect__card-placeholder {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .shop-by-effect__card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 4px;
+  }
+
+  .shop-by-effect__card-label {
+    font-size: clamp(16px, 2.2vw, 32px);
+    font-weight: 700;
+    text-transform: capitalize;
+    /* letter-spacing: 0.01em; */
+    line-height: 1;
+    margin: 0;
+  }
+
+  .shop-by-effect__card-arrow {
+    font-size: clamp(14px, 1.6vw, 24px);
+    width: clamp(32px, 3.5vw, 44px);
+    height: clamp(32px, 3.5vw, 44px);
+    box-shadow: inset 0px 0px 3.2px 3px #cbcbcb, 0px 0px 22.4px #cdd3ca, inset 0 0 3.2px 3px #ebede0, 0px 0px 22.4px #fffefd99;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: normal;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 750px) and (max-width: 989px) {
+    .shop-by-effect__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .shop-by-effect__card-label {
+      font-size: clamp(15px, 3vw, 26px);
+    }
+    .shop-by-effect__card-arrow {
+      width: 38px;
+      height: 38px;
+      font-size: 20px;
+    }
+    .shop-by-effect__heading-bold {
+    text-transform: uppercase;
+    font-size:25px;
+  }
+  }
+
+  @media (max-width: 749px) {
+    .shop-by-effect__grid {
+      grid-template-columns: 1fr;
+      margin: 0 auto;
+      gap: 20px;
+    }
+    .shop-by-effect__card-image-wrap {
+      aspect-ratio: 16 / 9;
+    }
+    .shop-by-effect__card-label {
+      font-size: clamp(20px, 5.5vw, 28px);
+    }
+    .shop-by-effect__card-footer {
+      padding: 8px 0 4px;
+    }
+    .shop-by-effect__card-arrow {
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+    }
+    .shop-by-effect__header {
+      margin-bottom: 24px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .shop-by-effect__card-label {
+      font-size: clamp(18px, 5vw, 24px);
+    }
+    .shop-by-effect__card-arrow {
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Shop by Effect",
+  "tag": "section",
+  "class": "shop-by-effect-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#edeee8"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_bold",
+      "label": "Heading Line 1 (Bold)",
+      "default": "What Do You Desire?"
+    },
+    {
+      "type": "range",
+      "id": "heading_bold_size",
+      "label": "Heading Bold Font Size (px)",
+      "min": 18,
+      "max": 60,
+      "step": 1,
+      "default": 32
+    },
+    {
+      "type": "text",
+      "id": "heading_light",
+      "label": "Heading Line 2 (Light)",
+      "default": "Shop by Effect"
+    },
+    {
+      "type": "range",
+      "id": "heading_light_size",
+      "label": "Heading Light Font Size (px)",
+      "min": 14,
+      "max": 50,
+      "step": 1,
+      "default": 22
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1a3d2b"
+    },
+    {
+      "type": "header",
+      "content": "Card Labels"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card Text & Arrow Color",
+      "default": "#1a1a1a"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Effect Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "card_label",
+          "label": "Card Label",
+          "default": "Sleep"
+        },
+        {
+          "type": "url",
+          "id": "card_link",
+          "label": "Card Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "card_link_new_tab",
+          "label": "Open link in new tab",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Effect",
+      "blocks": [
+        { "type": "card", "settings": { "card_label": "Sleep" } },
+        { "type": "card", "settings": { "card_label": "Relief" } },
+        { "type": "card", "settings": { "card_label": "Love" } },
+        { "type": "card", "settings": { "card_label": "Relaxation" } },
+        { "type": "card", "settings": { "card_label": "Focus" } },
+        { "type": "card", "settings": { "card_label": "Euphoria" } }
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

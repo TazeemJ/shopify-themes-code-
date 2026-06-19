@@ -1,0 +1,441 @@
+
+<div 
+  class="marquee-section"
+  style="background-color: {{ section.settings.background_color }}"
+>
+  <!-- Header -->
+  <div class="page-width">
+    <div class="marquee-section__header">
+      <div 
+        class="marquee-section__heading"
+        style="color: {{ section.settings.heading_color }}"
+      >
+        {{ section.settings.heading }}
+      </div>
+      <p 
+        class="marquee-section__subtitle"
+        style="color: {{ section.settings.subtitle_color }}"
+      >
+        {{ section.settings.subtitle }}
+      </p>
+      <div 
+        class="marquee-section__line"
+        style="background-color: {{ section.settings.line_color }}"
+      ></div>
+    </div>
+  </div>
+  <!-- Marquee Slider -->
+  <div class="marquee-slider" id="marqueeSlider">
+    <div 
+      class="marquee-slider__track"
+      style="--marquee-speed: {{ section.settings.marquee_speed }}s; --image-gap: {{ section.settings.image_gap }}rem;"
+    >
+      <!-- Original Items -->
+      {% for block in section.blocks %}
+        <div class="marquee-slider__item" {{ block.shopify_attributes }}>
+          {% if block.settings.link %}
+            <a href="{{ block.settings.link }}" class="marquee-slider__link">
+          {% endif %}
+          {% if block.settings.image %}
+            <img 
+              src="{{ block.settings.image | image_url: width: 400 }}"
+              alt="Instagram post"
+              loading="lazy"
+              class="marquee-slider__image"
+            >
+          {% else %}
+            <div class="marquee-slider__placeholder">
+              <p>Add Image</p>
+            </div>
+          {% endif %}
+          {% if block.settings.link %}
+            </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <!-- Duplicate Items for Seamless Loop -->
+      {% for block in section.blocks %}
+        <div class="marquee-slider__item">
+          {% if block.settings.image %}
+            <img 
+              src="{{ block.settings.image | image_url: width: 400 }}"
+              alt="Instagram post"
+              loading="lazy"
+              class="marquee-slider__image"
+            >
+          {% else %}
+            <div class="marquee-slider__placeholder">
+              <p>Add Image</p>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <!-- Scroll Indicator -->
+  <div class="marquee-section__scroll-bar">
+    <div 
+      class="marquee-section__scroll-track"
+      style="--marquee-speed: {{ section.settings.marquee_speed }}s;"
+    ></div>  
+  </div>
+</div>
+<style>
+  .marquee-section {
+    width: 100%;
+    padding:50px 0px 50px;
+
+  }
+  /* Header */
+  .marquee-section__header {
+    text-align: center;
+  }
+.marquee-section__heading p {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 0px;
+    margin: 0;
+    margin: 0 0 9px 0;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+    .marquee-section__heading  p {
+    margin-bottom:15px;
+    }
+.marquee-section__subtitle {
+    font-size: 23px !important;
+    letter-spacing: 0.08em;
+    margin: 0 0 40px 0;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: #111111 !important;
+}
+  .marquee-section__line {
+    width: 60px;
+    height: 3px;
+    margin: 0 auto;
+  }
+  /* Marquee Slider */
+  .marquee-slider {
+    width: 100%;
+    overflow: hidden;
+    background: transparent;
+    margin-bottom: 1.5rem;
+  }
+  .marquee-slider__track {
+    display: flex;
+    gap: var(--image-gap);
+    animation: marquee var(--marquee-speed) linear infinite;
+    will-change: transform;
+    gap:0px;
+  }
+  .marquee-slider__item {
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    width: 100%;
+   max-width: 18%;
+    aspect-ratio: 1 / 1;
+  }
+  .marquee-slider__link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .marquee-slider__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .marquee-slider__link:hover .marquee-slider__image {
+    transform: scale(1.05);
+  }
+  .marquee-slider__placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+  }
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  /* Scroll Bar */
+  .marquee-section__scroll-bar {
+        height: 3px;
+    background: #DDDAD6;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    max-width: 97%;
+    margin: auto;
+  }
+  .marquee-section__scroll-track {
+    height: 100%;
+    background: #3C3B40;
+    border-radius: 2px;
+    animation: scrollBar var(--marquee-speed) linear infinite;
+    width: 20%;
+    display: block !important;
+  }
+        .marquee-section .marquee-section__heading strong {
+    color: #789B4A; 
+        }
+  @keyframes scrollBar {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(400%);
+    }
+  }
+  /* Pause on Hover */
+  .marquee-section:hover .marquee-slider__track,
+  .marquee-section:hover .marquee-section__scroll-track {
+    animation-play-state: paused;
+  }
+  /* Responsive */
+  @media (max-width: 1440px) {
+    .marquee-section {
+      padding: 120px 0px 120px;
+    }
+    .marquee-section__item {
+      flex: 0 0 calc(100vw / 6);
+    }
+  }
+  @media (max-width: 1024px) {
+    .marquee-section {
+      padding:120px 0px 120px;
+    }
+    .marquee-section__heading {
+      font-size: clamp(1.5rem, 4vw, 2.75rem);
+      margin-bottom: 0.6rem;
+    }
+    .marquee-section__subtitle {
+      font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+      margin-bottom: 1.25rem;
+    }
+  
+  }
+  @media (max-width: 768px) {
+    .marquee-slider__item {
+        max-width: 36%;
+    }
+    .marquee-section {
+      padding: 30px 0px;
+    }
+    .marquee-section__heading p{
+      font-size: clamp(1.3rem, 3.5vw, 2.25rem);
+      margin-bottom: 0.5rem;
+    }
+    .marquee-section__subtitle {
+      font-size: clamp(0.75rem, 1.6vw, 0.85rem);
+      margin-bottom: 1rem;
+    }
+    .marquee-section__line {
+      width: 50px;
+      height: 2px;
+    }
+    
+    .marquee-slider__placeholder {
+      font-size: 0.8rem;
+    }
+  }
+  @media (max-width: 540px) {
+    .marquee-section {
+      padding: 30px 0px;
+    }
+  .marquee-section__heading p {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+      .marquee-section__subtitle {
+        font-size: 17px;
+        margin-bottom: 0.875rem;
+        margin-bottom: 20px;
+    }
+    .marquee-section__line {
+      width: 40px;
+      height: 2px;
+    }
+    .marquee-slider {
+      margin-bottom: 22px;
+    }
+    
+  }
+  @media (max-width: 470px) {
+    .marquee-slider__item {
+    max-width: 37%;
+}
+  
+    .marquee-section__heading {
+      font-size: clamp(1rem, 2.8vw, 1.5rem);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.03em;
+    }
+    .marquee-section__subtitle {
+      font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+      margin-bottom: 0.75rem;
+    }
+    .marquee-section__line {
+      width: 35px;
+      height: 1.5px;
+    }
+    .marquee-slider {
+      margin-bottom: 1rem;
+    }
+ 
+    .marquee-section__scroll-bar {
+      height: 2px;
+    }
+      .marquee-section__heading {
+            font-size: 23px;
+        line-height: 1.5;   
+    }
+  .marquee-section__subtitle {
+    font-size: 11px !important;
+    line-height: 1.5;
+    margin-bottom: 23px;
+}
+  }
+ 
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const track = document.querySelector('.marquee-slider__track');
+    const scrollTrack = document.querySelector('.marquee-section__scroll-track');
+    
+    if (track && scrollTrack) {
+      // Get the marquee speed from CSS variable
+      const marqueeSpeed = getComputedStyle(track).getPropertyValue('--marquee-speed');
+      
+      // Apply the same duration to scroll bar
+      if (marqueeSpeed) {
+        scrollTrack.style.animationDuration = marqueeSpeed;
+      }
+    }
+  });
+</script>
+
+
+{% schema %}
+{
+  "name": "Instagram Marquee Slider",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+     
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "TAG US @BUDZBURN TO BE FEATURED"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Line Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "s",
+      "label": "Marquee Speed",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "image_gap",
+      "min": 0,
+      "max": 3,
+      "step": 0.5,
+      "unit": "rem",
+      "label": "Image Gap",
+      "default": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram Marquee Slider",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

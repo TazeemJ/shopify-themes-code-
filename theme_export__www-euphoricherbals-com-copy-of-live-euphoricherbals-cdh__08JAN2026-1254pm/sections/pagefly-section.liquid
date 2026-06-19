@@ -1,0 +1,98 @@
+
+{% if section.settings.section_id.size > 0 %}
+  <!-- PageFlyGlobalSection -->
+  {% render 'pagefly-main-js' %}
+  {% render 'pagefly-main-css' %}
+  {% include section.settings.section_id %}
+{% else %}
+  
+    {% if request.design_mode %}
+      <style>.pf-ph{font-size:14px!important;background:#fafafa;padding:20px;text-align:center;border:1px solid #f0f0f0;border-radius:4px;margin:15px}.pf-ph span{display:block;background:#e6f7ff;padding:8px 15px;border:1px solid #91d5ff}</style>
+      <div class="pf-ph">
+        <h3>PageFly Section</h3>
+        <span>No section selected. Please select your section from the list</span>
+      </div>
+    {% endif %}
+  
+{% endif %}
+
+{% schema %}
+{
+  "name": "PageFly Section",
+  "settings": [
+    {
+      "id": "section_id",
+      "type": "select",
+      "label": "Sections",
+      "options": [
+        {
+          "label": "Select section",
+          "value": ""
+        },
+        {
+          "label": "Icons Section",
+          "value": "pf-6bb045bd"
+        },
+        {
+          "label": "Lean Section 001",
+          "value": "pf-96525534"
+        },
+        {
+          "label": "Download Your Free Ultimate Practitioner Guide Sec",
+          "value": "pf-78629b75"
+        },
+        {
+          "label": "Pro page section 001",
+          "value": "pf-d97ed4df"
+        },
+        {
+          "label": "HOMEPAGE HEADER",
+          "value": "pf-b1019080"
+        },
+        {
+          "label": "2 slieds section",
+          "value": "pf-7b213990"
+        },
+        {
+          "label": "4 benefits section",
+          "value": "pf-04cc6d15"
+        },
+        {
+          "label": "FAQ Page Contact Section",
+          "value": "pf-da6f683b"
+        },
+        {
+          "label": "product pro 003",
+          "value": "pf-24847d9a"
+        },
+        {
+          "label": "Learn Section 002",
+          "value": "pf-2017d20b"
+        },
+        {
+          "label": "professional 002",
+          "value": "pf-d7df1d9e"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "Find and edit your section on the [section listing](https://biomat-4927.myshopify.com/admin/apps/pagefly/sections)"
+    },
+    {
+      "type": "paragraph",
+      "content": "To add block to a section, please use the App Block element on PageFly section editor."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PageFly Section"
+    }
+  ]
+}
+{% endschema %}

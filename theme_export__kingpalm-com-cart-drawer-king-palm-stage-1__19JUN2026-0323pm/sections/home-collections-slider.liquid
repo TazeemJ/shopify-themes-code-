@@ -1,0 +1,102 @@
+{% if section.settings.collections_slider_list %}
+<section class="featured-products section kp-accessories">
+  <div class="row">
+    <div class="container">
+      <h2 class="title-underline">{{section.settings.collections_slider_title}}</h2>
+    </div>
+  </div>
+  <div class="featured-slider slider">
+    <div class="slick-list">
+      <div class="wcpscwc-product-slider-wrap">
+        
+        <div class="woocommerce wcpscwc-product-slider" >  
+          
+        
+
+          <div class="products columns-4">
+            
+
+            
+              {% assign collections_to_display = section.settings.collections_slider_list %}
+              {% for collection in collections_to_display %}  
+                {% paginate collection.products by {{section.settings.item_limit}} %}
+                  {% for product in collection.products %}
+                    <div class="four columns product-grid product type-product">
+                    <div class="product-card">            
+                <div class="product-thumb">
+                    <a href="{{ product.url }}">
+                      <img 
+                      loading="lazy" 
+                      class="lazyload" 
+                      width="300" 
+                      height="300" 
+                      src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+                       data-src="{{ product.featured_image | img_url: '300x300' }}" 
+                       alt="{{ product.title }}">
+                      </a>
+                      </div>
+                      <div class="product-info">
+                        <a href="{{ product.url }}" class="woocommerce-LoopProduct-link woocommerce-loop-product__link" >
+                          <h2 class="woocommerce-loop-product__title>">{{ product.title }}<span></span></h2>
+                        </a>
+
+                        <div class="wishlist-price--wrapper">
+                          <span class="price">
+                            <span class="woocommerce-Price-amount amount">
+                              <bdi><span class="woocommerce-Price-currencySymbol">{{ product.price | money }}</bdi>
+                            </span>
+                          </span>
+                        </div>
+                        {%- render 'buy-buttons',
+                                    block: block,
+                                    product: product,
+                                    product_form_id: product_form_id,
+                                    section_id: section.id,
+                                    show_pickup_availability: true
+                                  -%}
+                      
+                        </div>
+                    </div>
+                    </div>
+
+                  {% endfor %}
+                {% endpaginate %}
+              {% endfor %}
+                     
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+{% endif %}   
+
+
+
+
+{% schema %}
+  {
+    "name": "home collections slider",
+   
+    "settings": [ 
+        {
+          "id": "collections_slider_title",
+          "type": "text",
+          "label": "collections slider title"
+        },
+        {
+          "type": "collection_list",
+          "id": "collections_slider_list",
+          "label": "collections slider",
+          "limit": 2
+        },
+        {
+        "type": "number",
+          "id": "item_limit",
+          "label": "Products limit",
+          "default": 2
+        }
+    ]
+}
+
+{% endschema %}

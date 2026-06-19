@@ -1,0 +1,435 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="customer account section-{{ section.id }}-padding">
+  <div class="holder-account">
+    <div class="nav-account">
+      <span class="title-nav"><svg width="25" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="9.89062" y="0.363281" width="8.52844" height="6.10559" fill="black"></rect> <rect x="0.101562" y="11.9922" width="8.52844" height="6.10559" fill="black"></rect> <rect x="9.89062" y="7.63086" width="8.52844" height="10.4667" fill="black"></rect> <rect x="0.101562" y="0.363281" width="8.52844" height="10.4667" fill="black"></rect> </svg> Dashboard</span>
+      <p> Hello, <br>{{ customer.first_name }}</p>
+     
+      <ul>
+        <li class="active">
+          <a href="#dashboard" class="nav-tab">
+            <svg width="25" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect x="9.89062" y="0.363281" width="8.52844" height="6.10559" fill="black"></rect> <rect x="0.101562" y="11.9922" width="8.52844" height="6.10559" fill="black"></rect> <rect x="9.89062" y="7.63086" width="8.52844" height="10.4667" fill="black"></rect> <rect x="0.101562" y="0.363281" width="8.52844" height="10.4667" fill="black"></rect> </svg>
+             Dashboard 
+          </a>
+        </li>
+        <li>
+          <a href="#orders" class="nav-tab">
+            <svg width="25" height="18" viewBox="0 0 25 18" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M3.32804 4.01978L11.932 7.83289L8.60772 12.3304L0.101562 8.71284L3.32804 4.01978Z" fill="black"></path> <path d="M24.446 8.71281L16.0377 12.6237L12.5179 7.88176L21.4647 3.77534L24.446 8.71281Z" fill="black"></path> <path d="M21.2167 13.9436L12.5672 17.6589V9.44613L15.7451 13.4548L21.2168 11.1571L21.2167 13.9436Z" fill="black"></path> <path d="M3.16279 13.9299L11.8123 17.6453V9.43245L8.63446 13.4411L3.1627 11.1435L3.16279 13.9299Z" fill="black"></path> <path d="M3.37912 4.30701L12.2298 0.428846L12.5241 1.10049L3.67342 4.97865L3.37912 4.30701Z" fill="black"></path> <path d="M12.2192 0.425781L21.3202 4.29949L21.033 4.9742L11.932 1.1005L12.2192 0.425781Z" fill="black"></path> </svg>
+            Orders 
+          </a>
+        </li>
+        <li>
+          <a href="apps/subscriptions">
+            <svg width="25" height="18" viewBox="0 0 25 18" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M3.32804 4.01978L11.932 7.83289L8.60772 12.3304L0.101562 8.71284L3.32804 4.01978Z" fill="black"></path> <path d="M24.446 8.71281L16.0377 12.6237L12.5179 7.88176L21.4647 3.77534L24.446 8.71281Z" fill="black"></path> <path d="M21.2167 13.9436L12.5672 17.6589V9.44613L15.7451 13.4548L21.2168 11.1571L21.2167 13.9436Z" fill="black"></path> <path d="M3.16279 13.9299L11.8123 17.6453V9.43245L8.63446 13.4411L3.1627 11.1435L3.16279 13.9299Z" fill="black"></path> <path d="M3.37912 4.30701L12.2298 0.428846L12.5241 1.10049L3.67342 4.97865L3.37912 4.30701Z" fill="black"></path> <path d="M12.2192 0.425781L21.3202 4.29949L21.033 4.9742L11.932 1.1005L12.2192 0.425781Z" fill="black"></path> </svg>
+            Subscriptions 
+          </a>
+        </li>
+        <li>
+          <a href="#rewards" class="nav-tab">
+            <svg width="25" height="22" viewBox="0 0 17 22" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M3.51792 11.5614C4.68446 13.1553 6.50824 14.1373 8.48104 14.2338L9.31637 14.2747L5.90002 21.5758L3.72232 18.5711L0.101562 18.8625L3.51792 11.5614Z" fill="black"></path> <path d="M13.7435 11.6109C12.5165 13.1588 10.6563 14.0699 8.68126 14.0905L7.84497 14.0992L10.978 21.5263L13.2697 18.6076L16.8765 19.038L13.7435 11.6109Z" fill="black"></path> <path d="M8.29051 5.06836C8.42047 4.66838 8.98633 4.66838 9.11629 5.06836L9.54408 6.38495C9.6022 6.56383 9.76889 6.68494 9.95697 6.68494H11.3413C11.7619 6.68494 11.9367 7.2231 11.5965 7.4703L10.4765 8.284C10.3244 8.39455 10.2607 8.59051 10.3188 8.76938L10.7466 10.086C10.8766 10.486 10.4188 10.8186 10.0785 10.5714L8.95858 9.75766C8.80642 9.64711 8.60038 9.64711 8.44822 9.75766L7.32826 10.5714C6.98802 10.8186 6.53023 10.486 6.66019 10.086L7.08798 8.76938C7.1461 8.59051 7.08243 8.39455 6.93027 8.284L5.8103 7.4703C5.47006 7.2231 5.64492 6.68494 6.06548 6.68494H7.44983C7.63791 6.68494 7.8046 6.56383 7.86272 6.38495L8.29051 5.06836Z" fill="black"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M8.7034 15.0852C12.6296 15.0852 15.8124 11.9024 15.8124 7.97619C15.8124 4.04999 12.6296 0.867188 8.7034 0.867188C4.77721 0.867188 1.5944 4.04999 1.5944 7.97619C1.5944 11.9024 4.77721 15.0852 8.7034 15.0852ZM9.95833 5.38065L9.52918 4.05988C9.26926 3.25993 8.13754 3.25993 7.87762 4.05988L7.44848 5.38065C7.33224 5.7384 6.99886 5.98062 6.6227 5.98062H5.23395C4.39283 5.98062 4.04311 7.05694 4.72359 7.55134L5.84711 8.36763C6.15143 8.58873 6.27877 8.98064 6.16253 9.33839L5.73339 10.6592C5.47347 11.4591 6.38904 12.1243 7.06952 11.6299L8.19304 10.8136C8.49736 10.5925 8.90944 10.5925 9.21376 10.8136L10.3373 11.6299C11.0178 12.1243 11.9333 11.4591 11.6734 10.6592L11.2443 9.33839C11.128 8.98064 11.2554 8.58873 11.5597 8.36763L12.6832 7.55134C13.3637 7.05694 13.014 5.98062 12.1729 5.98062H10.7841C10.4079 5.98062 10.0746 5.7384 9.95833 5.38065ZM8.7034 13.6976C11.8632 13.6976 14.4248 11.136 14.4248 7.97619C14.4248 4.81636 11.8632 2.25482 8.7034 2.25482C5.54358 2.25482 2.98203 4.81636 2.98203 7.97619C2.98203 11.136 5.54358 13.6976 8.7034 13.6976ZM8.7034 14.1317C12.103 14.1317 14.8589 11.3758 14.8589 7.97619C14.8589 4.57659 12.103 1.82068 8.7034 1.82068C5.30381 1.82068 2.54789 4.57659 2.54789 7.97619C2.54789 11.3758 5.30381 14.1317 8.7034 14.1317Z" fill="black"></path> </svg>
+            Rewards 
+          </a>
+        </li>
+        <li>
+          <a href="#account-details" class="nav-tab">
+            <svg width="25" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.101562 17.2494C0.101562 16.3789 0.27625 15.517 0.615651 14.7128C0.955053 13.9087 1.45252 13.178 2.07965 12.5625C2.70678 11.947 3.4513 11.4587 4.27068 11.1256C5.09007 10.7925 5.96829 10.6211 6.85518 10.6211C7.74208 10.6211 8.6203 10.7925 9.43968 11.1256C10.2591 11.4587 11.0036 11.947 11.6307 12.5625C12.2578 13.178 12.7553 13.9087 13.0947 14.7128C13.4341 15.517 13.6088 16.3789 13.6088 17.2494L0.101562 17.2494Z" fill="black"></path> <ellipse cx="6.85482" cy="4.91694" rx="4.12435" ry="4.0478" fill="black"></ellipse> </svg>
+            Account details 
+          </a>
+        </li>
+        <li>
+          <a href="/apps/advanced-wishlist">
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="18" viewBox="0 0 67.201 67.201" style="enable-background:new 0 0 67.201 67.201" xml:space="preserve"> <path d="M46.705 15.232V0H1.904v67.201l22.4-20.16 22.4 20.16V51.969c10.08 0 18.592-8.287 18.592-18.593.001-10.302-8.511-18.144-18.591-18.144zm0 33.601c-8.289 0-15.232-6.722-15.232-15.232 0-8.511 6.72-15.232 15.232-15.232 8.514 0 15.229 6.722 15.229 15.232.002 8.512-6.942 15.232-15.229 15.232z"></path> <path d="M49.393 24.193h-5.6v6.495h-6.496v5.824h6.496v6.497h5.6v-6.497h6.719v-5.824h-6.719z"></path> </svg>
+            Wishlist 
+          </a>
+        </li>
+        <li>
+          <a href="{{ routes.account_logout_url }}">
+            <svg width="25" height="17" viewBox="0 0 19 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M1.72338 16.0254C0.827674 16.0254 0.101562 15.2993 0.101562 14.4036V1.7111C0.101562 0.815401 0.827674 0.0892887 1.72338 0.0892887H10.6786C11.5743 0.0892887 12.3004 0.815401 12.3004 1.7111V5.00975H7.97734V11.1049H12.3004V14.4036C12.3004 15.2993 11.5743 16.0254 10.6786 16.0254H1.72338Z" fill="black"></path> <path d="M14.2793 11.1997C14.2822 11.5986 14.765 11.7961 15.0466 11.5135L18.291 8.25787C18.5731 7.97471 18.3726 7.49172 17.9728 7.49172H14.7052C14.4559 7.49172 14.2543 7.69475 14.2561 7.94404L14.2793 11.1997Z" fill="black"></path> <path d="M17.9474 8.2663C18.3462 8.27311 18.5553 7.79525 18.2796 7.50688L15.1034 4.18472C14.8272 3.89578 14.3395 4.08459 14.3298 4.48423L14.2508 7.75088C14.2448 8.0001 14.4429 8.20654 14.6921 8.2108L17.9474 8.2663Z" fill="black"></path> <path d="M9.55512 9.19469H16.074V6.77081H9.55512V9.19469Z" fill="black"></path> </svg>
+            Logout 
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div id="dashboard" class="tab-content active">
+      <h1> Hello, <br>{{ customer.first_name }}</h1>
+{% render 'hulkapps-wishlist-account-btn' %}
+
+
+      {% assign orders = customer.orders %}
+      {% if orders.size > 0 %}      
+        {% assign last_order = orders.first %}
+        <h3 class="title-orders-box"><a href="{{ last_order.customer_url }}">Last order</a></h3>
+        <div class="orders-box">
+          <div class="row">
+            <div class="col">
+              <div class="slider-account-product">
+                {% for item in last_order.line_items %}          
+                  
+                    <a class="slide-account-product" href="{{ item.url }}">
+                      <img src="{{ item.image | img_url: 'medium' }}" alt="{{ item.title }}">
+                    </a>      
+                  
+                {% endfor %}
+              </div>
+              <div class="row-order">Order ID: <span>{{ last_order.name }}</span></div>
+              <div class="row-order">Data: <span>{{ last_order.created_at | date: "%d %B %Y" }}</span></div>              
+              <div class="row-order">Status: 
+                  {% if last_order.fulfillment_status == blank %}              
+                    <span class="status status-not" >Not processed</span>
+                  {% else %}
+                    <span class="status">{{ last_order.fulfillment_status | capitalize }}</span> 
+                  {% endif %}
+              </div> 
+              <div class="row-order">Price: <span>{{ last_order.total_price | money }}</span></div> 
+            </div>
+            <div class="col col-track-map">
+              <h4><svg width="40" height="40" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.813 8C1.278 8 0 9.28 0 10.813V37C0 38.645 1.355 40 3 40H7.094C7.569 42.835 10.035 45 13 45C15.965 45 18.431 42.835 18.906 40H34.094C34.569 42.835 37.035 45 40 45C42.965 45 45.431 42.835 45.906 40H47C47.833 40 48.562 39.626 49.094 39.094C49.626 38.562 50 37.834 50 37V27.406C50 26.282 49.572 25.252 49.187 24.469C48.803 23.686 48.407 23.125 48.407 23.125V23.094L44.313 17.594H44.281V17.562C43.395 16.456 41.971 15 40 15H32C31.642 15 31.312 15.067 31 15.188V10.906C31 9.306 29.694 8 28.094 8H2.813ZM2.813 10H28.093C28.493 10 29 10.506 29 10.906V38H18.906C18.431 35.165 15.965 33 13 33C10.035 33 7.569 35.165 7.094 38H3C2.445 38 2 37.555 2 37V10.812C1.99696 10.7045 2.01591 10.5974 2.05571 10.4975C2.0955 10.3975 2.15529 10.3067 2.23141 10.2307C2.30754 10.1547 2.39839 10.095 2.49839 10.0553C2.5984 10.0156 2.70546 9.99682 2.813 10ZM22.938 14.594L22.25 15.313L14.156 24.187L9.656 20.25L8.906 19.594L7.594 21.094L8.344 21.75L13.531 26.344L14.281 27L14.937 26.281L23.75 16.688L24.406 15.938L22.938 14.594ZM32 17H36V26C36 26.833 36.374 27.562 36.906 28.094C37.438 28.626 38.166 29 39 29H48V37C48 37.167 47.874 37.438 47.656 37.656C47.438 37.874 47.166 38 47 38H45.906C45.431 35.165 42.965 33 40 33C37.035 33 34.569 35.165 34.094 38H31V18C31 17.833 31.126 17.562 31.344 17.344C31.562 17.126 31.834 17 32 17ZM38 17H40C40.823 17 41.973 17.926 42.688 18.813L46.781 24.281L46.813 24.313C46.833 24.342 47.102 24.724 47.406 25.343C47.659 25.859 47.793 26.472 47.875 27H39C38.833 27 38.562 26.874 38.344 26.656C38.126 26.438 38 26.166 38 26V17ZM13 35C15.221 35 17 36.779 17 39C17 41.221 15.221 43 13 43C10.779 43 9 41.221 9 39C9 36.779 10.779 35 13 35ZM40 35C42.221 35 44 36.779 44 39C44 41.221 42.221 43 40 43C37.779 43 36 41.221 36 39C36 36.779 37.779 35 40 35Z" fill="#3DB767"></path>
+              </svg> Shipping</h4>
+              <figure><img src="{{ 'track-map.svg' | asset_url }}" alt="Track Map"></figure>
+              <p>Total price <span>{{ last_order.total_price | money }}</span></p>
+            </div>
+          </div>
+          
+          
+        </div>
+        
+        
+        
+        
+        {% if orders.size > 1 %}         
+          {% assign previous_order = orders[1] %}
+          <h3 class="title-orders-box"><a href="{{ previous_order.customer_url }}">Previous order</a></h3>
+          <div class="orders-box">
+            <div class="row row-previous-order">
+              <div class="col">
+                <div class="slider-account-product">
+                  {% for item in previous_order.line_items %}          
+                      
+                        <a class="slide-account-product" href="{{ item.url }}">
+                          <img src="{{ item.image | img_url: 'medium' }}" alt="{{ item.title }}">
+                        </a>                       
+                      
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="col">
+                <div class="row-order">Order ID: <span>{{ previous_order.name }}</span></div>
+                <div class="row-order">Data: <span>{{ previous_order.created_at | date: "%d %B %Y" }}</span></div>              
+                <div class="row-order">Status: 
+                    {% if previous_order.fulfillment_status == blank %}              
+                      <span class="status status-not" >Not processed</span>
+                    {% else %}
+                      <span class="status">{{ previous_order.fulfillment_status | capitalize }}</span> 
+                    {% endif %}
+                </div> 
+                <div class="row-order">Price: <span>{{ previous_order.total_price | money }}</span></div>
+                <a href="{{ previous_order.customer_url }}" class="btn">View Order</a>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+        
+      {% else %}
+        <p>You have no orders yet.</p>
+      {% endif %}
+      <h3 class="title-orders-box">Recently Purchased</h3>
+      <div class="orders-box">
+        <div class="holder-slider-account">
+          <div class="slider-account">     
+            {% for item in last_order.line_items %}          
+              <div class="slide-product">
+                <a  href="{{ item.url }}">
+                  <img src="{{ item.image | img_url: 'medium' }}" alt="{{ item.title }}">
+                </a> 
+                <div class="title"><a href="{{ item.url }}">{{ item.title }}</a></div>                      
+              </div> 
+            {% endfor %}
+          
+            {% for item in previous_order.line_items %}          
+              <div class="slide-product">
+                <a href="{{ item.url }}">
+                  <img src="{{ item.image | img_url: 'medium' }}" alt="{{ item.title }}">
+                </a> 
+                <div class="title"><a href="{{ item.url }}">{{ item.title }}</a></div>                      
+              </div> 
+            {% endfor %}
+          
+          </div>
+        </div>
+      </div>
+      
+    </div>
+      <div id="orders" class="tab-content">
+        <div>
+        <h2>{{ 'customer.orders.title' | t }}</h2>
+
+        {% paginate customer.orders by 20 %}
+          {%- if customer.orders.size > 0 -%}
+            <table role="table" class="order-history">
+              <caption class="visually-hidden">
+                {{ 'customer.orders.title' | t }}
+              </caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th id="ColumnOrder" scope="col" role="columnheader">{{ 'customer.orders.order_number' | t }}</th>
+                  <th id="ColumnDate" scope="col" role="columnheader">{{ 'customer.orders.date' | t }}</th>
+                  <th id="ColumnPayment" scope="col" role="columnheader">{{ 'customer.orders.payment_status' | t }}</th>
+                  <th id="ColumnFulfillment" scope="col" role="columnheader">
+                    {{ 'customer.orders.fulfillment_status' | t }}
+                  </th>
+                  <th id="ColumnTotal" scope="col" role="columnheader">{{ 'customer.orders.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {%- for order in customer.orders -%}
+                  <tr role="row">
+                    <td
+                      id="RowOrder"
+                      role="cell"
+                      headers="ColumnOrder"
+                      data-label="{{ 'customer.orders.order_number' | t }}"
+                    >
+                      <a
+                        href="{{ order.customer_url }}"
+                        aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
+                      >
+                        {{ order.name }}
+                      </a>
+                    </td>
+                    <td headers="RowOrder ColumnDate" role="cell" data-label="{{ 'customer.orders.date' | t }}">
+                      {{ order.created_at | time_tag: format: 'date' }}
+                    </td>
+                    <td
+                      headers="RowOrder ColumnPayment"
+                      role="cell"
+                      data-label="{{ 'customer.orders.payment_status' | t }}"
+                    >
+                      {{ order.financial_status_label }}
+                    </td>
+                    <td
+                      headers="RowOrder ColumnFulfillment"
+                      role="cell"
+                      data-label="{{ 'customer.orders.fulfillment_status' | t }}"
+                    >
+                      {{ order.fulfillment_status_label }}
+                    </td>
+                    <td headers="RowOrder ColumnTotal" role="cell" data-label="{{ 'customer.orders.total' | t }}">
+                      {{ order.total_net_amount | money_with_currency }}
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- else -%}
+            <p>{{ 'customer.orders.none' | t }}</p>
+          {%- endif -%}
+
+          {%- if paginate.pages > 1 -%}
+            {%- if paginate.parts.size > 0 -%}
+              <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+                <ul role="list">
+                  {%- if paginate.previous -%}
+                    <li>
+                      <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">
+                        <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+                        </svg>
+                      </a>
+                    </li>
+                  {%- endif -%}
+
+                  {%- for part in paginate.parts -%}
+                    <li>
+                      {%- if part.is_link -%}
+                        <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                          {{- part.title -}}
+                        </a>
+                      {%- else -%}
+                        {%- if part.title == paginate.current_page -%}
+                          <span aria-current="page" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">
+                            {{- part.title -}}
+                          </span>
+                        {%- else -%}
+                          <span>{{ part.title }}</span>
+                        {%- endif -%}
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+
+                  {%- if paginate.next -%}
+                    <li>
+                      <a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">
+                        <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+                        </svg>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                </ul>
+              </nav>
+            {%- endif -%}
+          {%- endif -%}
+        {% endpaginate %}
+      </div>
+    </div>
+    <div id="rewards" class="tab-content">
+      <div class="rewards-content">
+        <div class="rewards-block">
+          <div class="account-box">
+            <!-- My Activity -->
+            <div class="yotpo-widget-instance" data-yotpo-instance-id="456925"></div>
+
+            <!-- Redeem Points (Interactive) -->
+            <div class="yotpo-widget-instance" data-yotpo-instance-id="456923"></div>
+          </div>
+        </div>
+
+        <div class="vip-club">
+          <!-- VIP Tiers -->
+          <div class="yotpo-widget-instance" data-yotpo-instance-id="456924"></div>
+        </div>
+
+        <div class="rewards-another-color">
+          <div class="rewards-actions">
+            <!-- Earning Points -->
+            <div class="yotpo-widget-instance" data-yotpo-instance-id="456922"></div>
+          </div>
+
+          <div class="reward-forms-block">
+            <!-- Refer Friends -->
+            <div class="yotpo-widget-instance" data-yotpo-instance-id="456926"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="account-details" class="tab-content">
+      <div>
+        <h2>{{ 'customer.account.details' | t }}</h2>
+  
+        {{ customer.default_address | format_address }}
+  
+        <a href="{{ routes.account_addresses_url }}">
+          {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
+        </a>
+      </div>
+    </div>
+  </div>
+  
+
+  
+
+</div>
+
+<script>
+  $(document).ready(function() {	
+    $('.slider-account-product').slick({
+      autoplay: true,
+      autoplaySpeed: 2000,
+    });
+    $('.slider-account').slick({
+      infinite: true,
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      responsive: [ 
+        {
+      breakpoint: 1670,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 1
+      }
+    },   
+    {
+      breakpoint: 767,
+      settings: {
+        slidesToShow: 1,
+        slidesToScroll: 1
+      }
+    }
+      ]
+    });
+    function updateSlideAccessibility() {
+      $('.slider-account').find('.slick-slide').each(function() {
+          if ($(this).hasClass('slick-active')) {
+              $(this).removeAttr('aria-hidden').removeAttr('tabindex');
+          } else {
+              $(this).attr('aria-hidden', 'true').attr('tabindex', '-1');
+          }
+      });
+  }
+  updateSlideAccessibility();
+  $('.slider-account').on('afterChange', function(event, slick, currentSlide) {
+    updateSlideAccessibility();
+});
+    $(".nav-tab").on("click", function(e) {
+      e.preventDefault();
+      let id = $(this).attr('href');
+      let text = $(this).html();
+      $('.tab-content').removeClass('active');
+      $(".main-account .holder-account .nav-account ul li").removeClass('active');
+      $(this).parent().addClass('active');      
+      $(id).addClass('active');
+      $('.title-nav').html(text)
+    });
+
+    $(".title-nav").on("click", function(e) {
+      event.stopPropagation();
+      $(this).toggleClass('active');
+      $('.main-account .holder-account .nav-account ul').toggleClass('active');
+    });
+    $(document).click(function(event) {
+        
+        if (!$(event.target).closest('.title-nav').length) {
+          $(".title-nav").removeClass('active');
+          $('.main-account .holder-account .nav-account ul').removeClass('active');
+        }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-account.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

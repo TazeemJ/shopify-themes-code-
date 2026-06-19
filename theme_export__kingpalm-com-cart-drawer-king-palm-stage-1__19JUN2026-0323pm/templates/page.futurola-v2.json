@@ -1,0 +1,13 @@
+{
+  "wrapper": "div.kp-futurola-2",
+  "sections": {
+    "futurola-v2": {
+      "type": "futurola-v2",
+      "custom_css": [],
+      "settings": {}
+    }
+  },
+  "order": [
+    "futurola-v2"
+  ]
+}

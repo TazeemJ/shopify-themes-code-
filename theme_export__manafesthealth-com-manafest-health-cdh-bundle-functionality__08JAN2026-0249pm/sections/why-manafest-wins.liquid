@@ -1,0 +1,281 @@
+<section class="why-manafest-wins hdt-container">
+  <h2>{{ section.settings.heading }}</h2>
+  <p>{{ section.settings.subheading }}</p>
+  <div class="wmw-comparison">
+    <div class="wmw-card wmw-card-left">
+      <h3>{{ section.settings.left_title }}</h3>
+      <ul class="wmw-list">
+        {% for block in section.blocks %}
+          {% if block.type == 'left_bullet' %}
+            <li>
+              <svg width="28" height="29" viewBox="0 0 28 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_35654_550)">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14 0.0336914C6.27813 0.0336914 0 6.31182 0 14.0337C0 21.7556 6.27813 28.0337 14 28.0337C21.7219 28.0337 28 21.7556 28 14.0337C28 6.31182 21.7219 0.0336914 14 0.0336914Z" fill="#4BAE4F"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M20.7705 9.31406C21.1096 9.65312 21.1096 10.2109 20.7705 10.55L12.5674 18.7531C12.3979 18.9227 12.1736 19.0102 11.9494 19.0102C11.7252 19.0102 11.501 18.9227 11.3314 18.7531L7.22988 14.6516C6.89082 14.3125 6.89082 13.7547 7.22988 13.4156C7.56895 13.0766 8.12676 13.0766 8.46582 13.4156L11.9494 16.8992L19.5346 9.31406C19.8736 8.96953 20.4314 8.96953 20.7705 9.31406Z" fill="white"/>
+                </g>
+                <defs> <clipPath id="clip0_35654_550"> <rect width="28" height="28" fill="white" transform="translate(0 0.0336914)"/>
+                </clipPath>
+                </defs>
+              </svg>
+
+              {{ block.settings.text }}
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="wmw-card">
+      <h3>{{ section.settings.right_title }}</h3>
+      <ul class="wmw-list">
+        {% for block in section.blocks %}
+          {% if block.type == 'right_bullet' %}
+            <li>
+              <svg width="28" height="29" viewBox="0 0 28 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 0.0336914C6.28009 0.0336914 0 6.31379 0 14.0337C0 21.7536 6.28009 28.0337 14 28.0337C21.7199 28.0337 28 21.7536 28 14.0337C28 6.31379 21.7199 0.0336914 14 0.0336914Z" fill="#F44336"/>
+                <path d="M19.1552 17.5396C19.6113 17.9959 19.6113 18.7331 19.1552 19.1894C19.047 19.2979 18.9184 19.3839 18.7768 19.4426C18.6352 19.5012 18.4834 19.5313 18.3302 19.5312C18.0316 19.5312 17.7329 19.4169 17.5054 19.1894L13.9996 15.6834L10.4939 19.1894C10.3857 19.2979 10.2571 19.3839 10.1156 19.4426C9.97401 19.5013 9.82226 19.5314 9.66904 19.5312C9.5158 19.5314 9.36403 19.5013 9.22246 19.4426C9.08089 19.384 8.9523 19.2979 8.84408 19.1894C8.38798 18.7331 8.38798 17.9959 8.84408 17.5396L12.35 14.0338L8.84402 10.5281C8.38793 10.0718 8.38793 9.33452 8.84402 8.87826C9.30034 8.42216 10.0376 8.42216 10.4939 8.87826L13.9996 12.3842L17.5054 8.8782C17.9617 8.42211 18.6989 8.42211 19.1552 8.8782C19.6113 9.33452 19.6113 10.0718 19.1552 10.5281L15.6492 14.0338L19.1552 17.5396Z" fill="#FAFAFA"/>
+              </svg>
+
+              {{ block.settings.text }}
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% style %}
+
+.wmw-comparison:before {
+    content: "";
+    background-image: url(https://cdn.shopify.com/s/files/1/0268/5258/9751/files/bgimgcontain.png?v=1754395240);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 600px;
+    height: 600px;
+    position: absolute;
+    bottom: 0;
+    z-index: -1;
+    opacity: .5;
+}
+.why-manafest-wins p, .wmw-comparison, .wmw-list {
+    position: relative;
+}
+
+
+  .why-manafest-wins {
+    /* background: #f0fafa; */
+    padding: 80px 20px;
+    text-align: center;
+  }
+  .why-manafest-wins h2 {
+    margin-bottom: 10px;
+    color: #1B3E5A;
+    font-size: 42px;
+    font-weight: 800;
+  }
+  .why-manafest-wins p {
+    margin-bottom: 40px;
+    max-width: 45%;
+    margin-left: auto;
+    margin-right: auto;
+    color: #092240;
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .wmw-comparison {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+  }
+  .wmw-card {
+    padding:50px 30px;
+    border-radius: 20px;
+    flex: 1 1 45%;
+    max-width: 100%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    background: #D7F2EE;
+    border: 2px dashed #234560;
+  }
+  .wmw-card h3 {
+      margin-bottom: 25px;
+      color: #234560;
+      font-size: 28.947px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+  }
+  .wmw-list {
+    padding: 20px 20px;
+    list-style: none;
+    /* padding: 0; */
+    margin: 0;
+    text-align: left;
+    background: #EFFFFD;
+    border-radius: 20px;
+  }
+  .wmw-card-left .wmw-list {
+    background: #fff;
+  }
+  .wmw-list li {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #234560 !important;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  .wmw-list li svg {
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .wmw-card-left {
+    background: #123a57;
+    color: white;
+  }
+  .wmw-card-left h3 {
+    color: white;
+  }
+  .wmw-card-left .wmw-list li {
+    color: #000;
+  }
+  .wmw-card .wmw-list li {
+    color: #000;
+  }
+  .wmw-card .wmw-card-left {
+    border: none;
+  }
+
+
+  @media (min-width: 2000px) {
+    .wmw-card {
+      max-width: 620px;
+    }
+  }
+
+      
+  @media (min-width: 1200px) and (max-width: 1500px) {
+    .wmw-card {
+      max-width: 40%;
+    }
+  }
+  @media (min-width: 769px) and (max-width: 1200px) {
+    .wmw-card {
+      max-width: 46%;
+    }
+  }
+  @media (max-width: 768px) {
+    .wmw-comparison:before {display:none;}
+    .why-manafest-wins {
+      padding: 40px 16px;
+    }
+    .wmw-card {
+      padding: 24px;
+    }
+    .why-manafest-wins h2 {
+        font-size: 30px;
+    }
+    .why-manafest-wins p {
+        max-width: 100%;
+        font-size: 12px;
+    }
+    .wmw-comparison {
+        gap: 20px;
+        flex-direction: column;
+    }
+    .wmw-card h3 {
+        font-size: 24.947px;
+    }
+    .wmw-list li {
+        font-size: 13px;
+    }
+    .wmw-card {
+      max-width: 100%;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Why Manafest Wins",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Why Manafest Wins"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Not all sea moss is created equal. Here’s how Manafest stands out from the rest, from purity to performance."
+    },
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "Left Card Title",
+      "default": "MANAFEST SEA MOSS"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "Right Card Title",
+      "default": "COMPETITORS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "left_bullet",
+      "name": "Left Bullet",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Bullet Text",
+          "default": "No Preservatives"
+        }
+      ]
+    },
+    {
+      "type": "right_bullet",
+      "name": "Right Bullet",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Bullet Text",
+          "default": "Made with Harmful Preservatives"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Why Manafest Wins",
+      "blocks": [
+        { "type": "left_bullet", "settings": { "text": "No Preservatives" }},
+        { "type": "left_bullet", "settings": { "text": "Wildcrafted St. Lucia Sea Moss" }},
+        { "type": "left_bullet", "settings": { "text": "FDA California Facility" }},
+        { "type": "left_bullet", "settings": { "text": "Reverse Osmosis Purified Water" }},
+        { "type": "left_bullet", "settings": { "text": "No Binder or Fillers" }},
+        { "type": "left_bullet", "settings": { "text": "Made in Small Batches" }},
+        { "type": "left_bullet", "settings": { "text": "Made and Shipped Fast" }},
+        { "type": "left_bullet", "settings": { "text": "No Artificial Ingredients" }},
+        { "type": "right_bullet", "settings": { "text": "Made with Harmful Preservatives" }},
+        { "type": "right_bullet", "settings": { "text": "Unknown Source of Sea Moss" }},
+        { "type": "right_bullet", "settings": { "text": "Made at Unknown or International Locations" }},
+        { "type": "right_bullet", "settings": { "text": "Standard (Maybe Filtered) Water" }},
+        { "type": "right_bullet", "settings": { "text": "Contains Gums and Fillers" }},
+        { "type": "right_bullet", "settings": { "text": "Made for Lowest Cost not Quality" }},
+        { "type": "right_bullet", "settings": { "text": "Sits on Shelves for Months" }},
+        { "type": "right_bullet", "settings": { "text": "Artificial Sweeteners and Flavors" }}
+      ]
+    }
+  ]
+}
+{% endschema %}

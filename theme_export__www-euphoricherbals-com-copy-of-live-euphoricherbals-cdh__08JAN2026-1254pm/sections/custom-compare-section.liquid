@@ -1,0 +1,339 @@
+{% style %}
+.compare-mats-block {
+  background: {{ section.settings.background_color }};
+  padding: 100px 20px;
+  text-align: center;
+  font-family: sans-serif;
+  padding-bottom:12%;
+  position: relative;
+}
+.compare-mats-block .heading {
+  color: {{ section.settings.textt_color }};
+  margin-bottom: 40px;
+    font-size: 52px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    letter-spacing: -4.16px;
+}
+.compare-table-block {
+  background: white;
+  border-radius: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px 40px;
+  position: relative;
+}
+.compare-mat-top {
+  display: grid;
+  justify-content: space-around;
+  align-items: center;
+  gap: 20px;
+  /* margin-bottom: 30px; */
+  border-bottom: 1px solid #ddd;
+   grid-template-columns: 1fr 2fr 2fr;
+}
+.compare-mat-top .col {
+text-align: center;
+    align-items: center;
+    justify-content: flex-start;
+    display: flex;
+    width: 100%;
+    padding: 20px 10px 20px;
+}
+.compare-mat-top img {
+       display: block;
+    width: 116px;
+}
+.compare-mat-top .title {
+     color: #472353;
+    font-family: Literaturnaya;
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: -1.4px;
+}
+.compare-row-block {
+     display: grid;
+    width: 100%;
+  gap: 15px;
+    border-bottom: 1px solid #eee;
+    padding: 22px 0;
+    grid-template-columns: 1fr 2fr 2fr;
+}
+.compare-row-block .label {
+  font-weight: bold;
+  color: #3f2751;
+  text-align: left;
+  font-size: 18px;
+      /* padding: 0 40px; */
+}
+.compare-row-block .value {
+    text-align: left;
+    color: #472353;
+    font-family: Boston;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 160%;
+    padding: 0 30px;
+}
+.compare-divider-block {
+  width: 100%;
+  height: 1px;
+  background: #ddd;
+  margin: 20px 0;
+}
+.compare-buttons {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.compare-buttons a {
+  background: #3f2751;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: 'Boston';
+}
+
+/* start Nav arrow css */
+.compare-buttons-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 30px;
+}
+.compare-scroll-left,
+.compare-scroll-right {
+  display: none;
+  position: absolute;
+  top: 54%;
+  transform: translateY(-50%);
+  background: #472353;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+}
+.compare-scroll-left {
+  left: 10px;
+}
+.compare-scroll-right {
+  right: 10px;
+}
+.compare-scroll-left svg,
+.compare-scroll-right svg {
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .compare-scroll-left,
+  .compare-scroll-right {
+    display: flex;
+  }
+}
+/* End Nav arrow css */
+
+.compare-scroll-container {
+  display: block;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  white-space: nowrap;
+      scrollbar-width: none;
+}
+.compare-mat-top,
+.compare-row-block,
+.compare-buttons {
+  min-width: 600px;
+  white-space: normal;
+}
+
+
+  
+@media (min-width:1000px){
+  .compare-buttons .value {
+      display: flex;
+      align-items: flex-start;
+    }
+      .compare-buttons {
+      display: grid !important;
+      justify-content: space-evenly;
+      gap: 56px;
+      margin-top: 30px;
+      grid-template-columns: 1fr 2fr 2fr;
+    }
+
+}
+
+@media (max-width:768px) {
+   .compare-table-block {
+      overflow: auto;
+   }
+   .compare-row-block {
+      width: 600px;
+  }
+  .compare-mat-top {
+     width: 600px;
+  }
+  .compare-mat-top img {
+     display: block;
+     width: 75px;
+  }
+  .compare-mats-block .heading {
+      font-size: 32px;
+  }
+  .compare-row-block .label {
+      padding: 0;
+  }
+  .compare-buttons {
+      width: 600px;
+  }
+  .compare-row-block .value, .compare-row-block .label {
+    font-size: 16px;
+  }
+}
+{% endstyle %}
+
+<div class="compare-mats-block compare-buttons-wrapper">
+  <h2 class="heading">{{ section.settings.heading }}</h2>
+  <button class="compare-scroll-left" aria-label="Scroll left">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+    </svg>
+  </button>
+  <div class="compare-table-block">
+    <div class="compare-scroll-container">
+    <div class="compare-mat-top">
+      <div class="col">
+        <div class="title">{{ section.settings.title_lefta }}</div>
+      </div>
+      <div class="col">
+        {% if section.settings.image_left -%}
+          <img src="{{ section.settings.image_left | image_url }}" alt="Left Mat">
+        {%- endif %}
+        <div class="title">{{ section.settings.title_left }}</div>
+      </div>
+      <div class="col">
+        {% if section.settings.image_right -%}
+          <img src="{{ section.settings.image_right | image_url }}" alt="Right Mat">
+        {%- endif %}
+        <div class="title">{{ section.settings.title_right }}</div>
+      </div>
+    </div>
+
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'feature' %}
+          <div class="compare-row-block">
+            <div class="label">{{ block.settings.label }}</div>
+            <div class="value">{{ block.settings.value_left }}</div>
+            <div class="value">{{ block.settings.value_right }}</div>
+          </div>
+        {% when 'line' %}
+          <div class="compare-divider-block"></div>
+        {% when 'button' %}
+          <div class="compare-buttons compare-buy-btns">
+            <div class="label"></div>
+            <div class="value">
+              <a href="{{ block.settings.link }}" style="background: {{ block.settings.button_color }}">
+                {{- block.settings.text -}}
+              </a>
+            </div>
+            <div class="value">
+              <a href="{{ block.settings.link1 }}" style="background: {{ block.settings.button_color1 }}">
+                {{- block.settings.text1 -}}
+              </a>
+            </div>
+          </div>
+      {% endcase %}
+    {% endfor %}
+    </div></div>
+  <button class="compare-scroll-right" aria-label="Scroll right">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+      <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+    </svg>
+  </button>
+    
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const leftBtn = document.querySelector('.compare-scroll-left');
+    const rightBtn = document.querySelector('.compare-scroll-right');
+    const scrollContainer = document.querySelector('.compare-scroll-container');
+
+    if (!scrollContainer) return;
+
+    leftBtn.addEventListener('click', function () {
+      scrollContainer.scrollBy({ left: -300, behavior: 'smooth' });
+    });
+
+    rightBtn.addEventListener('click', function () {
+      scrollContainer.scrollBy({ left: 300, behavior: 'smooth' });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Compare Mats Block-Based",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Which Mat Is Right for You?" },
+    { "type": "color", "id": "textt_color", "label": "Text Color", "default": "#472353" },
+    { "type": "color", "id": "background_color", "label": "Background Color", "default": "#FEF6DB" },
+    { "type": "image_picker", "id": "image_left", "label": "Left Image" },
+    { "type": "text", "id": "title_left", "label": "Left Title", "default": "BioMat® Mini" },
+    { "type": "image_picker", "id": "image_right", "label": "Right Image" },
+    { "type": "text", "id": "title_right", "label": "Right Title", "default": "BioMat® Professional" }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Vertical Line Divider"
+    },
+    {
+      "type": "feature",
+      "name": "Feature Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Best For" },
+        { "type": "textarea", "id": "value_left", "label": "Left Column Text" },
+        { "type": "textarea", "id": "value_right", "label": "Right Column Text" }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Button Text", "default": "BUY NOW" },
+        { "type": "url", "id": "link", "label": "Button Link" },
+        { "type": "color", "id": "button_color", "label": "Button Color", "default": "#3f2751" },
+        { "type": "text", "id": "text1", "label": "Button Text", "default": "BUY NOW" },
+        { "type": "url", "id": "link1", "label": "Button Link" },
+        { "type": "color", "id": "button_color1", "label": "Button Color", "default": "#3f2751" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compare Mats Layout",
+      "blocks": [
+        { "type": "feature" },
+        { "type": "line" },
+        { "type": "feature" },
+        { "type": "feature" },
+        { "type": "button" },
+        { "type": "button" }
+      ]
+    }
+  ]
+}
+{% endschema %}

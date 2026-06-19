@@ -1,0 +1,64 @@
+<div
+  class="product-info__block-item"
+  id="top_review_VprfXE"
+  data-block-id="top_review_VprfXE"
+  data-block-type="top-review"
+>
+  <style>
+            .top_review {
+       display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+    font-size: 18px;
+    color: #242021;
+    margin-bottom: -20px;
+                    }
+              .top_review .stars{
+                 margin:0px;
+                display: flex;
+                gap: 2px;
+              }
+
+              @media (max-width:550px) {
+               .top_review .stars svg{
+               width: 15px;
+              }
+               .top_review .stars div{
+            font-size: 16px;
+              }
+              .top_review {
+              margin-top: 10px;
+              }
+              }
+  </style>
+  <div class="top_review">
+    <div class="stars">
+      {% for star in (1..5) %}
+        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+          <path d="M3.99362 19.8376L5.69025 12.5029L0 7.5696L7.51739 6.91705L10.4408 0L13.3643 6.91705L20.8817 7.5696L15.1914 12.5029L16.888 19.8376L10.4408 15.9484L3.99362 19.8376Z" fill="black"/>
+        </svg>
+      {% endfor %}
+    </div>
+    <div>{{ block.settings.start_text }}</div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Custom Review",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "start_text",
+      "label": "Product Review Text",
+      "default": "1,057 Reviews"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Review"
+    }
+  ]
+}
+{% endschema %}

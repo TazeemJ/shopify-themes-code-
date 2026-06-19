@@ -1,0 +1,62 @@
+<!-- Sticky Button -->
+<div id="chatbot-wrapper" style="display: none;">
+
+<button id="chatbot-toggle-button" class="sticky-chatbot-button">
+  <img src="{{ 'chat-open-img.svg' | asset_url }}" alt="Chat" class="chat-icon">
+  <span class="notification-badge">1</span>
+</button>
+
+
+<!-- Chatbot Container -->
+<div class="chatbot-container" id="chatbot-container">
+<!-- Header -->
+<div class="chatbot-header">
+<div class="header-start">
+<img src="{{ 'chatbot-header-icon.svg' | asset_url }}" alt="King Palm Logo" class="chatbot-logo">
+</div>
+<div style="display: flex; gap: 1px;">
+<!-- <button class="refresh-btn" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0;">
+<i class="fas fa-sync-alt refresh-icon"></i>
+</button> -->
+<button class="chat-close-btn" style="width: 50px; height: auto; display: flex; justify-content: center; padding: 0;">
+<i class="fas fa-minus close-icon"></i>
+</button>
+</div>
+</div>
+
+<div class="chat-content">
+<div class="chat-bot-profile">
+  <div class="bot-name">Palm Pal</div>
+  <div class="bot-subtitle">Hi! I'm Palm Pal, an Ai here to help you find the best of King Palm.</div>
+</div>
+<div class="chat-messages">
+<div class="button-container"></div>
+</div>
+</div>
+<div class="chat-input">
+<input type="text" id="messageInput" placeholder="Message...">
+<button class="send-btn"><i class="fas fa-arrow-up"></i></button>
+</div>
+</div>
+</div>
+
+<script>
+window.botIconUrl = "{{ 'chatbot-mic-guy.svg' | asset_url }}";
+window.shopsUrl = "{{ 'store_locations.json' | asset_url }}";
+window.dataLayer = window.dataLayer || [];
+</script>
+
+<script>
+  document.body.addEventListener("init-kp-ai-widget", function(event) {
+    const wrapper = document.getElementById("chatbot-wrapper");
+    if (wrapper) {
+      wrapper.style.display = "block";
+    }
+  });
+</script>
+
+
+
+{{ 'chatbot.css' | asset_url | stylesheet_tag }}
+{{ 'chat-product-card.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'chatbot.js' | asset_url }}" defer></script>

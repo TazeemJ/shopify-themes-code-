@@ -1,0 +1,308 @@
+  {{ 'banner.min.css' | asset_url | stylesheet_tag}}
+ {% if section.settings.banner_img %}
+  <section class="banner-hero {%if section.settings.show_banner%} bg-img {% endif %}{% if section.settings.show_text == false %}banner-hero-no-padding{% endif %}">    
+    {% if section.settings.show_top_banner %}  
+    <div class="banner-hero__top">
+      <picture class="banner-hero__top-img">
+          <source 
+            media="(max-width: 768px)"
+            srcset="
+              {{ section.settings.top_banner_img_mob | image_url: width: 300 }} 300w,
+              {{ section.settings.top_banner_img_mob | image_url: width: 370 }} 370w,
+              {{ section.settings.top_banner_img_mob | image_url: width: 550 }} 550w
+            "
+            sizes="100vw"
+          >
+
+          <img 
+            src="{{ section.settings.top_banner_img | image_url: width: 720 }}"
+            srcset="
+              {{ section.settings.top_banner_img | image_url: width: 400 }} 400w,
+              {{ section.settings.top_banner_img | image_url: width: 720 }} 720w,
+              {{ section.settings.top_banner_img | image_url: width: 1000 }} 1000w
+            "
+            sizes="50vw"
+            width="{{ section.settings.top_banner_img.width }}"
+            height="{{ section.settings.top_banner_img.height }}"
+            fetchpriority="high"
+            alt="{{ section.settings.top_banner_img.alt }}"
+          >
+        </picture>
+      <div class="row">
+        <div class="desc">
+          <h1>{{ section.settings.top_title}} <span>{{ section.settings.top_title_green}}</span> {{ section.settings.top_title_bottom}}</h1>
+          <img src="{{ 'separator.svg' | asset_url }}" alt="separator"> 
+          <a href="{{section.settings.top_btn_url}}" class="btn">Shop</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    {% if section.settings.show_banner %}
+      <figure class="banner-hero__img">
+        <img class="desktop" src="{{ section.settings.banner_img | img_url: 'master' }}" alt="{{section.settings.banner_img.alt }}">
+        <img class="mobile" src="{{ section.settings.banner_img_mob | img_url: 'master' }}" alt="{{section.settings.banner_img_mob.alt }}">
+      </figure>
+    <h2>signature green leaf</h2>
+    <div class="banner-hero__holder-btn">
+      <img src="{{ 'banner-logo-1.webp' | asset_url }}" alt="">
+      <a class="btn" href="{{section.settings.btn_url}}" class="btn">Shop</a>
+      <img src="{{ 'banner-logo-2.webp' | asset_url }}" alt="">
+    </div>
+   {% endif %}
+   {% if section.settings.show_text == false %}
+    <div class="banner-hero__bottom">      
+        <a href="{{section.settings.btn_url_bottom}}">
+          <picture>
+            {%- if section.settings.banner_img_bottom_mobile != blank -%}
+              <source 
+                media="(max-width: 768px)"
+                srcset="
+                  {{ section.settings.banner_img_bottom_mobile | image_url: width: 300 }} 300w,
+                  {{ section.settings.banner_img_bottom_mobile | image_url: width: 500 }} 500w,
+                  {{ section.settings.banner_img_bottom_mobile | image_url: width: 750 }} 750w,
+                  {{ section.settings.banner_img_bottom_mobile | image_url: width: 1000 }} 1000w
+                "
+                sizes="100vw"
+              >
+            {%- endif -%}
+
+            <img 
+              src="{{ section.settings.banner_img_bottom | image_url: width: 1200 }}"
+              srcset="
+                {{ section.settings.banner_img_bottom | image_url: width: 650 }} 650w,
+                {{ section.settings.banner_img_bottom | image_url: width: 900 }} 900w,
+                {{ section.settings.banner_img_bottom | image_url: width: 1200 }} 1200w,
+                {{ section.settings.banner_img_bottom | image_url: width: 1600 }} 1600w,
+                {{ section.settings.banner_img_bottom | image_url: width: 2000 }} 2000w,
+                {{ section.settings.banner_img_bottom | image_url: width: 2400 }} 2400w
+              "
+              sizes="(max-width: 768px) 100vw, 50vw"
+              width="{{ section.settings.banner_img_bottom.width }}"
+              height="{{ section.settings.banner_img_bottom.height }}"
+              fetchpriority="high"
+              loading="eager"
+              alt="{{ section.settings.banner_img_bottom.alt | escape }}"
+            >
+
+          </picture>              
+        </a> 
+    </div>
+   {% endif %}
+   {% if section.settings.show_text %}
+   <div class="banner-hero__desc">
+     <h1>{{section.settings.title}}</h1>
+      <p>{{section.settings.text}}</p>
+   </div> 
+   <div class="banner-hero__slider">
+    {% for block in section.blocks %}
+      {% if block.type == 'slider' %}
+        <div>
+          <div class="desc">
+            <figure>
+              <img src="{{ block.settings.slider_img | img_url: 'master' }}" alt="{{  block.settings.slider_img.alt }}">
+            </figure>            
+            <h2>{{block.settings.slider_title}}</h2>
+            <p>{{block.settings.slider_text}}</p>
+          </div>
+        </div> 
+      {% endif %}      
+    {% endfor %} 
+   </div>
+   {% endif %}
+  </section>
+  {% if section.settings.show_text %}
+  <script>
+    $(document).ready(function() {
+      $(function() {
+        let $slider = $(".banner-hero__slider");
+
+        // $slider.on('init afterChange', function(event, slick, currentSlide) {
+        //   let $slides = $(slick.$slides);
+        //   $slides.removeClass('is-middle'); 
+
+        //   if (slick.slideCount === 3) {
+        //     $slides.eq(1).addClass('is-middle');
+        //   }
+        // });
+
+        $slider.slick({
+          arrows: false,
+          dots: false,
+          centerMode: true,
+          centerPadding: '0',
+          slidesToShow: 3,
+          responsive: [
+            // {
+            //   breakpoint: 990,
+            //   settings: {
+            //     dots: true,
+            //     slidesToShow: 2,
+            //     centerPadding: '20%',
+            //   }
+            //   },
+              {
+                breakpoint: 990,
+                settings: {
+                  dots: true,
+                  slidesToShow: 1,
+                  centerPadding: '10%',
+              }
+            }
+          ],
+        });
+
+       $(".banner-hero__slider").find('[aria-hidden]').removeAttr('aria-hidden');
+        $(".banner-hero__slider").find('[tabindex]').removeAttr('tabindex');
+        $(".banner-hero__slider").on('beforeChange', function (event, slick, currentSlide, nextSlide) {
+        setTimeout(() => {
+            $(".banner-hero__slider").find('[aria-hidden]').removeAttr('aria-hidden');
+            $(".banner-hero__slider").find('[tabindex]').removeAttr('tabindex');
+        }, 500);
+        });
+      });
+    });
+  </script>
+  {% endif %}
+ {% endif %}
+
+
+
+{% schema %}
+  {
+    "name": "banner",
+   
+    "settings": [
+      {
+          "type": "header",
+          "content": "top banner"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_top_banner",
+          "label": "show top banner",
+          "default": false
+        },    
+         {
+            "id": "top_title",
+            "type": "text",
+            "label": "title top"
+        },    
+         {
+            "id": "top_title_green",
+            "type": "text",
+            "label": "title color green"
+        },
+         {
+            "id": "top_title_bottom",
+            "type": "text",
+            "label": "title bottom"
+        },
+        {
+          "id": "top_banner_img",
+          "type": "image_picker",
+          "label": "top banner img"
+        }, 
+        {
+          "id": "top_banner_img_mob",
+          "type": "image_picker",
+          "label": "top banner img mob"
+        },
+        {
+          "id": "top_btn_url",
+          "type": "url",
+          "label": "top btn url"
+        },
+
+       {
+          "type": "header",
+          "content": "banner"
+        },
+       {
+          "type": "checkbox",
+          "id": "show_banner",
+          "label": "show banner",
+          "default": true
+        },        
+        {
+          "id": "banner_img",
+          "type": "image_picker",
+          "label": "banner img"
+        }, 
+        {
+          "id": "banner_img_mob",
+          "type": "image_picker",
+          "label": "banner img mob"
+        },     
+        {
+          "id": "btn_url",
+          "type": "url",
+          "label": "btn url"
+        },
+          {
+            "id": "title",
+            "type": "text",
+            "label": "title"
+        },
+        {
+            "id": "text",
+            "type": "text",
+            "label": "text"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_text",
+          "label": "show text",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "banner bottom"
+        },
+        {
+          "id": "banner_img_bottom",
+          "type": "image_picker",
+          "label": "banner bottom img"
+        },
+        {
+          "id": "banner_img_bottom_mobile",
+          "type": "image_picker",
+          "label": "banner bottom img mobile"
+        },        
+        {
+          "id": "btn_url_bottom",
+          "type": "url",
+          "label": "btn url bottom"
+        }
+      ],
+      "blocks": [
+          {
+            "type": "slider",
+            "name": "slider item",
+            "settings": [     
+               {
+                "id": "slider_title",
+                "type": "text",
+                "label": "slider item title"
+              },      
+              {
+                "id": "slider_text",
+                "type": "textarea",
+                "label": "slider item text"
+              },
+            
+              {
+                "id": "slider_img",
+                "type": "image_picker",
+                "label": "slider item img"
+              }              
+            ]
+          }
+        ],
+    "presets": [
+    {
+      "name": "Banner"
+    }
+  ]
+}
+
+{% endschema %}

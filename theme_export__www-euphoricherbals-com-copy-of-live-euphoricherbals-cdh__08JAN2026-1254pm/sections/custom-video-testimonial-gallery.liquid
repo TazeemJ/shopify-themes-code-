@@ -1,0 +1,552 @@
+{% if section.settings.showimageslider %}
+{% if section.settings.absolute_img != blank %}
+<img class="absol-img" src="{{ section.settings.absolute_img | img_url: 'master' }}">
+{% endif %}
+  <section class="custom-slider-section hdt-container">
+  <div class="slider-container">
+    <h2 class="section-title heading-style-c8">{{ section.settings.section_title }}</h2>
+    <div class="slider-wrapper">
+ 
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'bottomimage_slider' %}
+            <div class="slider-item">
+              {% if block.settings.video != blank %}
+                <div class="video-container">
+                  {{
+                    block.settings.video
+                    | video_tag:
+                      image_size: '1500x',
+                      playsinline: true,
+                      muted: false,
+                      loop: true,
+                      controls: true,
+                      preload: 'metadata',
+                      class: 'my-video'
+                  }}
+                  
+                  <div class="video-controls-overlay">
+                    <div class="play-button" aria-label="Play Video" role="button" tabindex="0">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 76 76" fill="none">
+                        <ellipse cx="38.2978" cy="38.0424" rx="37.6494" ry="37.5971" fill="#E1D0C7"/>
+                        <path d="M31.127 25.7812V50.846L50.848 38.3136L31.127 25.7812Z" fill="black"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              {% else %}
+                <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.product_title }}">
+              {% endif %}
+              <a href="{{ block.settings.href }}">
+                <div class="product-info">
+                  <div class="product-infoover">
+                    <img src="{{ block.settings.image2 | img_url: 'master' }}">
+                    <div class="product_content">
+                      <h3>{{ block.settings.product_title }}</h3>
+                      <p>{{ block.settings.product_subtitle }}</p>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+        {% endcase %}
+      {% endfor %}
+ 
+    </div>
+               
+    <div class="slider-controls">
+      <button class="slider-prev">&#10094;</button>
+      <button class="slider-next">&#10095;</button>
+    </div>
+   </div>
+</section>
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const sliderWrapper = document.querySelector('.slider-wrapper');
+  const sliderItems = document.querySelectorAll('.slider-item');
+  const prevButton = document.querySelector('.slider-prev');
+  const nextButton = document.querySelector('.slider-next');
+  const sliderContainer = document.querySelector('.slider-container');
+
+  let currentIndex = 0;
+  let visibleSlides = 1;
+  let maxIndex = 0;
+  let slideWidth = 0;
+  let gap = 20;
+
+  function getVisibleSlides() {
+    const screenWidth = window.innerWidth;
+    if (screenWidth >= 1024) return 4;
+    if (screenWidth >= 768) return 2;
+    return 1;
+  }
+
+  function updateSlider() {
+    const wrapperWidth = sliderContainer.offsetWidth;
+    const offset = visibleSlides === 1 ? (wrapperWidth - slideWidth) / 2 : 0;
+    currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+
+    let translateX;
+    if (visibleSlides === 1) {
+      translateX = (slideWidth + gap) * currentIndex - offset;
+    } else {
+      translateX = (slideWidth + gap) * currentIndex;
+    }
+
+    sliderWrapper.style.transform = `translateX(-${translateX}px)`;
+    handleButtonState();
+  }
+
+  function handleButtonState() {
+    prevButton.disabled = currentIndex === 0;
+    nextButton.disabled = currentIndex >= maxIndex;
+  }
+
+  function nextSlide() {
+    if (currentIndex < maxIndex) {
+      currentIndex++;
+      updateSlider();
+    }
+  }
+
+  function prevSlide() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateSlider();
+    }
+  }
+
+  function handleResponsiveBreakpoints() {
+    visibleSlides = getVisibleSlides();
+    maxIndex = sliderItems.length - visibleSlides;
+    sliderWrapper.style.transition = 'none';
+
+    sliderItems.forEach(item => {
+      if (visibleSlides === 1) {
+        item.style.flex = '0 0 80%';
+      } else if (visibleSlides === 2) {
+        item.style.flex = '0 0 50%';
+      } else {
+        item.style.flex = '0 0 24.5%';
+      }
+    });
+
+    slideWidth = sliderItems[0].offsetWidth;
+    const style = window.getComputedStyle(sliderWrapper);
+    gap = parseInt(style.gap) || 20;
+
+    setTimeout(() => {
+      sliderWrapper.style.transition = 'transform 0.4s ease';
+      updateSlider();
+    }, 50);
+  }
+
+  prevButton.addEventListener('click', prevSlide);
+  nextButton.addEventListener('click', nextSlide);
+  window.addEventListener('resize', handleResponsiveBreakpoints);
+
+  handleResponsiveBreakpoints();
+  updateSlider();
+});
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const sectionSelector = '#shopify-section-{{ section.id }}';
+
+    // Handle play button clicks
+    document.querySelectorAll(`${sectionSelector} .play-button`).forEach(function (button) {
+      button.addEventListener('click', function () {
+        const videoContainer = this.closest('.video-container');
+        const currentVideo = videoContainer.querySelector('.my-video');
+        const currentSvg = this.querySelector('svg');
+
+        // Pause all other videos and show their play buttons
+        document.querySelectorAll(`${sectionSelector} .video-container`).forEach(function (container) {
+          const video = container.querySelector('.my-video');
+          const svg = container.querySelector('.play-button svg');
+
+          if (video !== currentVideo) {
+            video.pause();
+            if (svg) svg.style.display = 'block';
+          }
+        });
+
+        // Toggle current video
+        if (currentVideo.paused) {
+          currentVideo.play().catch(function (error) {
+            console.warn('Play failed:', error);
+          });
+          if (currentSvg) currentSvg.style.display = 'none';
+        } else {
+          currentVideo.pause();
+          if (currentSvg) currentSvg.style.display = 'block';
+        }
+      });
+    });
+
+
+    // Handle video ended - reset to beginning
+    document.querySelectorAll(`${sectionSelector} .my-video`).forEach(function (video) {
+      video.addEventListener('ended', function () {
+        this.currentTime = 0;
+        const playButton = this.closest('.video-container').querySelector('.play-button svg');
+        if (playButton) playButton.style.display = 'block';
+      });
+      
+      // When video is paused, reset to start
+      video.addEventListener('pause', function () {
+        if (!this.seeking) {
+          this.currentTime = 0;
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+.slider-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.slider-wrapper {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+
+.slider-item {
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.section-compare {
+  opacity: 0.99;
+}
+
+.product-infoover {
+  display: flex;
+  margin-top: -35px;
+  position: relative;
+  z-index: 3;
+  gap: 13px;
+  margin-left: 10px;
+}
+
+#shopify-section-{{ section.id }} .custom-slider-section {
+  background-color: {{ section.settings.sec_bg_color }};
+  text-align: center;
+  padding-bottom: 110px;
+}
+
+.custom-slider-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+#shopify-section-{{ section.id }} h2.section-title.heading-style-c8 {
+  margin-bottom: 7rem;
+  font-size: 52px;
+  font-weight: 400;
+  color: #000;
+  text-align: center;
+  line-height: 140%;
+  letter-spacing: 0.52px;
+}
+
+#shopify-section-{{ section.id }} .slider-container {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+
+#shopify-section-{{ section.id }} .slider-wrapper {
+  display: flex;
+  gap: 1rem;
+  transition: transform 0.5s ease;
+}
+
+#shopify-section-{{ section.id }} .slider-item {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#shopify-section-{{ section.id }} .slider-item img {
+  width: 100%;
+  height: 550px;
+  display: block;
+  object-fit: cover;
+}
+
+#shopify-section-{{ section.id }} .product-info {
+  padding: 1rem 0;
+  background: #fff;
+  display: flex;
+  height: 80px;
+}
+
+.product_content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex-direction: column;
+  align-content: flex-start;
+  text-align: left;
+}
+
+#shopify-section-{{ section.id }} .product-info img {
+  width: 75px !important;
+  height: auto !important;
+  object-fit: contain;
+}
+
+#shopify-section-{{ section.id }} .slider-item a {
+  text-decoration: none;
+}
+
+#shopify-section-{{ section.id }} .product-info h3 {
+  margin: 20px 0 0 0;
+  color: #000;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#shopify-section-{{ section.id }} .product-info p {
+  padding: 4px 0 0 0;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 200;
+  color: #000;
+  margin: 0;
+}
+
+#shopify-section-{{ section.id }} .slider-controls {
+  position: absolute;
+  top: 60%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+#shopify-section-{{ section.id }} .slider-prev, 
+#shopify-section-{{ section.id }} .slider-next {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 1.3rem 2rem;
+  cursor: pointer;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+#shopify-section-{{ section.id }} .slider-prev:hover, 
+#shopify-section-{{ section.id }} .slider-next:hover {
+  opacity: 1;
+}
+
+#shopify-section-{{ section.id }} .video-controls-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+#shopify-section-{{ section.id }} .play-button {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#shopify-section-{{ section.id }} .caption-toggle {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  border-radius: 4px;
+  padding: 8px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.3s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#shopify-section-{{ section.id }} .caption-toggle:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+#shopify-section-{{ section.id }} .caption-toggle svg {
+  color: white;
+  width: 20px;
+  height: 20px;
+}
+
+#shopify-section-{{ section.id }} .caption-toggle .caption-off {
+  display: none;
+}
+
+#shopify-section-{{ section.id }} .caption-toggle.active .caption-on {
+  display: none;
+}
+
+#shopify-section-{{ section.id }} .caption-toggle.active .caption-off {
+  display: block;
+}
+
+#shopify-section-{{ section.id }} .video-container {
+  position: relative;
+  overflow: hidden;
+}
+
+#shopify-section-{{ section.id }} video.my-video {
+  object-fit: cover;
+  height: 550px;
+  max-width: 100%;
+  width: 100%;
+  margin: auto auto;
+}
+
+#shopify-section-{{ section.id }} video.my-video::cue {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  font-size: 18px;
+  padding: 5px 10px;
+}
+
+#shopify-section-{{ section.id }} {
+  position: relative;
+}
+
+#shopify-section-{{ section.id }} .absol-img {
+  width: 230px;
+  position: absolute;
+  top: -20%;
+  left: 0;
+}
+
+@media (max-width:749px){
+  #shopify-section-{{ section.id }} .slider-wrapper {
+    gap: 2rem;
+  }
+  
+  #shopify-section-{{ section.id }} h2.section-title.heading-style-c8 {
+    font-size: 22px !important;
+    margin-bottom: 20px;
+  }
+  
+  #shopify-section-{{ section.id }} .custom-slider-section {
+    padding-bottom: 50px;
+  }
+  
+  #shopify-section-{{ section.id }} .absol-img {
+    width: 100px;
+    position: absolute;
+    top: -20%;
+    left: 0;
+  }
+  
+  #shopify-section-{{ section.id }} .caption-toggle {
+    bottom: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+  }
+  
+  #shopify-section-{{ section.id }} video.my-video::cue {
+    font-size: 14px;
+  }
+}
+</style>
+ 
+{% schema %}
+  {
+    "name": "Custom Popup Slider",
+    "settings": [
+      {
+        "type": "color",
+        "id": "sec_bg_color",
+        "label": "Section Background Color",
+        "default": "#fdf3ed"
+     },
+    {
+         "type": "checkbox",
+         "id": "showimageslider",
+         "label": "Show Image Slider",
+         "default": false
+    },
+    {
+       "type": "text",
+       "id": "section_title",
+       "label": "Slider Title",
+    },
+    {
+      "type": "image_picker",
+      "id": "absolute_img",
+      "label": "Absolute Image"
+    },
+  ],
+  "blocks": [
+      {
+      "type": "bottomimage_slider",
+      "name": "bottomimage_slider",
+      "settings": [
+        
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+         {
+          "type": "image_picker",
+          "id": "image2",
+          "label": "Product Image"
+        },
+        {
+          "type": "url",
+          "id": "href",
+          "label": "Url"
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Product Title"
+        },
+        {
+          "type": "text",
+          "id": "product_subtitle",
+          "label": "Product Subtitle"
+        }
+      ]
+    }
+    ],
+    "presets": [
+      {
+        "name": "Custom Popup Slider"
+      }
+    ]
+}
+{% endschema %}
+ 

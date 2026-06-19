@@ -1,0 +1,74 @@
+{{ 'block-accessory.min.css' | asset_url | stylesheet_tag}}
+{% comment %}
+<section class="block-accessory block-accessory-bottom hidden">
+  <div class="container">
+    <div class="row">
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+  </div>
+  <div class="holder-img">
+    <div class="desc">
+      <h3>{{ section.settings.title_box }}</h3>
+      <p>{{ section.settings.text_box }}</p>
+      <a class="btn" href="{{section.settings.url}}" >{{ section.settings.text_btn }}</a>
+    </div>
+    <figure>
+        <img
+          src="{{ section.settings.img | img_url: 'master' }}"                      
+          alt="{{  section.settings.img.alt }}">
+      </figure>
+  </div>
+</section>
+{% endcomment %}
+
+
+{% schema %}
+  {
+    "name": "block accessory bottom",   
+   "settings": [
+     {
+          "id": "title",
+          "type": "text",
+          "label": "title"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "text"
+        },
+        {
+          "id": "img",
+          "type": "image_picker",
+          "label": "block img"
+        },
+        {
+          "id": "title_box",
+          "type": "text",
+          "label": "block title"
+        },
+        {
+          "id": "text_box",
+          "type": "text",
+          "label": "block text"
+        },
+        {
+          "id": "text_btn",
+          "type": "text",
+          "label": "btn text"
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": "btn url"
+        }  
+   ],
+  
+    "presets": [
+    {
+      "name": "Block accessory bottom"
+    }
+  ]
+}
+
+{% endschema %}

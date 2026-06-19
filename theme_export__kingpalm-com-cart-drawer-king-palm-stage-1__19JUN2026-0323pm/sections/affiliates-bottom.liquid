@@ -1,0 +1,65 @@
+{% if section.settings.title != blank %}  
+
+<div class="affiliate-testimonials">
+		<div class="container">
+			<div class="row">
+				<div class="affiliate-testimonials-content">
+					<div class="affiliate-testimonials-block">
+						<div class="affiliate-testimonials-block__item">
+							<div class="affiliate-testimonials-block__text-wrapper">
+								
+                {% if section.settings.title_sub %}
+                  <div class="affiliate-testimonials-block__sub-title">{{section.settings.title_sub}}</div>
+                {% endif %}
+								<h2 class="affiliate-testimonials-block__title">{{section.settings.title}}</h2>
+                {% if section.settings.text != blank %}
+                  <div class="affiliate-testimonials-block__text">
+                    <p>{{section.settings.text}}</p>
+                  </div>
+                {% endif %}
+								
+
+							</div>
+              {% if section.settings.img != blank %}
+                <div class="affiliate-testimonials-block__image-wrapper">
+                  <img src="{{ section.settings.img | img_url: 'master' }}" class="affiliate-testimonials-block__img entered lazyloaded" width="494" height="460" alt="{{ section.settings.img.alt }}" >
+                </div>
+              {% endif %}							
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endif %}
+{% schema %}
+    {
+        "name": "affiliate bottom",
+        
+        "settings": [            
+          {
+            "id": "title_sub",
+            "type": "text",
+            "label": "affiliate sub title"
+          },
+          {
+            "id": "title",
+            "type": "text",
+            "label": "affiliate title"
+          },
+          {
+            "id": "text",
+            "type": "textarea",
+            "label": "affiliate text"
+          },
+          {
+              "id": "img",
+              "type": "image_picker",
+              "label": "affiliate img"
+            }        
+        ]
+    }
+    
+    {% endschema %}
+
+

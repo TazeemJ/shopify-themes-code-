@@ -1,0 +1,281 @@
+{% style %}
+  .shop-bundle-section {
+    /* background: #f2fbfb; */
+    padding: 60px 20px;
+    text-align: center;
+  }
+  .shop-bundle-section h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #1B3E5A;
+    margin-bottom: 30px;
+  }
+  .title-btn-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .bundle-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    /* max-width: 1200px; */
+    margin: 0 auto;
+  }
+  .bundle-card.card-left {
+      background-image: url(https://cdn.shopify.com/s/files/1/0268/5258/9751/files/Group_1597879780_1.png?v=1753800118);
+      background-repeat: no-repeat;
+      background-position: center left;
+      flex: 1 1 35%;
+  }
+  .bundle-card.card-right {
+    background-image: url(https://cdn.shopify.com/s/files/1/0268/5258/9751/files/Group_1597879780.png?v=1753800098);
+    background-repeat: no-repeat;
+    background-position: center;
+    text-align: center;
+    flex: 1 1 20%;
+  }
+  .bundle-card {
+    background: #d9f1f0;
+    border-radius: 16px;
+    padding:50px 40px;
+    flex: 1 1 450px;
+    /* max-width: 600px; */
+    text-align: left;
+    position: relative;
+  }
+  .bundle-card h3 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1B3E5A;
+      margin-bottom: 12px;
+  }
+  .bundle-card p {
+      font-size: 14px;
+      color: #1D3A56;
+      margin-bottom: 20px;
+      font-weight: 600;
+  }
+  .bundle-card img {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    margin: 20px auto 0;
+  }
+  .bundle-card.card-left img {
+    width: 100%;
+    max-width: 100%;
+  }
+  .bundle-card.card-right .bundle-btn {
+    width: 70%;
+  }
+  .bundle-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background: linear-gradient(to right, #00b09b, #024e6b);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: 0.3s ease;
+  }
+  .bundle-btn:hover {
+    opacity: 0.9;
+  }
+  .countdown-text {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #1e2c4c;
+  }
+  .countdown {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    justify-content:center;
+    align-items: center;
+  }
+  .countdown div {
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 9px;
+      min-width: 40px;
+      text-align: center;
+      font-weight: 600;
+      color: #1D3A56;
+      border: 1px solid #1D3A56;
+  }
+  .bundle-card .countdown-text {
+    font-size: 18px;
+  } 
+  .card-left a.bundle-btn {
+    width: 30%;
+    text-align: center;
+  }
+  @media (max-width: 768px) {
+    .bundle-cards {
+      flex-direction: column;
+      align-items: center;
+    }
+    .card-left a.bundle-btn {
+      width: 100%;
+    }
+    .bundle-card {
+      max-width: 100%;
+    }
+    .shop-bundle-section h2 {
+      font-size: 35px;
+    }
+    .title-btn-wrapper {
+      align-items: center;
+      flex-direction: column;
+    }
+    .bundle-card h3 {
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .bundle-card p {
+        font-size: 13px;
+        margin-top: 20px;
+        text-align: center;
+    }
+    .shop-bundle-section {
+      padding: 20px 20px;
+    }
+  }
+{% endstyle %}
+
+<section class="shop-bundle-section hdt-container">
+  <h2>{{ section.settings.section_heading }}</h2>
+  <div class="bundle-cards">
+    <!-- Left Card -->
+    <div class="bundle-card card-left">
+      <div class="title-btn-wrapper">
+      <h3>{{ section.settings.left_title }}</h3>
+      {% if section.settings.left_button_label != blank %}
+        <a href="{{ section.settings.left_button_url }}" class="bundle-btn">{{ section.settings.left_button_label }}</a>
+      {% endif %}</div>
+      <p>{{ section.settings.left_description }}</p>
+
+      {% if section.settings.left_image != blank %}
+        <img src="{{ section.settings.left_image | img_url: '600x' }}" alt="Bundle Image">
+      {% endif %}
+    </div>
+
+    <!-- Right Card -->
+    <div class="bundle-card card-right">
+      <h3>{{ section.settings.right_title }}</h3>
+      {% if section.settings.right_button_label != blank %}
+        <a href="{{ section.settings.right_button_url }}" class="bundle-btn">
+          {{- section.settings.right_button_label -}}
+        </a>
+      {% endif %}
+      <p class="countdown-text">{{ section.settings.right_subtext }}</p>
+      <div class="countdown" id="countdown">
+        <div id="hours">--</div> : 
+        <div id="minutes">--</div> : 
+        <div id="seconds">--</div>
+      </div>
+      {% if section.settings.right_image != blank %}
+        <img src="{{ section.settings.right_image | img_url: '600x' }}" alt="Subscription Image">
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const targetTime = new Date().getTime() + (1 * 60 * 60 * 1000); // 1 hour from now
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetTime - now;
+      if (distance <= 0) return;
+
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+
+      setTimeout(updateCountdown, 1000);
+    }
+    updateCountdown();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Bundle Product Promo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Shop Our Bundle Products"
+    },
+    {
+      "type": "textarea",
+      "id": "left_title",
+      "label": "Left Card Title",
+    },
+    {
+      "type": "textarea",
+      "id": "left_description",
+      "label": "Left Card Description",
+      "default": "Celebrate wellness with a patriotic trio of sea moss gels. Each jar offers unique benefits, flavors, and powerful minerals for daily vitality."
+    },
+    {
+      "type": "text",
+      "id": "left_button_label",
+      "label": "Left Button Label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "left_button_url",
+      "label": "Left Button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Card Image"
+    },
+    {
+      "type": "textarea",
+      "id": "right_title",
+      "label": "Right Card Title",
+    },
+    {
+      "type": "text",
+      "id": "right_button_label",
+      "label": "Right Button Label",
+      "default": "SUBSCRIBE NOW"
+    },
+    {
+      "type": "url",
+      "id": "right_button_url",
+      "label": "Right Button URL"
+    },
+    {
+      "type": "text",
+      "id": "right_subtext",
+      "label": "Countdown Subtext",
+      "default": "Hurry offer ends in"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Card Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle Product Promo"
+    }
+  ]
+}
+{% endschema %}

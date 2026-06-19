@@ -1,0 +1,390 @@
+<div class="radius-section z-index-2" {% if section.settings.hidden %}style="    display: none;"{% endif %}">
+  <div class="section-map">
+    <div class="container-medium">
+      <div class="padding-top padding-xhuge">
+        <div class="margin-bottom margin-large">
+          <h2 words-slide-up="" text-split="" class="heading-style-c9 is--map">{{ section.settings.heading }}</h2>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="map-outer">
+        {% if section.settings.background_image %}
+          <img
+            src="{{ section.settings.background_image | img_url: 'master' }}"
+            loading="lazy"
+            alt="Background Map"
+            class="blurry blurr--map"
+          >
+        {% endif %}
+        <div class="map-inner">
+          <div class="map-locations-wrapper">
+              {% for block in section.blocks %}
+                {% case block.type %}   
+                  {% when 'location' %}
+              <div class="map-location loc{{ forloop.index }}">
+                <div class="map-logo {{ block.settings.grayscale | default: false | json | replace: true, 'is--grayscale' }} {{ block.settings.inverted | default: false | json | replace: true, 'not--inverted' }}">
+                  <img src="{{ block.settings.logo_image | img_url: 'master' }}" loading="lazy" alt="Location Logo">
+                </div>
+              </div>
+                  {% endcase %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+        {% if section.settings.showtestmoinal %}
+        <div id="testimonials" class="section-testimonials z-index-2">
+            <div class="container-large is--left">
+                <div class="padding-section-medium">
+                    <div class="flex-between is--testimonial">
+                        <h2 class="heading-style-c10">{{ section.settings.tesname }}</h2>
+                        <div class="testi-slide-wrapper">
+                            <div class="swiper testi-swiper w-dyn-list">
+                                <div role="list" class="swiper-wrapper testi-wrapper w-dyn-items">
+
+                                  {% for block in section.blocks %}
+                                  {% case block.type %}   
+                                    {% when 'testmoinal' %}
+                                  <div role="listitem" class="swiper-slide testi-slide w-dyn-item">
+                                      <div class="testi-card no-row">
+                                        <div class="testi-top-content">
+                                          <div class="testi-trust-logo-row">
+                                            <div class="testi-verified-col">
+                                              {% if block.settings.verified_icon %}
+                                                <img src="{{ block.settings.verified_icon | img_url: 'master' }}" loading="lazy" alt="Verified Icon" class="testi-verified-icon" />
+                                              {% endif %}
+                                              <div>{{ block.settings.name }}</div>
+                                            </div>
+                                            {% if block.settings.stars_icon %}
+                                              <img src="{{ block.settings.stars_icon | img_url: 'master' }}" loading="lazy" alt="Stars Icon" class="testi-stars" />
+                                            {% endif %}
+                                          </div>
+                                          <div class="testi-title">{{ block.settings.title }}</div>
+                                          <p class="text-size-regular">{{ block.settings.content }}</p>
+                                        </div>
+                                        <div class="testi-author-row">
+                                          {% if block.settings.author_image %}
+                                            <img src="{{ block.settings.author_image | img_url: 'master' }}" alt="Author Image" loading="lazy" class="testi-author-thumb" />
+                                          {% endif %}
+                                          <p class="text-size-tiny">{{ block.settings.author_name }}</p>
+                                        </div>
+                                      </div>
+                                    </div>
+
+                                  {% endcase %}
+                                    {% endfor %}
+
+                                  
+                            </div>
+                        </div>
+                        <div class="testi-nav">
+                            <div class="swiper-arrows-wrapper">
+                                <div class="swiper-button button-prev2">
+                                    <div class="swiper-icon"></div>
+                                    <div class="text-size-medium">Prev</div>
+                                </div>
+                                <div class="swiper-button button-next2">
+                                    <div class="text-size-medium">Next</div>
+                                    <div class="swiper-icon icon-next"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+          {% endif %}
+  
+  <div is-inview="" init-gsap="" class="section-cta">
+    <div class="container-large">
+      <div class="padding-section-medium">
+        <div class="cta-block">
+          <div class="v-flex-center is--cta">
+            <div class="margin-bottom margin-medium">
+              <div class="text-size-xxhuge text-align-center is--cta">{{ section.settings.banner_subheading }}</div>
+            </div>
+            <div class="stagger-collection w-dyn-list">
+              <div role="list" class="heading-wrap w-dyn-items">
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading1 }}</h3>
+                </div>
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading2 }}</h3>
+                </div>
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading3 }}</h3>
+                </div>
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading4 }}</h3>
+                </div>
+                <div role="listitem" class="stagger-heading w-dyn-item">
+                  <h3 class="heading-style-c8 is--stagger">{{ section.settings.banner_heading5 }}</h3>
+                </div>
+              </div>
+            </div>
+            <a href="{{ section.settings.btn_link }}" class="cta w-inline-block">
+              <div class="cta-inner is--between">
+                <div class="text-size-large">{{ section.settings.btn_text }}</div>
+                <div class="cta-arrow-box">
+                  <div class="cta-arrow-of">
+                    {% if section.settings.cta_arrow != blank %}
+                      <img
+                        src="{{ section.settings.cta_arrow | img_url: 'master' }}"
+                        loading="lazy"
+                        alt="CTA Arrow"
+                        class="cta-arrow arr-2"
+                      >
+                      <img
+                        src="{{ section.settings.cta_arrow | img_url: 'master' }}"
+                        loading="lazy"
+                        alt="CTA Arrow"
+                        class="cta-arrow arr-1"
+                      >
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="cta-trust-wrap">
+              {% if section.settings.cta_trust != blank %}
+                <img
+                  src="{{ section.settings.cta_trust | img_url: 'master' }}"
+                  loading="lazy"
+                  alt="CTA Trust"
+                  class="cta-trust-stars2"
+                >
+              {% endif %}
+
+              <div class="cta-trust-row">
+                <div class="cta-trust-text">
+                  {{ section.settings.cta_trust_text }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <img
+            src="{{ section.settings.bg_image1 | img_url: 'master' }}"
+            loading="eager"
+            sizes="(max-width: 479px) 100vw, (max-width: 767px) 77vw, (max-width: 991px) 58vw, (max-width: 1919px) 57vw, 921.59375px"
+            alt="Bg Image 1"
+            class="cta-blurry is--left"
+          >
+
+          <img
+            src="{{ section.settings.bg_image2 | img_url: 'master' }}"
+            loading="eager"
+            sizes="(max-width: 479px) 100vw, (max-width: 767px) 77vw, (max-width: 991px) 58vw, (max-width: 1919px) 57vw, 921.59375px"
+            alt="Bg Image 2"
+            class="cta-blurry is--right"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+    #shopify-section-{{ section.id }} .heading-style-c8.is--stagger {
+      color: #000;
+  }
+  #shopify-section-{{ section.id }} {
+      background: #000;
+  }
+  .template-cart .radius-section {
+    display: block !important;
+}
+</style>
+{% schema %}
+{
+  "name": "custom portfolio sec 2",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Made for Scale"
+    },
+    {
+      "type": "checkbox",
+      "id": "hidden",
+      "label": "Hidden section",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "banner_subheading",
+      "label": "Banner subheading",
+      "default": "Let’s talk about"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading1",
+      "label": "Banner heading 1",
+      "default": "Big Things"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading2",
+      "label": "Banner heading 2",
+      "default": "Killer Landers"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading3",
+      "label": "Banner heading 3",
+      "default": "Great Conversion"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading4",
+      "label": "Banner heading 4",
+      "default": "Realistic 3D"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading5",
+      "label": "Banner heading 5",
+      "default": "Big Things"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "Get in touch"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_arrow",
+      "label": "cta arrow"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_trust",
+      "label": "Rating Image"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_trust_text",
+      "label": "Rating Text",
+      "default": "<strong>Rated 4.9/5</strong> by hundreds of conversion happy customers."
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image1",
+      "label": "Left Blurry Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image2",
+      "label": "Right Blurry Image"
+    },
+     {
+      "type": "checkbox",
+      "id": "showtestmoinal",
+      "label": "Show Testmoinal",
+      "default": false
+    },
+      {
+      "type": "text",
+      "id": "tesname",
+      "label": "Testmoinal Name",
+      "default": "Praise"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "location",
+      "name": "Map Location",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Location Logo"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text",
+          "default": "Location Logo"
+        },
+        {
+          "type": "checkbox",
+          "id": "grayscale",
+          "label": "Apply Grayscale Effect",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "inverted",
+          "label": "Inverted Colors",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "testmoinal",
+      "name": "testmoinal",
+      "settings": [
+          {
+      "type": "text",
+      "id": "name",
+      "label": "Customer Name",
+      "default": "Marissa Pain"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Testimonial Title",
+      "default": "Fantastic Collaboration"
+    },
+    {
+      "type": "textarea",
+      "id": "content",
+      "label": "Testimonial Content",
+      "default": "LPD has been with us since the early phases of our e-commerce site's creation to its final launch. The journey was smooth and met our objectives. We kept in touch consistently via a Slack channel, and Seth's team was always there to support. We had a top-notch experience with LPD and would suggest their services to anyone looking for reliable back-end assistance."
+    },
+    {
+      "type": "image_picker",
+      "id": "author_image",
+      "label": "Author Image",
+    },
+    {
+      "type": "text",
+      "id": "author_name",
+      "label": "Author Name",
+      "default": "Marissa Pain"
+    },
+    {
+      "type": "image_picker",
+      "id": "verified_icon",
+      "label": "Verified Icon",
+    },
+    {
+      "type": "image_picker",
+      "id": "stars_icon",
+      "label": "Stars Icon",
+    }
+      ]
+    },
+  ],
+  
+  "presets": [
+    {
+      "name": "custom portfolio sec 2",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

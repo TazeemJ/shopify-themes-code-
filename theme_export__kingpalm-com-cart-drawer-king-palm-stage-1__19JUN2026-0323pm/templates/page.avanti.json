@@ -1,0 +1,13 @@
+{
+    "wrapper": "div.avanti-page",
+    "sections": {
+        "page-avanti": {
+            "type": "page-avanti",
+            "custom_css": [],
+            "settings": {}
+        }
+    },
+    "order": [
+        "page-avanti"
+    ]
+}

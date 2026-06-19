@@ -1,0 +1,622 @@
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+{% if section.settings.top_image %}
+  <img src="{{ section.settings.top_image | img_url: 'master' }}" class="top_image">
+{% endif %}
+<div class="hdt-container container">
+  <div class="hdt-container">
+    <div class="video-slideor-custom">
+      <div class="slider-title h0">{{ section.settings.title }}</div>
+      {% if section.settings.centerimage != blank -%}
+        <img src="{{ section.settings.centerimage | img_url: 'master' }}" class="feature_image_center">
+      {%- endif %}
+      <div class="slider-subtitle">{{ section.settings.content }}</div>
+    </div>
+
+    <!-- Swiper Slider -->
+    <!--
+      <div class="iphone-frame-svg">
+        <img src="https://cdn.shopify.com/s/files/1/0648/1028/7333/files/iPhone_15_Pro_-_Black_Titanium_-_Portrait5.png?v=1727194412" />
+      </div>
+    -->
+    <div class="swiper-containersss">
+      <div class="swiper-wrapper">
+        {% if product.metafields.custom.product_slider_videos != blank %}
+          {% assign videos = product.metafields.custom.product_slider_videos.value %}
+          {% for video_data in videos %}
+            <div class="swiper-slide">
+              <div class="video-container">
+                {{-
+                  video_data
+                  | video_tag:
+                    image_size: '1500x',
+                    playsinline: true,
+                    muted: true,
+                    loop: true,
+                    controls: true,
+                    preload: 'metadata',
+                    autoplay: true,
+                    class: 'my-video'
+                -}}
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0648/1028/7333/files/iPhone_15_Pro_-_Black_Titanium_-_Portrait5.png?v=1727194412"
+                  class="iphone-frame-svg"
+                >
+                <div class="play-button" aria-label="Play Video" role="button" tabindex="0">
+                  <svg width="71" height="70" viewBox="0 0 71 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="35.4397" cy="35.0144" r="34.9788" fill="url(#paint0_linear_33917_1887)"/>
+                  <path d="M28.7383 23.4038V46.723L47.0605 35.0634L28.7383 23.4038Z" fill="white"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_33917_1887" x1="22.6142" y1="-27.9474" x2="103.868" y2="3.56092" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2EA793"/>
+                  <stop offset="1" stop-color="#022749"/>
+                  </linearGradient>
+                  </defs>
+                  </svg>
+
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          {%- assign autoplay = false %}
+          {% for block in section.blocks %}
+            {% if forloop.index == 1 %}{% assign autoplay = true %}{% else %}{% assign autoplay = false %}{% endif %}
+            <div class="swiper-slide">
+              <div class="video-container">
+                {{-
+                  block.settings.video
+                  | video_tag:
+                    image_size: '1500x',
+                    playsinline: true,
+                    muted: true,
+                    loop: true,
+                    controls: true,
+                    preload: 'metadata',
+                    autoplay: true,
+                    class: 'my-video'
+                -}}
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0648/1028/7333/files/iPhone_15_Pro_-_Black_Titanium_-_Portrait5.png?v=1727194412"
+                  class="iphone-frame-svg"
+                >
+                <div
+                  class="play-button"
+                  aria-label="Play Video"
+                  role="button"
+                  tabindex="0"
+                >
+                  <svg width="71" height="70" viewBox="0 0 71 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="35.4397" cy="35.0144" r="34.9788" fill="url(#paint0_linear_33917_1887)"/>
+                  <path d="M28.7383 23.4038V46.723L47.0605 35.0634L28.7383 23.4038Z" fill="white"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_33917_1887" x1="22.6142" y1="-27.9474" x2="103.868" y2="3.56092" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2EA793"/>
+                  <stop offset="1" stop-color="#022749"/>
+                  </linearGradient>
+                  </defs>
+                  </svg>
+
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+
+      <!-- Add these elements somewhere in your HTML where the slider is being rendered -->
+      <div class="btm-nav">
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% if section.settings.bottomimage != blank -%}
+  <img class="sec-bottom-img" src="{{ section.settings.bottomimage | img_url: 'master'  }}">
+{%- endif %}
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var swiper = new Swiper('.swiper-containersss', {
+      slidesPerView: 1,
+      spaceBetween: 30,
+      centeredSlides: true,
+      autoplay: false,
+      loop: true,
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+      breakpoints: {
+        640: { slidesPerView: 1, spaceBetween: 20 },
+        768: { slidesPerView: 3, spaceBetween: 5 },
+        1024: { slidesPerView: 4, spaceBetween: 5 },
+        1027: { slidesPerView: 4, spaceBetween: 5 },
+        1591: { slidesPerView: 4, spaceBetween: 5 },
+        1600: { slidesPerView: 4, spaceBetween: 5 },
+      },
+      on: {
+        init: function () {
+          playActiveVideo(this.activeIndex);
+        },
+        slideChange: function () {
+          playActiveVideo(this.activeIndex);
+        },
+      },
+    });
+
+    // ✅ Utility function to pause all videos
+    function pauseAllVideos() {
+      document.querySelectorAll('.swiper-containersss .my-video').forEach(function (vid) {
+        vid.pause();
+      });
+    }
+
+    function playActiveVideo(activeIndex) {
+      var slides = document.querySelectorAll('.swiper-containersss .swiper-slide');
+
+      slides.forEach(function (slide, index) {
+        var video = slide.querySelector('.my-video');
+        var playButton = slide.querySelector('.play-button');
+        var svg = playButton?.querySelector('svg');
+
+        if (video) {
+          if (index === activeIndex) {
+            pauseAllVideos(); // ✅ Pause others
+            video.muted = true;
+            video.controls = true;
+            video.play().catch(err => console.warn('Autoplay blocked:', err));
+            if (svg) svg.style.display = 'none';
+            if (playButton) playButton.style.zIndex = '-1';
+          } else {
+            video.pause();
+            if (svg) svg.style.display = 'block';
+            if (playButton) playButton.style.zIndex = '9';
+          }
+        }
+      });
+    }
+
+    // Play button click
+    document.querySelectorAll('#shopify-section-{{ section.id }} .play-button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const video = this.closest('.video-container').querySelector('.my-video');
+        const svg = this.querySelector('svg');
+
+        if (video) {
+          pauseAllVideos(); // ✅ Pause others
+          video.play().then(() => {
+            this.style.zIndex = '-1';
+            if (svg) svg.style.display = 'none';
+          }).catch(err => console.warn('Play error:', err));
+        }
+      });
+    });
+
+    // Toggle play/pause on video click
+    document.querySelectorAll('.swiper-containersss .my-video').forEach(function (video) {
+      const playButton = video.closest('.video-container').querySelector('.play-button');
+      const svg = playButton?.querySelector('svg');
+
+      video.addEventListener('play', function () {
+        if (svg) svg.style.display = 'none';
+        if (playButton) playButton.style.zIndex = '-1';
+      });
+
+      video.addEventListener('pause', function () {
+        if (svg) svg.style.display = 'block';
+        if (playButton) playButton.style.zIndex = '9';
+      });
+
+      video.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (video.paused) {
+          pauseAllVideos(); // ✅ Pause others
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+#shopify-section-{{ section.id }} .swiper-button-next,
+#shopify-section-{{ section.id }} .swiper-button-prev,
+#shopify-section-{{ section.id }} .swiper-pagination-bullets {
+    position: relative;
+    border: none;
+}
+#shopify-section-{{ section.id }} .swiper-pagination-bullets {
+    width: max-content !important;
+}
+#shopify-section-{{ section.id }} .swiper-pagination-bullet {
+    width: 12px !important;
+    height: 13px !important;
+    background: #96F0E3;
+}
+#shopify-section-{{ section.id }} .swiper-pagination-bullet-active {
+    background: #2EA793;
+}
+
+#shopify-section-{{ section.id }} .btm-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+    img.sec-bottom-img {
+        width: 100%;
+    }
+    .section.section--tight.section-blends.section-full {
+        display: inline-block;
+        width: 100%;
+        overflow: hidden;
+    }
+    .background-custom {
+        height: 540px;
+        background: #000000;
+        position: absolute;
+        width: 100%;
+        top: 0;
+        left: 0;
+        right: 0;
+    }
+
+
+    #shopify-section-{{ section.id }} .play-button {
+           position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 9;
+        bottom: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+     #shopify-section-{{ section.id }} .swiper-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        display: flex;
+        transition-property: transform;
+        transition-timing-function: var(--swiper-wrapper-transition-timing-function, initial);
+        box-sizing: content-box;
+    }
+    #shopify-section-{{ section.id }}  .slider-title, .heading-slider {
+        z-index: 1;
+        text-transform: uppercase;
+        font-size: 42px;
+        font-weight: 800;
+        color: {{section.settings.text_color}};
+    }
+     #shopify-section-{{ section.id }}  .slider-subtitle {
+        z-index: 1;
+        color: #1B3E5A;
+        font-size: 42px;
+        font-weight: 500;
+    }
+     #shopify-section-{{ section.id }} .swiper-containersss {
+          width: 100%;
+        margin: 0 auto;
+        padding-top: 20px;
+        overflow: hidden;
+        display: inline-block;
+
+        position: relative;
+        padding-bottom: 60px;
+    }
+      #shopify-section-{{ section.id }} video.my-video {
+        object-fit: cover;
+        height:500px;
+        max-width: 100%;
+        margin: auto auto;
+        border-radius: 8px !important;
+    }
+       #shopify-section-{{ section.id }}  .swiper-slide-active video {
+        object-fit: cover;
+        height:500px;
+        max-width: 100%;
+        display: inline-block;
+        border-radius: 0px;
+    }
+    /* #shopify-section-{{ section.id }}  .swiper-slide-active .video-container {
+      transform: scale(1.1);
+  } */
+       #shopify-section-{{ section.id }}  .swiper-slide-active .iphone-frame-svg {
+        display:flex !important;
+    }
+     #shopify-section-{{ section.id }} .video-container {
+      position: relative;
+       overflow: hidden;
+  }
+        #shopify-section-{{ section.id }} .swiper-slide .iphone-frame-svg {
+          display:none !important;
+    }
+    #shopify-section-{{ section.id }} .swiper-slide {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #shopify-section-{{ section.id }} .swiper-pagination-bullets {
+      bottom: 8px !important;
+      /* display:none !important; */
+    }
+
+    #shopify-section-{{ section.id }} .iphone-frame-svg {
+      position: absolute;
+      z-index: 9;
+      top: 0;
+      width: 100%;
+      max-width: 100%;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+    }
+      /* #shopify-section-{{ section.id }} .iphone-frame-svg img {
+      width: 260px;
+    } */
+
+    #shopify-section-{{ section.id }} .video-slideor-custom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 50px;
+      line-height: normal;
+    }
+
+      .swiper-button-prev {
+      /* background: #fff; */
+      color: #000;
+      padding: 16px;
+      border-radius: 50px;
+      /* font-size: 10px !important; */
+      height: 30px;
+      width: 30px;
+      /* display: none !important; */
+      top: 50%;
+      left: 0%;
+      background: transparent;
+      border: 2px solid #000;
+    }
+
+  .swiper-button-prev:after, .swiper-rtl .swiper-button-next:after {
+      content: 'prev';
+      font-weight: bolder;
+      font-size: 18px;
+      margin: 0;
+      padding: 0;
+      margin-right: 5px;
+  }
+  .swiper-button-next:after, .swiper-rtl .swiper-button-prev:after {
+      content: 'next';
+      font-weight: bolder;
+      font-size: 18px;
+      margin: 0;
+      padding: 0;
+      margin-left: 3px;
+  }
+    img.feature_image_center
+   {
+      /* justify-content: center; */
+      /* align-items: center; */
+      margin: 0 auto;
+      padding-right: 34px;
+      align-items: center;
+      padding-bottom: 19px;
+  }
+  .swiper-button-next {
+      /* background: #fff; */
+      color: #000;
+      padding: 16px;
+      border-radius: 50px;
+      /* font-size: 10px !important; */
+      height: 30px;
+      width: 30px;
+      /* display: none !important; */
+      top: 50%;
+      right: 0%;
+      background: transparent;
+      border: 2px solid #000;
+  }
+    @media (max-width: 768px){
+     #shopify-section-{{ section.id }} video.my-video {
+        height: 640px !important;
+     }
+      #shopify-section-{{ section.id }} .swiper-pagination-bullets {
+        display:none !important;
+            bottom: 10px !important;
+      }
+    }
+    @media (max-width: 500px){
+     #shopify-section-{{ section.id }} video.my-video {
+        height: 540px !important;
+     }
+    }
+    @media (min-width: 300px) and (max-width: 768px){
+        #shopify-section-{{ section.id }}  .slider-title, .heading-slider {
+          font-size: 27px;
+          text-align: center;
+       }
+       #shopify-section-{{ section.id }}  .slider-subtitle {
+        font-size: 26px;
+       }
+      /* #shopify-section-{{ section.id }} .swiper-slide-active video {
+        height: 457px !important;
+        object-fit: cover;
+        max-width: 200px !important;
+        width: 100% !important;
+       } */
+    }
+    #shopify-section-{{ section.id }} img.bottomimage {
+      width: 100%;
+  }
+  #shopify-section-{{ section.id }} img.top_image{
+    position: absolute;
+    width: 100%;
+    top: -40%;
+    z-index: -1;
+  }
+  #shopify-section-{{ section.id }} {
+    position:relative;
+  }
+    .iphone-frame-svg{
+      display:none !important;
+    }
+    /* .swiper-button-prev,
+    .swiper-button-next{
+      display:none !important;
+    } */
+
+    .shopify-section--specification-table .container {
+       background:{{ section.settings.sec_background }};
+       background:{{ section.settings.sec_background1 }};
+       padding-top: {{ section.settings.sec_padding-top }};
+       padding-bottom: {{ section.settings.sec_padding-bottom }};
+      margin-top: {{ section.settings.sec_margin-top }};
+       margin-bottom: {{ section.settings.sec_margin-bottom }};
+    }
+
+  @media (max-width:768px){
+  .shopify-section--specification-table .container {
+      margin-top: 50px;
+       margin-bottom:10px;
+    }
+    #shopify-section-{{ section.id }} img.top_image {
+        top: -10%;
+    }
+   #shopify-section-{{ section.id }} .swiper-button-next,
+   #shopify-section-{{ section.id }} .swiper-button-prev {
+      display: block !important;
+      width: 30px !important;
+      height: 30px !important;
+      padding:4px 8px !important;
+   }
+    #shopify-section-{{ section.id }} .swiper-button-prev{
+      left:;
+    }
+    #shopify-section-{{ section.id }} .swiper-button-next{
+      right:0;
+    }
+   #shopify-section-{{ section.id }} .swiper-button-next:after,
+   #shopify-section-{{ section.id }} .swiper-button-prev:after {
+     font-size: 16px !important;
+   }
+    #shopify-section-{{ section.id }} .video-slideor-custom {
+      margin-bottom: 10px;
+    }
+  }
+</style>
+{% schema %}
+{
+  "name": "Custom Video Slider",
+  "class": "shopify-section--specification-table",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "top_image",
+      "label": "Top Image"
+    },
+     {
+      "type": "image_picker",
+      "id": "centerimage",
+      "label": "Center Image"
+    },
+      {
+      "type": "image_picker",
+      "id": "bottom_image",
+      "label": "Bottom Image"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Heading",
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+    },
+    {
+      "type": "color",
+      "id": "sec_background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "sec_background1",
+      "label": "Background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color"
+    },
+    {
+      "type": "text",
+      "id": "sec_margin-top",
+      "label": "Margin Top"
+    },
+    {
+      "type": "text",
+      "id": "sec_margin-bottom",
+      "label": "Margin Bottom"
+    },
+    {
+      "type": "text",
+      "id": "sec_padding-top",
+      "label": "Padding Top"
+    },
+    {
+      "type": "text",
+      "id": "sec_padding-bottom",
+      "label": "Padding Bottom"
+    },
+    {
+      "type": "checkbox",
+      "id": "check",
+      "label": "Show Metafield Product",
+      "default": true
+    },
+  ],
+  "blocks": [
+    {
+      "name": "Video",
+      "type": "video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Video Slider 2"
+
+        }
+      ]
+    }
+{% endschema %}

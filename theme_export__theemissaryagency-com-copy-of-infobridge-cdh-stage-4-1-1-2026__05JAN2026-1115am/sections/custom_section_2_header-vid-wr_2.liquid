@@ -1,0 +1,68 @@
+<div class="header-vid-wr _2">
+  <div
+    data-video-urls="{{ section.settings.video_url_mp4 }},{{ section.settings.video_url_webm }}"
+    data-autoplay="true"
+    data-loop="true"
+    data-wf-ignore="true"
+    class="hero-bg-video _2 w-background-video w-background-video-atom"
+  >
+    <video autoplay="" loop="" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+      <source src="{{ section.settings.video_url_mp4 }}">
+      <source src="{{ section.settings.video_url_webm }}">
+    </video>
+    <a href="#" class="hero-lightbox-link w-inline-block w-lightbox">
+      <div class="play-button"></div>
+      <script type="application/json" class="w-json">
+        {
+            "items": [
+                {
+                    "url": "{{ section.settings.video_url }}?autoplay=1",
+                    "originalUrl": "{{ section.settings.video_url }}?autoplay=1",
+                    "width": 940,
+                    "height": 528,
+                    "thumbnailUrl": "vi/uQ8QiNfYz9A/hqdefault.jpg",
+                    "html": "<iframe width='914' height='514' src='{{ section.settings.video_popup_link }}' title='Demo Reel' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share' referrerpolicy='strict-origin-when-cross-origin' allowfullscreen></iframe>",
+                    "type": "video"
+                }
+            ],
+            "group": ""
+        }
+      </script>
+    </a>
+  </div>
+  <div class="vid-trig vid-playing"></div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom video Section 2",
+  "settings": [
+    {
+      "id": "video_url_mp4",
+      "type": "url",
+      "label": "Video URL (MP4)"
+    },
+    {
+      "id": "video_url_webm",
+      "type": "url",
+      "label": "Video URL (WebM)"
+    },
+    {
+      "id": "video_url",
+      "type": "url",
+      "label": "Video URL "
+    },
+    {
+      "id": "video_popup_link",
+      "type": "url",
+      "label": "Video Popup Link"
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Custom video Section 2"
+    }
+  ]
+}
+{% endschema %}

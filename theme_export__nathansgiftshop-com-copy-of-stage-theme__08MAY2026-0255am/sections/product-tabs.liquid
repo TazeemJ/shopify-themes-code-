@@ -1,0 +1,249 @@
+{% comment %}
+  Product Tabs Section - Unique Classes
+  Namespace: ptb- (Product Tabs Block)
+{% endcomment %}
+
+<style>
+.ptb-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 80px;
+    background-color: #f5f5f5;
+}
+.ptb-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.ptb-header h1 {
+    font-size: 42px;
+    font-weight: 400;
+    color: #2c2c2c;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+.ptb-header p {
+    font-size: 16px;
+    color: #666;
+  
+}
+.ptb-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 60px;
+    border-bottom: 1px solid #ddd;
+}
+.ptb-tab {
+    padding: 15px 40px;
+    font-size: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    font-family: 'Georgia', serif;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    position: relative;
+    bottom: -1px;
+}
+.ptb-tab:hover {
+    color: #2c2c2c;
+}
+.ptb-tab.active {
+    color: #2c2c2c;
+    border-bottom: 3px solid #d4a574;
+}
+.ptb-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 0 20px;
+}
+.ptb-product-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.ptb-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+.ptb-product-image {
+    width: 100%;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+    padding: 30px;
+}
+.ptb-product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+.ptb-product-info {
+    padding: 20px;
+}
+.ptb-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.ptb-stars {
+    display: flex;
+    gap: 2px;
+}
+.ptb-star {
+    color: #ffa500;
+    font-size: 14px;
+}
+.ptb-review-count {
+    font-size: 13px;
+    color: #888;
+  
+}
+.ptb-product-name {
+    font-size: 16px;
+    color: #2c2c2c;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    min-height: 44px;
+}
+.ptb-product-price {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c2c2c;
+  
+}
+.ptb-add-to-cart {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #2c2c2c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.ptb-add-to-cart:hover {
+    background-color: #d4a574;
+}
+.ptb-tab-content {
+    display: none;
+}
+.ptb-tab-content.active {
+    display: block;
+}
+@media (max-width: 1200px) {
+    .ptb-products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .ptb-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .ptb-container {
+        padding: 40px 20px;
+    }
+}
+@media (max-width: 480px) {
+    .ptb-products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="ptb-container">
+  <div class="ptb-header">
+    <h1>{{ section.settings.title }}</h1>
+    <p>{{ section.settings.subtitle }}</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="ptb-tabs">
+    <button class="ptb-tab active" data-tab="ptb-flower">{{ section.settings.tab_1 }}</button>
+    <button class="ptb-tab" data-tab="ptb-gummies">{{ section.settings.tab_2 }}</button>
+    <button class="ptb-tab" data-tab="ptb-disposable">{{ section.settings.tab_3 }}</button>
+  </div>
+
+  <!-- Tab Contents -->
+  {% assign tabs = "ptb-flower,ptb-gummies,ptb-disposable" | split: "," %}
+  {% assign collections_handles = "thca-flower,delta-gummies,disposable-vapes" | split: "," %}
+
+  {% for i in (0..2) %}
+    <div id="{{ tabs[i] }}" class="ptb-tab-content {% if forloop.first %}active{% endif %}">
+      <div class="ptb-products-grid">
+        {% assign collection = collections[collections_handles[i]] %}
+        {% if collection.products_count > 0 %}
+          {% for product in collection.products limit:4 %}
+            <div class="ptb-product-card">
+              <div class="ptb-product-image">
+                <img src="{{ product.featured_image | img_url: '500x' }}" alt="{{ product.title }}">
+              </div>
+              <div class="ptb-product-info">
+                <div class="ptb-rating">
+                  <div class="ptb-stars">
+                    {% for j in (1..5) %}
+                      <span class="ptb-star">★</span>
+                    {% endfor %}
+                  </div>
+                  <span class="ptb-review-count">({{ product.reviews_count | default: 0 }})</span>
+                </div>
+                <div class="ptb-product-name">{{ product.title }}</div>
+                <div class="ptb-product-price">{{ product.price | money }}</div>
+                <button class="ptb-add-to-cart" data-product-id="{{ product.id }}">Add to Cart</button>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p>No products found in this collection.</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<script>
+const ptbTabs = document.querySelectorAll('.ptb-tab');
+const ptbContents = document.querySelectorAll('.ptb-tab-content');
+
+ptbTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const tabId = tab.getAttribute('data-tab');
+    ptbTabs.forEach(t => t.classList.remove('active'));
+    ptbContents.forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+  });
+});
+
+
+</script>
+
+{% schema %}
+{
+  "name": "Product Tabs",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Section Title", "default": "Your High. Your Way." },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Choose the format that fits your vibe." },
+    { "type": "text", "id": "tab_1", "label": "Tab 1 Name", "default": "THCA Flower" },
+    { "type": "text", "id": "tab_2", "label": "Tab 2 Name", "default": "Gummies" },
+    { "type": "text", "id": "tab_3", "label": "Tab 3 Name", "default": "Disposable" }
+  ],
+  "presets": [
+    { "name": "Product Tabs Section", "category": "Products" }
+  ]
+}
+{% endschema %}

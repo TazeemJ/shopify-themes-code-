@@ -1,0 +1,12 @@
+{
+  "wrapper": "div.tax-product-cat.woocommerce",
+  "sections": {
+    "collections-date": {
+      "type": "collections-date",
+      "settings": {}
+    }
+  },
+  "order": [
+    "collections-date"
+  ]
+}

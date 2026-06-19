@@ -1,0 +1,563 @@
+{% comment %}
+  Customer Testimonials Section - "What Our Customers Say"
+  Swiper slider with navigation and pagination
+  Fully responsive & dynamic
+{% endcomment %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<style>
+  /* ─── Base Reset ──────────────────────────────────────────── */
+  .testimonial-sec *,
+  .testimonial-sec *::before,
+  .testimonial-sec *::after {
+    box-sizing: border-box;
+  }
+
+  /* ─── Section ─────────────────────────────────────────────── */
+  .testimonial-sec {
+    background: #F6EBF4;
+    padding: clamp(40px, 7vw, 60px) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ─── Header ──────────────────────────────────────────────── */
+  .ts-header {
+    text-align: center;
+    margin-bottom: clamp(30px, 5vw, 60px);
+  }
+
+  .ts-title {
+    font-size: clamp(15px, 2vw, 20px);
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .ts-highlight {
+    display: block;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    color: #000;
+    line-height: 1.1;
+    margin-top: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ─── Swiper ──────────────────────────────────────────────── */
+  .ts-swiper {
+    padding: 10px 0 20px;
+    overflow: visible;
+  }
+
+  .ts-slide {
+    height: auto;
+  }
+
+  /* ─── Card Grid ───────────────────────────────────────────── */
+  .cart_container_block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(12px, 2vw, 20px);
+    align-items: stretch;
+  }
+
+  /* ─── Cards ───────────────────────────────────────────────── */
+  .ts-card {
+    border-radius: 8px;
+    padding: clamp(16px, 2.5vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    transition: box-shadow 0.3s ease;
+    height: 100%;
+    min-height: 260px;
+    backdrop-filter: blur(34px);
+    {% comment %} background: var(--Custom-effect, radial-gradient(56.22% 75% at 50% 85.15%, #EBEDE0 50%, #CDD3CA 100%)); {% endcomment %}
+    background: #E6ECF2;
+  }
+
+  /* Image card */
+  .ts-card.img-card {
+    {% comment %} background: #000; {% endcomment %}
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 260px;
+  }
+
+  /* ─── Image Wrapper ───────────────────────────────────────── */
+  .ts-img-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px;
+    min-height: 260px;
+  }
+
+  .ts-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 1;
+    {% comment %} padding: 10px; {% endcomment %}
+  }
+
+  /* ─── Review Content ──────────────────────────────────────── */
+  .ts-stars {
+    color: #ffa500;
+    font-size: clamp(20px, 3vw, 28px);
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .ts-name {
+    font-size: clamp(16px, 2.2vw, 22px);
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #000;
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+
+  .ts-text {
+    font-size: clamp(14px, 1.8vw, 18px);
+    line-height: 1.45;
+    color: #000;
+    margin: 0 0 16px;
+    flex-grow: 1;
+    text-align: center;
+    font-weight: 400;
+  }
+
+  /* ─── Footer Badge ────────────────────────────────────────── */
+  .ts-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 18px;
+    border: 1px solid #29B0E6;
+    background: #29B0E6;
+    color: #fff;
+    border-radius: 20px;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-self: center;
+  }
+
+  .ts-author {
+    font-size: clamp(12px, 1.4vw, 14px);
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .ts-author svg {
+    width: clamp(14px, 2vw, 18px);
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .ts-verified {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: clamp(11px, 1.3vw, 14px);
+    color: #fff;
+    font-weight: 400;
+  }
+
+  /* ─── Navigation ──────────────────────────────────────────── */
+  .ts-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 3vw, 28px);
+    margin-top: clamp(28px, 4vw, 50px);
+    width: 100%;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+.ts-btn {
+    background: #E95197;
+    color: #fff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: clamp(10px, 1.2vw, 12px);
+    /* font-weight: 700; */
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease;
+    text-transform: lowercase;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+  .ts-btn:hover {
+    background: #E95197;
+    transform: scale(1.04);
+  }
+
+  .ts-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .testimonial-sec .ts-nav .swiper-pagination {
+    position: relative;
+    bottom: unset;
+    top: unset;
+    left: unset;
+    transform: unset;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .swiper-pagination-bullet {
+    width: 14px;
+    height: 14px;
+    background: #A4A4A4;
+    opacity: 1;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: #E95197;
+  }
+
+  /* ─── Empty / No Image Fallback ───────────────────────────── */
+  .ts-img-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    background: #2a2a2a;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.2);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── Responsive ──────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .cart_container_block {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cart_container_block {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .ts-card {
+      min-height: unset;
+    }
+
+    .ts-img-wrapper,
+    .ts-img-placeholder {
+      min-height: 220px;
+      max-height: 300px;
+    }
+
+    .ts-card.img-card {
+      min-height: 220px;
+    }
+
+    /* On mobile: image goes below text, or just reorder */
+    .cart_container_block .ts-card.img-card {
+      order: 2;
+    }
+
+    .cart_container_block .ts-card:not(.img-card) {
+      order: 1;
+    }
+
+    .ts-footer {
+      padding: 5px 12px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .ts-img-wrapper,
+    .ts-img-placeholder {
+      min-height: 180px;
+    }
+  }
+</style>
+
+<section class="testimonial-sec">
+  {% comment %} <div class="ts-container page-width"> {% endcomment %}
+  <div class="ts-container ">
+
+    <div class="ts-header">
+      <h2 class="ts-title">
+        {{ section.settings.title_text }}
+        <span class="ts-highlight">{{ section.settings.title_highlight }}</span>
+      </h2>
+    </div>
+
+    <div class="swiper ts-swiper">
+      <div class="swiper-wrapper">
+
+        {% for block in section.blocks %}
+          <div class="swiper-slide ts-slide" {{ block.shopify_attributes }}>
+            <div class="cart_container_block">
+
+              {% comment %} ── Image Card ── {% endcomment %}
+              <div class="ts-card img-card">
+                {% if block.settings.card_image %}
+                  <div class="ts-img-wrapper">
+                    <img
+                      src="{{ block.settings.card_image | image_url: width: 600 }}"
+                      srcset="
+                        {{ block.settings.card_image | image_url: width: 300 }} 300w,
+                        {{ block.settings.card_image | image_url: width: 500 }} 500w,
+                        {{ block.settings.card_image | image_url: width: 700 }} 700w
+                      "
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                      alt="{{ block.settings.card_image.alt | default: block.settings.customer_name | default: 'Customer photo' }}"
+                      class="ts-img"
+                      loading="lazy"
+                      width="{{ block.settings.card_image.width }}"
+                      height="{{ block.settings.card_image.height }}"
+                    >
+                  </div>
+                {% else %}
+                  <div class="ts-img-placeholder">
+                    {{ 'product-1' | placeholder_svg_tag: 'ts-img-placeholder-svg' }}
+                  </div>
+                {% endif %}
+              </div>
+
+              {% comment %} ── Text Review Card ── {% endcomment %}
+              <div class="ts-card">
+                <div class="ts-stars">★★★★★</div>
+
+                {% if block.settings.customer_name != blank %}
+                  <div class="ts-name">{{ block.settings.customer_name }}</div>
+                {% endif %}
+
+                {% if block.settings.review_text != blank %}
+                  <p class="ts-text">{{ block.settings.review_text }}</p>
+                {% endif %}
+
+                {% if block.settings.customer_name != blank %}
+                  <div class="ts-footer">
+                    <div class="ts-author">
+                      {{ block.settings.customer_name }}
+                      {% if block.settings.show_verified %}
+                        <svg width="20" height="20" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <path d="M7.47045 20.6421L5.60284 17.4966L2.0642 16.7103L2.40824 13.0734L0 10.3211L2.40824 7.56875L2.0642 3.93182L5.60284 3.14546L7.47045 0L10.8125 1.42529L14.1545 0L16.0222 3.14546L19.5608 3.93182L19.2167 7.56875L21.625 10.3211L19.2167 13.0734L19.5608 16.7103L16.0222 17.4966L14.1545 20.6421L10.8125 19.2168L7.47045 20.6421ZM9.78036 13.8106L15.3341 8.25682L13.958 6.8315L9.78036 11.0091L7.66705 8.94489L6.29091 10.3211L9.78036 13.8106Z" fill="white"/>
+                        </svg>
+                      {% endif %}
+                    </div>
+                    {% if block.settings.show_verified %}
+                      <div class="ts-verified">Verified Buyer</div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+              </div>
+              {% comment %} ── End Text Card ── {% endcomment %}
+
+            </div>
+          </div>
+        {% endfor %}
+
+      </div>
+    </div>
+
+    <div class="ts-nav">
+      <button class="ts-btn ts-prev" aria-label="Previous testimonial">PREV</button>
+      <div class="swiper-pagination" role="tablist" aria-label="Testimonial slides"></div>
+      <button class="ts-btn ts-next" aria-label="Next testimonial">NEXT</button>
+    </div>
+
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  (function () {
+    function initTestimonialsSwiper() {
+      var container = document.querySelector('.testimonial-sec');
+      if (!container) return;
+
+      var swiper = new Swiper(container.querySelector('.ts-swiper'), {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        loop: false,
+        autoplay: false,
+        watchOverflow: true,
+
+        a11y: {
+          prevSlideMessage: 'Previous testimonial',
+          nextSlideMessage: 'Next testimonial',
+        },
+
+        pagination: {
+          el: container.querySelector('.swiper-pagination'),
+          clickable: true,
+          dynamicBullets: true,
+        },
+
+        navigation: {
+          nextEl: container.querySelector('.ts-next'),
+          prevEl: container.querySelector('.ts-prev'),
+        },
+
+        breakpoints: {
+          640: {
+            slidesPerView: 1,
+            spaceBetween: 16,
+          },
+          768: {
+            slidesPerView: 1,
+            spaceBetween: 20,
+          },
+          1024: {
+            slidesPerView: 2,
+            spaceBetween: 24,
+          },
+        },
+
+        on: {
+          init: function (sw) {
+            updateNavState(sw);
+          },
+          slideChange: function (sw) {
+            updateNavState(sw);
+          },
+        },
+      });
+
+      function updateNavState(sw) {
+        var prevBtn = container.querySelector('.ts-prev');
+        var nextBtn = container.querySelector('.ts-next');
+        if (!prevBtn || !nextBtn) return;
+        prevBtn.disabled = sw.isBeginning;
+        nextBtn.disabled = sw.isEnd;
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTestimonialsSwiper);
+    } else {
+      initTestimonialsSwiper();
+    }
+
+    /* Shopify Theme Editor hot-reload support */
+    if (window.Shopify && window.Shopify.designMode) {
+      document.addEventListener('shopify:section:load', initTestimonialsSwiper);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Customer Testimonials",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_text",
+      "label": "Title Text",
+      "default": "WHAT OUR"
+    },
+    {
+      "type": "text",
+      "id": "title_highlight",
+      "label": "Title Highlight",
+      "default": "CUSTOMERS SAY"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "Customer Name",
+          "default": "Hailey"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "So happy about the flavor on the new pectin gummies. Such an improvement! Also, damn these hit hard! Very Potent! I am an experienced user and these hit the spot."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_verified",
+          "label": "Show Verified Buyer Badge",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Customer / Product Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "customer_name": "Hailey",
+            "review_text": "So happy about the flavor on the new pectin gummies. Such an improvement! Also, damn these hit hard! Very Potent! I am an experienced user and these hit the spot.",
+            "show_verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "customer_name": "Andrew G.",
+            "review_text": "I enjoyed this strain. I don't smoke much anymore due to lung issues but this flavor was nice. I usually decarb and add to food.",
+            "show_verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "customer_name": "Sarah M.",
+            "review_text": "Absolutely love these! The quality is outstanding and delivery was super fast. Will definitely be ordering again soon.",
+            "show_verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

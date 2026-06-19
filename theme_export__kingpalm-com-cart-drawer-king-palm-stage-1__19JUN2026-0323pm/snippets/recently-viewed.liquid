@@ -1,0 +1,82 @@
+<div class="ovic-products">
+    <p><strong>No Product</strong></p>
+    <ul id="product-list">
+        
+    </ul>
+    <script>                               
+        let lastProduct = JSON.parse(localStorage.getItem('lastProduct1'));
+        let lastProduct2 = JSON.parse(localStorage.getItem('lastProduct2'));  
+        let lastProduct3 = JSON.parse(localStorage.getItem('lastProduct3')); 
+        if (lastProduct || lastProduct2 || lastProduct3 ) {
+            document.querySelector('.ovic-products > p').style.display = 'none';
+        }                         
+        function createProductHTML(product) {
+            let li = document.createElement('li');
+            let productInner = document.createElement('div');
+            productInner.className = 'product-inner';
+
+            let productThumb = document.createElement('div');
+            productThumb.className = 'product-thumb';
+            let img = document.createElement('img');
+            img.src = product.img;
+            img.alt = product.title;
+           
+
+            let productInfo = document.createElement('div');
+            productInfo.className = 'product-info';
+
+            let link = document.createElement('a');
+            let linkImg = document.createElement('a');
+            link.href = product.link;
+            linkImg.href = product.link;
+            let title = document.createElement('h2');
+            title.className = 'woocommerce-loop-product__title';
+            link.textContent = product.title;
+
+            title.appendChild(link);
+            productInfo.appendChild(title);
+
+            productThumb.appendChild(linkImg);
+            linkImg.appendChild(img);
+
+
+            let wishlistPriceWrapper = document.createElement('div');
+            wishlistPriceWrapper.className = 'wishlist-price--wrapper';
+
+            let priceDiv = document.createElement('div');
+            priceDiv.className = 'price';
+            let amountDiv = document.createElement('div');
+            amountDiv.className = 'woocommerce-Price-amount amount';
+            amountDiv.textContent = product.price;
+            priceDiv.appendChild(amountDiv);
+            wishlistPriceWrapper.appendChild(priceDiv);
+            productInfo.appendChild(wishlistPriceWrapper);
+
+            productInner.appendChild(productThumb);
+            productInner.appendChild(productInfo);
+            li.appendChild(productInner);
+
+            return li;
+        }
+
+        
+        let productList = document.getElementById('product-list');
+
+    
+        if (lastProduct) {
+            let productHTML = createProductHTML(lastProduct);
+            productList.appendChild(productHTML);
+        }
+
+    
+        if (lastProduct2) {
+            let productHTML = createProductHTML(lastProduct2);
+            productList.appendChild(productHTML);
+        }
+
+        if (lastProduct3) {
+            let productHTML = createProductHTML(lastProduct3);
+            productList.appendChild(productHTML);
+        }
+    </script>         
+</div>

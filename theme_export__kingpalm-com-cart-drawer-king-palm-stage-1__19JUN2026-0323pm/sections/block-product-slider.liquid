@@ -1,0 +1,124 @@
+{{ 'block-product-slider.min.css' | asset_url | stylesheet_tag}}
+<div class="container">
+  <div class="row no-pading-mob">
+<section class="block-product-slider">  
+   {% for product in section.settings.product_item %}
+      <div class="block-product-slider-item">  
+        <div class="block-product-slider-box">        
+            <a class="holder-img" href="{{ product.url }}" >
+                <img 
+                    width="300" 
+                    height="300"
+                    src="{{ product.featured_image |  img_url: '300x300' }}"
+                    alt="{{ product.title }}">
+            </a>
+
+            <h3>
+                <a href="{{ product.url }}" >{{ product.title }}</a>
+            </h3>    
+            <div class="price">
+              {% if product.compare_at_price_max > product.price %}
+                <span class="old-price">{{ product.compare_at_price_max | money }}</span>
+                <span class="sale-price">{{ product.price | money }}</span>
+              {% else %}
+                <span class="regular-price">{{ product.price | money }}</span>
+              {% endif %}
+            </div>
+            {%- render 'buy-buttons',
+            block: block,
+            product: product,
+            product_form_id: product_form_id,
+            section_id: section.id,
+            show_pickup_availability: true,
+            add_to_cart_text: 'Buy'
+          -%}
+        </div>
+      </div> 
+    {% endfor %}
+</section>
+</div>
+</div>
+ <script>
+    jQuery(function ($) {
+
+	//  if (window.matchMedia('(max-width: 768px)').matches) {
+
+	// 	$('.block-product-slider').each(function () {
+
+	// 		const $sliderSection = $(this).closest('.shopify-section');
+	// 		const $titleSection = $sliderSection.prev('.shopify-section');
+
+	// 		if ($titleSection.length) {
+	// 			$titleSection.insertBefore(
+	// 				'.single-product tolstoy-stories'
+	// 			);
+	// 		}
+
+	// 		$sliderSection.insertBefore(
+	// 			'.single-product tolstoy-stories'
+	// 		);
+
+	// 	});
+	// }
+
+	$('.block-product-slider').slick({
+		dots: false,
+		slidesToShow: 4,
+
+		prevArrow: `<button type="button" class="slick-prev" aria-label="Prev slide">
+			<svg width="64" height="64" viewBox="0 0 15 15" fill="none">
+				<path d="M9 4v7L4.5 7.5L9 4Z" fill="#000"/>
+			</svg>
+		</button>`,
+
+		nextArrow: `<button type="button" class="slick-next" aria-label="Next slide">
+			<svg width="64" height="64" viewBox="0 0 15 15" fill="none">
+				<path d="M6 11V4l4.5 3.5L6 11Z" fill="#000"/>
+			</svg>
+		</button>`,
+
+		responsive: [
+			{
+				breakpoint: 1440,
+				settings: {
+					slidesToShow: 2
+				}
+			},
+			{
+				breakpoint: 767,
+				settings: {
+				slidesToShow: 1,
+				centerMode: true,
+				centerPadding: '20%',
+					dots: true,
+					arrows: false
+				}
+			}
+		]
+	});
+
+});
+  </script>
+
+
+
+{% schema %}
+  {
+    "name": "block product slider",   
+   "settings": [
+     {
+            "type": "product_list",
+            "id": "product_item",
+            "label": "Products",
+            "limit": 20
+          }
+   ], 
+  
+    "presets": [
+    {
+      "name": "Block product slider"
+    }
+  ]
+}
+
+{% endschema %}

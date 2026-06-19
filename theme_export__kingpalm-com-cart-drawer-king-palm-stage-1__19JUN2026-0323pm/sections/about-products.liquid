@@ -1,0 +1,102 @@
+{% if section.blocks.size > 0 %}
+
+<div class="about-products" id="influencers">
+  <div class="container">
+    <article class="article-block">
+
+    
+      {% for block in section.blocks %}
+        {% if block.type == 'about-products' %}
+          {% if block.settings.content_full %}
+            {% assign contentFull = 'content-full' %}
+          {% endif %}
+          
+            <div class="article-block-inner">
+              {% if block.settings.about_products_item_img %}
+                <figure class="img">
+                  <img src="{{ block.settings.about_products_item_img | img_url: 'master' }}" alt="{{  block.settings.about_products_item_img.alt }}">
+                </figure>
+              {% endif %}
+              <div class="content {{contentFull}}">
+                  <h2>{{block.settings.about_products_item_title}}</h2>
+                  <p>{{block.settings.about_products_item_text}}</p>
+              </div>
+            </div>
+         
+        {% endif %}      
+      {% endfor %} 
+      <div class="stars-wrap">
+
+        {% if section.settings.about_products_img_1 %}
+          <figure class="img-stars">
+            <img src="{{ section.settings.about_products_img_1 | img_url: 'master' }}" alt="{{ section.settings.about_products_img_1.alt }}">
+          </figure>
+        {% endif %}
+        {% if section.settings.about_products_img_2 %}
+          <figure class="img-stars">
+            <img src="{{ section.settings.about_products_img_2 | img_url: 'master' }}" alt="{{ section.settings.about_products_img_2.alt }}">
+          </figure>
+        {% endif %}
+        {% if section.settings.about_products_img_3 %}
+          <figure class="img-stars">
+            <img src="{{ section.settings.about_products_img_3 | img_url: 'master' }}" alt="{{ section.settings.about_products_img_3.alt }}">
+          </figure>
+        {% endif %}      
+      </div>
+    </article>
+  </div>
+</div>
+{% endif %}
+    {% schema %}
+      {
+        "name": "about products",
+       
+        "settings": [
+          {
+              "id": "about_products_img_1",
+              "type": "image_picker",
+              "label": "about products img 1"
+            },
+            {
+              "id": "about_products_img_2",
+              "type": "image_picker",
+              "label": "about products img 2"
+            },
+            {
+              "id": "about_products_img_3",
+              "type": "image_picker",
+              "label": "about products img 3"
+            }
+        ],
+        "blocks": [
+        {
+          "type": "about-products",
+          "name": "about products item",
+          "settings": [
+            {
+              "id": "about_products_item_title",
+              "type": "text",
+              "label": "about products item title"
+            },
+            {
+              "id": "about_products_item_text",
+              "type": "textarea",
+              "label": "about products item text"
+            },
+            {
+              "id": "about_products_item_img",
+              "type": "image_picker",
+              "label": "about products item img"
+            },
+            {
+              "type": "checkbox",
+              "id": "content_full",
+              "label": "full content",
+              "default": false
+            }
+          ]
+        }
+      ]
+    }
+    
+    {% endschema %}

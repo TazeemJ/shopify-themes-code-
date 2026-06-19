@@ -1,0 +1,167 @@
+<style>
+.wellness_inner{
+    display:flex;
+    gap:20px;
+    padding-top:120px;
+}
+.wellness_box {
+    padding: 25px 20px;
+}
+.well-left , .well-reight{
+    width:50%;
+}
+.well-left h1{
+    color:#1E1E1E;
+}
+.well-left p{
+    font-size:24px;
+    font-weight:400;
+    line-height:150%;
+    color:#222222;
+    padding-top:12px;
+}
+.well-btn {
+    margin-top: 40px;
+}
+.well-reight img{
+    max-width:530px;
+     width: 100%;
+
+}
+.primary-btn{
+    display:flex;
+    align-items:center;
+    width:fit-content;
+    gap:10px;
+}
+.primary-btn > span > svg {
+    height:20px;
+    width:20px;
+    color:white;
+}
+
+/* ===========================
+   MOBILE ONLY (DESKTOP SAFE)
+=========================== */
+@media (max-width: 768px){
+
+    .wellness_inner{
+        flex-direction:column;
+        padding-top:60px;
+    }
+
+    .well-left,
+    .well-reight{
+        width:100%;
+    }
+
+    .well-left{
+        text-align:center;
+    }
+
+    .well-left h1{
+        font-size:32px;
+    }
+
+    .well-left p{
+        font-size:18px;
+    }
+
+    .well-btn{
+        margin-top:30px;
+        display:flex;
+        justify-content:center;
+    }
+
+    .well-reight{
+        margin-top:30px;
+        text-align:center;
+    }
+
+    .well-reight img{
+        width:100%;
+        max-width:100%;
+        height:auto;
+    }
+}
+
+/* ===========================
+   SMALL MOBILE
+=========================== */
+@media (max-width: 480px){
+
+    .well-left h1{
+        font-size:26px;
+    }
+
+    .well-left p{
+        font-size:16px;
+    }
+}
+</style>
+
+<div class="wellness_box container">
+    <div class="wellness_inner"> 
+
+        <div class="well-left">
+            <h1 class="main-heading">
+                {{ section.settings.secti_heading }}
+            </h1>
+            <p>
+            
+                {{ section.settings.secti_subheading}}
+            </p>
+
+            <div class="well-btn">
+                <a href="#" class="primary-btn">
+                   
+                    {{ section.settings.button_lable }}
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25">
+                            <polygon points="17.5 5.999 16.793 6.706 22.086 11.999 1 11.999 1 12.999 22.086 12.999 16.792 18.294 17.499 19.001 24 12.499 17.5 5.999" style="fill:white"/>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <div class="well-reight">
+            <img src="https://cdn.shopify.com/s/files/1/0694/7704/0259/files/468c49cb-08ae-4203-a268-3fc47ed602d8-1024x1024_1.png?v=1767724966" alt="" class="well-product-img">
+        </div>
+
+    </div>
+</div>
+
+{% schema %}
+{
+    "name": "Wellness Section",
+    "tag": "section",
+    "class": "wellness-section",
+    "settings": [
+        {
+        
+        "type": "text",
+        "id": "secti_heading",
+        "label": "section Heading"
+        },
+        {
+        
+        "type": "text",
+        "id": "secti_subheading",
+        "label": "section SubHeading"
+        },
+        {
+        
+        "type": "text",
+        "id": "button_lable",
+        "label": "Lable"
+        }
+
+    ],
+    "presets": [
+        {
+            "name": "Wellness Section"
+        }
+    ]
+}
+{% endschema %}

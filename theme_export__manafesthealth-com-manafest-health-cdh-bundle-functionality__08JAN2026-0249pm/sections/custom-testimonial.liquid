@@ -1,0 +1,332 @@
+<style>
+.customer-reviews {
+  padding: 60px 20px;
+  background-color: #fff;
+  text-align: center;
+  padding-top: 120px;
+}
+
+.customer-reviews h2 {
+    margin-bottom: 2.5rem;
+    color: #104B6B;
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.swiper-reviews {
+  padding-bottom: 50px;
+}
+
+.review-cardd {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+  text-align: left;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.review-stars {
+    color: #FF7F48;
+    font-size: 20px;
+    margin-bottom: 6px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.review-title {
+    color: #000;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.review-text {
+    margin-bottom: 20px;
+    color: #000;
+    font-size: 14px;
+    font-weight: 300;
+}
+
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-author img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-author-name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #000;
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+{% comment %} .review-author-name img {
+    width: 22px;
+    height: 22px;
+} {% endcomment %}
+
+@media (max-width: 768px){
+ #shopify-section-{{ section.id }} .customer-reviews {
+    padding-top: 60px;
+     padding-bottom: 40px;
+ }
+ #shopify-section-{{ section.id }} .review-stars {
+        width: 100%;
+  }
+}
+</style>
+
+<div class="customer-reviews">
+  <h2>{{ section.settings.heading }}</h2>
+
+  <div class="hdt-container">
+  <div class="swiper swiper-reviews">
+    <div class="swiper-wrapper">
+       {% for i in (1..2) %}
+      {% for block in section.blocks %}
+          <div class=" swiper-slide review-cardd">
+            <div>
+              <div class="review-stars">
+                {% for i in (1..block.settings.rating) %}★{% endfor %}
+                <div class="review-title">{{ block.settings.title }}</div>
+              </div>
+              
+              <div class="review-text">{{ block.settings.text }}</div>
+            </div>
+            <div class="review-author">
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.name }}">
+              {% endif %}
+              <div class="review-author-name">
+                {{ block.settings.name }}
+                {% if block.settings.verified %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="23" height="24" viewBox="0 0 23 24" fill="none">
+                    <path d="M8.0737 21.6961L6.32383 18.749L3.00829 18.0122L3.33063 14.6046L1.07422 12.0258L3.33063 9.44705L3.00829 6.03941L6.32383 5.30262L8.0737 2.35547L11.2051 3.6909L14.3364 2.35547L16.0863 5.30262L19.4018 6.03941L19.0795 9.44705L21.3359 12.0258L19.0795 14.6046L19.4018 18.0122L16.0863 18.749L14.3364 21.6961L11.2051 20.3607L8.0737 21.6961ZM10.238 15.2953L15.4416 10.0917L14.1522 8.75631L10.238 12.6705L8.2579 10.7364L6.96852 12.0258L10.238 15.2953Z" fill="#406BDA"/>
+                  </svg>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+
+  <div class="rivesw_buttons">
+    <div class="swiper-button-prev_new"><svg width="62" height="76" viewBox="0 0 62 76" fill="none" xmlns="http://www.w3.org/2000/svg"><g filter="url(#filter0_dddd_37086_626)"><circle cx="23" cy="23" r="23" transform="matrix(-1 0 0 1 54 2)" fill="white"/><path d="M34 31L28 25L34 19" stroke="#18666E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><defs><filter id="filter0_dddd_37086_626" x="0" y="0" width="62" height="76" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="1"/><feGaussianBlur stdDeviation="1.5"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_37086_626"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="5"/><feGaussianBlur stdDeviation="2.5"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0"/><feBlend mode="normal" in2="effect1_dropShadow_37086_626" result="effect2_dropShadow_37086_626"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="11"/><feGaussianBlur stdDeviation="3.5"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/><feBlend mode="normal" in2="effect2_dropShadow_37086_626" result="effect3_dropShadow_37086_626"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="20"/><feGaussianBlur stdDeviation="4"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.01 0"/><feBlend mode="normal" in2="effect3_dropShadow_37086_626" result="effect4_dropShadow_37086_626"/><feBlend mode="normal" in="SourceGraphic" in2="effect4_dropShadow_37086_626" result="shape"/></filter></defs></svg></div> 
+    <div class="swiper-pagination_new"></div>    <div class="swiper-button-next_new"><svg width="62" height="76" viewBox="0 0 62 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_dddd_37086_636)">
+<circle cx="31" cy="25" r="23" fill="white"/>
+<path d="M28 31L34 25L28 19" stroke="#18666E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<filter id="filter0_dddd_37086_636" x="0" y="0" width="62" height="76" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_37086_636"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="2.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_37086_636" result="effect2_dropShadow_37086_636"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="11"/>
+<feGaussianBlur stdDeviation="3.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="effect2_dropShadow_37086_636" result="effect3_dropShadow_37086_636"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="20"/>
+<feGaussianBlur stdDeviation="4"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.01 0"/>
+<feBlend mode="normal" in2="effect3_dropShadow_37086_636" result="effect4_dropShadow_37086_636"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect4_dropShadow_37086_636" result="shape"/>
+</filter>
+</defs>
+</svg>
+</div>
+    </div>
+  </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  new Swiper('.swiper-reviews', {
+    loop: true,
+    centeredSlides: true, // Center the active slide
+    slidesPerView: 1.1,
+    spaceBetween: 50,
+    pagination: {
+      el: '.swiper-pagination_new',
+      clickable: true
+    },
+    navigation: {
+      nextEl: '.swiper-button-next_new',
+      prevEl: '.swiper-button-prev_new'
+    },
+    breakpoints: {
+      640: {
+        slidesPerView: 1.2
+      },
+      768: {
+        slidesPerView: 2.2
+      },
+      1024: {
+        slidesPerView: 2.5
+      }
+    }
+  });
+});
+</script>
+
+<style>
+  .rivesw_buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    padding: 34px 0 0;
+    margin: 30px 0;
+}
+.swiper-pagination_new {
+    width: max-content !important;
+}
+.swiper-reviews .swiper-slide {
+  transition: transform 0.3s ease;
+  transform: scale(0.9);
+}
+
+.swiper-reviews .swiper-slide.swiper-slide-active {
+  transform: scale(1.15);
+  z-index: 2;
+      border-radius: 20px;
+    background: #FFF;
+}
+.swiper-reviews .swiper-slide.review-cardd {
+    box-shadow: 21px 101px 29px 0 rgba(21, 132, 130, 0.00), 13px 65px 27px 0 rgba(21, 132, 130, 0.01), 7px 37px 22px 0 rgba(21, 132, 130, 0.05), 3px 16px 17px 0 rgba(21, 132, 130, 0.09), 1px 4px 9px 0 rgba(21, 132, 130, 0.10);
+}
+.swiper-button-prev_new {
+    width: 50px;
+    height: 40px;
+}
+.swiper-button-prev_new svg {
+    width: 50px;
+    height: 60px;
+}
+.swiper-button-next_new {
+    width: 50px;
+    height: 40px;
+}
+.swiper-button-next_new svg {
+    width: 50px;
+    height: 60px;
+}
+span.swiper-pagination-bullet.swiper-pagination-bullet-active {
+    background: #66ADA4;
+    opacity: 1;
+}
+span.swiper-pagination-bullet {
+    background: #CBEAE6;
+    opacity: 1;
+}
+@media (max-width:768px) {
+ #shopify-section-{{ section.id }} .swiper-reviews .swiper-slide.review-cardd {
+      box-shadow: 3px 3px 29px 0 rgba(21, 132, 130, 0.00), 1px 0px 27px 0 rgba(21, 132, 130, 0.01), 0px 0px 22px 0 rgba(21, 132, 130, 0.05), 1px 5px 17px 0 rgba(21, 132, 130, 0.09), -9px 7px 9px 0 rgba(21, 132, 130, 0.10);
+  }
+  .customer-reviews h2 {
+    font-size: 33px;
+  } 
+  .swiper-reviews .swiper-slide.swiper-slide-active {
+  transform: scale(1);
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Customer Reviews Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Customer Reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Love it"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review Text",
+          "default": "I just recently opened my first jar. This is my second day taking the product. This definitely a great addition to my daily regimen. Looking forward to seeing/feeling the benefits!"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name",
+          "default": "Andrew"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Avatar Image"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating (Stars)",
+          "min": 1,
+          "max": 5,
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Show Verified Badge",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Reviews Slider",
+      "category": "Testimonials",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" }
+      ]
+    }
+  ]
+}
+{% endschema %}

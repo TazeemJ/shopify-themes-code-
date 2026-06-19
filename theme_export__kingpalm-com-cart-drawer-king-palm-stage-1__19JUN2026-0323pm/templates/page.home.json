@@ -1,0 +1,270 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "wrapper": "div.page-template-template-simple-content",
+  "sections": {
+    "home-slideshow-top": {
+      "type": "home-slideshow-top",
+      "blocks": {
+        "slide_AURrWw": {
+          "type": "slide",
+          "settings": {
+            "slide_url": "shopify://collections/spring-capsule",
+            "slide_img": "shopify://shop_images/banner-1_4136f214-be9b-495c-90c8-1014781737dc.webp",
+            "slide_img_mob": "shopify://shop_images/banner-1-mob_e723089d-0c5b-4457-8526-a8b3b94829ad.webp"
+          }
+        },
+        "slide_Vgfzci": {
+          "type": "slide",
+          "settings": {
+            "slide_url": "shopify://products/skateboard",
+            "slide_img": "shopify://shop_images/banner-4.webp",
+            "slide_img_mob": "shopify://shop_images/banner-4-mob_5d8d5513-618a-43fa-9338-7e65eebb5cb4.webp"
+          }
+        },
+        "slide_FR6PBi": {
+          "type": "slide",
+          "settings": {
+            "slide_url": "shopify://collections/mixed-variety",
+            "slide_img": "shopify://shop_images/Variety-Flavors_icon-scaled.webp",
+            "slide_img_mob": "shopify://shop_images/Variety-Flavors-m_icon_727cd8a5-4c1d-4d0b-8bcd-8a467e62c3c3.webp"
+          }
+        }
+      },
+      "block_order": [
+        "slide_AURrWw",
+        "slide_Vgfzci",
+        "slide_FR6PBi"
+      ],
+      "settings": {}
+    },
+    "banner_zqDYJN": {
+      "type": "banner",
+      "blocks": {
+        "slider_H3TDGG": {
+          "type": "slider",
+          "settings": {
+            "slider_title": "Cordia Tree",
+            "slider_text": "Grown in Southeast Asia, each leaf is hand-plucked to preserve its natural benefits.",
+            "slider_img": "shopify://shop_images/cordia_flat_colors_3.webp"
+          }
+        },
+        "slider_6bLDcN": {
+          "type": "slider",
+          "settings": {
+            "slider_title": "Hand Made",
+            "slider_text": "After harvesting, each leaf is dried, trimmed, and rolled into shape entirely by hand.",
+            "slider_img": "shopify://shop_images/hand_made.webp"
+          }
+        },
+        "slider_9wpBTx": {
+          "type": "slider",
+          "settings": {
+            "slider_title": "Perfectly Rolled",
+            "slider_text": "Pack your legal herb into the roll using the included packing stick provided",
+            "slider_img": "shopify://shop_images/PERFECTLY_ROLLED.webp"
+          }
+        }
+      },
+      "disabled": true,
+      "block_order": [
+        "slider_H3TDGG",
+        "slider_6bLDcN",
+        "slider_9wpBTx"
+      ],
+      "name": "Banner",
+      "settings": {
+        "banner_img": "shopify://shop_images/banner-heroX4.webp",
+        "banner_img_mob": "shopify://shop_images/Group_41442.webp",
+        "btn_url": "/collections/subscribe-and-save",
+        "title": "From nature’s hands to yours",
+        "text": "We harvest the highest quality of palm leaves to give you the longest, cleanest and most flavorful smoke sessions you’ve ever experienced."
+      }
+    },
+    "block_product_YDCdAq": {
+      "type": "block-product",
+      "name": "Block product",
+      "settings": {
+        "img": "shopify://shop_images/scene_-_16_9ef9349f-db19-49ce-ae41-dd5999a05848.webp",
+        "img_mob": "shopify://shop_images/scene_-_16_9ef9349f-db19-49ce-ae41-dd5999a05848.webp",
+        "text": "Sample our best-selling flavors at 25% off",
+        "product": "palm-starter-pack"
+      }
+    },
+    "block_collections_cF6qnj": {
+      "type": "block-collections",
+      "blocks": {
+        "collections_7UEGYw": {
+          "type": "collections",
+          "settings": {
+            "collectionse_title": "Flavors",
+            "collectionse_text": "Explore our flavor lineup and choose from over 20 unique options",
+            "collectionse_url": "shopify://collections/flavors",
+            "collections_img": "shopify://shop_images/scene_-_7_1.png"
+          }
+        },
+        "collections_q9WRQm": {
+          "type": "collections",
+          "settings": {
+            "collectionse_title": "Naturals",
+            "collectionse_text": "All‑natural leaf tubes offered in different sizes to match your preference.",
+            "collectionse_url": "shopify://collections/naturals",
+            "collections_img": "shopify://shop_images/scene_-_8_1.png"
+          }
+        },
+        "collections_9FPjWh": {
+          "type": "collections",
+          "settings": {
+            "collectionse_title": "Accessories",
+            "collectionse_text": "Everything you need to elevate your sesh",
+            "collectionse_url": "shopify://collections/smoking-accessories",
+            "collections_img": "shopify://shop_images/scene_-_11_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "collections_7UEGYw",
+        "collections_q9WRQm",
+        "collections_9FPjWh"
+      ],
+      "name": "Block collections",
+      "settings": {}
+    },
+    "block_accessory_iyVVfA": {
+      "type": "block-accessory",
+      "name": "Block accessory",
+      "settings": {
+        "title": "WRAPS, FILTER TIPS & SMOKING ACCESSORIES",
+        "text": "Since 2016, we’ve led the clean-smoke movement—pioneering tobacco-free palm-leaf rolls, cooling corn-husk filter tips, and pop-to-flavor capsules. Glue-free, even burns, and smart accessories to perfect every sesh.",
+        "img": "shopify://shop_images/Group_41418.png",
+        "img_mob": "shopify://shop_images/Group_41418_1.png",
+        "title_box": "THE Christmas box is Here",
+        "text_box": "Exclusive flavor. Limited gear. Endless vibes.",
+        "text_btn": "Grab Yours before it’s gone",
+        "url": "https://kingpalm.com/products/christmas-box"
+      }
+    },
+    "block_product_slider_iLtbry": {
+      "type": "block-product-slider",
+      "name": "Block product slider",
+      "settings": {
+        "product_item": [
+          "rolls-mini-25",
+          "summer-box",
+          "variety-flavors-50-mini-rolls",
+          "rolls-slim-25",
+          "mini-180",
+          "variety-flavors-20-mini-rolls",
+          "humidor-bundle-20-mini-pouches",
+          "electric-dry-herb-grinder",
+          "100-bulk-hemp-wraps",
+          "rolls-slim-180"
+        ]
+      }
+    },
+    "block_banner_bottom_pyzzdB": {
+      "type": "block-banner-bottom",
+      "name": "Block banner bottom",
+      "settings": {
+        "img": "shopify://shop_images/block-banner-bottom-img.webp",
+        "img_mob": "shopify://shop_images/block-banner-bottom-img-mob.webp",
+        "img_logo": "shopify://shop_images/block-banner-bottom-logo.svg",
+        "text_btn": "Shop",
+        "url": "https://bluumleaf.com"
+      }
+    },
+    "block_gallery_cLDK8M": {
+      "type": "block-gallery",
+      "blocks": {
+        "gallery_MWqVdN": {
+          "type": "gallery",
+          "settings": {
+            "img": "shopify://shop_images/gallery-img-1.webp",
+            "img_link": "shopify://shop_images/gallery-img-1X2.webp",
+            "url": "https://kingpalm.com/collections/spring-capsule"
+          }
+        },
+        "gallery_FEcxjq": {
+          "type": "gallery",
+          "settings": {
+            "img": "shopify://shop_images/gallery-img-2.webp",
+            "img_link": "shopify://shop_images/gallery-img-2X2.webp",
+            "url": "https://kingpalm.com/products/skateboard"
+          }
+        },
+        "gallery_fXhghM": {
+          "type": "gallery",
+          "settings": {
+            "img": "shopify://shop_images/gallery-img-3.webp",
+            "img_link": "shopify://shop_images/gallery-img-3X2.webp",
+            "url": "https://kingpalm.com/collections/tubes"
+          }
+        },
+        "gallery_L7gb9m": {
+          "type": "gallery",
+          "settings": {
+            "img": "shopify://shop_images/gallery-img-4.webp",
+            "img_link": "shopify://shop_images/gallery-img-4X2.webp",
+            "url": "https://kingpalm.com/products/keeper-of-the-crown-set"
+          }
+        },
+        "gallery_7FRka7": {
+          "type": "gallery",
+          "settings": {
+            "img": "shopify://shop_images/gallery-img-5.webp",
+            "img_link": "shopify://shop_images/gallery-img-5X2.webp",
+            "url": "https://kingpalm.com/collections/smoking-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "gallery_MWqVdN",
+        "gallery_FEcxjq",
+        "gallery_fXhghM",
+        "gallery_L7gb9m",
+        "gallery_7FRka7"
+      ],
+      "name": "Block gallery",
+      "settings": {
+        "title": "Beyond the smoke",
+        "text": "Rep the leaf with King Palm apparel made for everyday comfort.  Tees, hoodies, and gear that feel as good as they look.",
+        "btn_url": "/collections/spring-capsule",
+        "btn_text": "Shop APPAREL"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "1738851947a11625d8": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "home-slideshow-top",
+    "banner_zqDYJN",
+    "block_product_YDCdAq",
+    "block_collections_cF6qnj",
+    "block_accessory_iyVVfA",
+    "block_product_slider_iLtbry",
+    "block_banner_bottom_pyzzdB",
+    "block_gallery_cLDK8M",
+    "main",
+    "1738851947a11625d8"
+  ]
+}

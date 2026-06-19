@@ -1,0 +1,456 @@
+{% if section.settings.enable_hero %}
+<section class="hero-banner-section-{{ section.id }}">
+  <div class="hero-banner-container">
+    {% if section.settings.hero_image %}
+      <img 
+        src="{{ section.settings.hero_image | img_url: '2000x' }}" 
+        alt="{{ section.settings.hero_image.alt | escape }}"
+        class="hero-banner-bg-image"
+        loading="eager"
+      >
+    {% else %}
+      <div class="hero-banner-placeholder">
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      </div>
+    {% endif %}
+    
+    <div class="hero-banner-overlay"></div>
+    
+    <div class="hero-banner-content">
+      <div class="hero-banner-text-wrapper">
+        {% if section.settings.hero_subtitle != blank %}
+          <p class="hero-subtitle">{{ section.settings.hero_subtitle }}</p>
+        {% endif %}
+        
+        {% if section.settings.hero_title != blank %}
+          <h1 class="hero-title">{{ section.settings.hero_title }}</h1>
+        {% endif %}
+        
+        {% if section.settings.hero_description != blank %}
+          <p class="hero-description">{{ section.settings.hero_description }}</p>
+        {% endif %}
+        
+        <div class="hero-buttons">
+          {% if section.settings.primary_btn_text != blank %}
+            <a href="{{ section.settings.primary_btn_link }}" class="hero-btn hero-btn-primary">
+              {{ section.settings.primary_btn_text }}
+            </a>
+          {% endif %}
+          
+          {% if section.settings.secondary_btn_text != blank %}
+            <a href="{{ section.settings.secondary_btn_link }}" class="hero-btn hero-btn-secondary">
+              {{ section.settings.secondary_btn_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<style>
+.hero-banner-section-{{ section.id }} {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner-section-{{ section.id }} .hero-banner-container {
+  position: relative;
+  width: 100%;
+  height: {{ section.settings.hero_height_desktop }}px;
+  display: flex;
+  align-items: {{ section.settings.content_alignment_vertical }};
+  justify-content: {{ section.settings.content_alignment_horizontal }};
+}
+
+.hero-banner-section-{{ section.id }} .hero-banner-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-banner-section-{{ section.id }} .hero-banner-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #f5f5f5;
+}
+
+.hero-banner-section-{{ section.id }} .hero-banner-placeholder svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-banner-section-{{ section.id }} .hero-banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+}
+
+.hero-banner-section-{{ section.id }} .hero-banner-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  text-align: {{ section.settings.text_alignment }};
+}
+
+.hero-banner-section-{{ section.id }} .hero-banner-text-wrapper {
+  max-width: {{ section.settings.content_max_width }}px;
+  {% if section.settings.content_alignment_horizontal == 'center' %}
+    margin: 0 auto;
+  {% elsif section.settings.content_alignment_horizontal == 'flex-end' %}
+    margin-left: auto;
+  {% endif %}
+}
+
+.hero-banner-section-{{ section.id }} .hero-subtitle {
+  font-size: {{ section.settings.subtitle_size }}px;
+  color: {{ section.settings.subtitle_color }};
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0 0 15px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-banner-section-{{ section.id }} .hero-title {
+  font-size: {{ section.settings.title_size }}px;
+  color: {{ section.settings.title_color }};
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 20px 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hero-banner-section-{{ section.id }} .hero-description {
+  font-size: {{ section.settings.description_size }}px;
+  color: {{ section.settings.description_color }};
+  line-height: 1.6;
+  margin: 0 0 30px 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-banner-section-{{ section.id }} .hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  {% if section.settings.text_alignment == 'center' %}
+    justify-content: center;
+  {% elsif section.settings.text_alignment == 'right' %}
+    justify-content: flex-end;
+  {% endif %}
+}
+
+.hero-banner-section-{{ section.id }} .hero-btn {
+  display: inline-block;
+  padding: 15px 35px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-banner-section-{{ section.id }} .hero-btn-primary {
+  background: {{ section.settings.primary_btn_bg }};
+  color: {{ section.settings.primary_btn_text_color }};
+  border: 2px solid {{ section.settings.primary_btn_bg }};
+}
+
+.hero-banner-section-{{ section.id }} .hero-btn-primary:hover {
+  background: transparent;
+  color: {{ section.settings.primary_btn_bg }};
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.hero-banner-section-{{ section.id }} .hero-btn-secondary {
+  background: transparent;
+  color: {{ section.settings.secondary_btn_text_color }};
+  border: 2px solid {{ section.settings.secondary_btn_text_color }};
+}
+
+.hero-banner-section-{{ section.id }} .hero-btn-secondary:hover {
+  background: {{ section.settings.secondary_btn_text_color }};
+  color: {{ section.settings.title_color }};
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .hero-banner-section-{{ section.id }} .hero-banner-container {
+    height: {{ section.settings.hero_height_mobile }}px;
+  }
+  
+  .hero-banner-section-{{ section.id }} .hero-banner-content {
+    padding: 0 20px;
+  }
+  
+  .hero-banner-section-{{ section.id }} .hero-subtitle {
+    font-size: calc({{ section.settings.subtitle_size }}px * 0.8);
+  }
+  
+  .hero-banner-section-{{ section.id }} .hero-title {
+    font-size: calc({{ section.settings.title_size }}px * 0.6);
+  }
+  
+  .hero-banner-section-{{ section.id }} .hero-description {
+    font-size: calc({{ section.settings.description_size }}px * 0.9);
+  }
+  
+  .hero-banner-section-{{ section.id }} .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .hero-banner-section-{{ section.id }} .hero-btn {
+    text-align: center;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner Image",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_hero",
+      "label": "Enable hero banner",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "range",
+      "id": "hero_height_desktop",
+      "label": "Height (Desktop)",
+      "min": 300,
+      "max": 900,
+      "step": 50,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "hero_height_mobile",
+      "label": "Height (Mobile)",
+      "min": 300,
+      "max": 700,
+      "step": 50,
+      "unit": "px",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Subtitle",
+      "default": "Welcome to Our Store"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Title",
+      "default": "Premium Products for Your Lifestyle"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Description",
+      "default": "Discover our collection of high-quality products designed to elevate your everyday experience."
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_vertical",
+      "label": "Vertical Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_horizontal",
+      "label": "Horizontal Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content Max Width",
+      "min": 400,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "default": 700
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Subtitle Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#12b3c7"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Size",
+      "min": 30,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description Size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "header",
+      "content": "Primary Button"
+    },
+    {
+      "type": "text",
+      "id": "primary_btn_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "primary_btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_bg",
+      "label": "Button Background",
+      "default": "#12b3c7"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button"
+    },
+    {
+      "type": "text",
+      "id": "secondary_btn_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "secondary_btn_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner Image",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

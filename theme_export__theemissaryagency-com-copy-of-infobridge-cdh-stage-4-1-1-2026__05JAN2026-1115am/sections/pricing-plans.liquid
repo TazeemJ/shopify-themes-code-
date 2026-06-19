@@ -1,0 +1,1161 @@
+<section class="pricing-plans-section" id="pricing-plans-{{ section.id }}">
+  <div class="pricing-plans-container">
+    <!-- Tab Navigation -->
+    <div class="pricing-tabs">
+      {% for block in section.blocks %}
+        {% if block.type == 'tab' %}
+          <button 
+            class="pricing-tab {% if forloop.first %}active{% endif %}" 
+            data-tab="{{ block.id }}"
+            type="button"
+          >
+            {{ block.settings.tab_title }}
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Tab Contents -->
+    <div class="pricing-tab-contents">
+      {% for block in section.blocks %}
+        {% if block.type == 'tab' %}
+          <div class="pricing-tab-content {% if forloop.first %}active{% endif %}" data-tab-content="{{ block.id }}" {{ block.shopify_attributes }}>
+            <div class="pricing-columns pricing-columns-{{ block.settings.columns_layout }}" style="max-width: {{ block.settings.columns_max_width }}%; margin: 0 auto;">
+              {% for i in (1..6) %}
+                {% assign col_enabled = 'column_' | append: i | append: '_enabled' %}
+                {% assign col_title = 'column_' | append: i | append: '_title' %}
+                {% assign col_subtitle = 'column_' | append: i | append: '_subtitle' %}
+                {% assign col_gradient_start = 'column_' | append: i | append: '_gradient_start' %}
+                {% assign col_gradient_end = 'column_' | append: i | append: '_gradient_end' %}
+                {% assign col_use_gradient = 'column_' | append: i | append: '_use_gradient' %}
+                {% assign col_border = 'column_' | append: i | append: '_border_color' %}
+                {% assign col_content = 'column_' | append: i | append: '_content' %}
+                {% assign col_button_text = 'column_' | append: i | append: '_button_text' %}
+                {% assign col_button_link = 'column_' | append: i | append: '_button_link' %}
+                {% assign col_show_button = 'column_' | append: i | append: '_show_button' %}
+                {% assign col_button_gradient_start = 'column_' | append: i | append: '_button_gradient_start' %}
+                {% assign col_button_gradient_end = 'column_' | append: i | append: '_button_gradient_end' %}
+                {% assign col_button_use_gradient = 'column_' | append: i | append: '_button_use_gradient' %}
+                {% assign col_button_text_color = 'column_' | append: i | append: '_button_text_color' %}
+                {% assign col_button_icon = 'column_' | append: i | append: '_button_icon' %}
+                {% assign col_tick_color = 'column_' | append: i | append: '_tick_color' %}
+                {% assign col_heading_use_gradient = 'column_' | append: i | append: '_heading_use_gradient' %}
+                {% assign col_heading_gradient_start = 'column_' | append: i | append: '_heading_gradient_start' %}
+                {% assign col_heading_gradient_end = 'column_' | append: i | append: '_heading_gradient_end' %}
+                
+                <!-- Badge Settings -->
+                {% assign col_show_badge = 'column_' | append: i | append: '_show_badge' %}
+                {% assign col_badge_text = 'column_' | append: i | append: '_badge_text' %}
+                {% assign col_badge_bg_color = 'column_' | append: i | append: '_badge_bg_color' %}
+                {% assign col_badge_text_color = 'column_' | append: i | append: '_badge_text_color' %}
+                {% assign col_badge_style = 'column_' | append: i | append: '_badge_style' %}
+                
+                <!-- Second Button Settings -->
+                {% assign col_show_button_2 = 'column_' | append: i | append: '_show_button_2' %}
+                {% assign col_button_2_text = 'column_' | append: i | append: '_button_2_text' %}
+                {% assign col_button_2_link = 'column_' | append: i | append: '_button_2_link' %}
+                {% assign col_button_2_use_gradient = 'column_' | append: i | append: '_button_2_use_gradient' %}
+                {% assign col_button_2_text_color = 'column_' | append: i | append: '_button_2_text_color' %}
+                {% assign col_button_2_bg_color = 'column_' | append: i | append: '_button_2_bg_color' %}
+                {% assign col_button_2_border_color = 'column_' | append: i | append: '_button_2_border_color' %}
+                {% assign col_button_2_icon = 'column_' | append: i | append: '_button_2_icon' %}
+
+                {% if block.settings[col_enabled] %}
+                  {% assign badge_style_value = block.settings[col_badge_style] | default: 'inside' %}
+                  <div 
+                    class="pricing-column {% if block.settings[col_use_gradient] %}has-gradient-title{% endif %} {% if block.settings[col_show_badge] %}has-badge badge-{{ badge_style_value }}{% endif %}" 
+                    style="
+                      --column-gradient-start: {{ block.settings[col_gradient_start] }};
+                      --column-gradient-end: {{ block.settings[col_gradient_end] }};
+                      --column-border-color: {{ block.settings[col_border] }};
+                      --column-button-gradient-start: {{ block.settings[col_button_gradient_start] }};
+                      --column-button-gradient-end: {{ block.settings[col_button_gradient_end] }};
+                      --column-button-text-color: {{ block.settings[col_button_text_color] }};
+                      --column-tick-color: {{ block.settings[col_tick_color] }};
+                      --column-heading-gradient-start: {{ block.settings[col_heading_gradient_start] | default: '#ffff00' }};
+                      --column-heading-gradient-end: {{ block.settings[col_heading_gradient_end] | default: '#00ffff' }};
+                      --column-heading-use-gradient: {% if block.settings[col_heading_use_gradient] %}1{% else %}0{% endif %};
+                      --column-button-2-text-color: {{ block.settings[col_button_2_text_color] | default: '#00ffff' }};
+                      --column-button-2-bg-color: {{ block.settings[col_button_2_bg_color] | default: 'transparent' }};
+                      --column-button-2-border-color: {{ block.settings[col_button_2_border_color] | default: '#00ffff' }};
+                      --column-badge-bg-color: {{ block.settings[col_badge_bg_color] | default: '#F3CC3C' }};
+                      --column-badge-text-color: {{ block.settings[col_badge_text_color] | default: '#000000' }};
+                    "
+                    data-heading-gradient="{{ block.settings[col_heading_use_gradient] }}"
+                  >
+                    {% if block.settings[col_show_badge] and block.settings[col_badge_text] != blank %}
+                      <div class="pricing-column-badge badge-style-{{ badge_style_value }}">
+                        {{ block.settings[col_badge_text] }}
+                      </div>
+                    {% endif %}
+                    
+                    <div class="pricing-column-inner">
+                      <h3 class="pricing-column-title {% if block.settings[col_use_gradient] %}gradient-text{% endif %}">
+                        {{ block.settings[col_title] }}
+                      </h3>
+                      {% if block.settings[col_subtitle] != blank %}
+                        <p class="pricing-column-subtitle">{{ block.settings[col_subtitle] }}</p>
+                      {% endif %}
+                      
+                      <div class="pricing-column-content" data-heading-gradient="{{ block.settings[col_heading_use_gradient] }}">
+                        {{ block.settings[col_content] }}
+                      </div>
+
+                      {% if block.settings[col_show_button] or block.settings[col_show_button_2] %}
+                        <div class="pricing-column-buttons-wrap">
+                          {% if block.settings[col_show_button] %}
+                            <a 
+                              href="tel:{{ block.settings[col_button_link] | remove: 'tel:' | remove: 'sms:' }}" 
+                              class="pricing-column-button {% if block.settings[col_button_use_gradient] %}gradient-button{% endif %}"
+                            >
+                              {% if block.settings[col_button_icon] != blank %}
+                                <span class="button-icon">
+                                  <img src="{{ block.settings[col_button_icon] | image_url: width: 24 }}" alt="" loading="lazy">
+                                </span>
+                              {% endif %}
+                              <span class="button-text">{{ block.settings[col_button_text] }}</span>
+                              <span class="button-shine"></span>
+                            </a>
+                          {% endif %}
+                          {% if block.settings[col_show_button_2] %}
+                          <a 
+                            href="sms:{{ block.settings[col_button_2_link] | remove: 'tel:' | remove: 'sms:' }}" 
+                            class="pricing-column-button pricing-column-button-2 {% if block.settings[col_button_2_use_gradient] %}gradient-button{% endif %}"
+                          >
+                            {% if block.settings[col_button_2_icon] != blank %}
+                              <span class="button-icon">
+                                <img src="{{ block.settings[col_button_2_icon] | image_url: width: 24 }}" alt="" loading="lazy">
+                              </span>
+                            {% endif %}
+                            <span class="button-text">{{ block.settings[col_button_2_text] }}</span>
+                            <span class="button-shine"></span>
+                          </a>
+                        {% endif %}
+                        </div>
+                      {% endif %}
+                    </div>
+                    
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+            {% if block.settings.show_bottom_button %}
+              <div class="pricing-bottom-button-wrap">
+                <a href="{{ block.settings.bottom_button_link }}" class="pricing-bottom-button">
+                  {{ block.settings.bottom_button_text }}
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ========== Base Section Styles ========== */
+  .pricing-plans-section {
+    background: {{ section.settings.background_color }};
+    {% if section.settings.background_image != blank %}
+      background-image: url('{{ section.settings.background_image | image_url }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {% endif %}
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-plans-container {
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ========== Tab Navigation ========== */
+  .pricing-tabs {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin: 0 auto 40px;
+    overflow: hidden;
+    width: auto;
+    display: flex;
+    width: fit-content;
+    border-radius: 63px;
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    background: #FBF8F8;
+  }
+
+  .pricing-tab {
+    background: transparent;
+    border: none;
+    color: {{ section.settings.tab_inactive_color }};
+    font-size: 20px;
+    font-weight: 400;
+    padding: 8px 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    position: relative;
+    font-family: 'Sergio Trendy';
+    white-space: nowrap;
+    margin: 10px;
+  }
+
+  .pricing-tab:last-child {
+    border-right: none;
+  }
+
+  .pricing-tab.active {
+    color: #ffffff;
+    border-radius: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: #160803;
+  }
+
+  .pricing-tab-content {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .pricing-tab-content.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== Pricing Columns ========== */
+  .pricing-columns {
+    display: grid;
+    gap: 25px;
+    align-items: start;
+  }
+
+  .pricing-columns-auto { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .pricing-columns-2 { grid-template-columns: repeat(2, 1fr); }
+  .pricing-columns-3 { grid-template-columns: repeat(3, 1fr); }
+  .pricing-columns-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .pricing-column {
+    overflow: visible;
+    height: max-content;
+    border-radius: 19px;
+    border: 1.421px solid rgba(255, 255, 255, 0.40);
+    background: rgba(213, 202, 255, 0.12);
+    position: relative;
+  }
+
+  /* ========== Badge Styles ========== */
+
+  .pricing-column.has-gradient-title.has-badge.badge-inside {
+    padding: 0 15px;
+  }
+  
+  /* Style 1: Outside Centered (Pill shape - for Starting Out tab) */
+  .pricing-column-badge.badge-style-outside {
+    background: var(--column-badge-bg-color, #F3CC3C);
+    color: var(--column-badge-text-color, #000000);
+    text-align: center;
+    padding: 6px 20px;
+    width: 90%;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    position: absolute;
+    top: -16px;
+    left: 23px;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    border-radius: 11px;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  {% comment %} .pricing-column.has-badge.badge-outside {
+    margin-top: 18px;
+  } {% endcomment %}
+
+  .pricing-column.has-badge.badge-outside .pricing-column-inner {
+    padding-top: 28px;
+  }
+
+  /* Style 2: Inside Full Width (for Monthly Partnership tab) */
+  .pricing-column-badge.badge-style-inside {
+    background: var(--column-badge-bg-color, #F3CC3C);
+    color: var(--column-badge-text-color, #000000);
+    text-align: center;
+    padding: 8px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    border-radius: 11px;
+    top: 15px;
+  }
+
+  .pricing-column.has-badge.badge-inside {
+    overflow: hidden;
+  }
+
+  .pricing-column.has-badge.badge-inside .pricing-column-inner {
+    padding-top: 20px;
+  }
+
+  .pricing-column-inner {
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
+  }
+
+  /* ========== Title Gradient ========== */
+  .pricing-column-title {
+    font-size: 32px;
+    font-weight: 400;
+    color: {{ section.settings.title_color }};
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+    font-family: 'Sergio Trendy';
+  }
+
+  .pricing-column-title.gradient-text {
+    background: linear-gradient(95deg, #FFF060 4.34%, #D1EB81 18.33%, #A3E6A2 32.32%, #47DDE3 60.29%, #A0CEDB 74.28%, #CCC7D6 81.27%, #F8C0D2 88.26%, #F6ABC3 116.24%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .pricing-column-content h5 {
+    font-size: 26px !important;
+  }
+
+  .pricing-column-content h4 {
+    font-size: 20px !important;
+  }
+
+  .pricing-column-content h5 strong {
+    background: #fff;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+  }
+
+  /* ========== Subtitle ========== */
+  .pricing-column-subtitle {
+    font-size: 20px;
+    color: {{ section.settings.subtitle_color }};
+    margin: 0 0 16px 0;
+    padding-bottom: 16px;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  .pricing-column-subtitle:after {
+    content: "";
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, #FFF 50%, rgba(255, 255, 255, 0.00) 100%);
+    width: 60%;
+    height: 2px;
+    display: block;
+    bottom: 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+
+  /* ========== Content Styling ========== */
+  .pricing-column-content {
+    flex: 1;
+    color: {{ section.settings.text_color }};
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .pricing-column-content h4,
+  .pricing-column-content h5,
+  .pricing-column-content h6 {
+    color: {{ section.settings.section_heading_color }};
+    font-size: 13px;
+    font-weight: 400;
+    margin: 18px 0 10px 0;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    font-family: 'Sergio Trendy';
+  }
+
+  .pricing-column[data-heading-gradient="true"] .pricing-column-content h4,
+  .pricing-column[data-heading-gradient="true"] .pricing-column-content h5,
+  .pricing-column[data-heading-gradient="true"] .pricing-column-content h6 {
+    background: linear-gradient(95deg, #FFF060 4.34%, #D1EB81 18.33%, #A3E6A2 32.32%, #47DDE3 60.29%, #A0CEDB 74.28%, #CCC7D6 81.27%, #F8C0D2 88.26%, #F6ABC3 116.24%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .pricing-column-content h4:first-child,
+  .pricing-column-content h5:first-child,
+  .pricing-column-content h6:first-child {
+    margin-top: 0;
+  }
+
+  /* ========== List with SVG Bullets ========== */
+  .pricing-column-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px 0;
+  }
+
+  .pricing-column-content ul li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 6px;
+    color: {{ section.settings.list_item_color }};
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .pricing-column-content ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 20px;
+    height: 20px;
+    background-image: url("data:image/svg+xml,%3Csvg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='8.29469' cy='8.29523' r='8' transform='rotate(-87.8485 8.29469 8.29523)' fill='url(%23paint0_linear_23_146)'/%3E%3Cpath d='M4.28906 8.75879L6.85314 11.1626C6.91084 11.2167 7.00062 11.2167 7.05832 11.1626L12.2891 6.25879' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3Cdefs%3E%3ClinearGradient id='paint0_linear_23_146' x1='8.29469' y1='0.295229' x2='8.29469' y2='16.2952' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23FFF060'/%3E%3Cstop offset='0.471154' stop-color='%2347DDE3'/%3E%3Cstop offset='1' stop-color='%23F6ABC3'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  .pricing-column-content p {
+    margin: 0 0 10px 0;
+    color: {{ section.settings.text_color }};
+  }
+
+  .pricing-column-content strong {
+    color: {{ section.settings.highlight_color }};
+    font-weight: 400;
+  }
+
+  /* ========== Glass Effect ========== */
+  .glass-box {
+    padding: 12px 14px;
+    margin: 12px 0;
+    border-radius: 19px;
+    border: 1.421px solid rgba(255, 255, 255, 0.40);
+    background: rgba(213, 202, 255, 0.12);
+  }
+
+  .glass-box-title {
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0 0 4px 0;
+    font-family: 'Sergio Trendy';
+    background: linear-gradient(95deg, #FFF060 4.34%, #D1EB81 18.33%, #A3E6A2 32.32%, #47DDE3 60.29%, #A0CEDB 74.28%, #CCC7D6 81.27%, #F8C0D2 88.26%, #F6ABC3 116.24%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: normal;
+  }
+
+  .glass-box-content {
+    font-size: 16px;
+    color: {{ section.settings.text_color }};
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ========== Buttons Wrapper ========== */
+  .pricing-column-buttons-wrap {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* ========== Primary Button ========== */
+  .pricing-column-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+    background: {{ section.settings.button_background }};
+    color: {{ section.settings.button_text_color }};
+    padding: 12px 24px;
+    font-weight: 400;
+    text-decoration: none;
+    border-radius: {{ section.settings.button_border_radius }}px;
+    transition: all 0.3s ease;
+    text-transform: none;
+    position: relative;
+    overflow: hidden;
+    font-family: "Sergio Trendy";
+    font-size: 22.857px;
+  }
+
+  .pricing-column-button .button-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .pricing-column-button .button-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pricing-column-button .button-text {
+    position: relative;
+    z-index: 2;
+  }
+
+  .pricing-column-button.gradient-button {
+    border: none;
+    color: #000000;
+    border-radius: 11.523px;
+    background: linear-gradient(0deg, #F3CC3C 0%, #F3CC3C 100%), radial-gradient(110.23% 82.81% at 50% 17.19%, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%), radial-gradient(172.39% 156.26% at 105.11% -15.62%, rgba(19, 229, 213, 0.50) 19.66%, rgba(19, 229, 213, 0.06) 71.06%), radial-gradient(93.05% 104.93% at 20.17% -22.66%, #F3CC3C 0%, rgba(243, 204, 60, 0.18) 100%), radial-gradient(135.71% 87.74% at 33.81% 109.38%, rgba(102, 129, 226, 0.81) 0%, rgba(102, 129, 226, 0.00) 95.37%), #EEF9FF;
+    box-shadow: 0 0 7.202px 0 rgba(255, 255, 255, 0.80) inset, -14.404px -14.404px 43.211px 0 rgba(255, 231, 106, 0.30), 0 14.404px 43.211px 0 rgba(23, 193, 180, 0.20), 0 7.202px 43.211px 0 rgba(128, 128, 128, 0.81);
+  }
+  a.pricing-column-button.pricing-column-button-2 {
+    border-radius: 11.523px;
+    background: linear-gradient(0deg, #53BDFF 0%, #53BDFF 100%), radial-gradient(110.23% 82.81% at 50% 17.19%, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%), radial-gradient(172.39% 156.26% at 105.11% -15.62%, rgba(19, 229, 213, 0.50) 19.66%, rgba(19, 229, 213, 0.06) 71.06%), radial-gradient(93.05% 104.93% at 20.17% -22.66%, #53BDFF 0%, rgba(83, 189, 255, 0.18) 100%), radial-gradient(135.71% 87.74% at 33.81% 109.38%, rgba(102, 129, 226, 0.81) 0%, rgba(102, 129, 226, 0.00) 95.37%), #EEF9FF;
+    box-shadow: 0 0 7.202px 0 rgba(255, 255, 255, 0.80) inset, -14.404px -14.404px 43.211px 0 rgba(255, 231, 106, 0.30), 0 14.404px 43.211px 0 rgba(23, 193, 180, 0.20), 0 7.202px 43.211px 0 rgba(128, 128, 128, 0.81);
+  }
+
+  /* ========== Secondary Button ========== */
+  .pricing-column-button-2:not(.gradient-button) {
+    background: var(--column-button-2-bg-color, #5BC0BE);
+    color: var(--column-button-2-text-color, #000000);
+    border: 1px solid var(--column-button-2-border-color, #5BC0BE);
+    border-radius: 11.523px;
+    box-shadow: 
+      0 8px 20px 0 rgba(0, 0, 0, 0.4),
+      0 4px 10px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .pricing-column-button-2:not(.gradient-button):hover {
+    background: var(--column-button-2-border-color, #5BC0BE);
+    color: #000000;
+    box-shadow: 
+      0 10px 25px 0 rgba(0, 0, 0, 0.5),
+      0 6px 15px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .pricing-column-button-2:not(.gradient-button) .button-icon img {
+    filter: brightness(0);
+    transition: filter 0.3s ease;
+  }
+
+  .pricing-column-button-2:not(.gradient-button):hover .button-icon img {
+    filter: brightness(0);
+  }
+
+  /* Shine Effect */
+  .pricing-column-button .button-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-25deg);
+    z-index: 1;
+  }
+
+  .pricing-column-button.gradient-button:hover .button-shine {
+    animation: shine 0.8s ease;
+  }
+
+  @keyframes shine {
+    0% { left: -100%; }
+    100% { left: 150%; }
+  }
+
+  .pricing-column-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .pricing-column-button.gradient-button:hover {
+    box-shadow: 
+    0 0 7.202px 0 rgba(255, 255, 255, 0.80) inset,
+    0 12px 30px 0 rgba(0, 0, 0, 0.45),
+    0 6px 15px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  /* ========== Bottom Button ========== */
+  .pricing-bottom-button-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .pricing-bottom-button {
+    display: inline-block;
+    padding: 14px 40px;
+    font-family: 'Sergio Trendy';
+    font-size: 20px;
+    font-weight: 400;
+    color: #000000;
+    text-decoration: none;
+    border-radius: 63px;
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 230, 220, 0.9) 100%);
+    box-shadow: 0 4px 30px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-bottom-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 35px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .pricing-tab-content[data-tab-content="tab_dyazpb"] .pricing-column-title {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .percent-sign {
+    font-family: 'Inter', sans-serif;
+  }
+  .pricing-column-badge.badge-style-outside {
+  animation: upDown 2s ease-in-out infinite;
+}
+@keyframes upDown {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+  /* ========== Responsive Styles ========== */
+  @media screen and (max-width: 991px) {
+    .pricing-column-badge.badge-style-outside {
+    top: -13px;
+    left: 19px;
+    }
+    .pricing-tabs { 
+      gap: 0; 
+      margin-bottom: 30px; 
+    }
+    .pricing-tab { 
+      font-size: 11px; 
+      padding: 10px 18px;
+      margin: 5px; 
+    }
+    .pricing-columns-3, 
+    .pricing-columns-4 { 
+      grid-template-columns: repeat(2, 1fr); 
+      max-width: 85% !important;
+    }
+    .pricing-column-inner { 
+      padding: 22px 18px;
+      min-height: auto; 
+    }
+    .glass-box-content {
+      font-size: 11px;
+    }
+    .pricing-column-button {
+      font-size: 16px;
+      padding: 10px 18px;
+    }
+    .pricing-column-badge.badge-style-outside {
+      font-size: 10px;
+      padding: 5px 14px;
+    }
+    .pricing-column-badge.badge-style-inside {
+      font-size: 11px;
+      padding: 6px 12px;
+    }
+    {% comment %} .pricing-column.has-badge.badge-outside {
+      margin-top: 14px;
+    } {% endcomment %}
+  }
+
+  @media screen and (max-width: 767px) {
+    .pricing-plans-section { 
+      padding: {{ section.settings.padding_top | divided_by: 2 }}px 0 {{ section.settings.padding_bottom | divided_by: 2 }}px; 
+    }
+    .pricing-plans-container { 
+      padding: 0 15px; 
+    }
+    .pricing-tab { 
+      font-size: 11px;
+      padding: 4px 10px; 
+      letter-spacing: 0.3px;
+      border-bottom: none;
+    }
+    .pricing-columns, 
+    .pricing-columns-2, 
+    .pricing-columns-3, 
+    .pricing-columns-4 { 
+      grid-template-columns: 1fr; 
+      gap: 20px; 
+      max-width: 85% !important;
+    }
+    .pricing-column-inner { 
+      padding: 20px 16px; 
+    }
+    .pricing-column-subtitle { 
+      font-size: 11px;  
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+    }
+    .pricing-column-content { 
+      font-size: 11px;  
+    }
+    .pricing-column-content ul li { 
+      font-size: 11px;
+      padding-left: 22px; 
+    }
+    .pricing-column-content ul li::before {
+      width: 14px;
+      height: 14px;
+      top: 2px;
+    }
+    .pricing-column-content h4, 
+    .pricing-column-content h5, 
+    .pricing-column-content h6 { 
+      font-size: 12px; 
+      margin: 14px 0 8px 0; 
+    }
+    .pricing-column-button { 
+      padding: 11px 20px; 
+      font-size: 12px; 
+    }
+    .pricing-column-buttons-wrap { 
+      padding-top: 18px;
+      gap: 8px;
+    }
+    .glass-box {
+      padding: 10px 12px;
+    }
+    .pricing-bottom-button-wrap {
+      margin-top: 30px;
+    }
+    .pricing-bottom-button {
+      font-size: 16px;
+      padding: 12px 30px;
+    }
+    .pricing-column-badge.badge-style-outside {
+      font-size: 16px;
+      padding: 4px 12px;
+    }
+    .pricing-column-badge.badge-style-inside {
+      font-size: 10px;
+      padding: 5px 10px;
+    }
+    .pricing-column.has-badge.badge-outside {
+      margin-top: 12px;
+    }
+  }
+
+  @media screen and (max-width: 400px) {
+    .pricing-tab { 
+      font-size: 9px; 
+    }
+    .pricing-column-inner { 
+      padding: 16px 14px; 
+    }
+    .pricing-column-title { 
+      font-size: 16px; 
+    }
+    .pricing-column-badge.badge-style-outside {
+      font-size: 8px;
+      padding: 3px 10px;
+    }
+    .pricing-column-badge.badge-style-inside {
+      font-size: 9px;
+      padding: 4px 8px;
+    }
+    .pricing-column.has-badge.badge-outside {
+      margin-top: 10px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.getElementById('pricing-plans-{{ section.id }}');
+    if (!section) return;
+
+    // Tab switching functionality
+    const tabs = section.querySelectorAll('.pricing-tab');
+    const contents = section.querySelectorAll('.pricing-tab-content');
+    
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-tab');
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        const targetContent = section.querySelector('[data-tab-content="' + targetId + '"]');
+        if (targetContent) { 
+          targetContent.classList.add('active'); 
+          // Re-apply glass effect for newly active tab
+          applyGlassEffect(targetContent);
+        }
+      });
+    });
+
+    // Apply glass effect to Support and Best for sections
+    function applyGlassEffect(container) {
+      const columns = container ? container.querySelectorAll('.pricing-column-content') : section.querySelectorAll('.pricing-column-content');
+      
+      columns.forEach(content => {
+        const headings = content.querySelectorAll('h4, h5, h6');
+        
+        headings.forEach(heading => {
+          const headingText = heading.textContent.toLowerCase().trim();
+          
+          // Check if this is a Support or Best for heading
+          if (headingText.includes('support') || headingText.includes('best for') || headingText.includes('reporting') || headingText.includes('3% conversion rate increase') || headingText.includes('5% conversion rate increase')) {
+            // Check if already wrapped
+            if (heading.parentElement.classList.contains('glass-box')) return;
+            
+            const nextElement = heading.nextElementSibling;
+            
+            if (nextElement && nextElement.tagName === 'P') {
+              // Create glass box wrapper
+              const glassBox = document.createElement('div');
+              glassBox.className = 'glass-box';
+              
+              // Create title element
+              const titleEl = document.createElement('div');
+              titleEl.className = 'glass-box-title';
+              // Wrap % sign with Inter font span
+              titleEl.innerHTML = heading.textContent.replace(/%/g, '<span class="percent-sign">%</span>');
+              
+              // Create content element
+              const contentEl = document.createElement('div');
+              contentEl.className = 'glass-box-content';
+              // Also wrap % in content
+              contentEl.innerHTML = nextElement.innerHTML.replace(/%/g, '<span class="percent-sign">%</span>');
+              
+              // Assemble glass box
+              glassBox.appendChild(titleEl);
+              glassBox.appendChild(contentEl);
+              
+              // Replace original elements
+              heading.parentNode.insertBefore(glassBox, heading);
+              heading.remove();
+              nextElement.remove();
+            }
+          }
+        });
+      });
+    }
+
+    // Initial application
+    applyGlassEffect();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Pricing Plans",
+  "tag": "section",
+  "class": "pricing-plans-wrapper",
+  "settings": [
+    { "type": "header", "content": "Layout Settings" },
+    { "type": "range", "id": "max_width", "min": 900, "max": 1600, "step": 20, "default": 1200, "label": "Max Container Width", "unit": "px" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 5, "default": 60, "label": "Padding Top", "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 5, "default": 60, "label": "Padding Bottom", "unit": "px" },
+    { "type": "header", "content": "Background" },
+    { "type": "color", "id": "background_color", "label": "Background Color", "default": "#0a0a0a" },
+    { "type": "image_picker", "id": "background_image", "label": "Background Image (Optional)" },
+    { "type": "color", "id": "glow_color_left", "label": "Glow Color Left", "default": "#ff4500" },
+    { "type": "color", "id": "glow_color_right", "label": "Glow Color Right", "default": "#ff6347" },
+    { "type": "header", "content": "Tab Styles" },
+    { "type": "color", "id": "tab_inactive_color", "label": "Tab Inactive Color", "default": "#888888" },
+    { "type": "color", "id": "tab_active_color", "label": "Tab Active Color", "default": "#ffffff" },
+    { "type": "color", "id": "tab_active_bg", "label": "Tab Active Background", "default": "#333333" },
+    { "type": "color", "id": "tab_border_color", "label": "Tab Border Color", "default": "#444444" },
+    { "type": "header", "content": "Card Styles" },
+    { "type": "color", "id": "card_background", "label": "Card Background", "default": "#1a1a1a" },
+    { "type": "color", "id": "card_border_color", "label": "Default Card Border", "default": "#333333" },
+    { "type": "range", "id": "card_border_radius", "min": 0, "max": 30, "step": 2, "default": 8, "label": "Card Border Radius", "unit": "px" },
+    { "type": "header", "content": "Typography Colors" },
+    { "type": "color", "id": "title_color", "label": "Default Title Color", "default": "#ffffff" },
+    { "type": "color", "id": "subtitle_color", "label": "Subtitle Color", "default": "#aaaaaa" },
+    { "type": "color", "id": "text_color", "label": "Body Text Color", "default": "#cccccc" },
+    { "type": "color", "id": "section_heading_color", "label": "Section Heading Color", "default": "#ffff00" },
+    { "type": "color", "id": "list_item_color", "label": "List Item Color", "default": "#cccccc" },
+    { "type": "color", "id": "tick_color", "label": "Default Tick Color", "default": "#00ffff" },
+    { "type": "color", "id": "highlight_color", "label": "Highlight/Strong Color", "default": "#00ffff" },
+    { "type": "header", "content": "Default Button Styles" },
+    { "type": "color", "id": "button_background", "label": "Button Background", "default": "transparent" },
+    { "type": "color", "id": "button_text_color", "label": "Button Text Color", "default": "#ffffff" },
+    { "type": "color", "id": "button_border_color", "label": "Button Border Color", "default": "#ffffff" },
+    { "type": "range", "id": "button_border_radius", "min": 0, "max": 30, "step": 2, "default": 4, "label": "Button Border Radius", "unit": "px" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "tab_title", "label": "Tab Title", "default": "Tab Name" },
+        { "type": "select", "id": "columns_layout", "label": "Columns Layout", "options": [{ "value": "auto", "label": "Auto Fit" }, { "value": "2", "label": "2 Columns" }, { "value": "3", "label": "3 Columns" }, { "value": "4", "label": "4 Columns" }], "default": "3" },
+        { "type": "range", "id": "columns_max_width", "min": 50, "max": 100, "step": 5, "default": 100, "label": "Columns Max Width", "unit": "%" },
+        { "type": "checkbox", "id": "show_bottom_button", "label": "Show Bottom Button", "default": false },
+        { "type": "text", "id": "bottom_button_text", "label": "Button Text", "default": "Launch fast. Launch right." },
+        { "type": "url", "id": "bottom_button_link", "label": "Button Link" },
+        
+        { "type": "header", "content": "━━━ Column 1 ━━━" },
+        { "type": "checkbox", "id": "column_1_enabled", "label": "Enable Column 1", "default": true },
+        { "type": "checkbox", "id": "column_1_show_badge", "label": "Show Badge", "default": false },
+        { "type": "select", "id": "column_1_badge_style", "label": "Badge Style", "options": [{ "value": "inside", "label": "Inside (Full Width)" }, { "value": "outside", "label": "Outside (Centered Pill)" }], "default": "inside" },
+        { "type": "text", "id": "column_1_badge_text", "label": "Badge Text", "default": "3% Guaranteed Conversion Rate" },
+        { "type": "color", "id": "column_1_badge_bg_color", "label": "Badge Background Color", "default": "#F3CC3C" },
+        { "type": "color", "id": "column_1_badge_text_color", "label": "Badge Text Color", "default": "#000000" },
+        { "type": "text", "id": "column_1_title", "label": "Title", "default": "Startup Plan" },
+        { "type": "checkbox", "id": "column_1_use_gradient", "label": "Use Gradient Title", "default": false },
+        { "type": "color", "id": "column_1_border_color", "label": "Border Color", "default": "#444444" },
+        { "type": "checkbox", "id": "column_1_heading_use_gradient", "label": "Use Gradient for Section Headings", "default": true },
+        { "type": "textarea", "id": "column_1_subtitle", "label": "Subtitle" },
+        { "type": "richtext", "id": "column_1_content", "label": "Content", "default": "<h5>What's Included</h5><ul><li>Feature one</li><li>Feature two</li><li>Feature three</li></ul>" },
+        { "type": "header", "content": "Column 1 - Primary Button" },
+        { "type": "checkbox", "id": "column_1_show_button", "label": "Show Primary Button", "default": true },
+        { "type": "text", "id": "column_1_button_text", "label": "Button Text", "default": "Call Us" },
+        { "type": "url", "id": "column_1_button_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_1_button_use_gradient", "label": "Use Gradient Button", "default": true },
+        { "type": "color", "id": "column_1_button_text_color", "label": "Button Text Color", "default": "#000000" },
+        { "type": "image_picker", "id": "column_1_button_icon", "label": "Button Icon (Optional)" },
+        { "type": "header", "content": "Column 1 - Secondary Button" },
+        { "type": "checkbox", "id": "column_1_show_button_2", "label": "Show Secondary Button", "default": true },
+        { "type": "text", "id": "column_1_button_2_text", "label": "Button Text", "default": "Send SMS" },
+        { "type": "url", "id": "column_1_button_2_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_1_button_2_use_gradient", "label": "Use Gradient Button", "default": false },
+        { "type": "color", "id": "column_1_button_2_text_color", "label": "Button Text Color", "default": "#00ffff" },
+        { "type": "color", "id": "column_1_button_2_bg_color", "label": "Button Background Color", "default": "transparent" },
+        { "type": "color", "id": "column_1_button_2_border_color", "label": "Button Border Color", "default": "#00ffff" },
+        { "type": "image_picker", "id": "column_1_button_2_icon", "label": "Button Icon (Optional)" },
+        { "type": "color", "id": "column_1_tick_color", "label": "Tick Mark Color", "default": "#ffffff" },
+        
+        { "type": "header", "content": "━━━ Column 2 ━━━" },
+        { "type": "checkbox", "id": "column_2_enabled", "label": "Enable Column 2", "default": true },
+        { "type": "checkbox", "id": "column_2_show_badge", "label": "Show Badge", "default": false },
+        { "type": "select", "id": "column_2_badge_style", "label": "Badge Style", "options": [{ "value": "inside", "label": "Inside (Full Width)" }, { "value": "outside", "label": "Outside (Centered Pill)" }], "default": "inside" },
+        { "type": "text", "id": "column_2_badge_text", "label": "Badge Text", "default": "3% Guaranteed Conversion Rate" },
+        { "type": "color", "id": "column_2_badge_bg_color", "label": "Badge Background Color", "default": "#F3CC3C" },
+        { "type": "color", "id": "column_2_badge_text_color", "label": "Badge Text Color", "default": "#000000" },
+        { "type": "text", "id": "column_2_title", "label": "Title", "default": "Advanced Plan" },
+        { "type": "checkbox", "id": "column_2_use_gradient", "label": "Use Gradient Title", "default": true },
+        { "type": "color", "id": "column_2_border_color", "label": "Border Color", "default": "#444444" },
+        { "type": "checkbox", "id": "column_2_heading_use_gradient", "label": "Use Gradient for Section Headings", "default": true },
+        { "type": "textarea", "id": "column_2_subtitle", "label": "Subtitle" },
+        { "type": "richtext", "id": "column_2_content", "label": "Content", "default": "<h5>What's Included</h5><ul><li>Feature one</li><li>Feature two</li><li>Feature three</li></ul>" },
+        { "type": "header", "content": "Column 2 - Primary Button" },
+        { "type": "checkbox", "id": "column_2_show_button", "label": "Show Primary Button", "default": true },
+        { "type": "text", "id": "column_2_button_text", "label": "Button Text", "default": "Call Us" },
+        { "type": "url", "id": "column_2_button_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_2_button_use_gradient", "label": "Use Gradient Button", "default": true },
+        { "type": "color", "id": "column_2_button_text_color", "label": "Button Text Color", "default": "#000000" },
+        { "type": "image_picker", "id": "column_2_button_icon", "label": "Button Icon (Optional)" },
+        { "type": "header", "content": "Column 2 - Secondary Button" },
+        { "type": "checkbox", "id": "column_2_show_button_2", "label": "Show Secondary Button", "default": true },
+        { "type": "text", "id": "column_2_button_2_text", "label": "Button Text", "default": "Send SMS" },
+        { "type": "url", "id": "column_2_button_2_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_2_button_2_use_gradient", "label": "Use Gradient Button", "default": false },
+        { "type": "color", "id": "column_2_button_2_text_color", "label": "Button Text Color", "default": "#00ffff" },
+        { "type": "color", "id": "column_2_button_2_bg_color", "label": "Button Background Color", "default": "transparent" },
+        { "type": "color", "id": "column_2_button_2_border_color", "label": "Button Border Color", "default": "#00ffff" },
+        { "type": "image_picker", "id": "column_2_button_2_icon", "label": "Button Icon (Optional)" },
+        { "type": "color", "id": "column_2_tick_color", "label": "Tick Mark Color", "default": "#00ffff" },
+        
+        { "type": "header", "content": "━━━ Column 3 ━━━" },
+        { "type": "checkbox", "id": "column_3_enabled", "label": "Enable Column 3", "default": true },
+        { "type": "checkbox", "id": "column_3_show_badge", "label": "Show Badge", "default": false },
+        { "type": "select", "id": "column_3_badge_style", "label": "Badge Style", "options": [{ "value": "inside", "label": "Inside (Full Width)" }, { "value": "outside", "label": "Outside (Centered Pill)" }], "default": "outside" },
+        { "type": "text", "id": "column_3_badge_text", "label": "Badge Text", "default": "3% Guaranteed Conversion Rate" },
+        { "type": "color", "id": "column_3_badge_bg_color", "label": "Badge Background Color", "default": "#F3CC3C" },
+        { "type": "color", "id": "column_3_badge_text_color", "label": "Badge Text Color", "default": "#000000" },
+        { "type": "text", "id": "column_3_title", "label": "Title", "default": "Hybrid Plan" },
+        { "type": "checkbox", "id": "column_3_use_gradient", "label": "Use Gradient Title", "default": true },
+        { "type": "color", "id": "column_3_border_color", "label": "Border Color", "default": "#ffff00" },
+        { "type": "checkbox", "id": "column_3_heading_use_gradient", "label": "Use Gradient for Section Headings", "default": true },
+        { "type": "textarea", "id": "column_3_subtitle", "label": "Subtitle" },
+        { "type": "richtext", "id": "column_3_content", "label": "Content", "default": "<h5>What's Included</h5><ul><li>Feature one</li><li>Feature two</li><li>Feature three</li></ul>" },
+        { "type": "header", "content": "Column 3 - Primary Button" },
+        { "type": "checkbox", "id": "column_3_show_button", "label": "Show Primary Button", "default": true },
+        { "type": "text", "id": "column_3_button_text", "label": "Button Text", "default": "Call Us" },
+        { "type": "url", "id": "column_3_button_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_3_button_use_gradient", "label": "Use Gradient Button", "default": true },
+        { "type": "color", "id": "column_3_button_text_color", "label": "Button Text Color", "default": "#000000" },
+        { "type": "image_picker", "id": "column_3_button_icon", "label": "Button Icon (Optional)" },
+        { "type": "header", "content": "Column 3 - Secondary Button" },
+        { "type": "checkbox", "id": "column_3_show_button_2", "label": "Show Secondary Button", "default": true },
+        { "type": "text", "id": "column_3_button_2_text", "label": "Button Text", "default": "Send SMS" },
+        { "type": "url", "id": "column_3_button_2_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_3_button_2_use_gradient", "label": "Use Gradient Button", "default": false },
+        { "type": "color", "id": "column_3_button_2_text_color", "label": "Button Text Color", "default": "#00ffff" },
+        { "type": "color", "id": "column_3_button_2_bg_color", "label": "Button Background Color", "default": "transparent" },
+        { "type": "color", "id": "column_3_button_2_border_color", "label": "Button Border Color", "default": "#00ffff" },
+        { "type": "image_picker", "id": "column_3_button_2_icon", "label": "Button Icon (Optional)" },
+        { "type": "color", "id": "column_3_tick_color", "label": "Tick Mark Color", "default": "#ffff00" },
+        
+        { "type": "header", "content": "━━━ Column 4 ━━━" },
+        { "type": "checkbox", "id": "column_4_enabled", "label": "Enable Column 4", "default": false },
+        { "type": "checkbox", "id": "column_4_show_badge", "label": "Show Badge", "default": false },
+        { "type": "select", "id": "column_4_badge_style", "label": "Badge Style", "options": [{ "value": "inside", "label": "Inside (Full Width)" }, { "value": "outside", "label": "Outside (Centered Pill)" }], "default": "inside" },
+        { "type": "text", "id": "column_4_badge_text", "label": "Badge Text", "default": "5% Guaranteed Conversion Rate" },
+        { "type": "color", "id": "column_4_badge_bg_color", "label": "Badge Background Color", "default": "#F3CC3C" },
+        { "type": "color", "id": "column_4_badge_text_color", "label": "Badge Text Color", "default": "#000000" },
+        { "type": "text", "id": "column_4_title", "label": "Title", "default": "Plan Title" },
+        { "type": "checkbox", "id": "column_4_use_gradient", "label": "Use Gradient Title", "default": true },
+        { "type": "color", "id": "column_4_border_color", "label": "Border Color", "default": "#444444" },
+        { "type": "checkbox", "id": "column_4_heading_use_gradient", "label": "Use Gradient for Section Headings", "default": true },
+        { "type": "textarea", "id": "column_4_subtitle", "label": "Subtitle" },
+        { "type": "richtext", "id": "column_4_content", "label": "Content", "default": "<h5>What's Included</h5><ul><li>Feature one</li><li>Feature two</li><li>Feature three</li></ul>" },
+        { "type": "header", "content": "Column 4 - Primary Button" },
+        { "type": "checkbox", "id": "column_4_show_button", "label": "Show Primary Button", "default": true },
+        { "type": "text", "id": "column_4_button_text", "label": "Button Text", "default": "Call Us" },
+        { "type": "url", "id": "column_4_button_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_4_button_use_gradient", "label": "Use Gradient Button", "default": true },
+        { "type": "color", "id": "column_4_button_text_color", "label": "Button Text Color", "default": "#000000" },
+        { "type": "image_picker", "id": "column_4_button_icon", "label": "Button Icon (Optional)" },
+        { "type": "header", "content": "Column 4 - Secondary Button" },
+        { "type": "checkbox", "id": "column_4_show_button_2", "label": "Show Secondary Button", "default": false },
+        { "type": "text", "id": "column_4_button_2_text", "label": "Button Text", "default": "Send SMS" },
+        { "type": "url", "id": "column_4_button_2_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_4_button_2_use_gradient", "label": "Use Gradient Button", "default": false },
+        { "type": "color", "id": "column_4_button_2_text_color", "label": "Button Text Color", "default": "#00ffff" },
+        { "type": "color", "id": "column_4_button_2_bg_color", "label": "Button Background Color", "default": "transparent" },
+        { "type": "color", "id": "column_4_button_2_border_color", "label": "Button Border Color", "default": "#00ffff" },
+        { "type": "image_picker", "id": "column_4_button_2_icon", "label": "Button Icon (Optional)" },
+        { "type": "color", "id": "column_4_tick_color", "label": "Tick Mark Color", "default": "#ff69b4" },
+        
+        { "type": "header", "content": "━━━ Column 5 ━━━" },
+        { "type": "checkbox", "id": "column_5_enabled", "label": "Enable Column 5", "default": false },
+        { "type": "checkbox", "id": "column_5_show_badge", "label": "Show Badge", "default": false },
+        { "type": "select", "id": "column_5_badge_style", "label": "Badge Style", "options": [{ "value": "inside", "label": "Inside (Full Width)" }, { "value": "outside", "label": "Outside (Centered Pill)" }], "default": "inside" },
+        { "type": "text", "id": "column_5_badge_text", "label": "Badge Text", "default": "5% Guaranteed Conversion Rate" },
+        { "type": "color", "id": "column_5_badge_bg_color", "label": "Badge Background Color", "default": "#F3CC3C" },
+        { "type": "color", "id": "column_5_badge_text_color", "label": "Badge Text Color", "default": "#000000" },
+        { "type": "text", "id": "column_5_title", "label": "Title", "default": "Plan Title" },
+        { "type": "checkbox", "id": "column_5_use_gradient", "label": "Use Gradient Title", "default": true },
+        { "type": "color", "id": "column_5_border_color", "label": "Border Color", "default": "#444444" },
+        { "type": "checkbox", "id": "column_5_heading_use_gradient", "label": "Use Gradient for Section Headings", "default": true },
+        { "type": "textarea", "id": "column_5_subtitle", "label": "Subtitle" },
+        { "type": "richtext", "id": "column_5_content", "label": "Content", "default": "<h5>What's Included</h5><ul><li>Feature one</li><li>Feature two</li><li>Feature three</li></ul>" },
+        { "type": "header", "content": "Column 5 - Primary Button" },
+        { "type": "checkbox", "id": "column_5_show_button", "label": "Show Primary Button", "default": true },
+        { "type": "text", "id": "column_5_button_text", "label": "Button Text", "default": "Call Us" },
+        { "type": "url", "id": "column_5_button_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_5_button_use_gradient", "label": "Use Gradient Button", "default": true },
+        { "type": "color", "id": "column_5_button_text_color", "label": "Button Text Color", "default": "#000000" },
+        { "type": "image_picker", "id": "column_5_button_icon", "label": "Button Icon (Optional)" },
+        { "type": "header", "content": "Column 5 - Secondary Button" },
+        { "type": "checkbox", "id": "column_5_show_button_2", "label": "Show Secondary Button", "default": false },
+        { "type": "text", "id": "column_5_button_2_text", "label": "Button Text", "default": "Send SMS" },
+        { "type": "url", "id": "column_5_button_2_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_5_button_2_use_gradient", "label": "Use Gradient Button", "default": false },
+        { "type": "color", "id": "column_5_button_2_text_color", "label": "Button Text Color", "default": "#00ffff" },
+        { "type": "color", "id": "column_5_button_2_bg_color", "label": "Button Background Color", "default": "transparent" },
+        { "type": "color", "id": "column_5_button_2_border_color", "label": "Button Border Color", "default": "#00ffff" },
+        { "type": "image_picker", "id": "column_5_button_2_icon", "label": "Button Icon (Optional)" },
+        { "type": "color", "id": "column_5_tick_color", "label": "Tick Mark Color", "default": "#90ee90" },
+        
+        { "type": "header", "content": "━━━ Column 6 ━━━" },
+        { "type": "checkbox", "id": "column_6_enabled", "label": "Enable Column 6", "default": false },
+        { "type": "checkbox", "id": "column_6_show_badge", "label": "Show Badge", "default": false },
+        { "type": "select", "id": "column_6_badge_style", "label": "Badge Style", "options": [{ "value": "inside", "label": "Inside (Full Width)" }, { "value": "outside", "label": "Outside (Centered Pill)" }], "default": "inside" },
+        { "type": "text", "id": "column_6_badge_text", "label": "Badge Text", "default": "5% Guaranteed Conversion Rate" },
+        { "type": "color", "id": "column_6_badge_bg_color", "label": "Badge Background Color", "default": "#F3CC3C" },
+        { "type": "color", "id": "column_6_badge_text_color", "label": "Badge Text Color", "default": "#000000" },
+        { "type": "text", "id": "column_6_title", "label": "Title", "default": "Plan Title" },
+        { "type": "checkbox", "id": "column_6_use_gradient", "label": "Use Gradient Title", "default": true },
+        { "type": "color", "id": "column_6_border_color", "label": "Border Color", "default": "#444444" },
+        { "type": "checkbox", "id": "column_6_heading_use_gradient", "label": "Use Gradient for Section Headings", "default": true },
+        { "type": "textarea", "id": "column_6_subtitle", "label": "Subtitle" },
+        { "type": "richtext", "id": "column_6_content", "label": "Content", "default": "<h5>What's Included</h5><ul><li>Feature one</li><li>Feature two</li><li>Feature three</li></ul>" },
+        { "type": "header", "content": "Column 6 - Primary Button" },
+        { "type": "checkbox", "id": "column_6_show_button", "label": "Show Primary Button", "default": true },
+        { "type": "text", "id": "column_6_button_text", "label": "Button Text", "default": "Call Us" },
+        { "type": "url", "id": "column_6_button_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_6_button_use_gradient", "label": "Use Gradient Button", "default": true },
+        { "type": "color", "id": "column_6_button_text_color", "label": "Button Text Color", "default": "#000000" },
+        { "type": "image_picker", "id": "column_6_button_icon", "label": "Button Icon (Optional)" },
+        { "type": "header", "content": "Column 6 - Secondary Button" },
+        { "type": "checkbox", "id": "column_6_show_button_2", "label": "Show Secondary Button", "default": false },
+        { "type": "text", "id": "column_6_button_2_text", "label": "Button Text", "default": "Send SMS" },
+        { "type": "url", "id": "column_6_button_2_link", "label": "Button Link" },
+        { "type": "checkbox", "id": "column_6_button_2_use_gradient", "label": "Use Gradient Button", "default": false },
+        { "type": "color", "id": "column_6_button_2_text_color", "label": "Button Text Color", "default": "#00ffff" },
+        { "type": "color", "id": "column_6_button_2_bg_color", "label": "Button Background Color", "default": "transparent" },
+        { "type": "color", "id": "column_6_button_2_border_color", "label": "Button Border Color", "default": "#00ffff" },
+        { "type": "image_picker", "id": "column_6_button_2_icon", "label": "Button Icon (Optional)" },
+        { "type": "color", "id": "column_6_tick_color", "label": "Tick Mark Color", "default": "#ffa500" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pricing Plans",
+      "blocks": [
+        {
+          "type": "tab",
+          "settings": {
+            "tab_title": "One Time Project",
+            "columns_layout": "3",
+            "column_1_enabled": true,
+            "column_1_title": "Startup Plan",
+            "column_1_use_gradient": false,
+            "column_1_show_button": true,
+            "column_1_button_text": "Call Us",
+            "column_1_button_use_gradient": true,
+            "column_1_show_button_2": true,
+            "column_1_button_2_text": "Send SMS",
+            "column_1_button_2_use_gradient": false,
+            "column_2_enabled": true,
+            "column_2_title": "Advanced Plan",
+            "column_2_use_gradient": true,
+            "column_2_show_button": true,
+            "column_2_button_text": "Call Us",
+            "column_2_button_use_gradient": true,
+            "column_2_show_button_2": true,
+            "column_2_button_2_text": "Send SMS",
+            "column_2_button_2_use_gradient": false,
+            "column_3_enabled": true,
+            "column_3_title": "Hybrid Plan",
+            "column_3_use_gradient": true,
+            "column_3_show_badge": true,
+            "column_3_badge_text": "3% Guaranteed Conversion Rate",
+            "column_3_show_button": true,
+            "column_3_button_text": "Call Us",
+            "column_3_button_use_gradient": true,
+            "column_3_show_button_2": true,
+            "column_3_button_2_text": "Send SMS",
+            "column_3_button_2_use_gradient": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
