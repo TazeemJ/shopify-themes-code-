@@ -7,9 +7,9 @@
  * Fetches the VariantStockStatus current cart state from Shopify
  * @returns {Promise} - Promise that resolves with the cart data
  */
-const SHOPIFY_STORE = "1165e2-72.myshopify.com";  
-const ACCESS_TOKEN = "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";  
-const API_VERSION = "2025-01";  
+const SHOPIFY_STORE = "1165e2-72.myshopify.com";
+// const ACCESS_TOKEN = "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";
+const API_VERSION = "2025-01";
 
 export function getVariantStockStatus(variantId) {
   const variantUrl = `https://${SHOPIFY_STORE}/admin/api/${API_VERSION}/variants/${variantId}.json`;
@@ -21,7 +21,9 @@ export function getVariantStockStatus(variantId) {
   })
     .then((variantResponse) => {
       if (!variantResponse.ok) {
-        throw new Error(`Failed to fetch variant details: ${variantResponse.statusText}`);
+        throw new Error(
+          `Failed to fetch variant details: ${variantResponse.statusText}`,
+        );
       }
       return variantResponse.json();
     })
@@ -37,7 +39,9 @@ export function getVariantStockStatus(variantId) {
     })
     .then((inventoryResponse) => {
       if (!inventoryResponse.ok) {
-        throw new Error(`Failed to fetch inventory levels: ${inventoryResponse.statusText}`);
+        throw new Error(
+          `Failed to fetch inventory levels: ${inventoryResponse.statusText}`,
+        );
       }
       return inventoryResponse.json();
     })
@@ -65,10 +69,10 @@ export function getVariantStockStatus(variantId) {
  * @returns {Promise} - Promise that resolves with the cart data
  */
 export function getCart() {
-  return fetch('/cart.js')
+  return fetch("/cart.js")
     .then((response) => response.json())
     .catch((error) => {
-      console.error('Error fetching cart:', error);
+      console.error("Error fetching cart:", error);
       throw error;
     });
 }
@@ -79,14 +83,14 @@ export function getCart() {
 export function updateCartBubble() {
   getCart()
     .then((cart) => {
-      const cartCountBubble = document.querySelector('.cart-count-bubble');
+      const cartCountBubble = document.querySelector(".cart-count-bubble");
 
       if (cartCountBubble) {
         cartCountBubble.innerText = cart.item_count || 0;
-        cartCountBubble.style.display = cart.item_count > 0 ? 'block' : 'none'; // Hide if empty
+        cartCountBubble.style.display = cart.item_count > 0 ? "block" : "none"; // Hide if empty
       }
     })
-    .catch((error) => console.error('Error updating cart bubble:', error));
+    .catch((error) => console.error("Error updating cart bubble:", error));
 }
 
 /**
@@ -96,15 +100,15 @@ export function updateCartBubble() {
  * @returns {Promise} - Promise that resolves when the cart is updated
  */
 export function addToCart(variantId, freebiesLevel, quantity = 1) {
-  return fetch('/cart/add.js', {
-    method: 'POST',
+  return fetch("/cart/add.js", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       quantity: quantity,
       sections: "cart-drawer,cart-icon-bubble",
-      id: variantId
+      id: variantId,
     }),
   })
     .then((response) => response.json())
@@ -113,7 +117,7 @@ export function addToCart(variantId, freebiesLevel, quantity = 1) {
       return data;
     })
     .catch((error) => {
-      console.error('Error adding to cart:', error);
+      console.error("Error adding to cart:", error);
       throw error;
     });
 }
@@ -125,10 +129,10 @@ export function addToCart(variantId, freebiesLevel, quantity = 1) {
  * @returns {Promise} - Promise that resolves when the cart is updated
  */
 export function reduceCartItem(lineItemId, quantity = 1) {
-  return fetch('/cart/change.js', {
-    method: 'POST',
+  return fetch("/cart/change.js", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
     body: JSON.stringify({
       id: lineItemId, // Shopify's line item ID
@@ -141,7 +145,7 @@ export function reduceCartItem(lineItemId, quantity = 1) {
       return data;
     })
     .catch((error) => {
-      console.error('Error updating cart item:', error);
+      console.error("Error updating cart item:", error);
       throw error;
     });
 }
@@ -155,10 +159,13 @@ export function reduceCartItem(lineItemId, quantity = 1) {
 export function handleAddToCart(addToCartBtn, quantityControl, variantId) {
   // Update UI
   console.log("handleAddToCart function called");
-  addToCartBtn.classList.add('hide-btn');
-  quantityControl.classList.add('show-quantity');
+  addToCartBtn.classList.add("hide-btn");
+  quantityControl.classList.add("show-quantity");
   console.log("calling publist", PUB_SUB_EVENTS.cartUpdate);
-  publish(PUB_SUB_EVENTS.cartUpdate, { source: 'chat-bot', variantId: variantId });
+  publish(PUB_SUB_EVENTS.cartUpdate, {
+    source: "chat-bot",
+    variantId: variantId,
+  });
   // Add to cart via API
   if (variantId) {
     return addToCart(variantId, 1)
@@ -166,22 +173,22 @@ export function handleAddToCart(addToCartBtn, quantityControl, variantId) {
         // Store the line item ID for future cart operations
         if (data && data.items) {
           const addedItem = data.items.find(
-            (item) => item.variant_id.toString() === variantId.toString()
+            (item) => item.variant_id.toString() === variantId.toString(),
           );
           if (addedItem) {
             quantityControl.setAttribute(
-              'data-line-item-id',
-              addedItem.key || addedItem.id
+              "data-line-item-id",
+              addedItem.key || addedItem.id,
             );
           }
         }
         return data;
       })
       .catch((error) => {
-        console.error('Failed to add item to cart:', error);
+        console.error("Failed to add item to cart:", error);
         // Revert UI changes if API call fails
-        addToCartBtn.classList.remove('hide-btn');
-        quantityControl.classList.remove('show-quantity');
+        addToCartBtn.classList.remove("hide-btn");
+        quantityControl.classList.remove("show-quantity");
       });
   }
 }
@@ -217,7 +224,7 @@ export function handleDecreaseQuantity(
   quantityDisplay,
   addToCartBtn,
   quantityControl,
-  lineItemId
+  lineItemId,
 ) {
   let quantity = parseInt(quantityDisplay.textContent);
 
@@ -249,21 +256,21 @@ export function handleDecreaseQuantity(
  */
 export function removeFromCart(addToCartBtn, quantityControl, lineItemId) {
   // Update UI optimistically
-  addToCartBtn.classList.remove('hide-btn');
-  quantityControl.classList.remove('show-quantity');
+  addToCartBtn.classList.remove("hide-btn");
+  quantityControl.classList.remove("show-quantity");
 
   // Reset quantity to 1
-  const quantityDisplay = quantityControl.querySelector('.quantity-display');
+  const quantityDisplay = quantityControl.querySelector(".quantity-display");
   if (quantityDisplay) {
-    quantityDisplay.textContent = '1';
+    quantityDisplay.textContent = "1";
   }
 
   // Remove from cart via API
   if (lineItemId) {
     reduceCartItem(lineItemId, 0).catch((error) => {
       // Revert UI changes if API call fails
-      addToCartBtn.classList.add('hide-btn');
-      quantityControl.classList.add('show-quantity');
+      addToCartBtn.classList.add("hide-btn");
+      quantityControl.classList.add("show-quantity");
     });
   }
 }
