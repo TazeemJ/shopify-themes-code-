@@ -8,7 +8,7 @@
  * @returns {Promise} - Promise that resolves with the cart data
  */
 const SHOPIFY_STORE = "1165e2-72.myshopify.com";
-// const ACCESS_TOKEN = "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";
+
 const API_VERSION = "2025-01";
 
 export function getVariantStockStatus(variantId) {
